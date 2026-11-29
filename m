@@ -1,73 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795968558;
-	b=xs5hNqGvJuKtEzM2lXKBltg2jj9xDK/0xY2ltZLeAqRvwnoVhb/BjWGPYAqIU/zgRwlQ
-	 hQadb0zYOV0HXdSegjuHut013EOibBl4eGVACJGHaQR5Xv34hnDHFEOx4t8wvjYtTlYK3
-	 6f4Wdmb+lut1gpvNFWCjAmI6CFnnFdfhDJ4RAtmaswmNaNQp+cVWLAAW3R0Tk6c3oLvVV
-	 z15kaYxjhQvMKa7zNwjATpQ2zdFxelUGbCYRwqspxC0o5EmuKrKVDrtuRivwwvHpYE07h
-	 ef+ULDDMYLVG+dIhCbjl1ZTk6kNWy4ZskIz0BG35AfoUopQsZy+QSoQB/7yccPTmfTw==
+	t=1795980446;
+	b=ZBwouSbDFrQh4J+Jyotajn26UjeXGJC0mLryCfzDjSjuctbG/FG73dphJsJMTxpclDQD
+	 oR76yiXsBsiTnOZULfelv8UD0oNXNZX/H2aFvTj8B4p97A7MDbLO5YrMBfICYVP3nnEMD
+	 E0AgpQWqKvUlK+OC0fMBSXpkcWdy8mXE9kxzcXpSQMTdD5TxJvrlRcOnIUjx/P3jKh6vi
+	 aXkH0hl/52Y3OMBYkpcdGzgBVyKMBzb397lmXNF3eGI6xwAPyMLTp5UYnBQSb0cpiW3id
+	 m4KWb74qNA3+QGCk2Ndc3hGAvviulTH7yiX2JBrcv7DvopUDjdjlh+3ISO+EcyTm03Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795968558;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=4CjchIWblhQvCkTZyhzZEeNttBIh9gI5unI819s98CA=;
-	b=dGjqcAQbywyhp1za0l6GmHFKFEWw6XEtQx91jlnE7KRB+oMB5BqnT/xSsMxPzZV2PP51
-	 /ZQwR1p/kYeRglu4ytmYmCl4cZZJjanB8dLf8ragVKLcOtDSMJgC+xRrIAuMLFgD6ZKJU
-	 emzgc7Le5vAh7wSg8xsLNzXGsctLVcvgxeHq6UI4WcWuqKqykwXSOEnls+iE2+CzOhQrX
-	 NEp08MMu+keAPrVsurScV56wVNFcJOgZoa0lds9p5Fu+D+Q3aE2svAmdpYIHeFiJzlS6s
-	 wGZkRdP2xroG8Ld0MetbbUnctXOOceLrxwGrhtwod81xKgSaPZMKB06TgGPIa2vf0+A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795980446;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=KOieLY+XZfNzt6aClZmk5sWdD7jodvKHd9DxJL49Sh4=;
+	b=chlSoNy/xK8jrn3pXg0YNNaXXuW2YDk1Rc9hl+vIQp3Ulxzd76iymHXK75YdDWT1AfEm
+	 Jt+rOudEIu61XudgCVVYdOt8ZU8pEpim9six2TcKqZYIIC8kWbd6FJucUSeOfP7B0lJS2
+	 aLtwtQp4cfada9DNqiAZPszb0gmprMfK+H36BJh2otN7Rg3KtfH+jjdQHtqWJUqDdR5Cj
+	 a/LP0Kd1Xhp/j0w796oZc6lASgs3N7L22PFOLZx8cbBkoGezzeQUbRcVe9LUViCAbN/uD
+	 PEFTabd4IcVaSNoMtBoc4IHbubgkaOlfWmr7ABYkUjLp59T/dQUbRBef7iPU1eYZ1Fg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dhXkRXiq;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eUpc3OLs;
+	arc=none smtp.remote-ip=209.85.208.169
+Received: from mail-lj1-f169.google.com (mail-lj1-f169.google.com [209.85.208.169])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B113E606A31C
-	for <linux-rtc@vger.kernel.org>; Sun, 29 Nov 2026 16:09:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BDC5606A31C
+	for <linux-rtc@vger.kernel.org>; Sun, 29 Nov 2026 19:27:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1BDC5606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dhXkRXiq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D9CA41F00898;
-	Sun, 29 Nov 2026 16:09:17 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795968558;
-	bh=4CjchIWblhQvCkTZyhzZEeNttBIh9gI5unI819s98CA=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=dhXkRXiqLk8DWd5YQsQD36C31uL2YroVtonnV7JiTmlMh37t5sD8QC6jtNDzTnj3g
-	 Xz5PR/ze2lFq8bn+wXF0J8GmLfj2Pv0/tGrHFc+pctBsMg3J/a6OpPIi/5alMPapdb
-	 33YjttdeAofDII0KzFZoiXeP+tZryswBiOBwY0AnQAilZ1Znea7kWeXY7ZE/luX1pJ
-	 vb7ndtjQjCtz+FI/+BdINDeiwo8x6BKbqEadzDi6Hwq3+rkK6I8tTw+WzhkrTET2yr
-	 +NezXrtfz5sQnaClqI0MTkL3hkkUqAolLsJT8+XMhsZhl2VfH7NRcXQrm5McXII7tL
-	 ft0lg6UGx1IkQ==
-Received: from ams-compute-01.internal (ams-compute-01.internal [10.64.2.61])
-	by mailfauth.ams.internal (Postfix) with ESMTP id F06F4198003A;
-	Sun, 29 Nov 2026 11:09:15 -0500 (EST)
-Received: from ams-imap-19 ([10.64.2.39])
-  by ams-compute-01.internal (MEProxy); Sun, 29 Nov 2026 11:09:15 -0500
-X-ME-Sender: <xms:Kk4Ma2fAsMDdlzQ-UCztbjRbARcOAW11jDS8D6sr3gP06ojSmBZZaw>
-    <xme:Kk4Ma7BJoWSOaB3DzD7NGjAcyyHbO949n6EGwjJ0zckNWq9jIzZ5JB9E9dD9kwaDv
-    c8953gmiezVzV2y386OP6cPz6qSWwj8h9m0TBEsvrepKWMGHWpvWLA>
-X-ME-Proxy-Cause: dmFkZTE5CyDgRW6Dz5SH0z/05tnfLLsmFJhoyBJ04rf3hIQL2FbNMizbcTqzrd1Jmaf3yd
-    yRGCP6DhJ934ORsBVCz8o+Fds9JatTm9toUZR6QIZ061l8dgT2Jr+WtuHhFc8SE3/FL0mZ
-    rDje+SIfhaOMwOoIifD1QTfBzc6rXhtg4ZVnJi3gVp0Di9M2mGrN5Sc75Xm6VlqUNom7+n
-    xbMGSEVOeSSIByfI+8N9HPp5AR+3613yukG/uASUpdgEi7WKjUoXtt6YjSJc24WGLR1eco
-    H73C0a8EmnijG9VaAKZdFi/4sClHuvKcO91uOQ469PNlqgCJNHgqWA97k77SaCDwIrC3Bl
-    JA/QbYAXwK5LpnsrBxBmn037ttDUjQ3blDSao81fDMaqdBbeJVKVW4icqhYyisvWzAqznp
-    E38ljBIFIFbPT7DFBF1i6F29Z0BRsbW770jpbiMJG1UJFT6Edto4IxzNhuNvPX2zNzMGxb
-    6WrxvM1CsRs/hRnfb2TWBPfcYv88CUJd7kOPh6n6FgoybkRZq4XLoXPKMuChuSmeeP+IFy
-    WX6JKNT7KC5rQruTex1HWKjyziEFR21W007wl65DD9JizFY72QyOUHcxfgH0Jz6qJTF8uR
-    sn6bEFvIDKAcgveaKUwL5txazMjHTFpJVmirpiH/uB3q+AYlmOxgXrTsRQzw
-X-ME-Proxy: <xmx:K04MazOOmCOPzTETMymEAzLism4fjW6brmuIh0_qoVtKcUsQkU1CJA>
-    <xmx:K04Mawg-bru2gmxJ5Sj2mlfsKCyhlUvMFekne4wzJtewegcBpeBhnA>
-    <xmx:K04Ma15uKYAbEKbEIREMlmuNo2jw9TqtupyU-EgRFlUMkGqOhjIZow>
-    <xmx:K04Ma30nARsZ_1KzR2xuQB_9eDcFQ4GFuMp4GEyVUfevuLyR9rZBsA>
-    <xmx:K04MawtOtNeXQhkPSckXVECzESSpAHhYKS5MWqEC2KN-zpRhbKzcsgX8>
-Feedback-ID: ia3204a8f:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id 63C332F8005A; Sun, 29 Nov 2026 11:09:14 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eUpc3OLs
+Received: by mail-lj1-f169.google.com with SMTP id 38308e7fff4ca-3adfed9a887so88879401fa.3
+        for <linux-rtc@vger.kernel.org>; Sun, 29 Nov 2026 11:27:25 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1795980444; x=1796585244; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:content-type:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=KOieLY+XZfNzt6aClZmk5sWdD7jodvKHd9DxJL49Sh4=;
+        b=eUpc3OLs3jJdG0gE6unb4PN9k+jtZRI0qsqxNRuunSGfIFlbAeMomcZkF21EQjrKxt
+         ALGRlldjolXV4tm4WU653JLrM/Sh3vJ+dxer+WE+V9V3E9k1tBWnDnFPxlE3JdZnsmSz
+         G/Lp1po+PIb3vo8XHGINIY7kq8EQcayqghdnL84PQ2bGLNFnet6aBUUwwLSbKHiVzBZx
+         +wXU4pfNPqNaAt4rE2/DXwf+cdFHq6TXDZlMXqg2WnrsGFWsE5RxfZEGHguygbN8e7ns
+         DicjOGfDEVxlZRpKxEUOEUioCYwD3vAv3zWfWhU6vC0JMGd75JUnIOFY5YRWnS+wxAtO
+         KG7w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795980444; x=1796585244;
+        h=mime-version:content-transfer-encoding:content-type:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=KOieLY+XZfNzt6aClZmk5sWdD7jodvKHd9DxJL49Sh4=;
+        b=0IjhcdGr543xFrXDJ783NRXWmxKq9EtJNGhyTi1KI8kAq7zTCT36QB2Q0TvLKnNWAW
+         X3IR5WWXL0Jqtx6ARdUqN0FI6svZQrfpE4QHqohGkvYrDwgWJIqZf33iDVaLkZ+BBp8L
+         G2EEWJAnUArNvYe8sWklDsy7ObeE/zNLSD+58+tJRs2yymqvL3hfUMEkvp8GOrgizJc4
+         Q+Hb0R9Dk4fJFUU1Ksm+Odm9IV5KJfwFSs4x6A7uMQSHshmFgWIuCV9/I7PHIuALqcCx
+         Q6C5qHdqoVmhmvH/32PhgS6NllylItr6N5LTMxH9ryPq3WHT9dB+EuHe0pMkzIa4nsQD
+         v2uQ==
+X-Gm-Message-State: APuU4Z9PNr4pCM3JInctTgQCBLMna3csFI/b3FyuDpRi/G4SGSYH0qB2
+	RWwmpiDZVYiZpswgAw50Cgkh58vr3XsnKBH3ijzGxzX08ACWT37qDqeRIe/ZD40c
+X-Gm-Gg: AZFdTZfU2gGUfsxJCtlxsEFBhsW8LvYzepCecNjJC0ZiaLB0XxQNWVWeUji7Fh5Xsu5
+	NB0BvMZULueYypxaIVD4+zYPjpqyOpHU+8yzFx9CgbvyE73DwbAgJJ/ze4AeIVhB2B4cXxXq450
+	34/5F5ClNFi9+uxKkIpmXj3404/Yioo8M6HI7RlBxztinwH3khJ+MxwSEryKK9IZLjdqbN25DKC
+	FK5sj62v9TXHperFHqoucgkdaMuGKlJtfuBTZzZv3Gw5IFt0c/nTHWPXeCleLiIyh9VmKQ4/nNi
+	bL/9724k3fG/PqkoxMAig8O7aoKgZg2Va14lKyCrLantZj7PDIWO7P1W1bEl0RUYxaWaLCMkO04
+	rlvREoIm3W/I6uFr18WZBmxppzb7aLdbeOJrNncBcI51eHEBB7Frothv2fbiPy7nnMmJXcwBPII
+	NUkxlLHguKaq+ZuEOGi7u9tdf9vrLi1pM26MexdMUGjmnqT7G8XPNIqPtWEA3gJxgPuXQVLCe79
+	StNB/gMBMP1a9e0P/TCxMKsZWlXge8ERBAmgjrmhpr3MF5GmvWviC/hQCkDVUroGv4PPrGqk7/x
+	wb3f8VGFq/lNUZuusVdW9sZ8fGC15A==
+X-Received: by 2002:a05:6512:39c8:b0:5c3:3614:22bd with SMTP id 2adb3069b0e04-5c33614234cmr3518506e87.23.1795980443788;
+        Sun, 29 Nov 2026 11:27:23 -0800 (PST)
+Received: from [127.0.1.1] ([5.195.0.150])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c1bd043420sm7561895e87.57.2026.11.29.11.27.21
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 29 Nov 2026 11:27:23 -0800 (PST)
+From: Jiawen Liu <liu1298662399@gmail.com>
+To: Alexandre Belloni <alexandre.belloni@bootlin.com>
+Cc: linux-rtc@vger.kernel.org
+Subject: [PATCH] rtc: omap: abort probe if runtime resume fails
+Date: Sun, 29 Nov 2026 19:25:33 +0000
+Message-ID: <179598033474.2.16434657830284928463.pattern-ext-052.2@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-rtc@vger.kernel.org
 List-Id: <linux-rtc.vger.kernel.org>
 List-Post: <mailto:linux-rtc@vger.kernel.org>
@@ -77,48 +93,64 @@ List-Unsubscribe: <mailto:linux-rtc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rtc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: ARiHGUpj-soV
-Date: Sun, 29 Nov 2026 17:08:44 +0100
-From: "Imre Kaloz" <kaloz@kernel.org>
-To: "Lee Jones" <lee@kernel.org>, "Joshua Kinard" <linux@kumba.dev>,
- "Alexandre Belloni" <alexandre.belloni@bootlin.com>,
- "Matthias Fuchs" <matthias.fuchs@esd-electronics.com>,
- "Andrew Morton" <akpm@linux-foundation.org>, linux-rtc@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Cc: stable@vger.kernel.org
-Message-Id: <fe5e766a-105d-40e9-b612-4a804f6e03ff@app.fastmail.com>
-In-Reply-To: <20261123200012.502284-9-lee@kernel.org>
-References: <20261123200012.502284-1-lee@kernel.org>
- <20261123200012.502284-9-lee@kernel.org>
-Subject: Re: [PATCH 08/10] rtc: ds1685: check driver data for NULL in
- ds1685_rtc_poweroff()
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
 
-Hi Lee,
+On AM335x, the ti-sysc parent can runtime suspend before a later RTC
+probe. If its functional clock fails to become ready during resume,
+the RTC's synchronous runtime PM acquisition can fail. Probe ignores
+that result and immediately writes the KICK and interrupt registers
+while the parent remains suspended.
 
-On Mon, Nov 23, 2026, at 20:59, Lee Jones wrote:
-> ip32_poweroff() invokes ds1685_rtc_poweroff() with the static
-> ip32_rtc_device platform device.  If ds1685_rtc_probe() previously
-> failed or the device was unbound, platform_get_drvdata() returns NULL
-> even though pdev is non-NULL, causing a NULL pointer dereference at
-> rtc->irq_num instead of entering the intended fallback spin loop.
->
-> Verify that platform_get_drvdata() is non-NULL alongside pdev before
-> dereferencing rtc.
->
-> Fixes: aaaf5fbf56f1 ("rtc: add driver for DS1685 family of real time clocks")
-> Closes: https://sashiko.dev/#/bug/linux-0a1838c9-65d2-4d1c-bc21-35a6a2582144
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Lee Jones <lee@kernel.org>
+Use pm_runtime_resume_and_get() and return its error before accessing
+any RTC registers. The helper balances the usage count on failure,
+so disable runtime PM and release the optional oscillator clock in
+the early error path. Check clk_prepare_enable() so that this path
+only releases a clock that was successfully enabled. A successful
+probe retains its runtime PM reference for the existing cleanup.
 
-Tested on an SGI O2 (RM5200). With rtc-ds1685 unbound, poweroff -f
-without this patch faults in ds1685_rtc_poweroff() on address 0x1c;
-with it, the "spinning forever" message is printed instead. With the
-driver bound, power-off works as before.
+Source review traced probe and
+removal. The rtc-omap object built for ARM OMAP2+ with AM33xx and
+CONFIG_PM=y and for x86_64 COMPILE_TEST with CONFIG_PM=n. Both
+git diff --check and checkpatch.pl passed. Runtime and hardware
+reproduction were not performed.
 
-Tested-by: Imre Kaloz <kaloz@kernel.org>
+Fixes: fc9bd9022e8d ("rtc: omap: add runtime pm support")
+Signed-off-by: Jiawen Liu <liu1298662399@gmail.com>
+---
+ drivers/rtc/rtc-omap.c | 15 ++++++++++++---
+ 1 file changed, 12 insertions(+), 3 deletions(-)
 
-
-Thanks,
-Imre
+diff --git a/drivers/rtc/rtc-omap.c b/drivers/rtc/rtc-omap.c
+index 3c978edd6c2cb..acc9bb787b150 100644
+--- a/drivers/rtc/rtc-omap.c
++++ b/drivers/rtc/rtc-omap.c
+@@ -757,8 +757,11 @@ static int omap_rtc_probe(struct platform_device *pdev)
+ 	else
+ 		rtc->clk = devm_clk_get(&pdev->dev, "int-clk");
+ 
+-	if (!IS_ERR(rtc->clk))
+-		clk_prepare_enable(rtc->clk);
++	if (!IS_ERR(rtc->clk)) {
++		ret = clk_prepare_enable(rtc->clk);
++		if (ret)
++			return ret;
++	}
+ 
+ 	rtc->base = devm_platform_ioremap_resource(pdev, 0);
+ 	if (IS_ERR(rtc->base)) {
+@@ -770,7 +773,13 @@ static int omap_rtc_probe(struct platform_device *pdev)
+ 
+ 	/* Enable the clock/module so that we can access the registers */
+ 	pm_runtime_enable(&pdev->dev);
+-	pm_runtime_get_sync(&pdev->dev);
++	ret = pm_runtime_resume_and_get(&pdev->dev);
++	if (ret < 0) {
++		pm_runtime_disable(&pdev->dev);
++		if (!IS_ERR(rtc->clk))
++			clk_disable_unprepare(rtc->clk);
++		return ret;
++	}
+ 
+ 	rtc->type->unlock(rtc);
+ 
+-- 
+2.34.1
