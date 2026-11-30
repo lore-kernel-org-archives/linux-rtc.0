@@ -1,65 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796048460;
-	b=qHxUkrz0u3FSZ2OyUz5yst+Ksc8MIwZr2UXaSbzGPLKxeL6YWTIEf4Nxe9NjJLkNzYpl
-	 2LdFVOOLd8G+bLAPlCEESpJ61sVM2L9ffCK7TcAHVEKOEoYPllI40OPBV0RxDlaKRrECG
-	 M0EgIDuNgTHNf8OkhDVM7y8ubVCLE5Ddo4gjWQKR0nSLSdPsc09cOJtbQhvo4MAdp+NeW
-	 fIhYVrj208L0Zd+7zDiWy4rjdbF+ht8FLUbIGj07zo7ENI/9T5JksXz3AG69JCNDsDCnl
-	 7QvbUFELr5U+FOkFXX9FIyMX6Rt+dBTmQOR9CxOYAgwpylwQYqpduQPMnDFFR9QbBTQ==
+	t=1796048462;
+	b=LumzJDF1fiYI8mjOzikpXa+JU/BCjpzjKIpqeisEb2uLFIur7hMXWl6jgIVDpG8ihk+i
+	 qJLKHE0sx8CuXm8PkwvTqKe/qrnZ9T6JsVGpaeISYDdM/NsMng67mC390bibtRDjlQ70+
+	 M6L0OKvwO9aC3PV8FRYf62S4v6yVuf80RRl0tpBp3MTjFtalGbe3Oi05sv66DEY8IA5mE
+	 zr8YWwDOFd2zvu/irXlzSm7oJKnu+FivIy9EHzset0NaRSoAx9oLPfz2nGqDZwJaXqFcU
+	 E0rZZdMMoqhOfZx1ZKDrNL+ZltDGpRNMZaN3Jh4OzNyoREbJpy2ZyP3PelB6kZ9wZjg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796048460;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796048462;
 	h=DMARC-Filter:From:DKIM-Signature:DKIM-Signature:Date:Subject:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
 	 References:In-Reply-To:To:Cc:X-Developer-Signature:X-Developer-Key;
-	bh=zHbFBOJqZhuQEgxbSCZhkQydlntnfgUdi+jd08zAr90=;
-	b=5Lg5Oq8xV4HoKlg0VguU/t23wUh7vxtYHicY7FuzyB/rj09qgcjeHI3bAMIyQpFzZ93k
-	 rOixqoHLqozcQVqBy5hunrmnL8wxGk797+o6qiiHwnPwR5W2Z2dkEjJq2UNiE+TiPdjuT
-	 CQ2ZM5bYdi1RTT7oN8/xYVRekuxp9cHieJ9Zxppkcznl1KIkyXjXkNkEVSZIHuFUGjpAZ
-	 vFpYhBY1WHIsCX3ClPcbS7ADwgjLavQ03ZS0dUAPSU1TwvITaI/EPI+FZ1p+7F8YhB13z
-	 Jrxw2gRey6dcEKSSBdt4AJfE5KpYOIoXJMYHMp1LmUPIMb2aq3rIqhAk3xEjONZ14Nw==
+	bh=7CEgcUCKgE941DRg4JxE9kn6SihKKTad7d+wVneS0Ig=;
+	b=X5YZJh+glXwBWfiV3oqHCsnY8j7OBHw+2d+NaqWkrmSmEMP9hOvheBzdCko0qIq3DLhu
+	 qreQLknCcn+uXSv34zMo7UPyTLpsFpuz8qXOWEJZTFD4CqLZ+383Y+G4I6VYeZi9GURou
+	 Jpg3AEqCqnXZEkAFofphnToZmqCoXXJOpTLmbNiamK+n/kFXsNbMoWeBZdTkRkR+3bIxH
+	 0yej3Tkq0V90+tiR4kI2A4DLgGyYd/eGmNUgK7BerjG/OCRjmngqCyPB2l9tH2KlCJ0dz
+	 EIqkhw2WEWpxfZWUWz9etwEFIfGzlEIm8NCrccUQy2g846vV5qLypJRcDsOxAm07eQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linutronix.de;
 	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b="xQvl/UMA";
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=tfG+jRaM;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b="aI/bruhh";
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=dSYZKXCv;
 	arc=none smtp.remote-ip=193.142.43.55
 Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26126606A68B;
-	Mon, 30 Nov 2026 14:21:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 26126606A68B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68EA0606A69C;
+	Mon, 30 Nov 2026 14:21:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68EA0606A69C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=xQvl/UMA;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=tfG+jRaM
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=aI/bruhh;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=dSYZKXCv
 From: =?utf-8?q?Thomas_Wei=C3=9Fschuh_=28Schneider_Electric=29?= <thomas.weissschuh@linutronix.de>
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796048458;
+	s=2020; t=1796048460;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=zHbFBOJqZhuQEgxbSCZhkQydlntnfgUdi+jd08zAr90=;
-	b=xQvl/UMASxiKmdEwhzgbvYM5VD62UEQDE9D0MAt/FFAOYNhNJIl+KXFpWFaCC5dHPg+3HQ
-	CwSZcBz4W+1szosZmyu9vkjXoTYZ6/rdsd0hGU5LX79tYLI7sCykYuVRsaGnMxSvaLiopY
-	7KJ3V9LPHLCF+9pEqT8Y4Qxf73rSMhX/IkZqlruydb+AmlNkmkOOxIxEf1YCyfXf16Ic/u
-	CvyAKiE2y6UGX9GVmyeNnDDzP23DmzMrXD2gMeeJFqczv9doS+Jbgi1I7BOOmGmiXKNVzG
-	CDxvR3qPb6mQ/NcVT+ETCwO+TfIIa/TeaTNUk2xQQgpSm/lffGYYyIT4iDOBhw==
+	bh=7CEgcUCKgE941DRg4JxE9kn6SihKKTad7d+wVneS0Ig=;
+	b=aI/bruhh0h7Tr7PjbVHxGsQcQqBSGhZaQK4SsfTPZBrhCs4Vl7EQSKKb2zAf/Ghdk9LZGi
+	mfGAY2CzfFc4dEvtDpCPtSQf/GxTL8RosQ43MJctNWo84DDfoafIzXvN+gMU8C3y392mWj
+	mKB1VxlZUAah0/zV+I/Y6dzf5i7YC6MTxQCoVW70rNG6ZhHTCMpGJzJuRtqtgv+W2IEAN0
+	BdrTMkK8V3q37QUGWG2KbKqHW2A/8MGr+fZTZ0N7RRqtatcfSW9RXjgrxYzorwLA2Xl3y6
+	5CsxMGKXso2xv/u5/odU+ycBkalq3gLND6wXH5vh7nq0jTc2UHMqfc3An+eUHg==
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796048458;
+	s=2020e; t=1796048460;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=zHbFBOJqZhuQEgxbSCZhkQydlntnfgUdi+jd08zAr90=;
-	b=tfG+jRaMKkeWIoIEq7VazG9cfBGuNMpX7fu7au0a9VcrnAynbuySBORoGs6hN4TolDZAeI
-	AGXSswXeK8oeXiCw==
-Date: Mon, 30 Nov 2026 15:20:49 +0100
-Subject: [PATCH v3 3/4] rtc: lib: Implement rtc_time64_to_tm() in terms of
- time64_to_tm()
+	bh=7CEgcUCKgE941DRg4JxE9kn6SihKKTad7d+wVneS0Ig=;
+	b=dSYZKXCv2VF2T6ADYQSv5TSdyhR0/SYcHn1oHCl1ttkcZ9LqCPUW/WUsPKm8YSvLJurvd5
+	7P2Y7KgsRu+guuAw==
+Date: Mon, 30 Nov 2026 15:20:50 +0100
+Subject: [PATCH v3 4/4] rtc: test: Remove test_rtc_lib.c
 X-Mailing-List: linux-rtc@vger.kernel.org
 List-Id: <linux-rtc.vger.kernel.org>
 List-Post: <mailto:linux-rtc@vger.kernel.org>
@@ -71,7 +70,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261130-time-time64-to-tm-v3-3-f68748ad4118@linutronix.de>
+Message-Id: <20261130-time-time64-to-tm-v3-4-f68748ad4118@linutronix.de>
 References: <20261130-time-time64-to-tm-v3-0-f68748ad4118@linutronix.de>
 In-Reply-To: <20261130-time-time64-to-tm-v3-0-f68748ad4118@linutronix.de>
 To: John Stultz <jstultz@google.com>, Thomas Gleixner <tglx@kernel.org>, 
@@ -80,158 +79,173 @@ To: John Stultz <jstultz@google.com>, Thomas Gleixner <tglx@kernel.org>,
  Cassio Neri <cassio.neri@gmail.com>
 Cc: linux-kernel@vger.kernel.org, linux-rtc@vger.kernel.org, 
  =?utf-8?q?Thomas_Wei=C3=9Fschuh?= <thomas.weissschuh@linutronix.de>
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796048450; l=4964;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796048450; l=4714;
  i=thomas.weissschuh@linutronix.de; s=20240209; h=from:subject:message-id;
- bh=yNNb+c7C4ejNfaRGz6Li8QZ1H4tZaUMkSyxbgdXQAIA=;
- b=mWbKLLuNe/3hFZuHrePKxDL1dC383Ma0PWNPOW3W2Ixw6MQUdNob3H7fJrAqAmBH52vSRvM0X
- I5qSXfmedSqCkVbPaLL/oWsgF1ReUoK0Vkg+q0/UzwviB0wOht6aRGy
+ bh=3GSm8KWmAVPGSGFPyC6vzRCcCLLG4mFQpZFOvw0eccQ=;
+ b=cX30Y7VfCHmt1uyDkUR8VtuqpfXPTXyFhEe/xFMR2bIlAq6SnBzC9/RDpZCIjlUbEDg0w0QqR
+ 4VvPQpb6ObhDEZAcGc+8wciwF8/TC6zflIq2VIrzC4IJBVFiG6Htuty
 X-Developer-Key: i=thomas.weissschuh@linutronix.de; a=ed25519;
  pk=pfvxvpFUDJV2h2nY0FidLUml22uGLSjByFbM6aqQQws=
 
-The core timekeeping code already provides a function to convert seconds
-since the epoch to a 'struct tm'. This can be reused for a the
-'struct rtc_time' conversion.
+Now that rtc_time64_to_tm() is only a thin wrapper around time64_to_tm()
+the dedicated test is not necessary anymore. time64_to_tm() is already
+tested with a similar test in kernel/time/time_test.c
 
-time64_to_tm() can handle a larger range of dates. It is also
-20% slower, but this function is not a hot-path anyways.
-On the other hand this saves ~600 bytes of .text.
+Remove it.
 
 Signed-off-by: Thomas Weißschuh (Schneider Electric) <thomas.weissschuh@linutronix.de>
 Reviewed-by: Cassio Neri <cassio.neri@gmail.com>
 ---
- drivers/rtc/lib.c | 117 +++++++-----------------------------------------------
- 1 file changed, 15 insertions(+), 102 deletions(-)
+ drivers/rtc/Kconfig        |   9 ----
+ drivers/rtc/Makefile       |   2 -
+ drivers/rtc/test_rtc_lib.c | 106 ---------------------------------------------
+ 3 files changed, 117 deletions(-)
 
-diff --git a/drivers/rtc/lib.c b/drivers/rtc/lib.c
-index f7051592a6e3..ce7dec160bd9 100644
---- a/drivers/rtc/lib.c
-+++ b/drivers/rtc/lib.c
-@@ -46,110 +46,23 @@ EXPORT_SYMBOL(rtc_year_days);
-  * rtc_time64_to_tm - converts time64_t to rtc_time.
-  *
-  * @time:	The number of seconds since 01-01-1970 00:00:00.
-- *		Works for values since at least 1900
-- * @tm:		Pointer to the struct rtc_time.
-+ * @rtc_tm:	Pointer to the struct rtc_time.
-  */
--void rtc_time64_to_tm(time64_t time, struct rtc_time *tm)
-+void rtc_time64_to_tm(time64_t time, struct rtc_time *rtc_tm)
- {
--	int secs;
--
--	u64 u64tmp;
--	u32 u32tmp, udays, century, day_of_century, year_of_century, year,
--		day_of_year, month, day;
--	bool is_Jan_or_Feb, is_leap_year;
--
--	/*
--	 * The time represented by `time` is given in seconds since 1970-01-01
--	 * (UTC). As the division done below might misbehave for negative
--	 * values, we convert it to seconds since 0000-03-01 and then assume it
--	 * will be non-negative.
--	 * Below we do 4 * udays + 3 which should fit into a 32 bit unsigned
--	 * variable. So the latest date this algorithm works for is 1073741823
--	 * days after 0000-03-01 which is in the year 2939805.
--	 */
--	time += (u64)719468 * 86400;
--
--	udays = div_s64_rem(time, 86400, &secs);
--
--	/*
--	 * day of the week, 0000-03-01 was a Wednesday (in the proleptic
--	 * Gregorian calendar)
--	 */
--	tm->tm_wday = (udays + 3) % 7;
--
--	/*
--	 * The following algorithm is, basically, Figure 12 of Neri
--	 * and Schneider [1]. In a few words: it works on the computational
--	 * (fictitious) calendar where the year starts in March, month = 2
--	 * (*), and finishes in February, month = 13. This calendar is
--	 * mathematically convenient because the day of the year does not
--	 * depend on whether the year is leap or not. For instance:
--	 *
--	 * March 1st		0-th day of the year;
--	 * ...
--	 * April 1st		31-st day of the year;
--	 * ...
--	 * January 1st		306-th day of the year; (Important!)
--	 * ...
--	 * February 28th	364-th day of the year;
--	 * February 29th	365-th day of the year (if it exists).
--	 *
--	 * After having worked out the date in the computational calendar
--	 * (using just arithmetics) it's easy to convert it to the
--	 * corresponding date in the Gregorian calendar.
--	 *
--	 * [1] Neri C, Schneider L. Euclidean affine functions and their
--	 *     application to calendar algorithms. Softw Pract Exper.
--	 *     2023;53(4):937-970. doi: 10.1002/spe.3172
--	 *     https://doi.org/10.1002/spe.3172
--	 *
--	 * (*) The numbering of months follows rtc_time more closely and
--	 * thus, is slightly different from [1].
--	 */
--
--	u32tmp		= 4 * udays + 3;
--	century		= u32tmp / 146097;
--	day_of_century	= u32tmp % 146097 / 4;
--
--	u32tmp		= 4 * day_of_century + 3;
--	u64tmp		= 2939745ULL * u32tmp;
--	year_of_century	= upper_32_bits(u64tmp);
--	day_of_year	= lower_32_bits(u64tmp) / 2939745 / 4;
--
--	year		= 100 * century + year_of_century;
--	is_leap_year	= year_of_century != 0 ?
--		year_of_century % 4 == 0 : century % 4 == 0;
--
--	u32tmp		= 2141 * day_of_year + 132377;
--	month		= u32tmp >> 16;
--	day		= ((u16) u32tmp) / 2141;
--
--	/*
--	 * Recall that January 01 is the 306-th day of the year in the
--	 * computational (not Gregorian) calendar.
--	 */
--	is_Jan_or_Feb	= day_of_year >= 306;
--
--	/* Converts to the Gregorian calendar. */
--	year		= year + is_Jan_or_Feb;
--	month		= is_Jan_or_Feb ? month - 12 : month;
--	day		= day + 1;
--
--	day_of_year	= is_Jan_or_Feb ?
--		day_of_year - 306 : day_of_year + 31 + 28 + is_leap_year;
--
--	/* Converts to rtc_time's format. */
--	tm->tm_year	= (int) (year - 1900);
--	tm->tm_mon	= (int) month;
--	tm->tm_mday	= (int) day;
--	tm->tm_yday	= (int) day_of_year + 1;
--
--	tm->tm_hour = secs / 3600;
--	secs -= tm->tm_hour * 3600;
--	tm->tm_min = secs / 60;
--	tm->tm_sec = secs - tm->tm_min * 60;
--
--	tm->tm_isdst = 0;
-+	struct tm tm;
-+
-+	time64_to_tm(time, 0, &tm);
-+
-+	rtc_tm->tm_wday		= tm.tm_wday;
-+	rtc_tm->tm_year		= tm.tm_year;
-+	rtc_tm->tm_mon		= tm.tm_mon;
-+	rtc_tm->tm_mday		= tm.tm_mday;
-+	rtc_tm->tm_yday		= tm.tm_yday + 1;
-+	rtc_tm->tm_hour		= tm.tm_hour;
-+	rtc_tm->tm_min		= tm.tm_min;
-+	rtc_tm->tm_sec		= tm.tm_sec;
-+	rtc_tm->tm_isdst	= 0;
- }
- EXPORT_SYMBOL(rtc_time64_to_tm);
+diff --git a/drivers/rtc/Kconfig b/drivers/rtc/Kconfig
+index 73ec9230edfd..3fd586aef1ec 100644
+--- a/drivers/rtc/Kconfig
++++ b/drivers/rtc/Kconfig
+@@ -96,15 +96,6 @@ config RTC_DEBUG
+ 	  Say yes here to enable debugging support in the RTC framework
+ 	  and individual RTC drivers.
  
+-config RTC_LIB_KUNIT_TEST
+-	tristate "KUnit test for RTC lib functions" if !KUNIT_ALL_TESTS
+-	depends on KUNIT
+-	default KUNIT_ALL_TESTS
+-	help
+-	  Enable this option to test RTC library functions.
+-
+-	  If unsure, say N.
+-
+ config RTC_NVMEM
+ 	bool "RTC non volatile storage support"
+ 	select NVMEM
+diff --git a/drivers/rtc/Makefile b/drivers/rtc/Makefile
+index 46f1a0fc2416..51e2ca2d2a57 100644
+--- a/drivers/rtc/Makefile
++++ b/drivers/rtc/Makefile
+@@ -15,8 +15,6 @@ rtc-core-$(CONFIG_RTC_INTF_DEV)		+= dev.o
+ rtc-core-$(CONFIG_RTC_INTF_PROC)	+= proc.o
+ rtc-core-$(CONFIG_RTC_INTF_SYSFS)	+= sysfs.o
+ 
+-obj-$(CONFIG_RTC_LIB_KUNIT_TEST)	+= test_rtc_lib.o
+-
+ # Keep the list ordered.
+ 
+ obj-$(CONFIG_RTC_DRV_88PM80X)	+= rtc-88pm80x.o
+diff --git a/drivers/rtc/test_rtc_lib.c b/drivers/rtc/test_rtc_lib.c
+deleted file mode 100644
+index 0eebad1fe2a0..000000000000
+--- a/drivers/rtc/test_rtc_lib.c
++++ /dev/null
+@@ -1,106 +0,0 @@
+-// SPDX-License-Identifier: LGPL-2.1+
+-
+-#include <kunit/test.h>
+-#include <linux/rtc.h>
+-
+-/*
+- * Advance a date by one day.
+- */
+-static void advance_date(int *year, int *month, int *mday, int *yday, int *wday)
+-{
+-	*wday = (*wday + 1) % 7;
+-
+-	if (*mday != rtc_month_days(*month - 1, *year)) {
+-		++*mday;
+-		++*yday;
+-		return;
+-	}
+-
+-	*mday = 1;
+-	if (*month != 12) {
+-		++*month;
+-		++*yday;
+-		return;
+-	}
+-
+-	*month = 1;
+-	*yday  = 1;
+-	++*year;
+-}
+-
+-/*
+- * Check every day in specified number of years interval starting on 1970-01-01
+- * against the expected result.
+- */
+-static void rtc_time64_to_tm_test_date_range(struct kunit *test, int years)
+-{
+-	/*
+-	 * years	= (years / 400) * 400 years
+-	 *		= (years / 400) * 146097 days
+-	 *		= (years / 400) * 146097 * 86400 seconds
+-	 */
+-	time64_t total_secs = ((time64_t)years) / 400 * 146097 * 86400;
+-
+-	int year	= 1900;
+-	int month	= 1;
+-	int mday	= 1;
+-	int yday	= 1;
+-	int wday	= 1; /* Jan 1st 1900 was a Monday */
+-
+-	struct rtc_time result;
+-	time64_t secs;
+-	const time64_t sec_offset = RTC_TIMESTAMP_BEGIN_1900 + ((1 * 60) + 2) * 60 + 3;
+-
+-	for (secs = 0; secs <= total_secs; secs += 86400) {
+-
+-		rtc_time64_to_tm(secs + sec_offset, &result);
+-
+-		#define FAIL_MSG "%d/%02d/%02d (%2d, %d) : %lld", \
+-			year, month, mday, yday, wday, secs + sec_offset
+-
+-		KUNIT_ASSERT_EQ_MSG(test, year - 1900, result.tm_year, FAIL_MSG);
+-		KUNIT_ASSERT_EQ_MSG(test, month - 1, result.tm_mon, FAIL_MSG);
+-		KUNIT_ASSERT_EQ_MSG(test, mday, result.tm_mday, FAIL_MSG);
+-		KUNIT_ASSERT_EQ_MSG(test, yday, result.tm_yday, FAIL_MSG);
+-		KUNIT_ASSERT_EQ_MSG(test, 1, result.tm_hour, FAIL_MSG);
+-		KUNIT_ASSERT_EQ_MSG(test, 2, result.tm_min, FAIL_MSG);
+-		KUNIT_ASSERT_EQ_MSG(test, 3, result.tm_sec, FAIL_MSG);
+-		KUNIT_ASSERT_EQ_MSG(test, wday, result.tm_wday, FAIL_MSG);
+-
+-		advance_date(&year, &month, &mday, &yday, &wday);
+-	}
+-}
+-
+-/*
+- * Checks every day in a 160000 years interval starting on 1900-01-01
+- * against the expected result.
+- */
+-static void rtc_time64_to_tm_test_date_range_160000(struct kunit *test)
+-{
+-	rtc_time64_to_tm_test_date_range(test, 160000);
+-}
+-
+-/*
+- * Checks every day in a 1000 years interval starting on 1900-01-01
+- * against the expected result.
+- */
+-static void rtc_time64_to_tm_test_date_range_1000(struct kunit *test)
+-{
+-	rtc_time64_to_tm_test_date_range(test, 1000);
+-}
+-
+-static struct kunit_case rtc_lib_test_cases[] = {
+-	KUNIT_CASE(rtc_time64_to_tm_test_date_range_1000),
+-	KUNIT_CASE_SLOW(rtc_time64_to_tm_test_date_range_160000),
+-	{}
+-};
+-
+-static struct kunit_suite rtc_lib_test_suite = {
+-	.name = "rtc_lib_test_cases",
+-	.test_cases = rtc_lib_test_cases,
+-};
+-
+-kunit_test_suite(rtc_lib_test_suite);
+-
+-MODULE_DESCRIPTION("KUnit test for RTC lib functions");
+-MODULE_LICENSE("GPL");
 
 -- 
 2.56.1
