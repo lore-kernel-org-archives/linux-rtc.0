@@ -1,57 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796137498;
-	b=CqXr6cQMOEdBQCsjkjyTEKSCZ85DE70fF0EefB+a/a1//hKpKqz0ejm7gJV4GYTCQaBg
-	 t75oQwT58VYUIBeMVxwJ5wxskHRQ+NzPh0b1J6AVvKSl0+KWywmjwVwHA5Q5yxeXkE8Wh
-	 i/K4C2dzhoSjKthdgdaKkTQJ1lsP3Tw2m0Y4f6CPUvgENB2vPyLcdF9JZSPEkw2JthoY/
-	 bksc5LFf5TScuj6+kUkoKAYzXEhrztPkoqZPEdPcrkKnHIFM6pR+fviCh63K01/6gRVQ9
-	 u9I/Omq1iUeoV7Cvcm7MVOVp+S6jdyxJmVVzLLEvlmP+RUN0ce8r6PHqN+UJpskMX9w==
+	t=1796137806;
+	b=f8+kE59khacOYycvlAch5pd9ns3Z3jETtQIyNwQ5vyyplLGQ5ujFE+fzBCsfywIFWYL0
+	 XXzJLquX6Je2aCTIry3gHoaTMRA8ELe90M+VkA5tZ1eAs46UyVyrvZRuELmHsdtiZqRWG
+	 2mBH/4eun47guQl4Jen4wlVkAd3TaeJQ8Q0ycDi2TnGHlQWWznzGQXlKDYSAQj5MqXzyN
+	 JCaDucLq1US8KAIZTSgop8li8vRKeOrErk49BM+mFzTeADzxFsKn5SF9X4aM7B/Dr/mCQ
+	 Iw1z7UGJAMrJ1iL3S3OcOpIJn2VLfJAMljbMgkm3TD4pjLxYOgVDXcP1jWCyZCUFubQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796137498;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796137806;
 	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Date:From:To:
 	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
 	 X-Last-TLS-Session-Version;
-	bh=ltccIoNwnM77RxULnEzPFXtfwC0nVt7Cx47iknkvwdw=;
-	b=oBywKrrDCYFP+Lu1tIVKw6LbpJqzDZm/gkGNxChF7AcSriHooSp5Lhi67vK4XsXuUhTr
-	 Iy8oetvjzlc0MkSc+oV1XPaUlC+86RDgIfyy2gvzgc1Is1BwjK+8ay8J9Um+ZqMpXN5Ep
-	 joLrQhf6Cl8XgL6QAYV3CFyDhYIjgI7NoT6UbBF7mAPmUPgNWFDTl09SudZv9RxfivUIh
-	 eiXRmi0+nmD3E/ea7PbuDPiJu+14xXM1fc3zRceOVUhQp53dyD6aJFsQXdKWDUTXubcOm
-	 Efr+EQp+xDnNFkiqMKZWowVLGuO92mbrHLZeUB94ghwhTbUuXJFmvibdlEn9FWwZLGg==
+	bh=8XC2OGYvJOC9GjaLUztWd+UntExZp7B3/KT5RCsbHe0=;
+	b=XT3Llk6O3DvlGAT+9nor2t8XtYwAmuUthtIR2HFphcq+Ffiopgl2byeGFgji5ZvxuVCV
+	 m2CzotrlDrkXMx1PNywVZmsb/ah0/c592v3iMsGv64HPIcnwbZNhMl5J8Ksu+8b67trD+
+	 3yJIyG7AxDprkYsSIjtqT5Wmi4uEn96gSm0uWU6Kx1qPqYl3RsyDHvFypBB4ZJXL4YTy5
+	 flf2Uqg60kZEx3DDPMuPRcc+0BVzypvh8Go08xI8n/TgdVWZVt0b0VP6oWYVoh+KGEoS+
+	 o6qqPNVcYUMfbV7JCxMlW/v+OU//a8mYMP2+YCFQAk+nMO99oFCfI+IYQBChzOrx6Cg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bootlin.com;
 	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b="FCt/RytD";
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=mo2FQBFT;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CA43606A33A
-	for <linux-rtc@vger.kernel.org>; Tue,  1 Dec 2026 15:04:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6CA43606A33A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEA8D606A31A;
+	Tue,  1 Dec 2026 15:10:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AEA8D606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=FCt/RytD
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=mo2FQBFT
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id 8CD4E4E41803;
-	Tue,  1 Dec 2026 15:04:54 +0000 (UTC)
+	by smtpout-04.galae.net (Postfix) with ESMTPS id 18B08C2B9CB;
+	Tue,  1 Dec 2026 15:10:14 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 613C7603CB;
-	Tue,  1 Dec 2026 15:04:54 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 0A99611EA2657;
-	Tue, 01 Dec 2026 16:04:47 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 6FAC1603CB;
+	Tue,  1 Dec 2026 15:10:03 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 4CC2211EA265A;
+	Tue, 01 Dec 2026 16:10:01 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796137489; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	t=1796137802; h=from:subject:date:message-id:to:cc:mime-version:content-type:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=ltccIoNwnM77RxULnEzPFXtfwC0nVt7Cx47iknkvwdw=;
-	b=FCt/RytDMJeNC59+3XKJWFzxUmA9uGeoibmfv1GCIiu/Zntzu8VQnhGcYW7cvK13pDh/Q6
-	mx9Zk5aZl3syjuyOctJYkhRVMOWpkYM8z9+7xiQXvwYGeAn0x27RbYQbrvop2PnObcfVQK
-	xumaXU56XXmuVFnFghGy3nsc0pGx9um7we9pNttlQhMPkDOmD1X7Q1jLNPgWCz0U6dDn3N
-	274VoXxYBWVIOL9vg8fBrxnuQcvt/A69XTAaVaVrq1/8Pk4sFF5W8sAWJrivXiAgADuP8f
-	LVZyFZGN76f9KmnyQHuQTR1QIpZ1hYcYd2uBe0f5q11yX1nIGPr4lB4n8R3HtQ==
-Date: Tue, 1 Dec 2026 16:04:47 +0100
+	bh=8XC2OGYvJOC9GjaLUztWd+UntExZp7B3/KT5RCsbHe0=;
+	b=mo2FQBFTV8m+vZQMwRjnP8EUoJ+5NO7tXgmIhv26mGXh1KDwajxx639o6jcoamprYiIPkZ
+	AN/rSRClVfKqdLTJqtyl9omkhwO5QrD1NW6Ke5aHDTI+fTQKXdv1KnDs4WgAAdnFQxONh7
+	fv7YOIOPSvan0Q9mOATOQv5j/bHuvV+prEeCHz75ZZumRnZ5KWqnRECqPkEGGbouONmufZ
+	+98rJgmJF7alfdjKT1RQZIHc1wWqkhZYWQbfQ56aW6wbWZzj7NL1+RAeBj50F61/HFVInp
+	AYIz6tPJXDg0doDJj7rHh8qh4yyDauA8vGH3QCNE8nVnnOPA8Y4ZFdV7ac0hGw==
+Date: Tue, 1 Dec 2026 16:10:00 +0100
 From: Alexandre Belloni <alexandre.belloni@bootlin.com>
 To: Thomas =?iso-8859-1?Q?Wei=DFschuh_=28Schneider_Electric=29?= <thomas.weissschuh@linutronix.de>
 Cc: John Stultz <jstultz@google.com>, Thomas Gleixner <tglx@kernel.org>,
@@ -61,7 +61,7 @@ Cc: John Stultz <jstultz@google.com>, Thomas Gleixner <tglx@kernel.org>,
 	linux-rtc@vger.kernel.org
 Subject: Re: [PATCH v3 3/4] rtc: lib: Implement rtc_time64_to_tm() in terms
  of time64_to_tm()
-Message-ID: <20261201150447766c968f@mail.local>
+Message-ID: <202612011510006ee51fd9@mail.local>
 References: <20261130-time-time64-to-tm-v3-0-f68748ad4118@linutronix.de>
  <20261130-time-time64-to-tm-v3-3-f68748ad4118@linutronix.de>
  <20261130202232ce193cec@mail.local>
@@ -100,8 +100,12 @@ On 01/12/2026 10:05:36+0100, Thomas Weißschuh (Schneider Electric) wrote:
 > So the absolute performance should be much better than the original
 > rtc_time64_to_tm().
 > 
+> > I guess I'll apply both RTC patches in my tree.
+> 
+> The full series has already been picked up through the tip tree.
 
-Well, rtc_time64_to_tm was also optimized so I don't get your point here.
+Was that so urgent that this had to be applied right away?
+
 
 -- 
 Alexandre Belloni, co-owner and COO, Bootlin
