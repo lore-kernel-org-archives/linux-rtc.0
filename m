@@ -1,49 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796128143;
-	b=l9D0X6VdZw3Qho8DORgOunobdzLZzCEphaHaotutAfip3kU4hFfcJo7rL1sO7vyLU9Ap
-	 X1wGDCQ7af3FOeclgXjYGrsIQY7V3M2IVwxTM/Vu7eUrcglyje706yKRdFe/6WSek/zWC
-	 kFUiLuEzsS++CWYk1Hf1hz6tHorhgh5nxYtqoHe2LOOQdDstuCvm90S6CBm8da2Zih5iC
-	 GpM7/ouCp1QI7WPXboky8PJSVXYasvqoDrACw4HARYV/zOhLIvF+FWOiccx1PiYncbWMw
-	 ObKb+qVpHVBW0dMNlvvqd1z90DB9ZEv/zpwvRnuauwsVdItMM38kHqrQuxJR+UeY7dw==
+	t=1796128416;
+	b=jKxMzRZdVNTuEMnKWgxiReSsPzHe8KErCRLwWniRytgOPJvBHUWmSyrvYTMdGqdRF3CX
+	 Cvlqt9Z//OgQKV1qElo+uaGcpRCwoMT1JbcUoft11yxRBQGHlDEQN8anwup4C1DzwFoeZ
+	 zDxF1FswnABXxCcu32khBhBkHcLCvige/HsonQt9+trOBoLRuM74LatEz0Akt/tylwZyZ
+	 6Icdu1kkNnsrux12YHnGsX8+1rmdwBsB1s3iMVBb9LXqqnn/m2cZ7uJrluWE8zewW9XaS
+	 w8Ep61AG/xfulcyV66IoJKketYg4RjNSBzEtP8F2H3UYMoG2p4nN5UuM/N2lypQ77OQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796128143;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=UoWTr74iWdQ/yHg7Va6227/Ct4IMMxjmWD2idHsrwJU=;
-	b=OdRCO08al9HFynVqnUdztR7sCjeb2DbjHTsYA0TQoaZA8aSbOiDwmGNu5NPUUWw+7oJ1
-	 zQRBLpyL6Ij5f2N503NJTHxfORe7QXCn0v3IEbEgubNPUNQ/FCMf3FpujGGTASBUUijF0
-	 vE14bIkkFp98nnV9t5gG441XPudZIjwQ7hF13QFHY+c3EfgC6r74KP0kDkDEHomM8GQm1
-	 FreW94apkY1oZyXPf93PLNUPEzhbAl1dJsJXhqlTm6J/opiZls+/L5wWIHdq6LqgDqm6U
-	 LcgrX+KWWcE6bGQclthO1LL524uYq7UdwK8fbkt94UAf0aR3ba9LKhKD8dtYMuRoLMw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796128416;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=jQw/HJZw/L3Az97OD+UgOOugwR5YmpZNdlFJmBxzUqI=;
+	b=hTOpuEzdBORma3sZUbsq4qirMpu9mMQcXSbzO3amCkdnpYx63g9cjY7iXfGkA9HbUSFa
+	 dFuDQc2fTak2A8sCowj7bBmzawVaPULMBo2/c9TvmtN5IQIYtwjJOUGFVXd+Q17dijwlw
+	 CTO1OHfHF16vCEgAAeeTMgAMH7YGQYubFU/rVbFy01hxh/Zr0UcoB0ZAmjqARdLS/DItV
+	 h3LUNtpfx0l1pUNqcbpjf0u29aXP2Xb5RpKctAwybQ1UTjfTS7P7Cogxyu1qB0BNElpC4
+	 smSBKiA7sd814vi7CmM+GU38CDM6tJOGuFKwQq5jhgfaRfiCR3DKGKhwHFzvoecKPcg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mail.sdu.edu.cn;
-	spf=pass smtp.mailfrom=mail.sdu.edu.cn;
-	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=f30TSg3s;
-	arc=none smtp.remote-ip=45.254.49.197
-Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ct/C/SmY";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 978B4606A31A
-	for <linux-rtc@vger.kernel.org>; Tue,  1 Dec 2026 12:29:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 978B4606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mail.sdu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.sdu.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 186FB606A31A
+	for <linux-rtc@vger.kernel.org>; Tue,  1 Dec 2026 12:33:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=f30TSg3s
-Received: from lgs.. (unknown [101.76.249.61])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 56af04fd7;
-	Tue, 1 Dec 2026 20:28:52 +0800 (GMT+08:00)
-From: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
-To: alexandre.belloni@bootlin.com
-Cc: gary.bisson@boundarydevices.com,
-	linux-rtc@vger.kernel.org
-Subject: [PATCH] rtc: m41t80: Fix potential stale square-wave clock on removal
-Date: Tue,  1 Dec 2026 20:28:50 +0800
-Message-ID: <20261201-52610d65e6-rtc-m41t80@mail.sdu.edu.cn>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ct/C/SmY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 812F11F00897;
+	Tue,  1 Dec 2026 12:33:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796128415;
+	bh=jQw/HJZw/L3Az97OD+UgOOugwR5YmpZNdlFJmBxzUqI=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=ct/C/SmYgP1dkqfP0z+Ox8EfXcEOi/7lDyJ66Az3XC77qwbbqaxy+ZzpIqx7cVHJz
+	 Rsf+qiuVMb8shJh6WRIATxn1Afxy5HAXen3AeFYe2WUTgGCvurXH9ywIbPmC0LMlak
+	 zOXESzpcQ91JnPonX69tHhY0vC8v9srSZ73tdlkEgRcarbyrnDK49pnc0O2oqqmIZ6
+	 gTa7d3aMvoy84oT3YaA6cpddw7O3VlmN2cw6Phw7jD3J+hg7NmDGSoVq9tZXzvILVv
+	 aEif+sAKZZGNjpjgfvPL7FWfQgMB61Jxs+BTrbVlXatl/tTfXRiKW/2LcX1OESRdZ8
+	 oz+yZanv34juQ==
+Message-ID: <sashiko-outbox-243270@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] rtc: m41t80: Fix potential stale square-wave clock on
+ removal
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Guangshuo Li" <liguangshuo@mail.sdu.edu.cn>
+Cc: linux-rtc@vger.kernel.org, "Alexandre Belloni" <alexandre.belloni@bootlin.com>
+In-Reply-To: <20261201-52610d65e6-rtc-m41t80@mail.sdu.edu.cn>
+References: <20261201-52610d65e6-rtc-m41t80@mail.sdu.edu.cn>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Tue, 01 Dec 2026 12:33:35 +0000
 X-Mailing-List: linux-rtc@vger.kernel.org
 List-Id: <linux-rtc.vger.kernel.org>
 List-Post: <mailto:linux-rtc@vger.kernel.org>
@@ -52,50 +59,21 @@ List-Subscribe: <mailto:linux-rtc+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-rtc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rtc+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa231944bce03a1kunm7a7143ce5300c2
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaGBlJVkxLGkNIH0xKGkIfSlYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlKS0pVTE1VSU9CVU1KWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
-	NMVUpLS1VLWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=f30TSg3sobCf1Y5oNRpCIEEZDk/REWiUcYv/M4hO3MvfRIgwInu5mTFqgJBkJ/86ZAWKKxAVrX5GhlL0yvjBj/b51daz08Sw3wZS4KAIu7+JvFcmNkT1/6C6h1+dlwXl9/dFopnrARukcbmvQ4rf1YozvrgkvRir6jrp9++3kmg=; c=relaxed/relaxed; s=default; d=mail.sdu.edu.cn; v=1;
-	bh=UoWTr74iWdQ/yHg7Va6227/Ct4IMMxjmWD2idHsrwJU=;
-	h=date:mime-version:subject:message-id:from;
 
-The square-wave clock and its OF provider remain registered after probe
-failure or device removal releases the managed clock data. Subsequent
-clock operations can access that freed storage.
+> The square-wave clock and its OF provider remain registered after probe
+> failure or device removal releases the managed clock data. Subsequent
+> clock operations can access that freed storage.
+>=20
+> Manage both registrations so the provider and clock are removed before
+> their backing data is released.
+>=20
+> This issue was found by our static analysis tool under development.
+>=20
+> Fixes: 1373e77b4f10 ("rtc: m41t80: add clock provider support")
+> Signed-off-by: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
 
-Manage both registrations so the provider and clock are removed before
-their backing data is released.
+Sashiko has reviewed this patch and found no issues.
 
-This issue was found by our static analysis tool under development.
-
-Fixes: 1373e77b4f10 ("rtc: m41t80: add clock provider support")
-Signed-off-by: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
----
- drivers/rtc/rtc-m41t80.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/rtc/rtc-m41t80.c b/drivers/rtc/rtc-m41t80.c
-index cfab27aaa518..5f8d6dcdeb5b 100644
---- a/drivers/rtc/rtc-m41t80.c
-+++ b/drivers/rtc/rtc-m41t80.c
-@@ -604,9 +604,10 @@ static struct clk *m41t80_sqw_register_clk(struct m41t80_data *m41t80)
- 	of_property_read_string(node, "clock-output-names", &init.name);
- 
- 	/* register the clock */
--	clk = clk_register(&client->dev, &m41t80->sqw);
-+	clk = devm_clk_register(&client->dev, &m41t80->sqw);
- 	if (!IS_ERR(clk))
--		of_clk_add_provider(node, of_clk_src_simple_get, clk);
-+		devm_of_clk_add_hw_provider(&client->dev, of_clk_hw_simple_get,
-+					    &m41t80->sqw);
- 
- 	return clk;
- }
-
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201-52610d65e6=
+-rtc-m41t80@mail.sdu.edu.cn?part=3D1
