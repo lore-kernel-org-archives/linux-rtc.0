@@ -1,58 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796242976;
-	b=S8wYKXBKArmYaPjd3/vxDySR6mw7lkkkaLueaXq8ya5xu1bfvZ0nxn3TQuCkfGeTk26z
-	 yM4bUSsbxH7yz0grciPBYYa1AvlzTJq0svED+bfGxYMYbAnZddj0lOIVGzjdqL/RWsnQX
-	 1mHZ05E3/KfZDl4p6D+A/i7HQOuT0HQLu99ZamiRy27klxB4kjgILvIEZApN1E6FskeSu
-	 45PWY5VdnqV+1lHqQLdU4jkrxUW/dRjPDo6nmeWJPOfUlEHo1sFxBKyJ4oYa6QAqO0mMQ
-	 J+4cgo1GVFRBZEQKVrAaQwPP9hcEEJ9zQ+mfyCFW2D+FV0EIvmfZsr+oOccpgUcDafw==
+	t=1796242979;
+	b=xDkUU0GzIkRbgvDjcJ12y0S3iyqoyFtWSGvDsM937BzN78rf18h4ZrG9kVeuwGxKnMl4
+	 sjxM8HXpoAA/6iYamWALzQScdMmg3Uvm8Zm1aA1+paNrBgtv32PFP+byJd9wmbW0JDDK7
+	 +x83eoRk2Yu6IT2MOAB5n2wVuJZFCwQkq4eiFO1yuPQIYtMs5OrbdFwKFUHkFcVN6Cq6R
+	 PS3PVkygbjv6tHzP4uSH/IPFOcH+1H1zJ1y3up5s+BuOoANLKwkMUVuAH0nOIB2+9OWrX
+	 w7NSkWSaadTt0XL8wge40qE2kYtFLpQrI+nS+lfZdEuXg8rYU6hjCN2gKmBnGadCx1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796242976;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796242979;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=tax5pNAVOCg2FBYPuhpdT8b76W8hF/Xc89I9AdMbaGM=;
-	b=wdAl9tlf49tE4TMMRlIdu9ZVx+Zc7KwCqpENt8rr7EM3N/5R70G9Jag6eppLzb1eNzLf
-	 6n6RhOm1AuhNW9A1fN2+le6QmdW+og44ZObKf9nDk+bDuMdmEtYL8WdlmJVCeOiF39B8H
-	 Ln8qhKceSGruFEwjW0bXBDQGInvKhKxnSWkHRgTwEqGy34pdlLz0PH98DYm2eDkB5LOtU
-	 WGP8ZZ0tW0hdo/mZtHGz3icrJqd/umDcFmkFbyeXXnXbpeoRF8h6monnvPhRlBKt2fme3
-	 6eWOwoSHq6bmiGyJucQa+eRStNjbrN0L0VWiV3Mjf0BjR7Hu7JHvLVKj+8GauIUR6UQ==
+	bh=Pu2FH2lO2O9pGrStt9ZK7Y7U7E9SElITrLGkmRtb1LE=;
+	b=2BXNYPVZ3JzbLcIZiBjVr2VKuSb61uz0ww1lGRwnKWo3hwMB+yb3pvlyMjzhVsmQRbSH
+	 J6vEjurv25j5gjrPzxcPu+HAEVr21wnPyuBOlsa1ahr9jetz7dHBAA6f4z9GzMEWfT0Cr
+	 qpbEBe5F+acUFbFayPw1jyuAFq8bOwsK+0YlJOoKQd1Kzo+F4NcS0GM1ZhuXSQb1+T/eK
+	 VUha5Ce3AjzR9CpN30+ZWtJD5D0gUuSxLOLAHDXop3x2O4tA4ErLsvB5pc7ywDlkbx+Au
+	 eQGggdg5bQN9Rhyn5IjgCyL08EVXfucVSptyxVCThjdlRvAaHacBLJ3sEjzkFMkV+hw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fRobsCEL;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jgCbcBDl;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF073606A336;
-	Wed,  2 Dec 2026 20:22:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9726C606A334;
+	Wed,  2 Dec 2026 20:22:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fRobsCEL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 018F51F00896;
-	Wed,  2 Dec 2026 20:22:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jgCbcBDl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5A8F71F00A02;
+	Wed,  2 Dec 2026 20:22:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796242976;
-	bh=tax5pNAVOCg2FBYPuhpdT8b76W8hF/Xc89I9AdMbaGM=;
+	s=k20260515; t=1796242978;
+	bh=Pu2FH2lO2O9pGrStt9ZK7Y7U7E9SElITrLGkmRtb1LE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=fRobsCELz9Xk6NoGn5diBr52hU1Mor+yq7ueqspf/cK6YRCSHdfDdyAmqjmEqcJv2
-	 K0m2tLxqhQyvnYVG6D7Ldc3lL8rjN05nzP/IfmO6C5DUXmNtxc78EHay3leiwcHf6/
-	 G1ECcmJkNRIcU0jzpT33on5ctixSOOP6prm5q+IHta3vIRamzmioUxBSRO7oGXZjrV
-	 deWDN2yhizcfs6Anxw6kiLXo5LxN9wUUMrl8QPA8s3Z7EhlcL9HkZhz7BYD9/qWjaa
-	 uZBy7jGnsCc5KbNgipxbOBEl12RU8K0hJ2tjo8yEzpKyaE9UH9Gcq6RDWmG92kivKw
-	 cK17+01whAxTg==
+	b=jgCbcBDlslIIhQJjAWt7koShRo1cK2VQY98pn9LcfM0nWOUdCUET7QP4hK0ao6Awp
+	 oiOctxDelBGk90Ru5qZ0jk2+O+YYWeVdYYsO7QvxwEGUtw+lbBq6SideQUoLdbN/LC
+	 Azz3JJSRHC/gFYt/W/5EtkMm9AbBJQePbPArqHaVHnqwZEitApmeKct+Dqre8w3CqK
+	 ZAfu3Mpl1mo8k9DCJM5zhgUc0u1KrmKTL2HcmIvvWGzbaB6stFi4qqleWJGGSbQ1x4
+	 UCXfFT9LcQFADPbG2eLv8jk3keqcn2MhhM1pCDLXuPOsmRiE8+WYuH9SZ2vqLdRIw1
+	 pTtcCFAYR2j8Q==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org
 Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org,
 	Alexandre Belloni <alexandre.belloni@bootlin.com>,
-	Jacky Huang <ychuang3@nuvoton.com>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-rtc@vger.kernel.org,
-	Ming-Jen Chen <mjchen@nuvoton.com>,
-	Shan-Chun Hung <schung@nuvoton.com>
-Subject: [PATCH v2 03/10] rtc: ma35d1: allocate RTC device before requesting interrupt
-Date: Wed,  2 Dec 2026 20:22:32 +0000
-Message-ID: <452e1316eff30ac08eefb3f92950f1e3f9d3e950.1796242916.git.lee@kernel.org>
+	Domen Puncer <domen.puncer@telargo.com>,
+	John Rigby <jcrigby@gmail.com>,
+	linux-rtc@vger.kernel.org
+Subject: [PATCH v2 04/10] rtc: mpc5121: get interrupts via platform_get_irq()
+Date: Wed,  2 Dec 2026 20:22:33 +0000
+Message-ID: <911dbebfec7fc28b8d5c100918ec43e47d0e51d4.1796242916.git.lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
 In-Reply-To: <cover.1796242916.git.lee@kernel.org>
 References: <cover.1796242916.git.lee@kernel.org>
@@ -68,21 +66,19 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ma35d1_rtc_probe() registers ma35d1_rtc_interrupt() via
-devm_request_irq() before allocating rtc->rtcdev via
-devm_rtc_allocate_device().  During driver unbind or if
-devm_rtc_register_device() fails, devres unwinds in reverse order and
-frees struct rtc_device in devm_rtc_release_device() before
-devm_irq_release() unregisters the interrupt handler.  An RTC interrupt
-arriving in that teardown window passes a dangling rtc->rtcdev pointer
-to rtc_update_irq(), dereferencing freed memory and scheduling a freed
-work_struct.
+mpc5121_rtc_probe() maps its interrupts with irq_of_parse_and_map() and
+requests them via devm_request_irq(), while the probe error paths and
+mpc5121_rtc_remove() explicitly call irq_dispose_mapping().  This tears
+down and frees the IRQ descriptors before devres runs free_irq(),
+operating on destroyed IRQ descriptors and leaking irqaction entries.
+It also passes IRQ 0 to devm_request_irq() when irq_of_parse_and_map()
+fails.
 
-Allocate and initialise rtc->rtcdev before requesting the IRQ so that
-devres frees the interrupt handler before releasing the RTC device.
+Obtain both interrupts via platform_get_irq(), propagate negative error
+codes directly, and drop the manual irq_dispose_mapping() calls.
 
-Fixes: dc0684adf3b6 ("rtc: Add driver for Nuvoton ma35d1 rtc controller")
-Closes: https://sashiko.dev/#/bug/linux-26674087-baed-4ef2-83a0-78888ea8d16a
+Fixes: d53d4ae981d0 ("rtc: mpc5121: simplify probe")
+Closes: https://sashiko.dev/#/bug/linux-3fc27b53-f5d6-493d-a3c3-2af748b44f7e
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
@@ -91,47 +87,109 @@ v1 => v2:
  - No changes
 
 Cc: Alexandre Belloni <alexandre.belloni@bootlin.com>
-Cc: Jacky Huang <ychuang3@nuvoton.com>
-Cc: linux-arm-kernel@lists.infradead.org
+Cc: Domen Puncer <domen.puncer@telargo.com>
+Cc: John Rigby <jcrigby@gmail.com>
 Cc: linux-rtc@vger.kernel.org
-Cc: Ming-Jen Chen <mjchen@nuvoton.com>
-Cc: Shan-Chun Hung <schung@nuvoton.com>
 
- drivers/rtc/rtc-ma35d1.c | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ drivers/rtc/rtc-mpc5121.c | 41 ++++++++++++++-------------------------
+ 1 file changed, 15 insertions(+), 26 deletions(-)
 
-diff --git a/drivers/rtc/rtc-ma35d1.c b/drivers/rtc/rtc-ma35d1.c
-index cfcfc28060f6..f0a2e041b3a2 100644
---- a/drivers/rtc/rtc-ma35d1.c
-+++ b/drivers/rtc/rtc-ma35d1.c
-@@ -235,13 +235,6 @@ static int ma35d1_rtc_probe(struct platform_device *pdev)
- 			return dev_err_probe(&pdev->dev, ret, "rtc init failed\n");
+diff --git a/drivers/rtc/rtc-mpc5121.c b/drivers/rtc/rtc-mpc5121.c
+index b90f8337a7e6..9116f0a2b352 100644
+--- a/drivers/rtc/rtc-mpc5121.c
++++ b/drivers/rtc/rtc-mpc5121.c
+@@ -11,7 +11,6 @@
+ #include <linux/module.h>
+ #include <linux/rtc.h>
+ #include <linux/of.h>
+-#include <linux/of_irq.h>
+ #include <linux/platform_device.h>
+ #include <linux/io.h>
+ #include <linux/slab.h>
+@@ -72,8 +71,8 @@ struct mpc5121_rtc_regs {
+ };
+ 
+ struct mpc5121_rtc_data {
+-	unsigned irq;
+-	unsigned irq_periodic;
++	int irq;
++	int irq_periodic;
+ 	struct mpc5121_rtc_regs __iomem *regs;
+ 	struct rtc_device *rtc;
+ 	struct rtc_wkalrm wkalarm;
+@@ -307,30 +306,34 @@ static int mpc5121_rtc_probe(struct platform_device *op)
+ 
+ 	platform_set_drvdata(op, rtc);
+ 
+-	rtc->irq = irq_of_parse_and_map(op->dev.of_node, 1);
++	rtc->irq = platform_get_irq(op, 1);
++	if (rtc->irq < 0)
++		return rtc->irq;
++
+ 	err = devm_request_irq(&op->dev, rtc->irq, mpc5121_rtc_handler, 0,
+ 			       "mpc5121-rtc", &op->dev);
+ 	if (err) {
+ 		dev_err(&op->dev, "%s: could not request irq: %i\n",
+ 							__func__, rtc->irq);
+-		goto out_dispose;
++		return err;
  	}
  
--	rtc->irq_num = platform_get_irq(pdev, 0);
--
--	ret = devm_request_irq(&pdev->dev, rtc->irq_num, ma35d1_rtc_interrupt,
--			       IRQF_NO_SUSPEND, "ma35d1rtc", rtc);
--	if (ret)
--		return dev_err_probe(&pdev->dev, ret, "Failed to request rtc irq\n");
--
- 	platform_set_drvdata(pdev, rtc);
- 
- 	device_init_wakeup(&pdev->dev, true);
-@@ -254,6 +247,13 @@ static int ma35d1_rtc_probe(struct platform_device *pdev)
- 	rtc->rtcdev->range_min = RTC_TIMESTAMP_BEGIN_2000;
- 	rtc->rtcdev->range_max = RTC_TIMESTAMP_END_2099;
- 
-+	rtc->irq_num = platform_get_irq(pdev, 0);
+-	rtc->irq_periodic = irq_of_parse_and_map(op->dev.of_node, 0);
++	rtc->irq_periodic = platform_get_irq(op, 0);
++	if (rtc->irq_periodic < 0)
++		return rtc->irq_periodic;
 +
-+	ret = devm_request_irq(&pdev->dev, rtc->irq_num, ma35d1_rtc_interrupt,
-+			       IRQF_NO_SUSPEND, "ma35d1rtc", rtc);
-+	if (ret)
-+		return dev_err_probe(&pdev->dev, ret, "Failed to request rtc irq\n");
-+
- 	ret = devm_rtc_register_device(rtc->rtcdev);
- 	if (ret)
- 		return dev_err_probe(&pdev->dev, ret, "Failed to register rtc device\n");
+ 	err = devm_request_irq(&op->dev, rtc->irq_periodic,
+ 			       mpc5121_rtc_handler_upd, 0, "mpc5121-rtc_upd",
+ 			       &op->dev);
+ 	if (err) {
+ 		dev_err(&op->dev, "%s: could not request irq: %i\n",
+ 						__func__, rtc->irq_periodic);
+-		goto out_dispose2;
++		return err;
+ 	}
+ 
+ 	rtc->rtc = devm_rtc_allocate_device(&op->dev);
+-	if (IS_ERR(rtc->rtc)) {
+-		err = PTR_ERR(rtc->rtc);
+-		goto out_dispose2;
+-	}
++	if (IS_ERR(rtc->rtc))
++		return PTR_ERR(rtc->rtc);
+ 
+ 	rtc->rtc->ops = &mpc5200_rtc_ops;
+ 	set_bit(RTC_FEATURE_ALARM_RES_MINUTE, rtc->rtc->features);
+@@ -356,18 +359,7 @@ static int mpc5121_rtc_probe(struct platform_device *op)
+ 		rtc->rtc->range_max = U32_MAX;
+ 	}
+ 
+-	err = devm_rtc_register_device(rtc->rtc);
+-	if (err)
+-		goto out_dispose2;
+-
+-	return 0;
+-
+-out_dispose2:
+-	irq_dispose_mapping(rtc->irq_periodic);
+-out_dispose:
+-	irq_dispose_mapping(rtc->irq);
+-
+-	return err;
++	return devm_rtc_register_device(rtc->rtc);
+ }
+ 
+ static void mpc5121_rtc_remove(struct platform_device *op)
+@@ -378,9 +370,6 @@ static void mpc5121_rtc_remove(struct platform_device *op)
+ 	/* disable interrupt, so there are no nasty surprises */
+ 	out_8(&regs->alm_enable, 0);
+ 	out_8(&regs->int_enable, in_8(&regs->int_enable) & ~0x1);
+-
+-	irq_dispose_mapping(rtc->irq);
+-	irq_dispose_mapping(rtc->irq_periodic);
+ }
+ 
+ #ifdef CONFIG_OF
 -- 
 2.56.1.911.g883d8bcb20-goog
 
