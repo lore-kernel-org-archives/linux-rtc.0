@@ -1,59 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796242991;
-	b=DW35rijbdUh0mTuT378cgMS0xtKJbkiSVX0wzKJH3b2pg32JZXiWrIx8AKvwtpQXj/2k
-	 N0kDxtLtMGl/LMeZBb9Ll0oGCAM82lF5SAUdka371WPlhMJfH9XK05cVomMmePeS5H26t
-	 GQQKa0FNV3NS+HDh8txEETeYlRMUJSzns/wJ2yOVWRzCx/s+cIUFcoBzxDRJ9llGh3p/r
-	 wnvx/pJx64hjpvciSHIYqeCh6xfiKD098aPP8xmDv0Kt/nK216paS91MTFquClSD2XFd1
-	 SVBYAA+NbS2vzuAGCvWPpyR0Pz4mCxlUZ/pFKx6gLyzzaNqP2SvjlDJqI+oDftAwoiQ==
+	t=1796242993;
+	b=Xg7dSk3/7eYJ90d7Ng2aKG5odeIPqN38X+HDcFUI2d2CS3Ip7choJIWkYfCzfmUzEDnz
+	 IEttpEsXA3ZDjIlHjOLUh7UQoKGU7UfahFU2Ha0+mXgbxD+VUhtj4hbl8WfT5Zxp2qPGk
+	 weHM6Cicbbd3TTH8/bT+P1ebzyECVqxucib6ysWsTwVVtGAlPwN92a1FPDIb6QX+PJmfX
+	 yqHAoCd9BuH44zxuK5Lu3Y58/RZ4Bg6kx4SDBf6vRvfZ1XEsrNy7DZRFNdIH7/DaIOIjm
+	 r7+hhcwxhs6yWS3riuBEsndff6ed4c/JkM3iwMC7wVp9j/f/U16D4kvJW/b5IinrDAw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796242991;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796242993;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=dPBdnYyvCxOj8rk90yOiM71QaCFnwzBRdeWR9Pg6UyA=;
-	b=dd/5MfAea6TRW3E6820XN1Dvtv9Ws5ro/BxDoglz4JwkK4sDkY+FYPxpCYEH0FC9R5r6
-	 AiN7esKg83xjuzXBnlidUeGBoFX1FvbUfEtiCkVYXO1f/R8KrlUj9xItDtpvUUD/pZfXP
-	 2X/3StrOxn9AfO5boiONvKgvvvPxjKFBh5bLvKFjbYKM9mts1B+bT4/1DyBZGuS117qXU
-	 iUHnAkFElnXofx1jqVBWgT+/GcvClJ4+Xvvc8FhctXBGjhCarjp5zRDo8ZvdiXnF/6nYv
-	 0DHG1U+38FAnzZOozgpriuTitBYxj0ayntqqpDcGwNIjVWGKtS9cqDg10UW/POmSvXg==
+	bh=HblVqg5Iq2koqEC1c7/Gr+VGBDVNGYDrJEnEkNA5uss=;
+	b=UvUjcOcDMPOM3gQluf03XCsBxDPAQ87tsezkonHq1VvYhuxUB8KrSqDRlxTmvMVM3D3J
+	 4Mo3u55wN1+6Kq+L6lcdAyODrBSGEDKeGkBMqIUsskK59Byzwm3moJvWP27PqQDctNDO3
+	 ZBWx46ik+8K5+4U/sEkXa4VAeqP6SW0eR70imbFw6jJuBTTjx8GvYvSSe1f+x6bjaZA0b
+	 fv5Uy+v/pr5RxqhX8wDFZ5C591gu7XBA8FaGEy8/FCoKqXGh4X+Fximxka+6cWjcnnC2J
+	 wLSOpxmA+cKlDD9JBzREeu1UJJkmbE5qJQnOIB3ks2ViCtOhhnLq5Wv2jf/gr4u6ySg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SNR0sKGT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vl4IDxKl;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B67C1606A339;
-	Wed,  2 Dec 2026 20:23:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA242606A32C;
+	Wed,  2 Dec 2026 20:23:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SNR0sKGT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D612A1F00A27;
-	Wed,  2 Dec 2026 20:23:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vl4IDxKl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2C4CF1F00897;
+	Wed,  2 Dec 2026 20:23:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796242991;
-	bh=dPBdnYyvCxOj8rk90yOiM71QaCFnwzBRdeWR9Pg6UyA=;
+	s=k20260515; t=1796242993;
+	bh=HblVqg5Iq2koqEC1c7/Gr+VGBDVNGYDrJEnEkNA5uss=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=SNR0sKGTZ7Ee4KwbEhcKyt6zmdfTHTNn2QkaQZ2OeQY+f0vIMA1/zMgVBM7JEuIZz
-	 6PNaqOvTYyjoS+YBkTwjOJL3B/3AfrbIlHnN+1ybQw/GBrE6DEYNBDOyoGD6Jj2P2n
-	 hFtn2bOHj10u0ZrqTwSxilZbe+dAw4e9K7yNnfqeHJWcUMwiT2uC7u7TiwR7Qt3HkL
-	 IHeBMRszzlWcXvndzAvijy7OKn+1yJlw+t63RoZicRXrqiw8gyHjzLpqk/hijd41yj
-	 VmYbTJdLIDl4oWNNAgASyt/bvL7o3CUoDsMZKTElPhWH7CL7jP56If19UZsQzGQKkJ
-	 4Xc1zEbWK+gJA==
+	b=Vl4IDxKleXMW4saa3NoMZCffN5+mPeJkOa0edQTgenJF5ihictsCzkbVmlcwKqEF9
+	 BGqb7JqSFXHOi8fMp0L2Qd1m0CeF72lhwyznu1enyzBxqfqMUg1sPGLdwjASTTTjf7
+	 yqV9vXVERJ2oW1WWufTKRjfPhaT0X7TDGzPfbypxGA59lvzJmMjDjZKlhxiq80xhgl
+	 +YZtYf0YLuG8xKf8HqvOu2eqOwAmeY/BP2HQE79b5C3IDsoW7vS9gQIQcMUvFrwwWR
+	 u3ZWwyzpgOIkivDaDUpM/71qW+kFiYZHZRBUWzZtSN8is8uzCVM2/XKbzDGBuMBlss
+	 Jn0fDNe/jwFqw==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org
 Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org,
-	"George G. Davis" <gdavis@mvista.com>,
 	Alexandre Belloni <alexandre.belloni@bootlin.com>,
-	Dave Gerlach <d-gerlach@ti.com>,
-	Johan Hovold <johan@kernel.org>,
-	Keerthy <j-keerthy@ti.com>,
+	Enric Balletbo i Serra <eballetbo@kernel.org>,
 	linux-rtc@vger.kernel.org,
-	Tony Lindgren <tony@atomide.com>
-Subject: [PATCH v2 09/10] rtc: omap: prevent NULL and dangling pointer dereferences in power-off path
-Date: Wed,  2 Dec 2026 20:22:38 +0000
-Message-ID: <f042677983a6d70047dc75552356ff68b1d964ca.1796242916.git.lee@kernel.org>
+	Pavel Machek <pavel@denx.de>,
+	Piotr Ziecik <kosmo@semihalf.com>
+Subject: [PATCH v2 10/10] rtc: bq32k: use u8 register buffer in trickle_charge_bypass sysfs
+Date: Wed,  2 Dec 2026 20:22:39 +0000
+Message-ID: <f0588bb6fa8299c03f3f56500c8a4bc6387d7939.1796242916.git.lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
 In-Reply-To: <cover.1796242916.git.lee@kernel.org>
 References: <cover.1796242916.git.lee@kernel.org>
@@ -69,70 +67,59 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-omap_rtc_power_off_program() is exported and called directly from
-am33xx_rtc_only_idle() during suspend without checking whether
-omap_rtc_power_off_rtc is NULL, causing a NULL pointer dereference if
-omap_rtc_power_off_rtc was never assigned or was cleared on unbind.
-Furthermore, omap_rtc_remove() only clears omap_rtc_power_off_rtc if
-pm_power_off still equals omap_rtc_power_off; if another driver
-overwrote pm_power_off after probe, unbinding the RTC leaves
-omap_rtc_power_off_rtc pointing to freed memory for subsequent calls to
-omap_rtc_power_off_program().
+bq32k_sysfs_show_tricklecharge_bypass() and
+bq32k_sysfs_store_tricklecharge_bypass() pass an uninitialised int to
+1-byte bq32k_read() and bq32k_write() transfers.  This leaves three
+bytes of reg uninitialised on the stack, and on big-endian systems
+populates the most significant byte while bitwise operations with
+BQ32K_TCFE inspect and modify the uninitialised least significant byte,
+leaking a bit of stack memory on reads and failing to update the
+hardware register on writes.
 
-Return -ENODEV from omap_rtc_power_off_program() when
-omap_rtc_power_off_rtc is NULL, and always clear omap_rtc_power_off_rtc
-when removing the matching RTC instance.
+Declare reg as u8 in both callbacks.
 
-Fixes: 5a99ae0092fe ("soc: ti: pm33xx: AM437X: Add rtc_only with ddr in self-refresh support")
-Closes: https://sashiko.dev/#/bug/linux-97b795c5-f68f-4228-948f-547a106c6775
+Fixes: 4c466872d8ae ("rtc: bq32000: add support to enable disable the trickle charge FET bypass")
+Closes: https://sashiko.dev/#/bug/linux-1ab3635e-98ec-4ca3-a4d3-58033a48c44d
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
 
 v1 => v2:
- - Update Fixes: tag to 5a99ae0092fe ("soc: ti: pm33xx: AM437X: Add
-   rtc_only with ddr in self-refresh support") and reword the commit
-   message accordingly (Johan)
- - Drop the unrelated refactoring in omap_rtc_power_off() (Johan)
+ - No changes
 
-Cc: "George G. Davis" <gdavis@mvista.com>
 Cc: Alexandre Belloni <alexandre.belloni@bootlin.com>
-Cc: Dave Gerlach <d-gerlach@ti.com>
-Cc: Johan Hovold <johan@kernel.org>
-Cc: Keerthy <j-keerthy@ti.com>
+Cc: Enric Balletbo i Serra <eballetbo@kernel.org>
 Cc: linux-rtc@vger.kernel.org
-Cc: Tony Lindgren <tony@atomide.com>
+Cc: Pavel Machek <pavel@denx.de>
+Cc: Piotr Ziecik <kosmo@semihalf.com>
 
- drivers/rtc/rtc-omap.c | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ drivers/rtc/rtc-bq32k.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/rtc/rtc-omap.c b/drivers/rtc/rtc-omap.c
-index 18492165a19f..f75a00dd8386 100644
---- a/drivers/rtc/rtc-omap.c
-+++ b/drivers/rtc/rtc-omap.c
-@@ -416,6 +416,9 @@ int omap_rtc_power_off_program(void)
- 	int seconds;
- 	u32 val;
+diff --git a/drivers/rtc/rtc-bq32k.c b/drivers/rtc/rtc-bq32k.c
+index 0f50cfce88cb..7e5080eeee3a 100644
+--- a/drivers/rtc/rtc-bq32k.c
++++ b/drivers/rtc/rtc-bq32k.c
+@@ -204,7 +204,8 @@ static ssize_t bq32k_sysfs_show_tricklecharge_bypass(struct device *dev,
+ 					       struct device_attribute *attr,
+ 					       char *buf)
+ {
+-	int reg, error;
++	u8 reg;
++	int error;
  
-+	if (!rtc)
-+		return -ENODEV;
-+
- 	rtc->type->unlock(rtc);
- 	/* enable pmic_power_en control */
- 	val = rtc_readl(rtc, OMAP_RTC_PMIC_REG);
-@@ -913,9 +916,9 @@ static void omap_rtc_remove(struct platform_device *pdev)
- 	struct omap_rtc *rtc = platform_get_drvdata(pdev);
- 	u8 reg;
+ 	error = bq32k_read(dev, &reg, BQ32K_CFG2, 1);
+ 	if (error)
+@@ -217,7 +218,8 @@ static ssize_t bq32k_sysfs_store_tricklecharge_bypass(struct device *dev,
+ 						struct device_attribute *attr,
+ 						const char *buf, size_t count)
+ {
+-	int reg, enable, error;
++	int enable, error;
++	u8 reg;
  
--	if (pm_power_off == omap_rtc_power_off &&
--			omap_rtc_power_off_rtc == rtc) {
--		pm_power_off = NULL;
-+	if (omap_rtc_power_off_rtc == rtc) {
-+		if (pm_power_off == omap_rtc_power_off)
-+			pm_power_off = NULL;
- 		omap_rtc_power_off_rtc = NULL;
- 	}
- 
+ 	if (kstrtoint(buf, 0, &enable))
+ 		return -EINVAL;
 -- 
 2.56.1.911.g883d8bcb20-goog
 
