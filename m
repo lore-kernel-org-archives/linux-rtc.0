@@ -1,57 +1,65 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796242981;
-	b=wdfZxf4xEa8Fer7mhlCYNmZrVSzg/0/acJ4M7pbvX0wJB5ktcYTXiELPjMWPlSu9va6i
-	 5kY0SmZVcgA6CAj7UG89esRoMA3fG9M9pjOXptbMH6IE+q02Osan5dKjy52JCeRaM6c/j
-	 rADWDLEM16QjafLYD5LGdb4rKfbZS4G/x4wCcdvaJPk0+y3K4ByLjvEpGieD6zFI1DINs
-	 o/6hZkZSATMveVZU2c9I8R/4ZrbnG8LrpNuJFxQI7x9R9/8FquW1LrNXkNWP8r2IU9AIj
-	 0L5XDa+W3WKktwc/tbvfhbNtxHHIUmcccwXQ6gp5/tauM3xxMxM+rhWQ5pW5QO3CtLw==
+	t=1796242984;
+	b=WzZ1gxg8nEuH1wKIBH/ZLaExMUGokk7lSpweI1uvMgMfzzmCh/4N3aQK2C+/YEIV90lZ
+	 MmpSSUSF7AsWPuHE67k0IcG7KSL1ZsFEbLU8kTF/tD8nTeTW8ms4glPiGSEo0NZEdMLEy
+	 0F6rIylJyXtjzGi+4SAKNbRa1sTb6mdT2XMLcA0WmJh5ZqNOXXeabpFQ9Mrk5i+WSgqr2
+	 DYaKO2/HrH7WbcRcegLZ85Iu3uf3J6gugO1qdNQTCg6ZUOp7bY2xst+RdcBh/p97CpQcU
+	 gLfqFEAw9Oa1LY217LG1pmDMEZOPBbXjXJFo8af8908nnCN0yQclsQxdqLIevd7V9cA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796242981;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796242984;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=1HNADMvQRWQwJ5ca6Gbd2RiUxve8SHIFF+3PcKHXEDs=;
-	b=FvCA8UnBXN6MkAzPEwsONF6nMouXsuoX2wPmCLnPMg0YgKquD0XOPBfMPQJ5Y6Sf6Cma
-	 SEceC6gBINRQ5fWd9p2RCIWRAtd0oo8R2A5mB6Lc9V84I0VvJCSdkoh2H0CuNk+am9Lcz
-	 t31I8MHtLUePSeXp2xzuAzB7Hu1ew5AK4YgtajiZ7XCxXRTMGTSclCn4+fq7ecwM2CG5I
-	 ksURPdk4jeThJQyGvpSrhxXFscpxATtcsTLpbg1eqSyHWOtS1oRt1DYXNZJ3J9s6wC6d9
-	 /X8nsW7d4dHQmhRufRL2H6MpYYR372vNgrX9/leBz5a/KzceDIgxz44Pu/q8/K/UOSg==
+	bh=4EsEPpO6J2ZXXNLvE/fzciAM0u7i8SJ3Kn9N4+xDqUU=;
+	b=xq0bVTsPrU8ITZFjMFDC1uruSik4lJz//QwM1W+Vjz7HNaQXoNUpzJNquiud7MjgRx6s
+	 EorZuytbD8XCRL6jNUzafns/T901l2IHtgzYzGLRsAoPOo+oLqaWaIyN6O3W20zrfohIg
+	 CkoEuXXUl51d59PZLlyxBPV0DNmULwOlLn2dZTygTjoG/y0mg/Kyg7tgPZWyQ+0mfX15B
+	 TSGO4Z4s/4vcPNaCNiqVcj876WvVZRUk6vkpGLdLU+2kCL7saT1Iqm6HrNcKwtb9rKquW
+	 neTsu24q1K2mrEBe66Kg5NKgwGn0tnEtE9of9qC84apoydWJ4VFqTYPY6t+pXisoBpQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iKPwy+oo;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IOTkA+I5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64579606A681;
-	Wed,  2 Dec 2026 20:23:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F71B606A332;
+	Wed,  2 Dec 2026 20:23:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iKPwy+oo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 351B71F0093A;
-	Wed,  2 Dec 2026 20:22:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IOTkA+I5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 54F771F00935;
+	Wed,  2 Dec 2026 20:23:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796242980;
-	bh=1HNADMvQRWQwJ5ca6Gbd2RiUxve8SHIFF+3PcKHXEDs=;
+	s=k20260515; t=1796242983;
+	bh=4EsEPpO6J2ZXXNLvE/fzciAM0u7i8SJ3Kn9N4+xDqUU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=iKPwy+ooWW0sD4b542RvTXpUZZlK8HKdU5Ize1w7sKDaeIwrn8Cxc69VBCWvq6ouT
-	 9A+BVFB4W7X0kqe3GaV0uJqJY8wSrSeYk2LNgY+GM90sxUk+i4pixiydpGpu63CyT9
-	 sRQpN/lFhhX+nTXfJA1wJ1/g4Eh9qn/iwVkIswk6rjvopjHs57nzOuSkj8Dd9Dg/Ph
-	 A8vAJQ5y2H4mqff6xO/0ITppbOBvbnnn48tsX2AUEcm54EM77vKyJVW/OdQxS4S2kA
-	 Rp8fdqQrz32XzZratQHE/DkKWHBm0ylVAEPx9L+GuM4KJmfXDPwpZFjWJLn6EzoHIN
-	 6OK7su0tYJ8cw==
+	b=IOTkA+I5VfsG6CUyZtj4Lwe6zZ7vTu6180bt+M5Xq4+1IbLCtCrnvRdZisuE6L8BF
+	 H06nUOyomhp4iL2TS3H+vp/SNNQeSUUs/ERRrzeBVw2vcdt6tM2420mia3R1QuVDky
+	 Y+bz/1hRUb/J82i6cRazSTUyuqo0+fq2hIdTVR/x5oRqlwn5Vd3nnQrS9oMR8Z8pIe
+	 grIUBwA2CQ0lYLAfDFJzjRNAVuKbeqCr4mFhRGpiw3hVdNyPWSyR+XGR8MufiOKK2Z
+	 ruWNxugoAXC6VTMniY3Ke6Go56KqrWpn0D6MRm6od6MNtbnqWALuV5U3p/I2vzhPE1
+	 veI/O46i9eLXg==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org
 Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org,
-	"Mark A. Greer" <mgreer@mvista.com>,
-	Alexander Bigga <ab@mycable.de>,
 	Alexandre Belloni <alexandre.belloni@bootlin.com>,
-	Gary Bisson <gary.bisson@boundarydevices.com>,
-	linux-rtc@vger.kernel.org
-Subject: [PATCH v2 05/10] rtc: m41t80: use devm helpers for square-wave clock registration
-Date: Wed,  2 Dec 2026 20:22:34 +0000
-Message-ID: <60f1df7bae6f4a373512a76238ea4adfea55da17.1796242916.git.lee@kernel.org>
+	Andrew Jeffery <andrew@codeconstruct.com.au>,
+	Avi Fishman <avifishman70@gmail.com>,
+	Benjamin Fair <benjaminfair@google.com>,
+	Eric Liu <liuer@nvidia.com>,
+	linux-rtc@vger.kernel.org,
+	Medad CChien <ctcchien@nuvoton.com>,
+	Mia Lin <mimi05633@gmail.com>,
+	Nancy Yuen <yuenn@google.com>,
+	openbmc@lists.ozlabs.org,
+	Patrick Venture <venture@google.com>,
+	Tali Perry <tali.perry1@gmail.com>,
+	Tomer Maimon <tmaimon77@gmail.com>
+Subject: [PATCH v2 06/10] rtc: nct3018y: fix clock provider use-after-free and leak on unbind
+Date: Wed,  2 Dec 2026 20:22:35 +0000
+Message-ID: <dbb030117caf109fc25f3e5bfcbaa92b360fe300.1796242916.git.lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
 In-Reply-To: <cover.1796242916.git.lee@kernel.org>
 References: <cover.1796242916.git.lee@kernel.org>
@@ -67,21 +75,19 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-m41t80_sqw_register_clk() registers m41t80->sqw and its OF clock
-provider using unmanaged clk_register() and of_clk_add_provider(), and
-neither probe failure nor driver unbind unregisters them.  Because
-m41t80->sqw is embedded inside the devm-allocated m41t80_data
-structure, unbinding the device or failing devm_rtc_register_device()
-frees m41t80_data while leaving the clock and OF provider registered,
-causing a resource leak and a use-after-free when clock callbacks or
-debugfs clk_summary access sqw_to_m41t80_data().
+nct3018y_clkout_register_clk() registers the CLKOUT clock via
+devm_clk_register() but adds the OF clock provider with unmanaged
+of_clk_add_provider() and never removes it.  When the driver unbinds or
+devm_rtc_register_device() fails, devres unregisters and frees struct
+clk and nct3018y state while leaving a dangling pointer on the global
+of_clk_providers list, leaking the provider entry and OF node reference
+and causing a use-after-free on subsequent clock lookups.
 
-Use devm_clk_register() and devm_of_clk_add_hw_provider() tied to the
-I2C client device so both the provider and clock are automatically
-unregistered before m41t80_data is freed.
+Use devm_of_clk_add_hw_provider() so the OF clock provider is removed
+automatically before the clock and driver state are released.
 
-Fixes: 1373e77b4f10 ("rtc: m41t80: add clock provider support")
-Closes: https://sashiko.dev/#/bug/linux-4d3dfb5c-0f65-4bb5-94e8-653bc0543df5
+Fixes: 5adbaed16cc6 ("rtc: Add NCT3018Y real time clock driver")
+Closes: https://sashiko.dev/#/bug/linux-9509654b-12c7-4bd1-b189-f52692af9457
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
@@ -89,29 +95,34 @@ Signed-off-by: Lee Jones <lee@kernel.org>
 v1 => v2:
  - No changes
 
-Cc: "Mark A. Greer" <mgreer@mvista.com>
-Cc: Alexander Bigga <ab@mycable.de>
 Cc: Alexandre Belloni <alexandre.belloni@bootlin.com>
-Cc: Gary Bisson <gary.bisson@boundarydevices.com>
+Cc: Andrew Jeffery <andrew@codeconstruct.com.au>
+Cc: Avi Fishman <avifishman70@gmail.com>
+Cc: Benjamin Fair <benjaminfair@google.com>
+Cc: Eric Liu <liuer@nvidia.com>
 Cc: linux-rtc@vger.kernel.org
+Cc: Medad CChien <ctcchien@nuvoton.com>
+Cc: Mia Lin <mimi05633@gmail.com>
+Cc: Nancy Yuen <yuenn@google.com>
+Cc: openbmc@lists.ozlabs.org
+Cc: Patrick Venture <venture@google.com>
+Cc: Tali Perry <tali.perry1@gmail.com>
+Cc: Tomer Maimon <tmaimon77@gmail.com>
 
- drivers/rtc/rtc-m41t80.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ drivers/rtc/rtc-nct3018y.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/rtc/rtc-m41t80.c b/drivers/rtc/rtc-m41t80.c
-index 1385cb43864b..f2769ac94acf 100644
---- a/drivers/rtc/rtc-m41t80.c
-+++ b/drivers/rtc/rtc-m41t80.c
-@@ -604,9 +604,10 @@ static struct clk *m41t80_sqw_register_clk(struct m41t80_data *m41t80)
- 	of_property_read_string(node, "clock-output-names", &init.name);
+diff --git a/drivers/rtc/rtc-nct3018y.c b/drivers/rtc/rtc-nct3018y.c
+index 194ba077363a..caa2b21f4002 100644
+--- a/drivers/rtc/rtc-nct3018y.c
++++ b/drivers/rtc/rtc-nct3018y.c
+@@ -479,7 +479,8 @@ static struct clk *nct3018y_clkout_register_clk(struct nct3018y *nct3018y)
+ 	clk = devm_clk_register(&client->dev, &nct3018y->clkout_hw);
  
- 	/* register the clock */
--	clk = clk_register(&client->dev, &m41t80->sqw);
-+	clk = devm_clk_register(&client->dev, &m41t80->sqw);
  	if (!IS_ERR(clk))
 -		of_clk_add_provider(node, of_clk_src_simple_get, clk);
 +		devm_of_clk_add_hw_provider(&client->dev, of_clk_hw_simple_get,
-+					    &m41t80->sqw);
++					    &nct3018y->clkout_hw);
  
  	return clk;
  }
