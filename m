@@ -1,65 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796242984;
-	b=WzZ1gxg8nEuH1wKIBH/ZLaExMUGokk7lSpweI1uvMgMfzzmCh/4N3aQK2C+/YEIV90lZ
-	 MmpSSUSF7AsWPuHE67k0IcG7KSL1ZsFEbLU8kTF/tD8nTeTW8ms4glPiGSEo0NZEdMLEy
-	 0F6rIylJyXtjzGi+4SAKNbRa1sTb6mdT2XMLcA0WmJh5ZqNOXXeabpFQ9Mrk5i+WSgqr2
-	 DYaKO2/HrH7WbcRcegLZ85Iu3uf3J6gugO1qdNQTCg6ZUOp7bY2xst+RdcBh/p97CpQcU
-	 gLfqFEAw9Oa1LY217LG1pmDMEZOPBbXjXJFo8af8908nnCN0yQclsQxdqLIevd7V9cA==
+	t=1796242987;
+	b=2rrd2HalMw08uY22reE4hgZKo5+GLBqW1CglMcs+2sZ5q1zcDLqKBTmd1IAIQoiltS47
+	 mG4n0vUaU+GIjyZsNGOdoQ9hyujkJw2/k1FCL76YqHi/ZwHGeXM85e63b2CqLFneTJ57n
+	 QhK2scjs9EMnRBHcPK4CZ9idwVafr+jpkrBc097pK3fYyvOXiUyUsmvfMVSs0slXTMmMy
+	 A2narSyfAEtqMoHUyFRjb7Ve6v9QHLu3RjSoAZFIuyX5mvDu9N/DjTMrrOFeoIwcKCp/9
+	 wm3S/KAXSEWa0orRqUjHO7gGR4DEo+F1xWXqXAuMliB5qLTWHxfgGBi0oZwdFmQuBUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796242984;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796242987;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=4EsEPpO6J2ZXXNLvE/fzciAM0u7i8SJ3Kn9N4+xDqUU=;
-	b=xq0bVTsPrU8ITZFjMFDC1uruSik4lJz//QwM1W+Vjz7HNaQXoNUpzJNquiud7MjgRx6s
-	 EorZuytbD8XCRL6jNUzafns/T901l2IHtgzYzGLRsAoPOo+oLqaWaIyN6O3W20zrfohIg
-	 CkoEuXXUl51d59PZLlyxBPV0DNmULwOlLn2dZTygTjoG/y0mg/Kyg7tgPZWyQ+0mfX15B
-	 TSGO4Z4s/4vcPNaCNiqVcj876WvVZRUk6vkpGLdLU+2kCL7saT1Iqm6HrNcKwtb9rKquW
-	 neTsu24q1K2mrEBe66Kg5NKgwGn0tnEtE9of9qC84apoydWJ4VFqTYPY6t+pXisoBpQ==
+	bh=CCl/Itae2C4tPa40qy4B01z13D6yp9aWSyueEsyleMw=;
+	b=LqetOH1mNt7zc234wk5aY1qpeKvav833DsAxhrtugCwmVEhK49/rzPumjCWrFDGb9AJr
+	 czhxZCjkvTnS5uxtkM30tvWw7ejgbT/mkoxuugfVHJTyDuK1C4wDixMaNqxwOmFCr7tVj
+	 sfUmhkSLyf57C6kXQQ57cSUv5U6dIBrY0e7PgTBRjUlMKmcjONcNMb7QiDE6ZQgSBr00J
+	 ldQACJkWy2383yDmAhrOAOJy86OMrOVpnYZWVMalLkGvXbcHaD4234L5EXSTiD7yTiHct
+	 Xd0uFAOIRJTyqZbZuGmXdfpYNQk626t+nqVxlV81vxNrkV6cZFfph92aT/IbgWL3sUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IOTkA+I5;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="G/ZlAMkC";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F71B606A332;
-	Wed,  2 Dec 2026 20:23:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 078A7606A33E;
+	Wed,  2 Dec 2026 20:23:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IOTkA+I5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 54F771F00935;
-	Wed,  2 Dec 2026 20:23:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G/ZlAMkC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 74A581F0089F;
+	Wed,  2 Dec 2026 20:23:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796242983;
-	bh=4EsEPpO6J2ZXXNLvE/fzciAM0u7i8SJ3Kn9N4+xDqUU=;
+	s=k20260515; t=1796242986;
+	bh=CCl/Itae2C4tPa40qy4B01z13D6yp9aWSyueEsyleMw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=IOTkA+I5VfsG6CUyZtj4Lwe6zZ7vTu6180bt+M5Xq4+1IbLCtCrnvRdZisuE6L8BF
-	 H06nUOyomhp4iL2TS3H+vp/SNNQeSUUs/ERRrzeBVw2vcdt6tM2420mia3R1QuVDky
-	 Y+bz/1hRUb/J82i6cRazSTUyuqo0+fq2hIdTVR/x5oRqlwn5Vd3nnQrS9oMR8Z8pIe
-	 grIUBwA2CQ0lYLAfDFJzjRNAVuKbeqCr4mFhRGpiw3hVdNyPWSyR+XGR8MufiOKK2Z
-	 ruWNxugoAXC6VTMniY3Ke6Go56KqrWpn0D6MRm6od6MNtbnqWALuV5U3p/I2vzhPE1
-	 veI/O46i9eLXg==
+	b=G/ZlAMkCgy/VDw0KvlYAj8bioiclqLj4qNGC6+dKpAMZSFdHmWTzaYnLZvnlEraSE
+	 EPl8kZTn0FXR2mkEClAbTuWmmPmM+MRvZjo15ct1/Q+sRRutwujamNQXEm1zYhC1DX
+	 OSOcyHd4XXTeUsceeXbezJfQLvDAGR1JXADQ/3AP8qw7zMiLLmHPE4DD2zrrcwoXCL
+	 Fk4Oc6v/Mv73xiskh+olrQ1WAC5toP/SIdOJfBLPm1Wu+awUP5Hz7Wba7mZlPk0HB8
+	 KIxpiEimctPr/owTtT2//74Csl0wId62oTXlL7VHHJV6esw9nyKMGQz5WFgZIJP24h
+	 sDHXAx+tDpbwA==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org
 Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org,
 	Alexandre Belloni <alexandre.belloni@bootlin.com>,
-	Andrew Jeffery <andrew@codeconstruct.com.au>,
-	Avi Fishman <avifishman70@gmail.com>,
-	Benjamin Fair <benjaminfair@google.com>,
-	Eric Liu <liuer@nvidia.com>,
+	Alexandre Torgue <alexandre.torgue@foss.st.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	dmitry pervushin <dpervushin@embeddedalley.com>,
+	linux-arm-kernel@lists.infradead.org,
 	linux-rtc@vger.kernel.org,
-	Medad CChien <ctcchien@nuvoton.com>,
-	Mia Lin <mimi05633@gmail.com>,
-	Nancy Yuen <yuenn@google.com>,
-	openbmc@lists.ozlabs.org,
-	Patrick Venture <venture@google.com>,
-	Tali Perry <tali.perry1@gmail.com>,
-	Tomer Maimon <tmaimon77@gmail.com>
-Subject: [PATCH v2 06/10] rtc: nct3018y: fix clock provider use-after-free and leak on unbind
-Date: Wed,  2 Dec 2026 20:22:35 +0000
-Message-ID: <dbb030117caf109fc25f3e5bfcbaa92b360fe300.1796242916.git.lee@kernel.org>
+	linux-stm32@st-md-mailman.stormreply.com,
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+	Peter Hartley <peter.hartley@sigmatel.com>,
+	Wim Van Sebroeck <wim@iguana.be>,
+	Wolfram Sang <wsa@kernel.org>
+Subject: [PATCH v2 07/10] rtc: stmp3xxx: unregister child watchdog platform device on unbind
+Date: Wed,  2 Dec 2026 20:22:36 +0000
+Message-ID: <e055dc62e1d7f3a802d0373bee59fcdfc2cfdade.1796242916.git.lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
 In-Reply-To: <cover.1796242916.git.lee@kernel.org>
 References: <cover.1796242916.git.lee@kernel.org>
@@ -75,19 +73,23 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nct3018y_clkout_register_clk() registers the CLKOUT clock via
-devm_clk_register() but adds the OF clock provider with unmanaged
-of_clk_add_provider() and never removes it.  When the driver unbinds or
-devm_rtc_register_device() fails, devres unregisters and frees struct
-clk and nct3018y state while leaving a dangling pointer on the global
-of_clk_providers list, leaking the provider entry and OF node reference
-and causing a use-after-free on subsequent clock lookups.
+stmp3xxx_wdt_register() creates and registers the child
+"stmp3xxx_rtc_wdt" platform device without tracking or unregistering it
+when the parent RTC driver unbinds, and also assigns static wdt_pdata
+directly to dev.platform_data where platform_device_release() passes it
+to kfree().  After unbind, devres unmaps rtc_data->io and frees
+rtc_data while the parent drvdata is cleared, so subsequent watchdog
+operations or reboot notifications invoking stmp3xxx_wdt_set_timeout()
+dereference torn-down parent state.
 
-Use devm_of_clk_add_hw_provider() so the OF clock provider is removed
-automatically before the clock and driver state are released.
+Register the child platform device via platform_device_register_data()
+so its platform data is heap-allocated, and tie
+platform_device_unregister() to the parent device with
+devm_add_action_or_reset() so the watchdog device is torn down before
+parent resources are released.
 
-Fixes: 5adbaed16cc6 ("rtc: Add NCT3018Y real time clock driver")
-Closes: https://sashiko.dev/#/bug/linux-9509654b-12c7-4bd1-b189-f52692af9457
+Fixes: 1a71fb84fda6 ("rtc: stmp3xxx: add wdt-accessor function")
+Closes: https://sashiko.dev/#/bug/linux-4ddbfe9c-a03c-4a01-a3ce-357545121630
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
@@ -96,36 +98,66 @@ v1 => v2:
  - No changes
 
 Cc: Alexandre Belloni <alexandre.belloni@bootlin.com>
-Cc: Andrew Jeffery <andrew@codeconstruct.com.au>
-Cc: Avi Fishman <avifishman70@gmail.com>
-Cc: Benjamin Fair <benjaminfair@google.com>
-Cc: Eric Liu <liuer@nvidia.com>
+Cc: Alexandre Torgue <alexandre.torgue@foss.st.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>
+Cc: dmitry pervushin <dpervushin@embeddedalley.com>
+Cc: linux-arm-kernel@lists.infradead.org
 Cc: linux-rtc@vger.kernel.org
-Cc: Medad CChien <ctcchien@nuvoton.com>
-Cc: Mia Lin <mimi05633@gmail.com>
-Cc: Nancy Yuen <yuenn@google.com>
-Cc: openbmc@lists.ozlabs.org
-Cc: Patrick Venture <venture@google.com>
-Cc: Tali Perry <tali.perry1@gmail.com>
-Cc: Tomer Maimon <tmaimon77@gmail.com>
+Cc: linux-stm32@st-md-mailman.stormreply.com
+Cc: Maxime Coquelin <mcoquelin.stm32@gmail.com>
+Cc: Peter Hartley <peter.hartley@sigmatel.com>
+Cc: Wim Van Sebroeck <wim@iguana.be>
+Cc: Wolfram Sang <wsa@kernel.org>
 
- drivers/rtc/rtc-nct3018y.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ drivers/rtc/rtc-stmp3xxx.c | 29 +++++++++++++++++------------
+ 1 file changed, 17 insertions(+), 12 deletions(-)
 
-diff --git a/drivers/rtc/rtc-nct3018y.c b/drivers/rtc/rtc-nct3018y.c
-index 194ba077363a..caa2b21f4002 100644
---- a/drivers/rtc/rtc-nct3018y.c
-+++ b/drivers/rtc/rtc-nct3018y.c
-@@ -479,7 +479,8 @@ static struct clk *nct3018y_clkout_register_clk(struct nct3018y *nct3018y)
- 	clk = devm_clk_register(&client->dev, &nct3018y->clkout_hw);
- 
- 	if (!IS_ERR(clk))
--		of_clk_add_provider(node, of_clk_src_simple_get, clk);
-+		devm_of_clk_add_hw_provider(&client->dev, of_clk_hw_simple_get,
-+					    &nct3018y->clkout_hw);
- 
- 	return clk;
+diff --git a/drivers/rtc/rtc-stmp3xxx.c b/drivers/rtc/rtc-stmp3xxx.c
+index 7afcd14aeee5..98c2f8579689 100644
+--- a/drivers/rtc/rtc-stmp3xxx.c
++++ b/drivers/rtc/rtc-stmp3xxx.c
+@@ -92,24 +92,29 @@ static void stmp3xxx_wdt_set_timeout(struct device *dev, u32 timeout)
+ 	}
  }
+ 
+-static struct stmp3xxx_wdt_pdata wdt_pdata = {
++static const struct stmp3xxx_wdt_pdata wdt_pdata = {
+ 	.wdt_set_timeout = stmp3xxx_wdt_set_timeout,
+ };
+ 
++static void stmp3xxx_wdt_unregister(void *data)
++{
++	platform_device_unregister(data);
++}
++
+ static void stmp3xxx_wdt_register(struct platform_device *rtc_pdev)
+ {
+-	int rc = -1;
+-	struct platform_device *wdt_pdev =
+-		platform_device_alloc("stmp3xxx_rtc_wdt", rtc_pdev->id);
+-
+-	if (wdt_pdev) {
+-		wdt_pdev->dev.parent = &rtc_pdev->dev;
+-		wdt_pdev->dev.platform_data = &wdt_pdata;
+-		rc = platform_device_add(wdt_pdev);
+-		if (rc)
+-			platform_device_put(wdt_pdev);
+-	}
++	struct platform_device *wdt_pdev;
++	int rc;
+ 
++	wdt_pdev = platform_device_register_data(&rtc_pdev->dev,
++						 "stmp3xxx_rtc_wdt",
++						 rtc_pdev->id, &wdt_pdata,
++						 sizeof(wdt_pdata));
++	rc = PTR_ERR_OR_ZERO(wdt_pdev);
++	if (!rc)
++		rc = devm_add_action_or_reset(&rtc_pdev->dev,
++					      stmp3xxx_wdt_unregister,
++					      wdt_pdev);
+ 	if (rc)
+ 		dev_err(&rtc_pdev->dev,
+ 			"failed to register stmp3xxx_rtc_wdt\n");
 -- 
 2.56.1.911.g883d8bcb20-goog
 
