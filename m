@@ -1,61 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.120.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796224084;
-	b=L5iF+owovY1DITEKwhNtrY9CeOSkIHENlqRMYgELLtrI2RPMhjUEIklKyEm0i3PBOtSk
-	 hnty2CgBipOEq36mQxnmK2hN6Fv1fgkW6ve9JFZ40X/ZMZSA8rkLcSf/YI8UdEB3H36um
-	 UNbOCumdac18TQhXpLjNENz49jfS9PWX3Y0jmS5KmIlNwIrNZrarcemwjgoOpocNNno16
-	 vDiWlH3raGhoBFf43tM3Mkw/hpIL6rd0x6FXYNtLSOf4F+mKJUlKOm+8mLXP7ZVABZyr5
-	 VGCz010udPjPoqKuUYPoltIzWTT3xvbP1Ujg38fpeesyUqGC4eb84hYZJ6U1BDTCYtg==
+	t=1796242969;
+	b=NWSsd2zqtGIsF+c0yvkmkYrhINjW3xn7vhZbBD/rIWzwefzrPVK6A14wbXo7zbqL1YiD
+	 8MVnOoEabunppSFYUmcGa5BkW2yp8Yd/zw0oo2+p6+HycBSOdsiMm16qI5t4OTGhP3iDn
+	 wp+1b9WQRQ9vYZtauXMSKkEtvFFGmvOxYTDlZ8AwjlwWaXTb7XsYbqx6vuTRVgkPsZzIp
+	 sdDVtWI6NROnoTr1SC3kkuQZ3vGSGc0VwrmN4rlumOtSrP5IdfzagVBM2aMm45zpsPxMb
+	 Py3XTK4Z+PMIv0BQL6cBcP/EyDX/c0UOLl5lVTfsnJxWWDy7DrhjBtgTPFYpkdmy/AA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796224084;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-Id:In-Reply-To:References:X-Mailer:Mime-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Spam_score:X-Spam_bar;
-	bh=zXBs6YDtC1ttfoDZAANIBsSo2n1+VjX89slZRMmDjAU=;
-	b=GpPKYS8S33a8SFKV2szZRVQ2dqfpNdft0c5dCWCqD9A37qmm6n812rP6UBzwT+iWaGBC
-	 vRhcA9BAassYXqYAnAmDJKMF2VtTWjl6uyfDuOp/rpIGMT+u7xtkniIiggyXEjKYqyult
-	 r4vU2XA57x3GAnYH07MAIz7urCLu4gkbt0DjX/o1qLKpGnrH9e9DpQMI0ipMH0eAWB8zC
-	 12IfXviCcwACcHtzrT+vPYLB0TE3u7NITnwCu7WNx7wDe6VqXghFeoELa2vE3xJQbMw0x
-	 n7DWgdjzaP5MLZNBcZOm7CSEJr2eCCFHC0dRWie7bYfHbVrMhRR9Ofx2FgkusQMO9WQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796242969;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=vpuTcDHC6XK4rJEng2iVqx8ZmWqNMbUKjDg/UIzCuLQ=;
+	b=EbJw9sLzG+TRw46wqzbxJwNvN7RxHG8Zp60G+r82pLbdyF3hnopTF4xFpohjbUz3y2og
+	 WJxKwFqRlipBRQ6knzFYoUVgwJgRnA38thAWiyfrD7HjRyXw593FdcIDvb03wgthZEE6+
+	 Mbo+mB423gQ1ReV/mVN9AWgGvuvb9jQR7pCucJYflQtmg1B7jL1yd5eFs+L5BTVvskrT3
+	 yG08GmHW9Sxza4Vg9REOziKDnBIC0YG/CWYHSJWF5lcgjjhmTPU1F8P/cb5t1Ei374WKU
+	 toHoNiXw2yhevZ7DbXnQ4ud3SyJTuoiYGfWNe3ysaEmhsGpVeBlx3FgVVezFIpl8HHw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=hugovil.com;
-	spf=pass smtp.mailfrom=hugovil.com;
-	dkim=pass header.d=hugovil.com header.i=@hugovil.com header.a=rsa-sha256 header.s=default header.b=fz1EvlBd;
-	arc=none smtp.remote-ip=162.243.120.170
-Received: from mail.hugovil.com (mail.hugovil.com [162.243.120.170])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="loOn4C/Y";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE24A606A31A;
-	Wed,  2 Dec 2026 15:08:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE24A606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=hugovil.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hugovil.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5088F606A32C;
+	Wed,  2 Dec 2026 20:22:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=hugovil.com header.i=@hugovil.com header.a=rsa-sha256 header.s=default header.b=fz1EvlBd
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=hugovil.com
-	; s=default; h=Content-Transfer-Encoding:Mime-Version:Message-Id:Subject:Cc:
-	To:From:Date:subject:date:message-id:reply-to;
-	bh=zXBs6YDtC1ttfoDZAANIBsSo2n1+VjX89slZRMmDjAU=; b=fz1EvlBdecxi0dJU4WELKXOggl
-	DPSH4uV8o2xwNZZ7CN3Nw/qx18YQAboEZaAaYxaflgBwjjXAPRcpvFHqKdv5t9OvlDoS6lhQypsaz
-	zVo9kMVQ2JlIPn770Wf/8kSKdGNpymVgPvTS3uG0HOeJLc9+64ZOTs69sYMkgzqJxPbc=;
-Received: from modemcable168.174-80-70.mc.videotron.ca ([70.80.174.168] helo=chambers)
-	by mail.hugovil.com with esmtpa (Exim 4.98.2)
-	(envelope-from <hugo@hugovil.com>)
-	id 1xYlw9-000000003G3-36DG;
-	Wed, 02 Dec 2026 10:08:02 -0500
-Date: Wed, 2 Dec 2026 10:07:59 -0500
-From: Hugo Villeneuve <hugo@hugovil.com>
-To: Akshat Rawat <akshatrawat095@gmail.com>
-Cc: Alexandre Belloni <alexandre.belloni@bootlin.com>, Elena Popa
- <elena.popa@nxp.com>, linux-rtc@vger.kernel.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH v2] rtc: pcf2127: fix regmap_config corruption across
- probes
-Message-Id: <20261202100759.2f329920e2a76ed312baad7e@hugovil.com>
-In-Reply-To: <20261125151108.423-1-akshatrawat095@gmail.com>
-References: <20261125151108.423-1-akshatrawat095@gmail.com>
-X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=loOn4C/Y
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 41F1A1F000C1;
+	Wed,  2 Dec 2026 20:22:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796242969;
+	bh=vpuTcDHC6XK4rJEng2iVqx8ZmWqNMbUKjDg/UIzCuLQ=;
+	h=From:To:Cc:Subject:Date;
+	b=loOn4C/YXtg82Lj68M4TsNyzftix7oCAnTUt0zqJ91P4E90Gjt70EAS9KdBQ2dHqs
+	 QmDExQ763o2xv9kt8Xz8Nd+W9LyPgyshiQ8xMZcp6JxVM/A5dK/xLvc4q4p42Mg2+z
+	 GpEiemh2lnFd95ieUZxHxjCbcr3msnyRiATUKhp8oOKraIUEIw/6a0fAAVX4eQJNSX
+	 EohzDpCf5Bmtj2kQn2yEngi7vT7usCDIZuETIoBKj2HUGQqc4xbPgDQ0k01AJEN5HD
+	 acPwZCovim5INOukV8aGrJbov9yyZy+rJnAj++bz5Wp+l2MR1Q4zoUenmEcCDPvBx0
+	 WSmD9+C2ihbMw==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	"George G. Davis" <gdavis@mvista.com>,
+	"Mark A. Greer" <mgreer@mvista.com>,
+	"Tianping.Fang" <tianping.fang@mediatek.com>,
+	Alexander Bigga <ab@mycable.de>,
+	Alexandre Belloni <alexandre.belloni@bootlin.com>,
+	Alexandre Torgue <alexandre.torgue@foss.st.com>,
+	Andrew Jeffery <andrew@codeconstruct.com.au>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Avi Fishman <avifishman70@gmail.com>,
+	Benjamin Fair <benjaminfair@google.com>,
+	Dave Gerlach <d-gerlach@ti.com>,
+	dmitry pervushin <dpervushin@embeddedalley.com>,
+	Dmitry Rakhchev <rda@emcraft.com>,
+	Domen Puncer <domen.puncer@telargo.com>,
+	Eddie Huang <eddie.huang@mediatek.com>,
+	Enric Balletbo i Serra <eballetbo@kernel.org>,
+	Eric Liu <liuer@nvidia.com>,
+	Gary Bisson <gary.bisson@boundarydevices.com>,
+	Imre Kaloz <kaloz@kernel.org>,
+	Jacky Huang <ychuang3@nuvoton.com>,
+	Johan Hovold <johan@kernel.org>,
+	John Rigby <jcrigby@gmail.com>,
+	Joshua Kinard <linux@kumba.dev>,
+	Keerthy <j-keerthy@ti.com>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org,
+	linux-rtc@vger.kernel.org,
+	linux-stm32@st-md-mailman.stormreply.com,
+	lm-sensors@lm-sensors.org,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	Matthias Fuchs <matthias.fuchs@esd-electronics.com>,
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+	Medad CChien <ctcchien@nuvoton.com>,
+	Mia Lin <mimi05633@gmail.com>,
+	Ming-Jen Chen <mjchen@nuvoton.com>,
+	Nancy Yuen <yuenn@google.com>,
+	openbmc@lists.ozlabs.org,
+	Patrick Venture <venture@google.com>,
+	Pavel Machek <pavel@denx.de>,
+	Peter Hartley <peter.hartley@sigmatel.com>,
+	Piotr Ziecik <kosmo@semihalf.com>,
+	Ran Bi <ran.bi@mediatek.com>,
+	Ryan Brue <ryanbrue.dev@gmail.com>,
+	Sean Wang <sean.wang@mediatek.com>,
+	Sebastian Reichel <sre@kernel.org>,
+	Sergei Poselenov <sposelenov@emcraft.com>,
+	Shan-Chun Hung <schung@nuvoton.com>,
+	Tali Perry <tali.perry1@gmail.com>,
+	Tomer Maimon <tmaimon77@gmail.com>,
+	Tony Lindgren <tony@atomide.com>,
+	Wim Van Sebroeck <wim@iguana.be>,
+	Wolfgang Grandegger <wg@grandegger.com>,
+	Wolfram Sang <wsa@kernel.org>,
+	Yingjoe Chen <yingjoe.chen@mediatek.com>
+Subject: [PATCH v2 00/10] rtc: assorted bug fixes across RTC drivers
+Date: Wed,  2 Dec 2026 20:22:29 +0000
+Message-ID: <cover.1796242916.git.lee@kernel.org>
+X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
 X-Mailing-List: linux-rtc@vger.kernel.org
 List-Id: <linux-rtc.vger.kernel.org>
 List-Post: <mailto:linux-rtc@vger.kernel.org>
@@ -64,80 +109,104 @@ List-Subscribe: <mailto:linux-rtc+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-rtc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rtc+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Spam_score: -2.0
-X-Spam_bar: --
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Wed, 25 Nov 2026 15:11:08 +0000
-Akshat Rawat <akshatrawat095@gmail.com> wrote:
+This v2 series addresses review feedback on the OMAP RTC power-off
+patch and rebases cleanly onto rtc-next.
 
-> Both pcf2127_i2c_probe() and pcf2127_spi_probe() declare config as a
-> static struct regmap_config and update it in place based on the chip
-> variant.
-> 
-> In pcf2127_spi_probe(), if a PCF2131 probes first, read_flag_mask and
-> write_flag_mask are overwritten to 0 and never restored. Any PCF2127 or
-> PCF2129 probed later reuses those zeroed masks instead of 0xa0/0x20,
-> breaking SPI register access. Modifying static max_register and flag
-> masks also races if multiple instances probe concurrently.
-> 
-> Remove the static qualifier from config in both probe functions so each
-> device gets its own initialized copy on the stack.
-> 
-> Fixes: fd28ceb4603f ("rtc: pcf2127: add variant-specific configuration structure")
-> Fixes: fa78e9b606a4 ("rtc: pcf2127: fix SPI command byte for PCF2131")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Akshat Rawat <akshatrawat095@gmail.com>
+These issues were reported by Sashiko.
 
-Reviewed-by: Hugo Villeneuve <hugo@hugovil.com>
+v1 => v2:
+ - Rebase onto rtc-next
+ - rtc: omap: Update Fixes: tag to 5a99ae0092fe ("soc: ti: pm33xx:
+   AM437X: Add rtc_only with ddr in self-refresh support"), reword the
+   commit message accordingly, and drop the unrelated refactoring in
+   omap_rtc_power_off() (Johan)
 
+Cc: "George G. Davis" <gdavis@mvista.com>
+Cc: "Mark A. Greer" <mgreer@mvista.com>
+Cc: "Tianping.Fang" <tianping.fang@mediatek.com>
+Cc: Alexander Bigga <ab@mycable.de>
+Cc: Alexandre Belloni <alexandre.belloni@bootlin.com>
+Cc: Alexandre Torgue <alexandre.torgue@foss.st.com>
+Cc: Andrew Jeffery <andrew@codeconstruct.com.au>
+Cc: Andrew Morton <akpm@linux-foundation.org>
+Cc: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Cc: Avi Fishman <avifishman70@gmail.com>
+Cc: Benjamin Fair <benjaminfair@google.com>
+Cc: Dave Gerlach <d-gerlach@ti.com>
+Cc: dmitry pervushin <dpervushin@embeddedalley.com>
+Cc: Dmitry Rakhchev <rda@emcraft.com>
+Cc: Domen Puncer <domen.puncer@telargo.com>
+Cc: Eddie Huang <eddie.huang@mediatek.com>
+Cc: Enric Balletbo i Serra <eballetbo@kernel.org>
+Cc: Eric Liu <liuer@nvidia.com>
+Cc: Gary Bisson <gary.bisson@boundarydevices.com>
+Cc: Imre Kaloz <kaloz@kernel.org>
+Cc: Jacky Huang <ychuang3@nuvoton.com>
+Cc: Johan Hovold <johan@kernel.org>
+Cc: John Rigby <jcrigby@gmail.com>
+Cc: Joshua Kinard <linux@kumba.dev>
+Cc: Keerthy <j-keerthy@ti.com>
+Cc: linux-arm-kernel@lists.infradead.org
+Cc: linux-mediatek@lists.infradead.org
+Cc: linux-rtc@vger.kernel.org
+Cc: linux-stm32@st-md-mailman.stormreply.com
+Cc: lm-sensors@lm-sensors.org
+Cc: Matthias Brugger <matthias.bgg@gmail.com>
+Cc: Matthias Fuchs <matthias.fuchs@esd-electronics.com>
+Cc: Maxime Coquelin <mcoquelin.stm32@gmail.com>
+Cc: Medad CChien <ctcchien@nuvoton.com>
+Cc: Mia Lin <mimi05633@gmail.com>
+Cc: Ming-Jen Chen <mjchen@nuvoton.com>
+Cc: Nancy Yuen <yuenn@google.com>
+Cc: openbmc@lists.ozlabs.org
+Cc: Patrick Venture <venture@google.com>
+Cc: Pavel Machek <pavel@denx.de>
+Cc: Peter Hartley <peter.hartley@sigmatel.com>
+Cc: Piotr Ziecik <kosmo@semihalf.com>
+Cc: Ran Bi <ran.bi@mediatek.com>
+Cc: Ryan Brue <ryanbrue.dev@gmail.com>
+Cc: Sean Wang <sean.wang@mediatek.com>
+Cc: Sebastian Reichel <sre@kernel.org>
+Cc: Sergei Poselenov <sposelenov@emcraft.com>
+Cc: Shan-Chun Hung <schung@nuvoton.com>
+Cc: Tali Perry <tali.perry1@gmail.com>
+Cc: Tomer Maimon <tmaimon77@gmail.com>
+Cc: Tony Lindgren <tony@atomide.com>
+Cc: Wim Van Sebroeck <wim@iguana.be>
+Cc: Wolfgang Grandegger <wg@grandegger.com>
+Cc: Wolfram Sang <wsa@kernel.org>
+Cc: Yingjoe Chen <yingjoe.chen@mediatek.com>
 
-> ---
-> Changes in v2:
-> - Reword commit title to state the bug fixed rather than the implementation
-> - Simplify to dropping static from config in pcf2127_i2c_probe() and
->   pcf2127_spi_probe(), as suggested by Hugo Villeneuve (note: checkpatch.pl
->   warns that struct regmap_config should normally be const)
+Lee Jones (10):
+  rtc: rx8025: pass parent I2C device in clock_adjust_ppb sysfs
+    callbacks
+  rtc: mt6397: handle non-DT platform device matching in probe
+  rtc: ma35d1: allocate RTC device before requesting interrupt
+  rtc: mpc5121: get interrupts via platform_get_irq()
+  rtc: m41t80: use devm helpers for square-wave clock registration
+  rtc: nct3018y: fix clock provider use-after-free and leak on unbind
+  rtc: stmp3xxx: unregister child watchdog platform device on unbind
+  rtc: ds1685: check driver data for NULL in ds1685_rtc_poweroff()
+  rtc: omap: prevent NULL and dangling pointer dereferences in power-off
+    path
+  rtc: bq32k: use u8 register buffer in trickle_charge_bypass sysfs
 
-Not a problem since regmap copies the struct.
-
-
-> 
-> Compile-tested (x86_64 gcc 15.2.0, W=1, CONFIG_WERROR=y) with
-> I2C+SPI, I2C-only, and SPI-only configs; not tested on hardware.
-> 
->  drivers/rtc/rtc-pcf2127.c | 4 ++--
->  1 file changed, 2 insertions(+), 2 deletions(-)
-> 
-> diff --git a/drivers/rtc/rtc-pcf2127.c b/drivers/rtc/rtc-pcf2127.c
-> index 27c5fb9b2aaa..d9ac2dbb4023 100644
-> --- a/drivers/rtc/rtc-pcf2127.c
-> +++ b/drivers/rtc/rtc-pcf2127.c
-> @@ -1455,7 +1455,7 @@ MODULE_DEVICE_TABLE(i2c, pcf2127_i2c_id);
->  static int pcf2127_i2c_probe(struct i2c_client *client)
->  {
->  	struct regmap *regmap;
-> -	static struct regmap_config config = {
-> +	struct regmap_config config = {
->  		.reg_bits = 8,
->  		.val_bits = 8,
->  	};
-> @@ -1520,7 +1520,7 @@ static const struct spi_device_id pcf2127_spi_id[];
->  
->  static int pcf2127_spi_probe(struct spi_device *spi)
->  {
-> -	static struct regmap_config config = {
-> +	struct regmap_config config = {
->  		.reg_bits = 8,
->  		.val_bits = 8,
->  		.read_flag_mask = 0xa0,
-> -- 
-> 2.56.1.windows.1
-> 
-> 
-
+ drivers/rtc/rtc-bq32k.c    |  6 ++++--
+ drivers/rtc/rtc-ds1685.c   |  6 ++----
+ drivers/rtc/rtc-m41t80.c   |  5 +++--
+ drivers/rtc/rtc-ma35d1.c   | 14 ++++++-------
+ drivers/rtc/rtc-mpc5121.c  | 41 ++++++++++++++------------------------
+ drivers/rtc/rtc-mt6397.c   | 19 ++++++++++++++++++
+ drivers/rtc/rtc-nct3018y.c |  3 ++-
+ drivers/rtc/rtc-omap.c     |  9 ++++++---
+ drivers/rtc/rtc-rx8025.c   |  4 ++--
+ drivers/rtc/rtc-stmp3xxx.c | 29 ++++++++++++++++-----------
+ 10 files changed, 77 insertions(+), 59 deletions(-)
 
 -- 
-Hugo Villeneuve
+2.56.1.911.g883d8bcb20-goog
+
