@@ -1,58 +1,65 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796242971;
-	b=V5Fk0GA8mHLvXin/DhE/imDQ25j0CfZgDHOhSSUhe9rCOTE/y60pGnsqawmQTe1kq/Bx
-	 1LhGrsZkaKIandAw8t29dfs8GtKOt7Elm0uAUAJUFNFH3Esw0v+SjEqNbuUSkZgQCwmkR
-	 nBjiXGhSSsVG3hZqcmPNjnpS2KF6ym5LOkQh4dwGSVLY5/XBGLLVTxb6fWizjviH2b5rX
-	 hnL/rouklshmLKgJ2MMuHgXUQS09KOXOpV26pXK2LchJLsZUU0m8sTi8QVtKcXHyOMvUV
-	 zbsQxMRhjvCcQuIt1oSZO/ZcIg3ojDPogxdDlggBDrpbufw6OFNVUyboKl7HlM+2tIA==
+	t=1796242974;
+	b=BVoszxPBfKg3HOKmbGAmHPhePrur7YtfdYGa+H3YMYz1RdBY3hnHkJzYxKTGjut0ea5W
+	 l03GJz+8rWU4aozqUir48WAt8ILY+yuBSw+cTJZ0ePM2yaMpHhqlTdelv6bU/YTWkIRff
+	 ylg1bp3inISRAFc3GhUG8mfyA4zfyIzk8UpJg9J0aRQWa26hxCVh5hYTsVh7mlFqI8uwi
+	 HVsUt1IIEWsyPTYPVhY1Zxy+CrbxHKqMFzM9FUuED4RRTCRzb79RFYOmHiofAl+EnBWPB
+	 VT7zq9ofbOWeALrRB81i64WAfDDM3LURrEkfps1xVVPbtyt0SNIL9b0SHmNSCseF8Fg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796242971;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796242974;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=MbpLKOvnvryr7Ld2eg++IIb5TqCXdtqi4QutwA+CZbo=;
-	b=biG16llFxIlJTcsDp6yYFKrOqdhZtjSzXeunGxIXI06n6CrfUMdKpkJv52fcCRGRbRaI
-	 iBfYpS1ITX6ASHedOOwPjxtA/mLy0yVw2mPkVn9Eh5bo2CzbqBpa2BO05zv0umgVUQjys
-	 KTVgCfsJi8RF+ZLlboiWJclimAWr/y4xxpi1nrOu5WnoRt9MJKOC3I+/gUz/31i6IGJKu
-	 43pc5F7E2G9SBbHncu1FhMZEEVupO1ZP8A033VlS5dk2fIZoQ4dgB8UthYS52bpLt37Rv
-	 7fH/JCQG0zwSxcE8V2CY2Q18kE/FLOvuN/A8P08AhK2jtN19BKLAemrKcpohN0IzjGw==
+	bh=+zbimnO3D87rQxd+mOheuM6dM1BMTpSi8nCcEmiq4aw=;
+	b=p1jF2rf06QepxBNjOCSK45or1krdK1aETLXoHz93ejmoySolweVAsaCCvxWy4VF7KVjB
+	 QbcVisN8YwFvZckUvmeOEELIRIN3DmX0U5z2smvwqzl/+RdS+Fe+I4fR5Qd1FyjfCvUZ8
+	 kC4aiZqgUYCzCdtIfw7ozwr8JUp27eHWX5CHUOxf+W/37+bn0fRzXqhlvC09CSPEO2s2Y
+	 uAHElMmBQZlGINejpPIMVPDJkasqBd22s5Ztqf5UX1kk72Fb9p4tmQ3ZclwblK0Ybj0gd
+	 qLBa+t6gBBsXkqcjPaInnf/9+RZwE0MT2/JJ4ywhNe7g/+Wo8aHmOyElzw1t7433ouQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XIFtlmMw;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="R7HTK/Pq";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1287606A334;
-	Wed,  2 Dec 2026 20:22:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8FF5606A32D;
+	Wed,  2 Dec 2026 20:22:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XIFtlmMw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 857761F00897;
-	Wed,  2 Dec 2026 20:22:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R7HTK/Pq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A7EB81F00896;
+	Wed,  2 Dec 2026 20:22:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796242971;
-	bh=MbpLKOvnvryr7Ld2eg++IIb5TqCXdtqi4QutwA+CZbo=;
+	s=k20260515; t=1796242974;
+	bh=+zbimnO3D87rQxd+mOheuM6dM1BMTpSi8nCcEmiq4aw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=XIFtlmMwjomAYzIKFq6FOsvHCgqREKIG51uWC1jgcXzifwwefHax9dbtBZ9KfvsGr
-	 H0SCyNWUAY5BvKSJDYNNmntKlxbcoKeqjr65MmXWke7fdBpNiQOm8k1qjssrcglo4q
-	 5iXhL1MlMBgIGxIqDy5Lr/uF65f0nHEez2DwchN6rTuQLnImCqDvZ4t6q8Q1HgdFAe
-	 APLpnBsgDf1RtPMHNF7Rik+QkB+FIhTfnBodaRdBcdQ4jgM67RnAhroTDXXZlE37Rz
-	 fk0lAQBomqX5q2w6Obxm6KPzTovR+YL5OTMoFpCx5FVmiysg7OzM+JcS4hV8XDaaUy
-	 bEQaNpnHjZpYA==
+	b=R7HTK/Pq7xa3Vj5sPw25F5ykH4o0jmDf1gipGqQAcKS3thvt3kuMkQU1LpZs1SmDG
+	 0E7wGCA+cgTk6GJ733STfNnzQhyrOb7103fnUZ9AYUG8P0FKXebxUZF9+uHvsU1RXI
+	 ypoq+UHsmtotgu79Dqqojg5ZXxdbXLG0kt0Ez74HanNE97OBNwIGP5XvAkvRsZL2ls
+	 hTD1nUbpcTbUuwiTewhl32mVZx4TB0q6aKI+pUFzO5tweBCzfAAH3okH5mrv3zaMmo
+	 NA8QOhX82WqOoTwVp43mVPK1D05pvgLqeiVlFkwjXpUJ/+eaBI1suSVWJCO+DrTfOR
+	 IQpQuEF8PCEHQ==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org
 Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org,
+	"Tianping.Fang" <tianping.fang@mediatek.com>,
 	Alexandre Belloni <alexandre.belloni@bootlin.com>,
-	Dmitry Rakhchev <rda@emcraft.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Eddie Huang <eddie.huang@mediatek.com>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org,
 	linux-rtc@vger.kernel.org,
-	lm-sensors@lm-sensors.org,
-	Sergei Poselenov <sposelenov@emcraft.com>,
-	Wolfgang Grandegger <wg@grandegger.com>
-Subject: [PATCH v2 01/10] rtc: rx8025: pass parent I2C device in clock_adjust_ppb sysfs callbacks
-Date: Wed,  2 Dec 2026 20:22:30 +0000
-Message-ID: <9cde530866bcf81de92a33ae836fa66c5a2e52fa.1796242916.git.lee@kernel.org>
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	Ran Bi <ran.bi@mediatek.com>,
+	Ryan Brue <ryanbrue.dev@gmail.com>,
+	Sean Wang <sean.wang@mediatek.com>,
+	Sebastian Reichel <sre@kernel.org>,
+	Yingjoe Chen <yingjoe.chen@mediatek.com>
+Subject: [PATCH v2 02/10] rtc: mt6397: handle non-DT platform device matching in probe
+Date: Wed,  2 Dec 2026 20:22:31 +0000
+Message-ID: <f9beaf6f8001e896baac97978b48dea7017ea8d0.1796242916.git.lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
 In-Reply-To: <cover.1796242916.git.lee@kernel.org>
 References: <cover.1796242916.git.lee@kernel.org>
@@ -68,19 +75,19 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since rx8025_attr_group was converted to rtc_add_group(), the device
-pointer passed to rx8025_sysfs_show_clock_adjust() and
-rx8025_sysfs_store_clock_adjust() is the RTC class device (&rtc->dev)
-rather than the parent I2C client device.  Passing dev directly to
-rx8025_read_offset() and rx8025_set_offset() invokes to_i2c_client() on
-the RTC class device, causing type confusion and an invalid pointer
-dereference during SMBus register access.
+The parent MediaTek PMIC MFD driver instantiates RTC platform
+subdevices even when the optional RTC child Device Tree node is omitted,
+and devices can also be bound via sysfs driver_override.  In those
+cases, of_device_get_match_data() returns NULL, yet mtk_rtc_probe()
+succeeds with rtc->data left NULL and mtk_rtc_write_trigger()
+subsequently crashes when dereferencing rtc->data->wrtgr.
 
-Pass dev->parent to rx8025_read_offset() and rx8025_set_offset() so
-they operate on the underlying I2C client device.
+Provide a platform_device_id table covering the MediaTek PMIC RTC cells
+and fall back to platform_get_device_id() when no OF match data is
+present, returning -ENODEV if neither match path provides driver data.
 
-Fixes: 3d35840dfb75 ("rtc: rx8025: use rtc_add_group")
-Closes: https://sashiko.dev/#/bug/linux-39839b9a-7a00-4bdc-8d5a-b28de75dda80
+Fixes: 29ee40091e27 ("rtc: mt6397: Add support for the MediaTek MT6358 RTC")
+Closes: https://sashiko.dev/#/bug/linux-35993d35-d776-4f86-9bd2-42c6ee078f88
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
@@ -88,38 +95,67 @@ Signed-off-by: Lee Jones <lee@kernel.org>
 v1 => v2:
  - No changes
 
+Cc: "Tianping.Fang" <tianping.fang@mediatek.com>
 Cc: Alexandre Belloni <alexandre.belloni@bootlin.com>
-Cc: Dmitry Rakhchev <rda@emcraft.com>
+Cc: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Cc: Eddie Huang <eddie.huang@mediatek.com>
+Cc: linux-arm-kernel@lists.infradead.org
+Cc: linux-mediatek@lists.infradead.org
 Cc: linux-rtc@vger.kernel.org
-Cc: lm-sensors@lm-sensors.org
-Cc: Sergei Poselenov <sposelenov@emcraft.com>
-Cc: Wolfgang Grandegger <wg@grandegger.com>
+Cc: Matthias Brugger <matthias.bgg@gmail.com>
+Cc: Ran Bi <ran.bi@mediatek.com>
+Cc: Ryan Brue <ryanbrue.dev@gmail.com>
+Cc: Sean Wang <sean.wang@mediatek.com>
+Cc: Sebastian Reichel <sre@kernel.org>
+Cc: Yingjoe Chen <yingjoe.chen@mediatek.com>
 
- drivers/rtc/rtc-rx8025.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ drivers/rtc/rtc-mt6397.c | 19 +++++++++++++++++++
+ 1 file changed, 19 insertions(+)
 
-diff --git a/drivers/rtc/rtc-rx8025.c b/drivers/rtc/rtc-rx8025.c
-index 96a04c977d0f..53f43e16e631 100644
---- a/drivers/rtc/rtc-rx8025.c
-+++ b/drivers/rtc/rtc-rx8025.c
-@@ -482,7 +482,7 @@ static ssize_t rx8025_sysfs_show_clock_adjust(struct device *dev,
- 	int err;
+diff --git a/drivers/rtc/rtc-mt6397.c b/drivers/rtc/rtc-mt6397.c
+index d6e156516aa6..248073b22a3e 100644
+--- a/drivers/rtc/rtc-mt6397.c
++++ b/drivers/rtc/rtc-mt6397.c
+@@ -343,6 +343,14 @@ static int mtk_rtc_probe(struct platform_device *pdev)
+ 	rtc->addr_base = res->start;
  
- 	dev_warn_once(dev, "clock_adjust_ppb is deprecated, use offset\n");
--	err = rx8025_read_offset(dev, &adj);
-+	err = rx8025_read_offset(dev->parent, &adj);
- 	if (err)
- 		return err;
+ 	rtc->data = of_device_get_match_data(&pdev->dev);
++	if (!rtc->data) {
++		const struct platform_device_id *id = platform_get_device_id(pdev);
++
++		if (!id)
++			return -ENODEV;
++
++		rtc->data = (const struct mtk_rtc_data *)id->driver_data;
++	}
  
-@@ -500,7 +500,7 @@ static ssize_t rx8025_sysfs_store_clock_adjust(struct device *dev,
- 	if (kstrtol(buf, 10, &adj) != 0)
- 		return -EINVAL;
+ 	rtc->irq = platform_get_irq(pdev, 0);
+ 	if (rtc->irq < 0)
+@@ -427,6 +435,16 @@ static const struct of_device_id mt6397_rtc_of_match[] = {
+ };
+ MODULE_DEVICE_TABLE(of, mt6397_rtc_of_match);
  
--	err = rx8025_set_offset(dev, -adj);
-+	err = rx8025_set_offset(dev->parent, -adj);
++static const struct platform_device_id mt6397_rtc_id[] = {
++	{ "mt6323-rtc", (kernel_ulong_t)&mt6397_rtc_data },
++	{ "mt6357-rtc", (kernel_ulong_t)&mt6358_rtc_data },
++	{ "mt6358-rtc", (kernel_ulong_t)&mt6358_rtc_data },
++	{ "mt6359-rtc", (kernel_ulong_t)&mt6358_rtc_data },
++	{ "mt6397-rtc", (kernel_ulong_t)&mt6397_rtc_data },
++	{ }
++};
++MODULE_DEVICE_TABLE(platform, mt6397_rtc_id);
++
+ static struct platform_driver mtk_rtc_driver = {
+ 	.driver = {
+ 		.name = "mt6397-rtc",
+@@ -434,6 +452,7 @@ static struct platform_driver mtk_rtc_driver = {
+ 		.pm = &mt6397_pm_ops,
+ 	},
+ 	.probe	= mtk_rtc_probe,
++	.id_table = mt6397_rtc_id,
+ };
  
- 	return err ? err : count;
- }
+ module_platform_driver(mtk_rtc_driver);
 -- 
 2.56.1.911.g883d8bcb20-goog
 
