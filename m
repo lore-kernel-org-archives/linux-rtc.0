@@ -1,65 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796242974;
-	b=BVoszxPBfKg3HOKmbGAmHPhePrur7YtfdYGa+H3YMYz1RdBY3hnHkJzYxKTGjut0ea5W
-	 l03GJz+8rWU4aozqUir48WAt8ILY+yuBSw+cTJZ0ePM2yaMpHhqlTdelv6bU/YTWkIRff
-	 ylg1bp3inISRAFc3GhUG8mfyA4zfyIzk8UpJg9J0aRQWa26hxCVh5hYTsVh7mlFqI8uwi
-	 HVsUt1IIEWsyPTYPVhY1Zxy+CrbxHKqMFzM9FUuED4RRTCRzb79RFYOmHiofAl+EnBWPB
-	 VT7zq9ofbOWeALrRB81i64WAfDDM3LURrEkfps1xVVPbtyt0SNIL9b0SHmNSCseF8Fg==
+	t=1796242976;
+	b=S8wYKXBKArmYaPjd3/vxDySR6mw7lkkkaLueaXq8ya5xu1bfvZ0nxn3TQuCkfGeTk26z
+	 yM4bUSsbxH7yz0grciPBYYa1AvlzTJq0svED+bfGxYMYbAnZddj0lOIVGzjdqL/RWsnQX
+	 1mHZ05E3/KfZDl4p6D+A/i7HQOuT0HQLu99ZamiRy27klxB4kjgILvIEZApN1E6FskeSu
+	 45PWY5VdnqV+1lHqQLdU4jkrxUW/dRjPDo6nmeWJPOfUlEHo1sFxBKyJ4oYa6QAqO0mMQ
+	 J+4cgo1GVFRBZEQKVrAaQwPP9hcEEJ9zQ+mfyCFW2D+FV0EIvmfZsr+oOccpgUcDafw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796242974;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796242976;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=+zbimnO3D87rQxd+mOheuM6dM1BMTpSi8nCcEmiq4aw=;
-	b=p1jF2rf06QepxBNjOCSK45or1krdK1aETLXoHz93ejmoySolweVAsaCCvxWy4VF7KVjB
-	 QbcVisN8YwFvZckUvmeOEELIRIN3DmX0U5z2smvwqzl/+RdS+Fe+I4fR5Qd1FyjfCvUZ8
-	 kC4aiZqgUYCzCdtIfw7ozwr8JUp27eHWX5CHUOxf+W/37+bn0fRzXqhlvC09CSPEO2s2Y
-	 uAHElMmBQZlGINejpPIMVPDJkasqBd22s5Ztqf5UX1kk72Fb9p4tmQ3ZclwblK0Ybj0gd
-	 qLBa+t6gBBsXkqcjPaInnf/9+RZwE0MT2/JJ4ywhNe7g/+Wo8aHmOyElzw1t7433ouQ==
+	bh=tax5pNAVOCg2FBYPuhpdT8b76W8hF/Xc89I9AdMbaGM=;
+	b=wdAl9tlf49tE4TMMRlIdu9ZVx+Zc7KwCqpENt8rr7EM3N/5R70G9Jag6eppLzb1eNzLf
+	 6n6RhOm1AuhNW9A1fN2+le6QmdW+og44ZObKf9nDk+bDuMdmEtYL8WdlmJVCeOiF39B8H
+	 Ln8qhKceSGruFEwjW0bXBDQGInvKhKxnSWkHRgTwEqGy34pdlLz0PH98DYm2eDkB5LOtU
+	 WGP8ZZ0tW0hdo/mZtHGz3icrJqd/umDcFmkFbyeXXnXbpeoRF8h6monnvPhRlBKt2fme3
+	 6eWOwoSHq6bmiGyJucQa+eRStNjbrN0L0VWiV3Mjf0BjR7Hu7JHvLVKj+8GauIUR6UQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="R7HTK/Pq";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fRobsCEL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8FF5606A32D;
-	Wed,  2 Dec 2026 20:22:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF073606A336;
+	Wed,  2 Dec 2026 20:22:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R7HTK/Pq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A7EB81F00896;
-	Wed,  2 Dec 2026 20:22:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fRobsCEL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 018F51F00896;
+	Wed,  2 Dec 2026 20:22:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796242974;
-	bh=+zbimnO3D87rQxd+mOheuM6dM1BMTpSi8nCcEmiq4aw=;
+	s=k20260515; t=1796242976;
+	bh=tax5pNAVOCg2FBYPuhpdT8b76W8hF/Xc89I9AdMbaGM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=R7HTK/Pq7xa3Vj5sPw25F5ykH4o0jmDf1gipGqQAcKS3thvt3kuMkQU1LpZs1SmDG
-	 0E7wGCA+cgTk6GJ733STfNnzQhyrOb7103fnUZ9AYUG8P0FKXebxUZF9+uHvsU1RXI
-	 ypoq+UHsmtotgu79Dqqojg5ZXxdbXLG0kt0Ez74HanNE97OBNwIGP5XvAkvRsZL2ls
-	 hTD1nUbpcTbUuwiTewhl32mVZx4TB0q6aKI+pUFzO5tweBCzfAAH3okH5mrv3zaMmo
-	 NA8QOhX82WqOoTwVp43mVPK1D05pvgLqeiVlFkwjXpUJ/+eaBI1suSVWJCO+DrTfOR
-	 IQpQuEF8PCEHQ==
+	b=fRobsCELz9Xk6NoGn5diBr52hU1Mor+yq7ueqspf/cK6YRCSHdfDdyAmqjmEqcJv2
+	 K0m2tLxqhQyvnYVG6D7Ldc3lL8rjN05nzP/IfmO6C5DUXmNtxc78EHay3leiwcHf6/
+	 G1ECcmJkNRIcU0jzpT33on5ctixSOOP6prm5q+IHta3vIRamzmioUxBSRO7oGXZjrV
+	 deWDN2yhizcfs6Anxw6kiLXo5LxN9wUUMrl8QPA8s3Z7EhlcL9HkZhz7BYD9/qWjaa
+	 uZBy7jGnsCc5KbNgipxbOBEl12RU8K0hJ2tjo8yEzpKyaE9UH9Gcq6RDWmG92kivKw
+	 cK17+01whAxTg==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org
 Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org,
-	"Tianping.Fang" <tianping.fang@mediatek.com>,
 	Alexandre Belloni <alexandre.belloni@bootlin.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Eddie Huang <eddie.huang@mediatek.com>,
+	Jacky Huang <ychuang3@nuvoton.com>,
 	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org,
 	linux-rtc@vger.kernel.org,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	Ran Bi <ran.bi@mediatek.com>,
-	Ryan Brue <ryanbrue.dev@gmail.com>,
-	Sean Wang <sean.wang@mediatek.com>,
-	Sebastian Reichel <sre@kernel.org>,
-	Yingjoe Chen <yingjoe.chen@mediatek.com>
-Subject: [PATCH v2 02/10] rtc: mt6397: handle non-DT platform device matching in probe
-Date: Wed,  2 Dec 2026 20:22:31 +0000
-Message-ID: <f9beaf6f8001e896baac97978b48dea7017ea8d0.1796242916.git.lee@kernel.org>
+	Ming-Jen Chen <mjchen@nuvoton.com>,
+	Shan-Chun Hung <schung@nuvoton.com>
+Subject: [PATCH v2 03/10] rtc: ma35d1: allocate RTC device before requesting interrupt
+Date: Wed,  2 Dec 2026 20:22:32 +0000
+Message-ID: <452e1316eff30ac08eefb3f92950f1e3f9d3e950.1796242916.git.lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
 In-Reply-To: <cover.1796242916.git.lee@kernel.org>
 References: <cover.1796242916.git.lee@kernel.org>
@@ -75,19 +68,21 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The parent MediaTek PMIC MFD driver instantiates RTC platform
-subdevices even when the optional RTC child Device Tree node is omitted,
-and devices can also be bound via sysfs driver_override.  In those
-cases, of_device_get_match_data() returns NULL, yet mtk_rtc_probe()
-succeeds with rtc->data left NULL and mtk_rtc_write_trigger()
-subsequently crashes when dereferencing rtc->data->wrtgr.
+ma35d1_rtc_probe() registers ma35d1_rtc_interrupt() via
+devm_request_irq() before allocating rtc->rtcdev via
+devm_rtc_allocate_device().  During driver unbind or if
+devm_rtc_register_device() fails, devres unwinds in reverse order and
+frees struct rtc_device in devm_rtc_release_device() before
+devm_irq_release() unregisters the interrupt handler.  An RTC interrupt
+arriving in that teardown window passes a dangling rtc->rtcdev pointer
+to rtc_update_irq(), dereferencing freed memory and scheduling a freed
+work_struct.
 
-Provide a platform_device_id table covering the MediaTek PMIC RTC cells
-and fall back to platform_get_device_id() when no OF match data is
-present, returning -ENODEV if neither match path provides driver data.
+Allocate and initialise rtc->rtcdev before requesting the IRQ so that
+devres frees the interrupt handler before releasing the RTC device.
 
-Fixes: 29ee40091e27 ("rtc: mt6397: Add support for the MediaTek MT6358 RTC")
-Closes: https://sashiko.dev/#/bug/linux-35993d35-d776-4f86-9bd2-42c6ee078f88
+Fixes: dc0684adf3b6 ("rtc: Add driver for Nuvoton ma35d1 rtc controller")
+Closes: https://sashiko.dev/#/bug/linux-26674087-baed-4ef2-83a0-78888ea8d16a
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
@@ -95,67 +90,48 @@ Signed-off-by: Lee Jones <lee@kernel.org>
 v1 => v2:
  - No changes
 
-Cc: "Tianping.Fang" <tianping.fang@mediatek.com>
 Cc: Alexandre Belloni <alexandre.belloni@bootlin.com>
-Cc: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-Cc: Eddie Huang <eddie.huang@mediatek.com>
+Cc: Jacky Huang <ychuang3@nuvoton.com>
 Cc: linux-arm-kernel@lists.infradead.org
-Cc: linux-mediatek@lists.infradead.org
 Cc: linux-rtc@vger.kernel.org
-Cc: Matthias Brugger <matthias.bgg@gmail.com>
-Cc: Ran Bi <ran.bi@mediatek.com>
-Cc: Ryan Brue <ryanbrue.dev@gmail.com>
-Cc: Sean Wang <sean.wang@mediatek.com>
-Cc: Sebastian Reichel <sre@kernel.org>
-Cc: Yingjoe Chen <yingjoe.chen@mediatek.com>
+Cc: Ming-Jen Chen <mjchen@nuvoton.com>
+Cc: Shan-Chun Hung <schung@nuvoton.com>
 
- drivers/rtc/rtc-mt6397.c | 19 +++++++++++++++++++
- 1 file changed, 19 insertions(+)
+ drivers/rtc/rtc-ma35d1.c | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/drivers/rtc/rtc-mt6397.c b/drivers/rtc/rtc-mt6397.c
-index d6e156516aa6..248073b22a3e 100644
---- a/drivers/rtc/rtc-mt6397.c
-+++ b/drivers/rtc/rtc-mt6397.c
-@@ -343,6 +343,14 @@ static int mtk_rtc_probe(struct platform_device *pdev)
- 	rtc->addr_base = res->start;
+diff --git a/drivers/rtc/rtc-ma35d1.c b/drivers/rtc/rtc-ma35d1.c
+index cfcfc28060f6..f0a2e041b3a2 100644
+--- a/drivers/rtc/rtc-ma35d1.c
++++ b/drivers/rtc/rtc-ma35d1.c
+@@ -235,13 +235,6 @@ static int ma35d1_rtc_probe(struct platform_device *pdev)
+ 			return dev_err_probe(&pdev->dev, ret, "rtc init failed\n");
+ 	}
  
- 	rtc->data = of_device_get_match_data(&pdev->dev);
-+	if (!rtc->data) {
-+		const struct platform_device_id *id = platform_get_device_id(pdev);
+-	rtc->irq_num = platform_get_irq(pdev, 0);
+-
+-	ret = devm_request_irq(&pdev->dev, rtc->irq_num, ma35d1_rtc_interrupt,
+-			       IRQF_NO_SUSPEND, "ma35d1rtc", rtc);
+-	if (ret)
+-		return dev_err_probe(&pdev->dev, ret, "Failed to request rtc irq\n");
+-
+ 	platform_set_drvdata(pdev, rtc);
+ 
+ 	device_init_wakeup(&pdev->dev, true);
+@@ -254,6 +247,13 @@ static int ma35d1_rtc_probe(struct platform_device *pdev)
+ 	rtc->rtcdev->range_min = RTC_TIMESTAMP_BEGIN_2000;
+ 	rtc->rtcdev->range_max = RTC_TIMESTAMP_END_2099;
+ 
++	rtc->irq_num = platform_get_irq(pdev, 0);
 +
-+		if (!id)
-+			return -ENODEV;
++	ret = devm_request_irq(&pdev->dev, rtc->irq_num, ma35d1_rtc_interrupt,
++			       IRQF_NO_SUSPEND, "ma35d1rtc", rtc);
++	if (ret)
++		return dev_err_probe(&pdev->dev, ret, "Failed to request rtc irq\n");
 +
-+		rtc->data = (const struct mtk_rtc_data *)id->driver_data;
-+	}
- 
- 	rtc->irq = platform_get_irq(pdev, 0);
- 	if (rtc->irq < 0)
-@@ -427,6 +435,16 @@ static const struct of_device_id mt6397_rtc_of_match[] = {
- };
- MODULE_DEVICE_TABLE(of, mt6397_rtc_of_match);
- 
-+static const struct platform_device_id mt6397_rtc_id[] = {
-+	{ "mt6323-rtc", (kernel_ulong_t)&mt6397_rtc_data },
-+	{ "mt6357-rtc", (kernel_ulong_t)&mt6358_rtc_data },
-+	{ "mt6358-rtc", (kernel_ulong_t)&mt6358_rtc_data },
-+	{ "mt6359-rtc", (kernel_ulong_t)&mt6358_rtc_data },
-+	{ "mt6397-rtc", (kernel_ulong_t)&mt6397_rtc_data },
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(platform, mt6397_rtc_id);
-+
- static struct platform_driver mtk_rtc_driver = {
- 	.driver = {
- 		.name = "mt6397-rtc",
-@@ -434,6 +452,7 @@ static struct platform_driver mtk_rtc_driver = {
- 		.pm = &mt6397_pm_ops,
- 	},
- 	.probe	= mtk_rtc_probe,
-+	.id_table = mt6397_rtc_id,
- };
- 
- module_platform_driver(mtk_rtc_driver);
+ 	ret = devm_rtc_register_device(rtc->rtcdev);
+ 	if (ret)
+ 		return dev_err_probe(&pdev->dev, ret, "Failed to register rtc device\n");
 -- 
 2.56.1.911.g883d8bcb20-goog
 
