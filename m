@@ -1,63 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796242987;
-	b=2rrd2HalMw08uY22reE4hgZKo5+GLBqW1CglMcs+2sZ5q1zcDLqKBTmd1IAIQoiltS47
-	 mG4n0vUaU+GIjyZsNGOdoQ9hyujkJw2/k1FCL76YqHi/ZwHGeXM85e63b2CqLFneTJ57n
-	 QhK2scjs9EMnRBHcPK4CZ9idwVafr+jpkrBc097pK3fYyvOXiUyUsmvfMVSs0slXTMmMy
-	 A2narSyfAEtqMoHUyFRjb7Ve6v9QHLu3RjSoAZFIuyX5mvDu9N/DjTMrrOFeoIwcKCp/9
-	 wm3S/KAXSEWa0orRqUjHO7gGR4DEo+F1xWXqXAuMliB5qLTWHxfgGBi0oZwdFmQuBUA==
+	t=1796242989;
+	b=17N3o+pNo6eQ68WJQBPqd8jmlsMZfjTbuByPT3zQqztbAoz39cKR/ny8P2z/yiliyEtA
+	 wLoHrwDDtTGNAKpF45iWuUjgkSDmMw3I6zcP0ypJnCLKihLoa4O+pbC3Z6vS16x5Zgj4G
+	 dwbTYLlDmI0C9xCtcSAalQN1/D4WqdCk8b5oXx0hftkqpj9CCfJ6j6ExZE5lI7XD0+hHr
+	 zqSYGSR3irdK+GSPHMxhWk+cBGiujtqij1jqGXFGMzgi4lB9688Vd7WTgORyTAGDvOG/4
+	 CTVROwU+oehiU0ScpO++/hJ14McVlwbvHjyvECYIXPT4TvIa8cCE58bkBMkMO1Ffw7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796242987;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796242989;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=CCl/Itae2C4tPa40qy4B01z13D6yp9aWSyueEsyleMw=;
-	b=LqetOH1mNt7zc234wk5aY1qpeKvav833DsAxhrtugCwmVEhK49/rzPumjCWrFDGb9AJr
-	 czhxZCjkvTnS5uxtkM30tvWw7ejgbT/mkoxuugfVHJTyDuK1C4wDixMaNqxwOmFCr7tVj
-	 sfUmhkSLyf57C6kXQQ57cSUv5U6dIBrY0e7PgTBRjUlMKmcjONcNMb7QiDE6ZQgSBr00J
-	 ldQACJkWy2383yDmAhrOAOJy86OMrOVpnYZWVMalLkGvXbcHaD4234L5EXSTiD7yTiHct
-	 Xd0uFAOIRJTyqZbZuGmXdfpYNQk626t+nqVxlV81vxNrkV6cZFfph92aT/IbgWL3sUQ==
+	bh=7S1rOjybXP5et0STXfTokBeEiugextJgcTNEr4gYeHI=;
+	b=WlGnjrjk8a5FC/xlkKxlX7Clj/tbyxH+ONZ530K1fPriv1d3XB67e5nYblk0kk7Z42dG
+	 ozrFxAhzGltEellRKPYfr2FrMuTV8Aa2zO/Atwruw2TCRfQNZZqbisXABZfN6QkhyXTk7
+	 iguBWphLD1XwJCpkKaY73zaA3QfB2KVCAKLav+4LlJIvosYQdQONsEvISIJUJK5k7/p29
+	 5Wn4dsPFhzGiY3HmbOQAIItwl/nhMC/qIVOXJP/p9kVBVfLsGEYBGwYM4kE9YGvczeT6v
+	 FlsK2T1mfB9HbfehtC1db8DUdmCkSzOpiaiGBoFHZ/W8hlM+vwTwAv72RzgOs1ir8Ww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="G/ZlAMkC";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YlKxEa7V;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 078A7606A33E;
-	Wed,  2 Dec 2026 20:23:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6248E606A32F;
+	Wed,  2 Dec 2026 20:23:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G/ZlAMkC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 74A581F0089F;
-	Wed,  2 Dec 2026 20:23:04 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YlKxEa7V
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 76CB01F00933;
+	Wed,  2 Dec 2026 20:23:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796242986;
-	bh=CCl/Itae2C4tPa40qy4B01z13D6yp9aWSyueEsyleMw=;
+	s=k20260515; t=1796242988;
+	bh=7S1rOjybXP5et0STXfTokBeEiugextJgcTNEr4gYeHI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=G/ZlAMkCgy/VDw0KvlYAj8bioiclqLj4qNGC6+dKpAMZSFdHmWTzaYnLZvnlEraSE
-	 EPl8kZTn0FXR2mkEClAbTuWmmPmM+MRvZjo15ct1/Q+sRRutwujamNQXEm1zYhC1DX
-	 OSOcyHd4XXTeUsceeXbezJfQLvDAGR1JXADQ/3AP8qw7zMiLLmHPE4DD2zrrcwoXCL
-	 Fk4Oc6v/Mv73xiskh+olrQ1WAC5toP/SIdOJfBLPm1Wu+awUP5Hz7Wba7mZlPk0HB8
-	 KIxpiEimctPr/owTtT2//74Csl0wId62oTXlL7VHHJV6esw9nyKMGQz5WFgZIJP24h
-	 sDHXAx+tDpbwA==
+	b=YlKxEa7VqrCArup7zOg7stbsXv/XMPU8TYOI5b7x2NSoFNKtC9JocX6Pzkqe5vNT6
+	 ln8K3eGmBA3tyaAa9JFfQkJBtHMmhLGm4pCzkEPYhnf5+QrBbdIGX7M4MWY3phP3W/
+	 hpS19NTshjst2PIjJaMf+u4YdDDur/W9rYxnAHcMuKhjUvXoHFRSSYVV9t76Y67BaB
+	 kncd+fu+Tb0iz4FP42ds7T+mYknyt+U2rz5BGN5SceiUnETH4YdJLlboXZYsjiNBfe
+	 MLGia1SpDEb7hCk7JgJpYvJjd9AxeE+LDDchzcNBIrwk//H7pTE5OWy2Xv60CoNpx7
+	 tphoMUzNfWaGA==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org
 Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org,
 	Alexandre Belloni <alexandre.belloni@bootlin.com>,
-	Alexandre Torgue <alexandre.torgue@foss.st.com>,
 	Andrew Morton <akpm@linux-foundation.org>,
-	dmitry pervushin <dpervushin@embeddedalley.com>,
-	linux-arm-kernel@lists.infradead.org,
+	Imre Kaloz <kaloz@kernel.org>,
+	Joshua Kinard <linux@kumba.dev>,
 	linux-rtc@vger.kernel.org,
-	linux-stm32@st-md-mailman.stormreply.com,
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-	Peter Hartley <peter.hartley@sigmatel.com>,
-	Wim Van Sebroeck <wim@iguana.be>,
-	Wolfram Sang <wsa@kernel.org>
-Subject: [PATCH v2 07/10] rtc: stmp3xxx: unregister child watchdog platform device on unbind
-Date: Wed,  2 Dec 2026 20:22:36 +0000
-Message-ID: <e055dc62e1d7f3a802d0373bee59fcdfc2cfdade.1796242916.git.lee@kernel.org>
+	Matthias Fuchs <matthias.fuchs@esd-electronics.com>
+Subject: [PATCH v2 08/10] rtc: ds1685: check driver data for NULL in ds1685_rtc_poweroff()
+Date: Wed,  2 Dec 2026 20:22:37 +0000
+Message-ID: <41127c05af67966df97cc011ae12d16f4f7abac1.1796242916.git.lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
 In-Reply-To: <cover.1796242916.git.lee@kernel.org>
 References: <cover.1796242916.git.lee@kernel.org>
@@ -73,23 +68,17 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-stmp3xxx_wdt_register() creates and registers the child
-"stmp3xxx_rtc_wdt" platform device without tracking or unregistering it
-when the parent RTC driver unbinds, and also assigns static wdt_pdata
-directly to dev.platform_data where platform_device_release() passes it
-to kfree().  After unbind, devres unmaps rtc_data->io and frees
-rtc_data while the parent drvdata is cleared, so subsequent watchdog
-operations or reboot notifications invoking stmp3xxx_wdt_set_timeout()
-dereference torn-down parent state.
+ip32_poweroff() invokes ds1685_rtc_poweroff() with the static
+ip32_rtc_device platform device.  If ds1685_rtc_probe() previously
+failed or the device was unbound, platform_get_drvdata() returns NULL
+even though pdev is non-NULL, causing a NULL pointer dereference at
+rtc->irq_num instead of entering the intended fallback spin loop.
 
-Register the child platform device via platform_device_register_data()
-so its platform data is heap-allocated, and tie
-platform_device_unregister() to the parent device with
-devm_add_action_or_reset() so the watchdog device is torn down before
-parent resources are released.
+Verify that platform_get_drvdata() is non-NULL alongside pdev before
+dereferencing rtc.
 
-Fixes: 1a71fb84fda6 ("rtc: stmp3xxx: add wdt-accessor function")
-Closes: https://sashiko.dev/#/bug/linux-4ddbfe9c-a03c-4a01-a3ce-357545121630
+Fixes: aaaf5fbf56f1 ("rtc: add driver for DS1685 family of real time clocks")
+Closes: https://sashiko.dev/#/bug/linux-0a1838c9-65d2-4d1c-bc21-35a6a2582144
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
@@ -98,66 +87,36 @@ v1 => v2:
  - No changes
 
 Cc: Alexandre Belloni <alexandre.belloni@bootlin.com>
-Cc: Alexandre Torgue <alexandre.torgue@foss.st.com>
 Cc: Andrew Morton <akpm@linux-foundation.org>
-Cc: dmitry pervushin <dpervushin@embeddedalley.com>
-Cc: linux-arm-kernel@lists.infradead.org
+Cc: Imre Kaloz <kaloz@kernel.org>
+Cc: Joshua Kinard <linux@kumba.dev>
 Cc: linux-rtc@vger.kernel.org
-Cc: linux-stm32@st-md-mailman.stormreply.com
-Cc: Maxime Coquelin <mcoquelin.stm32@gmail.com>
-Cc: Peter Hartley <peter.hartley@sigmatel.com>
-Cc: Wim Van Sebroeck <wim@iguana.be>
-Cc: Wolfram Sang <wsa@kernel.org>
+Cc: Matthias Fuchs <matthias.fuchs@esd-electronics.com>
 
- drivers/rtc/rtc-stmp3xxx.c | 29 +++++++++++++++++------------
- 1 file changed, 17 insertions(+), 12 deletions(-)
+ drivers/rtc/rtc-ds1685.c | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/rtc/rtc-stmp3xxx.c b/drivers/rtc/rtc-stmp3xxx.c
-index 7afcd14aeee5..98c2f8579689 100644
---- a/drivers/rtc/rtc-stmp3xxx.c
-+++ b/drivers/rtc/rtc-stmp3xxx.c
-@@ -92,24 +92,29 @@ static void stmp3xxx_wdt_set_timeout(struct device *dev, u32 timeout)
- 	}
- }
+diff --git a/drivers/rtc/rtc-ds1685.c b/drivers/rtc/rtc-ds1685.c
+index 3d0f491d0e88..4af63cd9e479 100644
+--- a/drivers/rtc/rtc-ds1685.c
++++ b/drivers/rtc/rtc-ds1685.c
+@@ -1370,14 +1370,12 @@ ds1685_rtc_poweroff(struct platform_device *pdev)
+ 	struct ds1685_priv *rtc;
  
--static struct stmp3xxx_wdt_pdata wdt_pdata = {
-+static const struct stmp3xxx_wdt_pdata wdt_pdata = {
- 	.wdt_set_timeout = stmp3xxx_wdt_set_timeout,
- };
- 
-+static void stmp3xxx_wdt_unregister(void *data)
-+{
-+	platform_device_unregister(data);
-+}
-+
- static void stmp3xxx_wdt_register(struct platform_device *rtc_pdev)
- {
--	int rc = -1;
--	struct platform_device *wdt_pdev =
--		platform_device_alloc("stmp3xxx_rtc_wdt", rtc_pdev->id);
+ 	/* Check for valid RTC data, else, spin forever. */
+-	if (unlikely(!pdev)) {
++	rtc = pdev ? platform_get_drvdata(pdev) : NULL;
++	if (unlikely(!rtc)) {
+ 		pr_emerg("platform device data not available, spinning forever ...\n");
+ 		while(1);
+ 		unreachable();
+ 	} else {
+-		/* Get the rtc data. */
+-		rtc = platform_get_drvdata(pdev);
 -
--	if (wdt_pdev) {
--		wdt_pdev->dev.parent = &rtc_pdev->dev;
--		wdt_pdev->dev.platform_data = &wdt_pdata;
--		rc = platform_device_add(wdt_pdev);
--		if (rc)
--			platform_device_put(wdt_pdev);
--	}
-+	struct platform_device *wdt_pdev;
-+	int rc;
- 
-+	wdt_pdev = platform_device_register_data(&rtc_pdev->dev,
-+						 "stmp3xxx_rtc_wdt",
-+						 rtc_pdev->id, &wdt_pdata,
-+						 sizeof(wdt_pdata));
-+	rc = PTR_ERR_OR_ZERO(wdt_pdev);
-+	if (!rc)
-+		rc = devm_add_action_or_reset(&rtc_pdev->dev,
-+					      stmp3xxx_wdt_unregister,
-+					      wdt_pdev);
- 	if (rc)
- 		dev_err(&rtc_pdev->dev,
- 			"failed to register stmp3xxx_rtc_wdt\n");
+ 		/*
+ 		 * Disable our IRQ.  We're powering down, so we're not
+ 		 * going to worry about cleaning up.  Most of that should
 -- 
 2.56.1.911.g883d8bcb20-goog
 
