@@ -1,56 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796163814;
-	b=m3KjiTS5S2S9+VK+Z8tRcdcq5vBc6qwflC6ltPppdi0OR59POmjRW92e0oyaehLx4eXW
-	 UE0lPLXv0fdoDakSfZdd28GRxWzOfMU8Tv27HX147+10+mYzsP5QJXopa34ix0TR8BATX
-	 Ap2LivEgD6elljHtK4g2Wda3rbk8Ayiq8afw81JUTK585+J8mHpnM/TsXc+ftidPVTJJv
-	 GNBo8/GLDsdfOS6Otl0ZGDnkGswelk2pXfYb2jx4BGKqx5teuPTvJ00AxIDapdr5pfaUO
-	 l+6uCCuzQLm2mhsXCnBr3pPlE5y3TWCSnjQZE9AjpOAeLzlmSfDIFhfEiYEMrKl592g==
+	t=1796221319;
+	b=2KANGg3iUzs/XLqStGLr90GnbPdLqhXCqZuKlU14LJccFmQ9RTMMrWzafVuAGUAWOHiV
+	 7nC6hlTVorBJjJGBons9T+gBnaDtwPCEFoIVU+WWuL8N6lXrx53KUIvDR6y0XlGoME5qK
+	 H9aMoUPl6NQLvBaDLBttsnGYgI7xls58jf8mrtR5ud19A2+ZnlQMHkG67QSi5jesdQork
+	 XNd8NouIxnHGbZNxHEnglNWvGQfH/0fnl0v3iHzi1dJHfLBBd2xIUMhzDZvqZpKmG+i9J
+	 F++oPmvwa6L5/i97Bkpm0LZwyNYDMui6WHJqDjVnS/ZTBhriX7AzxEsjB74e2bmDSFw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796163814;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=AAClH4cQKb6EZhv7StLI/35xioeBMFli++v7DcXqtvU=;
-	b=ai7sR0JWq+K2SazuvGsi45uoXHYCyUIeiuQK3IiWIEmbZiF7y1GdRpO1a9IHDAbNUqWT
-	 GeBHNyvl6QPHYlZlJwK3BmKknxJICYSLZ17psnqibClZ/gtcMSZBXbdwMVfc6he4BiREL
-	 5374bAP6/ASbJkEjhrmj0wNcKIHcHqQxnl1QGmdaUUv4Suz+A4HJEn+ugsMM4MRUkYmtn
-	 AXR1euP1P05JMOlAf4pPIpuYJXNMDSwSyzoozg6VRzktkCI1SS2u491cQ1if+sNT28tnc
-	 eEKzeMXN7TFbChidpv6IhV5ZRIFaXjqBh2svcVocnE+TGy+baf4xM9N1uORJeuDisyw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796221319;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=14h0rZIVaca9a4mruHQxzmi+/t1jzl31tw2KuhN1K2s=;
+	b=VZGROhR5VCg2kfmYNkiPdnKPWXLBpmrQFThuV4TKXisGbqhhaewsbu+VWzm6Hpn7zp40
+	 zKq5xknXZjHIvJptXrWRaJl1mekA5KYYEvYMGC0K279ZPMXdRjJMScSSjenF6V3WU4oHc
+	 qT8OwOka+xiDn0OkD3nI3Ag37YHhbfir3Bz2daKbkppLab0/whwthY3VrVugi8b7cDWcy
+	 iCHbZjDN4iIapLLZjLc3zMWOwSCEn34gj0/t6fU3Rb47kuTiQdCHlrkJxg/8leyw5OuwR
+	 fnEI0DT+UAD2mc6V8gkICrA3HPXSx8tVLOTB8LJtMds5SeTZOimkzvl50HuIif+NJaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d9bhy08V;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jkITTB4w;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B55E606A31A
-	for <linux-rtc@vger.kernel.org>; Tue,  1 Dec 2026 22:23:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C21C606A32F;
+	Wed,  2 Dec 2026 14:21:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d9bhy08V
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 78DD71F000C1;
-	Tue,  1 Dec 2026 22:23:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jkITTB4w
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B79A01F000C1;
+	Wed,  2 Dec 2026 14:21:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796163813;
-	bh=AAClH4cQKb6EZhv7StLI/35xioeBMFli++v7DcXqtvU=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=d9bhy08VeGMVa7/78VHDwtV6CTy94IjBhBQTpJOrIwA7OBlJ7FcI34oEhnxS4ZrGV
-	 s5UPRmR6aMl4HYzI3cE/voI+yA1qDwyFzbkC+nS1Ko8TNmhi8RRuZ9MOeYmDWlnzz2
-	 ZBXC97YRUj4SAFSecE2u+tiR/vmIjW8WdZu2aSouEIpWc7P/u2y24Se0lAeVDfwhVG
-	 vxHzK/Aj7Va4I9G5oM6tVqg10l6LRHl7Nzd61sNK65EkAenitn9J1dvSX2ZV7jh+p5
-	 Nvams6Mwr0BAzruJ56at0t0K0v4ipz8kbp4lEPJ7JLhJAVKgPqZYBdw3oWv07+h3gL
-	 eyokI3pVMkglw==
-Message-ID: <sashiko-outbox-244339@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 0/2] rtc: interface: keep alarmtimer from sleeping
- through a minute alarm
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Igor Velkov" <iav@iav.lv>
-Cc: linux-rtc@vger.kernel.org, "Alexandre Belloni" <alexandre.belloni@bootlin.com>
-In-Reply-To: <20261201-b4-rtc-timer-round-down-v1-0-4ac60b362a54@iav.lv>
-References: <20261201-b4-rtc-timer-round-down-v1-0-4ac60b362a54@iav.lv>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Tue, 01 Dec 2026 22:23:33 +0000
+	s=k20260515; t=1796221319;
+	bh=14h0rZIVaca9a4mruHQxzmi+/t1jzl31tw2KuhN1K2s=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=jkITTB4wO8uAHk17nRVstxDm+qKqx9+0D721I7GSSufPqtU1UTL/kuJSqZYtPagMl
+	 7e4t8GsI2mjhTAu9bxy5QRHfLcRiEhrXf84KJ76HXXjkKT47Qr3X5D8c6ceJ1ONJpY
+	 Xa+DIcsX/gpLlSl5sZg0eTWYfCY1EKrl4r+IlC0jUpOzaHPDTX6qMMomu9PECVnhFY
+	 h7iQMYeHvDBuomZiClrIL4tVlqw9MmloJ2RteHtXoWO0deT/gXdPpLFKM30cLxWYwQ
+	 nTKVj30Qlzd0wYuGqbElUe7486/2OyU51Pi/hZov5ytCSi1W38kX28BBXzAbzUyCxa
+	 EvgyLxOjPMa5w==
+Date: Wed, 2 Dec 2026 15:21:56 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Fil Dunsky <filipp.dunsky@gmail.com>
+Cc: Alexandre Belloni <alexandre.belloni@bootlin.com>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, linux-rtc@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v6 1/3] dt-bindings: rtc: Add Cortina Systems CS7542 RTC
+Message-ID: <20261202-tamarin-of-serious-engineering-64c42e@quoll>
+References: <20261201-b4-cs7542-rtc-v6-0-6ada0a6f6e1b@gmail.com>
+ <20261201-b4-cs7542-rtc-v6-1-6ada0a6f6e1b@gmail.com>
 X-Mailing-List: linux-rtc@vger.kernel.org
 List-Id: <linux-rtc.vger.kernel.org>
 List-Post: <mailto:linux-rtc@vger.kernel.org>
@@ -59,9 +58,37 @@ List-Subscribe: <mailto:linux-rtc+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-rtc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rtc+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261201-b4-cs7542-rtc-v6-1-6ada0a6f6e1b@gmail.com>
 
-Sashiko has reviewed this 2-patch series and found no issues.
+On Tue, Dec 01, 2026 at 10:12:21PM +0300, Fil Dunsky wrote:
+> +  reg:
+> +    maxItems: 1
+> +
+> +  interrupts:
+> +    items:
+> +      - description: Alarm interrupt
+> +      - description: Periodic interrupt
+> +
+> +  interrupt-names:
+> +    items:
+> +      - const: alarm
+> +      - const: periodic
+> +
+> +required:
+> +  - compatible
+> +  - reg
+> +
+> +additionalProperties: false
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201-b4-rtc-tim=
-er-round-down-v1-0-4ac60b362a54@iav.lv
+This should be rather unevaluatedProperties: false.
+
+With this fixed:
+
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+
+Best regards,
+Krzysztof
+
