@@ -1,100 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.169
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796301410;
-	b=ULsmslH36uezpd+SMPxiWGxk7dHCc/4ARJ70VPCBmkl4Gs3uK480m0OiCrVYk5EifM4d
-	 hiUlR07tCXrSqN1cNnzaD80EhbmodicG0nJPl4RoOfpdIXv8lsgFPtNWkgZFmbg8wA8vp
-	 UeopCQzdlw03jGFwr4fCxuyzuZKG4UYJxEjn086qFyugMooKO9NiECFW8VRVxF8D+tvkB
-	 sDQuhUhhSzoXPJwxCDlwVHwugVTR/qLtzqcxYXYZcKAmCvoy4MFLWYocjhqecghtmRHcj
-	 0baFGQQC3IUCUErmX4qYprZTbd6N/i+uwK/j37/aDZuynbyJgjgNyt3shQjRCNslQWw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796301410;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=HGhAItXnAuEXgkA3WA9ZMToDMDVovvmdof3HJiNddXs=;
-	b=5AIyOHzetY9Qz4qf646GS8VPNVfNPfGlbvgLngXAwa0mtHxe3th7EamEpmyjDVujGmkh
-	 EDG8V5ds4CxL2Qsv697RIu3mynHHtpxdSWEkwXvjWYuwpt5+NcOAbLE5Xrh6+mODjp10D
-	 MhDKBmai9o9ISGutUNJD/btMSw0FxVNxKRisoUkzKCrw+ghxeZjXfIX+FTILIefR/yWLb
-	 hu6R2GD7J9QIEABZ0gdtrgyPnaWNT/g3l2iDydrVz7yTXVgp7P3k3D3MctHF0PPKPm/TC
-	 S+yTMoARQpJO5hPmfwoGwZnqnlto+5yBLh/Y7Ry6h9VCdlHwh6nd2ULJWFvdCpxvWUA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=q+vDXahc;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.169
-Received: from mail-qk1-f169.google.com (mail-qk1-f169.google.com [209.85.222.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796302502;
+	b=rnHzH4PaqmUhSn4I5FN7LrAtamZoxd7VLxTUWx9/rDylossL5b0+CLVeHQerUrv76loM
+	 I3+1e8bsk9GWZNkxQpgOCylBNEUPPhAPpSZZPoQ1ZNMEdY7CtMBBSPlncdew8Ri8Hs8sn
+	 jy4XLA3Bvv7Zlv8L6Rvv81GWa61k4Ul8CnAS/qgavOY96+CDPqyh5xPEMkh0yrShiHqAO
+	 o9KKFD5JYMQ0UaplXNrF3ITsid6hbIBcm/uIgifLaq4CnCBNaEi7v7HI7oACKgQDyWjr4
+	 j1M0zuKGpFgV+4VVoG2YPRx2FEwwBf4GJhgQqD6MZR/+bvlljw3Opibh39ckY6oiTxQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796302502;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=N3ZSP68w4u6DkoUJ3zzELhbGBCprQNhDWUeCjHzJXM0=;
+	b=MiMtbDkwFt8UvLD3OWjTjLJjD3FQsCtJQKCTDLsNQ6ND6KZvbZQtxEbxH19ZZIPJt2s7
+	 DFbQHw/JjkF4d2pSB9KK+RND6uoK5wn7SxB5rQZRe7aIYAfQPyWUGRv133QrDzptJGxUQ
+	 vNxLreinDVRBLbEVmXIIz7G0z36jL5prhTjKokzws5Bu33EyUAX/mvRN8AfUB6LRDqYoa
+	 QbtjSCy+MYbs2qGP1uvK3LeuDZFy4iXj5aijm1ayGX1oZrcbIU+Piq7U+pR6NmfEJqgeT
+	 Xake/o/ou2w48YKuEUsw6W25xErLtjGdD4W8XMAwDg0vhJett5AW2svCflzqwPBZCow==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Kv2Iuug2;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=MG3rks3Y;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47B25606A32F
-	for <linux-rtc@vger.kernel.org>; Thu,  3 Dec 2026 12:36:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47B25606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34D8B606A32F
+	for <linux-rtc@vger.kernel.org>; Thu,  3 Dec 2026 12:55:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34D8B606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=q+vDXahc
-Received: by mail-qk1-f169.google.com with SMTP id af79cd13be357-949657a20d7so1267409885a.1
-        for <linux-rtc@vger.kernel.org>; Thu, 03 Dec 2026 04:36:50 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796301409; cv=none;
-        d=google.com; s=arc-20260327;
-        b=cUOKV+/dYFlLZqUHs70Z08qqmBY/GS3IHGKaNQmqV607+I420Ip6bT8gMW+hPCXouu
-         eN+PwH414WYhczjo8d0JF0aS5ZcPeJayH3Igzf6D0jJ07jDOh5DQ6tXCRF/2OJBKqdLn
-         avbhV5VwBRzq02KV71PCuZ8DS1czWFvXV/Rpc3mv7h9tgoYVF6CtOnovXsKuFd0HY2fH
-         8g2Xfoh8aq3tEq57SfhQtGn8oKu6xiwWHNa1AHDD7XW8uRfSfhhUOWOFMrNxMy/hjASY
-         R5wj6XvfnJdoLvFVvmdYHQi6AfR15vyc/Rggw8igWnlt0Hpm6A1McFM2Zg9b/9RHu587
-         dnfA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=HGhAItXnAuEXgkA3WA9ZMToDMDVovvmdof3HJiNddXs=;
-        fh=gYRdDErnQMfCfYpV+DkuoMXZX3yoCBPKtxqZUdrsF4o=;
-        b=V68A1DqmZZnXPh4s/bTKpqBGAcJFuVeJlp0dm7+ULgCJa4Rs4IuqWkR3t65OL16edZ
-         XoHKMtoK9I9407xPxBtKzDKiEz3MZy4XQKZakaoodIqpl8cYEC4QKXLpFfOlYCFpUWLW
-         KT5LgLJZEeuMHOLJIqZbgAujYjvBcuNfkRuxtBbWD0dtftcWJ/aXB0lEVbC15RrdipKN
-         vpHLNUG63ZMQGXOOKE/66djToy7vAYR8G1f0E7c9JCXj7BWs7h0B2ytUdJawhYkK+7yP
-         JHUQoqXPdJUMnqSY+2cAS4nP+kYAZwjWQx0VtWe8QvUNKNvPkzLAF18FFflfa/gZ9G2j
-         WwLQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Kv2Iuug2;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=MG3rks3Y
+Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B3AG1hm346119
+	for <linux-rtc@vger.kernel.org>; Thu, 3 Dec 2026 12:55:00 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	N3ZSP68w4u6DkoUJ3zzELhbGBCprQNhDWUeCjHzJXM0=; b=Kv2Iuug2dxglEsn+
+	p41Qs5wzGHhhjmNdbfe9X8d6EZSIhbnprkRt5N29XYuRDTGE94ugE6fxYpmTYmFP
+	GMz6+vYFNvuO62/Bq0UxU5YVZihWtloJnMUcadfaf7wT6f+J5O+seRgoB4dvXILL
+	AkjqHr+XyS2tCBLBNxkVY1caZY3Y5AilqMDcxfBQnevBpEanbCaUsloqDOxlGQYg
+	JtrPilZ9IARgFFt/NPNrw+BAxjkNtkjlrUqcawxoaSnEy0wl1cWom3MNe3blkUvn
+	2ezavt6S55aqlaOEs3iRxceyMcdlD9pxjJVUELIlFr5FPjzFFJEYfJkbBl3ucmLk
+	tyhPQQ==
+Received: from mail-qt1-f198.google.com (mail-qt1-f198.google.com [209.85.160.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jb2sqhq9x-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-rtc@vger.kernel.org>; Thu, 03 Dec 2026 12:55:00 +0000 (GMT)
+Received: by mail-qt1-f198.google.com with SMTP id d75a77b69052e-55dc6fc65ebso18967101cf.3
+        for <linux-rtc@vger.kernel.org>; Thu, 03 Dec 2026 04:55:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796301409; x=1796906209; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=HGhAItXnAuEXgkA3WA9ZMToDMDVovvmdof3HJiNddXs=;
-        b=q+vDXahc0At9fVxwqeTstf+12r5atl53ruJkMEM8353Vb0Im58JV+gXX8bqGzwP4p5
-         q9SgReLOa9akydnwptoM7jbhGYxBMQxW7gXXruW+0l6MbDXxNFMsWR0gFulJLlDoxXx4
-         /uW8frDWX8rfiPZ+o4qz2uhq/yPCeJ0C7jxTkOoLjiFAVufyPfnTpIINCpl6e0cjvIo1
-         s9fRk2MS615EbOTGN/qDfBJlPkfO1Y3KTCOLYsLYCUasThjs/OCM9chR0eaiM/kkd1Ed
-         E5L8G/vgkS8L03cld6wRvczAA3/lUjOtM/MKhmHJlyEVMzRQoz0hPeTHzXfx7t8WcL8p
-         FI7w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796301409; x=1796906209;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=oss.qualcomm.com; s=google; t=1796302499; x=1796907299; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=HGhAItXnAuEXgkA3WA9ZMToDMDVovvmdof3HJiNddXs=;
-        b=bK2k+WWBCT49ExX5VOB51zxy06dr1QCvtO6gUZgPUCaauNO09t3U7G6/cW9CT+SCsO
-         UHNkGRXeRWfyyk6r1YLQP8RF/kfoZBSm1uZX8EfX6jSqS3vbIc64h3vRWNVcP0rgR1Q1
-         Q98PBYPVqIKeIt7qPO7yU99kj6yaToFtUojlfsZXlEvee74loinYe82TYQ7tkL7eGD1I
-         AB9qk/fwBvY7uXRciaMPR4VU7Xl0hynzZUzB1b9oNaCT41xj4vpCmpeXJ+lg9Fj9ONK5
-         0pr8emDLPOslGSKcca2VfogUsy6Ao/q4crUi9GGP731YYq1O/lrHK1E+js1ddbw8/9+U
-         hInQ==
-X-Forwarded-Encrypted: i=1; AL+hErE94ZxB2We1NR2m9poRRNmoTYu7Y6wHknotyhUJHWcpVOnbQAAQ3fmVfZl8EGSINngyEE7mGt1F8tc=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+7tlFHygJNkKcpuoJqKfGYXBuAXcGCrGlDyeYrRWPC+BEXhIyE
-	2y3SMj+v0T1nYtiBibv37MqlCXoVJZI506+bTNUvNLI1Ny9BERrzxGygnwufoDeigml9KZrT2GG
-	1WqrR1sRj7KbJ//ZA23mH9oWqfCO/K6s=
-X-Gm-Gg: AZFdTZeaj9xOba/xdAjiPC/+BT/tq10k425REk439hMQh5Jn1npiRhWgmVKRgb2au6b
-	r4r13L+GM+kidGDqNSRBJMURnfrH7w1ezVIlg3xTywNa+MzquEVZvQiAO4TUwrOa4mufw1wkzKo
-	g91VZ1Jmtu8HkJKNHQc+J/B8ixFcuRZPaPJ7PaG2ms9tZDMVQh5K4HDuWIM6dhOX26nEZA4WQVu
-	KZE8BE1uTYpoor2QuKg2MG2Zf1ZOCG8prXbiUhSake458899JB6tzu31RArR3WpYf7n8ZU5LgTO
-	PSirrZMEMAFk0Gn4rY15bw78Kfu9M287wUfCWw2dQ2+4wU9YpyqHLzdBvoujFEohYgj8PrQyvMd
-	KGrQItvl9BppOykr9gQfg6miP3wCLMH23rMqn4A==
-X-Received: by 2002:a05:6214:430a:b0:921:74a1:7e1e with SMTP id
- 6a1803df08f44-92174a17f2cmr608009076d6.31.1796301409244; Thu, 03 Dec 2026
- 04:36:49 -0800 (PST)
+        bh=N3ZSP68w4u6DkoUJ3zzELhbGBCprQNhDWUeCjHzJXM0=;
+        b=MG3rks3YyYZYtzf7zX91bgn2f4EFF/bUt2o3pCsfwDBPmypwcknCWk5XqWkSbls/8x
+         XNsVT7ZLH0B64xDi6oU1Dv5ARluBWza8LYu3PB3/JVCBEEYE81lVOPhjFUhCj55q7Nur
+         L7DDYz1pxhKNkfnYMJhGYoH9EKXazedZyw0Xz5XV4uSJQND+mR3qRzhVyn6pbOiTX2bf
+         k4uCNP+Tf73+VC5eBvhtwshyzjsHgLqhZ/iJPR8useFykd8H3la2poQx2r28OXkpRLt5
+         NrLB5PDTq91n2zri+1apTIIX1KCWy0OZb6GVlfjYgAp14aPQrBn/iEY4/vzwMRRELazQ
+         ixCA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796302499; x=1796907299;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=N3ZSP68w4u6DkoUJ3zzELhbGBCprQNhDWUeCjHzJXM0=;
+        b=JDGakNEYZzey/IcosHICvaYVjsRsSs/ioqvpRBFzDzRywQDHg065xZKSPyNIMmjvie
+         fJgGyHFUklFH/U+2Uk5m8y7/X5iu6VAmjbErbk9wqfg2B7hUZg0ounVH4xbAPq1vp1di
+         PI8pGocAYiNBNUejaN7KBmBERutMkg55e5i78GRllJRD+ppLKnxYBNwmLs2+MvPWZ11J
+         2SFAg287jhnqUI/EEtUwlHUUCY8cMM9zf832CJkGx1WmlbCyKGigS9F6EfGTj9MUJ1zj
+         qbQ2X3DMxL5Rcs4Gc3zA5X46eetym7CYB25z7EFPJXsPQtkZUwyGIonxMVuxQUDSeDgu
+         SBZA==
+X-Forwarded-Encrypted: i=1; AL+hErG0+V/EwB1iFvx0i0M1SOMfjTlzBxUHJ+JYHjdUyS0MCCEU/9u6dpfKdqiHYVXQY4N4lTc1PzqsGpk=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/d8tJuWG2IWrkzrqkctm8ol9PX4zxfhKD8V6qqzVwaKrl24wNy
+	RIwPHo+elFQSI6yNMxfBuNuIID9q+FLRLged3MwuGEhFlfpQQlippUp+lzB5a+gd1xlLJtHgRou
+	rMgQcsfUIEGVH2SxSUGuraMf8tClLYrdjXRDwYvwDNifZWCAZjv/Uw0fXQpcJz4c=
+X-Gm-Gg: AZFdTZe+YW9JgwPqBRQbf+04e6Yb5E5XPC7CcRX4zQeMNwd9GDgLo2oIhDKCxe39Nz0
+	JAyhqIyF0WRvjYoNSg8fBQ30BSt69Z6oeRmWxQh8Fx69MEV5pcbw1z8728cPAzMv0cBIpWWjbWb
+	I35INh2TWTsUMmPt7u2apJ7gzYwoGEvfx/EhgVY/mPAXPVQtdkeX7m6euulSjVzCcpgoNdxCi8l
+	uX3pP6GdhAZUCb38KwZlMASVI6DeXxmddtXbUT8LuZ9/016GdwoHJuHsZkk6TKU8Aqwy7zfG1hg
+	i6xnzmdXsxo7RgLgl9979tbFbYY2RcrY17S2yX4F1kfGzOxMZwzEq1G4E4JjdY7vaskifqL8kZu
+	ZkZ02MqKXfThFvElcLWeStR6ThRJGgY9Mo4+U+rqhjkPHNWWWs+H95B3LvQU1hSeym0Baxw==
+X-Received: by 2002:a05:622a:a6c9:b0:55d:3798:5ff3 with SMTP id d75a77b69052e-55e2a9d28f9mr25883251cf.5.1796302499107;
+        Thu, 03 Dec 2026 04:54:59 -0800 (PST)
+X-Received: by 2002:a05:622a:a6c9:b0:55d:3798:5ff3 with SMTP id d75a77b69052e-55e2a9d28f9mr25882601cf.5.1796302498396;
+        Thu, 03 Dec 2026 04:54:58 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513afc2d97sm1441909166b.59.2026.12.03.04.54.55
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 03 Dec 2026 04:54:57 -0800 (PST)
+Message-ID: <33925458-dca5-4bd8-bd2d-0663cd18b11d@oss.qualcomm.com>
+Date: Thu, 3 Dec 2026 13:54:54 +0100
 X-Mailing-List: linux-rtc@vger.kernel.org
 List-Id: <linux-rtc.vger.kernel.org>
 List-Post: <mailto:linux-rtc@vger.kernel.org>
@@ -104,85 +115,196 @@ List-Unsubscribe: <mailto:linux-rtc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rtc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261024110437.2851275-1-lakshay.piplani@nxp.com> <20261024110437.2851275-2-lakshay.piplani@nxp.com>
-In-Reply-To: <20261024110437.2851275-2-lakshay.piplani@nxp.com>
-From: Potin Lai <potin.lai.pt@gmail.com>
-Date: Thu, 3 Dec 2026 20:30:09 +0800
-X-Gm-Features: Aa3M54qNLCHoBUbKPSOcvXZ-L3J9n8lRf3x73GFl12LCK8umHUAEj_JwqlgjsWU
-Message-ID: <CAGfYmwU85o1JWUKujGzCNDonv55w+5a6O9Y_QLarAzVWaz5WRg@mail.gmail.com>
-Subject: Re: [PATCH v11 2/2] rtc: Add NXP PCF85053 driver support
-To: Lakshay Piplani <lakshay.piplani@nxp.com>
-Cc: alexandre.belloni@bootlin.com, linux-rtc@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, robh@kernel.org, krzk+dt@kernel.org, 
-	conor+dt@kernel.org, devicetree@vger.kernel.org, pankit.garg@nxp.com, 
-	vikash.bansal@nxp.com, priyanka.jain@nxp.com, 
-	Daniel Aguirre <daniel.aguirre@nxp.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 1/3] soc: qcom: Add pmic-gio GIO framework driver
+To: Fenglin Wu <fenglin.wu@oss.qualcomm.com>, linux-arm-msm@vger.kernel.org,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>,
+        Alexandre Belloni <alexandre.belloni@bootlin.com>
+Cc: David Collins <david.collins@oss.qualcomm.com>,
+        Subbaraman Narayanamurthy <subbaraman.narayanamurthy@oss.qualcomm.com>,
+        Kamal Wadhwa <kamal.wadhwa@oss.qualcomm.com>,
+        linux-kernel@vger.kernel.org, linux-rtc@vger.kernel.org
+References: <20261118-gio-framework-rtc-driver-2026-10-12-v3-0-52d78a8f43ee@oss.qualcomm.com>
+ <20261118-gio-framework-rtc-driver-2026-10-12-v3-1-52d78a8f43ee@oss.qualcomm.com>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <20261118-gio-framework-rtc-driver-2026-10-12-v3-1-52d78a8f43ee@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDA1MSBTYWx0ZWRfX5iLS5XAWQP97
+ 6O0aZb1TcuLEn86ubY5/lekY6AA+DBYp2V01KUBG4q/84viwfqn65fsAEsZtMaeK3xdZVZH/6FJ
+ PJ7mYG/vQhcZfMov3WI9bdcBR8pQcwL+5cmg1wiIKlc8gxgUhcj5pqiTwyAeKwH3OuqsiVfYJHJ
+ dM2vZ6uvuJRjahuv7QUDdLgOpfsdHavFBPjblRSx3Y98aR1oqCW9CEKlJPJsttWNhvXCygjBm2q
+ d852PjSBlork/A+Q/w9MI3TELQ7RtIvixbr+7QcBAc+MLYnKx41WAVPr/TznULcoxNIQTQAEFCS
+ D1G6Mji9CLrHJ8Bj9BagjXCTtYtdvB4TYkBWkAUWAla7ssBcsONyNb241xKlaE9UrqYygMjFXAI
+ g7kjsJV7tQUP3HV2uCsqSo2DXqaW5T6VBlKhTRCzvj4giX0T8bCEYpw7+Ru1t0PGiG702Q9cwHy
+ jDwMr1mCf0B0lDXt37g==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDA1MSBTYWx0ZWRfX84dlEn4koUeN
+ 7sm1inkXv+VMMi4QYJTpcU76eoKmeUpxV3m/r9CjWalxx8Nw5yxcU3nLNOJ7sj1qksmdy2Fg2UI
+ 8L2QLU+Qmvwifg9Iv7CCm0uzDMZ1jEw=
+X-Proofpoint-GUID: sPoyaCkIN2Ldmh9zUeyIwfMfEPkvmaAs
+X-Authority-Analysis: v=2.4 cv=B4IsQ+tM c=1 sm=1 tr=0 ts=6b1166a4 cx=c_pps
+ a=mPf7EqFMSY9/WdsSgAYMbA==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
+ a=EUspDBNiAAAA:8 a=YKf3b3oSeGsKM-ocnpoA:9 a=QEXdDO2ut3YA:10
+ a=dawVfQjAaf238kedN5IG:22
+X-Proofpoint-ORIG-GUID: sPoyaCkIN2Ldmh9zUeyIwfMfEPkvmaAs
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-03_03,2026-12-02_07,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ priorityscore=1501 adultscore=0 suspectscore=0 lowpriorityscore=0 bulkscore=0
+ impostorscore=0 malwarescore=0 spamscore=0 phishscore=0 clxscore=1015
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612030051
 
-On Sat, Oct 24, 2026 at 7:04=E2=80=AFPM Lakshay Piplani <lakshay.piplani@nx=
-p.com> wrote:
-> +       if (pcf85053->is_primary) {
-> +               bool claim_write_access;
-> +               unsigned int ctrl;
+On 11/19/26 7:55 AM, Fenglin Wu wrote:
+> Qualcomm SoCCP battery-management firmware on Glymur platform
+> introduces a new interface which is called General I/O (GIO).
+> It exposes functions through fixed-size register blocks grouped
+> into virtual peripherals such as core, battery, USB-C, service,
+> settings, debug, and OEM, etc. The data blocks must be accessed
+> using block-aligned transactions. It also generates alert
+> notifications which could be identified by a pair of peripheral
+> and alert ID.
+> 
+> Add a transport-agnostic PMIC GIO framework that validates register
+> accesses against the common GIO register definitions, and exposes the
+> firmware register space through regmap using transport-provided read
+> and write operations. The framework tracks transport availability
+> and notify consumers when its state changes, and route alerts through
+> a virtual IRQ domain while retaining their payload data. It also
+> provides a group of managed helpers for registering GIO transports,
+> state notifiers, IRQ mappings, and auxiliary consumer devices required
+> by the transport and the consumer drivers.
+> 
+> Signed-off-by: Fenglin Wu <fenglin.wu@oss.qualcomm.com>
+> ---
+
+[...]
+
+> +#include <linux/auxiliary_bus.h>
+> +#include <linux/device.h>
+
+Also need cleanup.h
+
+[...]
+
+> +static const struct pmic_gio_reg_block *pmic_gio_validate_access(unsigned int reg,
+> +								 size_t len)
+> +{
+> +	const struct pmic_gio_reg_block *block = pmic_gio_find_reg_block(reg);
 > +
-> +               claim_write_access =3D no_fwnode ||
-> +                                    device_property_read_bool(dev, "nxp,=
-write-access");
+> +	if (!block || !len)
+> +		return NULL;
 > +
-> +               err =3D regmap_read(pcf85053->regmap, PCF85053_REG_CTRL, =
-&ctrl);
-> +               if (err)
-> +                       return err;
+> +	if (reg != block->base || len != block->size)
+> +		return NULL;
+
+The reg != block->base check will never hit since _reg_block()
+returning non-null already guarantees that
+
 > +
-> +               if (claim_write_access) {
-> +                       if (!(ctrl & PCF85053_BIT_TWO)) {
-> +                               err =3D regmap_update_bits(pcf85053->regm=
-ap, PCF85053_REG_CTRL,
-> +                                                        PCF85053_BIT_TWO=
-, PCF85053_BIT_TWO);
-> +                               if (err)
-> +                                       return err;
-> +                       }
-> +                       dev_dbg(dev, "Ownership set: TWO=3D1 (primary wri=
-tes)\n");
-> +               } else {
-> +                       /* Relinquish ownership (TWO=3D0) so the secondar=
-y may write. */
-> +                       if (ctrl & PCF85053_BIT_TWO) {
-> +                               err =3D regmap_update_bits(pcf85053->regm=
-ap, PCF85053_REG_CTRL,
-> +                                                        PCF85053_BIT_TWO=
-, 0);
-> +                               if (err)
-> +                                       return err;
-> +                       }
-> +                       dev_dbg(dev, "Default ownership set: TWO=3D0 (sec=
-ondary writes)\n");
-> +               }
-> +       }
+> +	return block;
+> +}
 > +
+> +static bool pmic_gio_readable_reg(struct device *dev, unsigned int reg)
+> +{
+> +	const struct pmic_gio_reg_block *block = pmic_gio_find_reg_block(reg);
+> +
+> +	return block ? true : false;
+> +}
 
-Hi Lakshay,
+This could be just `return !!pmic_gio_find_reg_block(reg);`
 
-Thanks for the v11 patch.
-With the current implementation, write ownership (TWO) is set
-statically at probe time (and defaults to TWO =3D 1 when there is no DT
-node), which prevents the secondary bus from updating the RTC time.
-In our use case, both the primary bus (e.g. BMC) and the secondary bus
-(e.g. host) may need to update the RTC time. Would you consider
-following the approach used in drivers/rtc/rtc-nct3018y.c?
+[...]
 
-Specifically:
-- Leave write ownership to the secondary bus (TWO =3D 0) by default.
-- When the primary bus needs to update the time in set_time(),
-temporarily claim ownership (TWO =3D 1), write the time registers, and
-restore it back to TWO =3D 0 once the update is finished.
 
-This way, the secondary bus can update the RTC time by default, and
-the primary bus can still update it whenever needed without
-permanently blocking the secondary bus.
-Thanks for your consideration.
+> +++ b/include/linux/soc/qcom/pmic_gio.h
+> @@ -0,0 +1,153 @@
+> +/* SPDX-License-Identifier: GPL-2.0-only */
+> +/*
+> + * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+> + */
+> +#ifndef __SOC_QCOM_PMIC_GIO_H__
+> +#define __SOC_QCOM_PMIC_GIO_H__
+> +
+> +#include <linux/auxiliary_bus.h>
+> +#include <linux/err.h>
+> +#include <linux/kconfig.h>
+> +#include <linux/notifier.h>
+> +#include <linux/types.h>
+> +
+> +/* Native access granularity of the GIO regmap: bytes per register. */
+> +#define PMIC_GIO_REG_GRANULARITY	4
+> +#define PMIC_GIO_ALERT_PAYLOAD_SIZE	16
+> +
+> +/* GIO peripherals id */
+> +#define GIO_CORE_PERIPHERAL_ID	0x00
+> +#define GIO_BATT_PERIPHERAL_ID	0x01
+> +#define GIO_USBC_PERIPHERAL_ID	0x02
+> +#define GIO_SVC_PERIPHERAL_ID	0x03
+> +#define GIO_OEM_PERIPHERAL_ID	0x0C
 
-Best regards,
-Potin Lai
+nit: lowercase hex is preferred
+
+
+> +
+> +/* GIO Alert IDs in each peripherals */
+> +#define GIO_ALERT_BATT_STATUS_CHANGE			0x80
+> +#define GIO_ALERT_BATT_INFO_CHANGE			0x81
+> +#define GIO_ALERT_BATT_MAINTENANCE_STATUS_CHANGE	0x82
+> +#define GIO_ALERT_BATT_POWER_STATE_CHANGE		0x83
+> +#define GIO_ALERT_BATT_POWER_SOURCE_INFO_CHANGE		0x90
+> +
+> +#define GIO_ALERT_USBC_UCSI_CCI				0x80
+> +#define GIO_ALERT_USBC_PAN				0x40
+> +
+> +#define GIO_ALERT_SVC_POWER_OK_CHANGED			0x01
+> +#define GIO_ALERT_SVC_SHUTDOWN				0x02
+> +#define GIO_ALERT_SVC_RESET				0x03
+> +
+> +#define GIO_ALERT_OEM_OP_NOTIFY				0x80
+> +
+> +struct device;
+> +struct regmap;
+> +
+> +struct pmic_gio_device;
+
+Don't need these, we only have pointers to these, and the sizes of
+pointers are always known, regardless of type
+
+[...]
+
+> +/* USBC */
+> +#define GIO_USBC_IF_VERSION_ADDR		0x20000
+> +#define GIO_USBC_IF_VERSION_SIZE		4
+> +#define GIO_USBC_ALERT_STATUS_ADDR		0x20010
+> +#define GIO_USBC_ALERT_STATUS_SIZE		4
+> +#define GIO_USBC_LAST_ALERT_ADDR		0x20014
+> +#define GIO_USBC_LAST_ALERT_SIZE		20
+> +#define GIO_USBC_UCSI_VERSION_REG		0x20100
+> +#define GIO_USBC_UCSI_VERSION_SIZE		4
+> +#define GIO_USBC_UCSI_CCI_REG			0x20104
+> +#define GIO_USBC_UCSI_CCI_SIZE			4
+> +#define GIO_USBC_UCSI_CONTROL_REG		0x20108
+> +#define GIO_USBC_UCSI_CONTROL_SIZE		8
+> +#define GIO_USBC_UCSI_MESSAGE_IN_REG		0x20200
+> +#define GIO_USBC_UCSI_MESSAGE_IN_SIZE		64
+> +#define GIO_USBC_UCSI_MSGINX_REG		0x20240
+> +#define GIO_USBC_UCSI_MSGINX_SIZE		192
+> +#define GIO_USBC_UCSI_MESSAGE_OUT_REG		0x20300
+> +#define GIO_USBC_UCSI_MESSAGE_OUT_SIZE		64
+> +#define GIO_USBC_UCSI_MSGOUTX_ADDR		0x20340
+> +#define GIO_USBC_UCSI_MSGOUTX_SIZE		192
+> +#define GIO_USBC_UCSI_PAN_ADDR			0x20400
+> +#define GIO_USBC_UCSI_PAN_SIZE			64
+> +#define GIO_USBC_PAN_CMD_ADDR			0x20440
+> +#define GIO_USBC_PAN_CMD_SIZE			0x08
+
+Sizes should be dec
+
+Konrad
