@@ -1,63 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796598336;
-	b=a0U0XJuPO83/57vjT9HOHrl2XBr8cX6oVDH1Pe10DmcXH0Q1vjjnYDNSw1Ntui7MazWD
-	 gdqroR1LaBRssuKuk/CzoBsNVCFjhFrVb5hjkuQSj9MJqkq5SZe9ZLMKxjAA5yqsYu9gS
-	 Ic2nED+Y+eoSsfxlEdjRYpaedEFSlEuSo1xT29tQHbFZPzzE1wdu+ddVHhLC4AtKqje1D
-	 YgcNViMzLvP/yB+iUxLSGrOO7T3YtdwTiKNpNhIg/zlz1ZJRrBJ1GulyNsoi4rGd6BM5d
-	 yPfJOMqnx2PdkA3mY9C2SEfceP7VNBp0Kuty7RQY1AZStm4lm57gWiqrXL9p17QrYag==
+	t=1796598471;
+	b=qVrQuZNbduTf4F5zJ6ZnchKHuQNt0OTpAn3gY5wxJs4TxzJiad2EbpHgj/Ue/5iWgdm7
+	 OPWPhY4XL7leD++vpZdSe5+u6vLyYK1oHP0KK9sq/M9mCSHVyfyZHsu6LMOnaLBZ2i/ob
+	 P58oZ+Jc5DTgk1Dw23eDgsAqba2gsiyvTwXbt238aSFbDgN0vLtBixnFYmSkEx5O7clc6
+	 IxUQyslqqLkPd5UQ5BCWxzxpzOZartKp8ldnldZOiaxNWTeH7i85SFfVeXzW2sKcYaELE
+	 2oBTbbJu4NoYUrpWZAqe28ZqMp6AKBXlpbKMcyckPkbWERuG9IdSgfq0/HkfRX+Lqtw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796598336;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
-	 Date:Message-ID:MIME-Version:Content-Type;
-	bh=+BqBtdWos3Sl+/c2NqwK0wOQGBj1WSlxyEE4u+2t2UA=;
-	b=r+K99JJdHZk+vQ5VNGLdt/gJ0Bfy/ed90pEIdslsNAhccxMTQdjsBjbmurEWKN4qT1ja
-	 SHrpgcNT06rIHOl4BrPCo52oL1UHY/ZajuHcP3v3kgRgNciRfSdD4NJcKX7bAIqg8VwhN
-	 +Mka3tRFGfH4wrFzcMHxk8t8ilRU6nowmB+Gwfwgi8cXal+nFsDz4JUe7OzHFQnLBkgqV
-	 5FHryVPUYgD8hTlgEIXnuNVHyknptiP6p83opaXjOnELfSr2EVuIPHHWNVHXSO7mIv+Vm
-	 Tw7+I+XZ/03poGA0B4bCcrNGDi9sOWfr5dYaQp9/Lsg9GsGQfMpdF5PO1OrB8xS3W9w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796598471;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=BSa0SMaDIoZNRlTlzVs6pcZatQiuZ0oo1+A2rMolTjE=;
+	b=Loe9bm/KprcPiwmNziMGY7TLhXXDEqNAWm8H3EYMaVX/DfQmX/D5D6lZCNMjiBwFCaeg
+	 F7YmlwTtl8jLAcfLLuHZBLIzmhk0uUPk2FZ82A5n/TPvq91Ucnp6aXU8C9PKqnTydCaOG
+	 Ku33+WecfFfywmEL0KVfoPlkNlxvLEXaxIx+dFhqxzCB1+r1BCC4jb0VLZO7UxxLcsOE+
+	 yvwCQiJiiX+QYhsxxuJW6KG0kfKZqrnMyptvqwXEpWEzEoEvUKbResM1LyXrVNbrcLIR6
+	 aFebLLV4fFu7gBsReQc2YvuGbkeOYyLUVcUpmLlHcKdZe4bfFkID77As6pgnqfubLpA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z3jifOw4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gOUzkc2g;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A747606BF69;
-	Sun,  6 Dec 2026 23:05:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66254606A330;
+	Sun,  6 Dec 2026 23:07:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z3jifOw4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5B67A1F00A2D;
-	Sun,  6 Dec 2026 23:05:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gOUzkc2g
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F3B5D1F0093B;
+	Sun,  6 Dec 2026 23:07:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796598336;
-	bh=+BqBtdWos3Sl+/c2NqwK0wOQGBj1WSlxyEE4u+2t2UA=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=Z3jifOw4MBB+EmoK0c0N7ABl63brl5YfSvqDFTFs66I7P496iZVCjXeWbYl4AK/qy
-	 JoXtLahDdkOqW516IH7ryo1jPMYrXRopo9AojvbYC3QH7FkCdI99zFBVjv4gjPSZK0
-	 GqFsYHYC4uKYj2OF1azhspmPkvfgZKOeeFbYvdBljxgu1eR0ClHov5Q/C0zbKs6Miv
-	 rXs8JK86PuQL83IK+JBaqFBxI75P0DajoEIOgdA1lzd2E3Ts5MHYDGE3I//0vcLZhh
-	 DGEur97HLYkMwYA5Ks/q998xrIGcZgzkcrF0+KT8Ft7XXbD/CdiKtnCJZWs+iyRgRG
-	 KXODvZ94LLqvA==
-From: Thomas Gleixner <tglx@kernel.org>
-To: Igor Velkov via B4 Relay <devnull+iav.iav.lv@kernel.org>, John Stultz
- <jstultz@google.com>, Alexandre Belloni <alexandre.belloni@bootlin.com>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Neil Armstrong
- <neil.armstrong@linaro.org>, Kevin Hilman <khilman@baylibre.com>
-Cc: Stephen Boyd <sboyd@kernel.org>, Miroslav Lichvar <mlichvar@redhat.com>,
- Jerome Brunet <jbrunet@baylibre.com>, Martin Blumenstingl
- <martin.blumenstingl@googlemail.com>, linux-rtc@vger.kernel.org,
- devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-amlogic@lists.infradead.org, linux-kernel@vger.kernel.org, Igor
- Velkov <iav@iav.lv>
-Subject: Re: [PATCH v2 4/8] alarmtimer: Register the platform device without
- a parent
-In-Reply-To: <20261116-b4-alarmtimer-rtc-priority-v2-4-b2c69721e489@iav.lv>
-References: <20261116-b4-alarmtimer-rtc-priority-v2-0-b2c69721e489@iav.lv>
- <20261116-b4-alarmtimer-rtc-priority-v2-4-b2c69721e489@iav.lv>
-Date: Mon, 07 Dec 2026 00:05:32 +0100
-Message-ID: <87fqwako1v.ffs@fw13>
+	s=k20260515; t=1796598470;
+	bh=BSa0SMaDIoZNRlTlzVs6pcZatQiuZ0oo1+A2rMolTjE=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=gOUzkc2gWD6r52ZRf1v13bYdiyEBi/uBYAMPITEiBxQH6ftGv66y3ZhaZa5gDR5SX
+	 pbnhONB8iBAnd2LwaR7Kxh6OUoneV9k8FeVLA26xC1kid0zwAEOl78klPKpeYo6rMx
+	 7qEKUaPLT3eyDb3TB3rtpEsu1eJtQJel4fa298mCenDhYueEoOVnTFtN8AFs4QV70S
+	 nb96sNKHw2Nc6J1lWvoAvC0e7rwh9d+MAV2JQpk7O0FVGKFKn6EP0dpHISsy+M3Ehv
+	 us1fq40YriITY4Wf+Wb9CGKnmng6BA9PZEs6URkoyAE3a5n/8xg9n70VlvfbivjcBS
+	 G3LG2PKZWq6kA==
+Date: Sun, 6 Dec 2026 23:07:41 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
+Cc: linusw@kernel.org, andy@kernel.org, antoniu.miclaus@analog.com,
+ asahi@lists.linux.dev, bp@alien8.de, brgl@kernel.org,
+ dave.hansen@linux.intel.com, dlechner@baylibre.com, j@jannau.net,
+ lenb@kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-gpio@vger.kernel.org, linux-hwmon@vger.kernel.org,
+ linux-iio@vger.kernel.org, linux-pm@vger.kernel.org,
+ linux-rtc@vger.kernel.org, linux@roeck-us.net, mfd@lists.linux.dev,
+ neal@gompa.dev, nuno.sa@analog.com, pv4k@odayny.com, rafael@kernel.org,
+ sven@kernel.org, x86@kernel.org
+Subject: Re: [PATCH 05/14] iio/accel: add driver for apple SMS
+Message-ID: <20261206230741.12ba0f93@jic23-hlaptop>
+In-Reply-To: <20261206021522.5225-1-atharvatiwarilinuxdev@gmail.com>
+References: <CAD++jLnvvFTbeoLuX4-Pjjn8=weLJK0y1O6bC9MXZP7uSUSCKw@mail.gmail.com>
+	<20261206021522.5225-1-atharvatiwarilinuxdev@gmail.com>
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-rtc@vger.kernel.org
 List-Id: <linux-rtc.vger.kernel.org>
 List-Post: <mailto:linux-rtc@vger.kernel.org>
@@ -67,87 +67,86 @@ List-Unsubscribe: <mailto:linux-rtc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rtc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-On Mon, Nov 16 2026 at 00:25, Igor Velkov via wrote:
->  
->  #ifdef CONFIG_RTC_CLASS
-> +/* Suspend state names as in /sys/power/mem_sleep */
-> +static const char * const alarmtimer_state_names[PM_SUSPEND_MAX] = {
-> +	[PM_SUSPEND_TO_IDLE]	= "s2idle",
-> +	[PM_SUSPEND_STANDBY]	= "shallow",
-> +	[PM_SUSPEND_MEM]	= "deep",
-> +};
+On Sat,  5 Dec 2026 21:15:22 -0500
+Atharva Tiwari <atharvatiwarilinuxdev@gmail.com> wrote:
 
-Why has this to be copied from kernel/power/suspend.c? Just make the
-array public there and avoid creating the link when CONFIG_SUSPEND=n.
+> > I see there is a precedent for free-fall and shock detection being reported
+> > like this in the ADXL372 driver.
+> > 
+> > Still I'm a bit confused: is it *crystal clear* to a userspace consumer what is
+> > going on here?
+> > 
+> > Have you (or anyone else...) considered just adding IIO_MOD_FREE_FALL
+> > and IIO_MOD_SHOCK_IMPACT? Wouldn't that be easier to understand
+> > that this dubious use of IIO_MOD_X_AND_Y_AND_Z and
+> > IIO_MOD_X_OR_Y_OR_Z?
+> > 
+> > (Really a Jonathan question but I wanna raise it, perhaps existing
+> > drivers like ADXL372 would need to be changed because two wrongs
+> > don't make one right.)
+> > 
+> > The orientation thingy I don't fully understand, we usually deduce orientation
+> > from gravity and a mount matrix translating it such that you can see what
+> > way is "down".
+> > 
+> > Yours,
+> > Linus Walleij  
+> 
+> I did some variations of what you're suggesting in the previous version of the driver:
+> 
+> https://lore.kernel.org/all/20261029085504.3547-6-atharvatiwarilinuxdev@gmail.com/
+> 
+> But Jonathan said that I should use IIO_MOD_X_AND_Y_AND_Z instead of custom interrupts, so I removed it.
 
-The links are useless when suspend is disabled. No?
+This is how it tends to be implemented in practice though there are other
+variants of impact detection. Freefall is always all axis acceleration magnitudes
+are simultaneously below some threshold.   Where possible I prefer to
+describe what is actually being detected rather than the vague naming
+of these events we get otherwise.  Given the conventions are old (go
+all the way back to the first IIO accelerometer drivers) I'd hope
+userspace figured it out by now. In practice, the kernel is generally
+too slow to do anything much with these anyway (as it was about parking
+disk heads before the laptop hit the ground) so they are kind of there
+because the data is there rather that because it is that useful.
 
-Actually the whole platform device along with the PM ops for the driver
-are useless if SUSPEND=n. 
 
-> +/* Bounds of suspend_state_t as integers for loops, bit masks and indices */
-> +#define ALARMTIMER_STATE_MIN	((__force int)PM_SUSPEND_MIN)
-> +#define ALARMTIMER_STATE_MAX	((__force int)PM_SUSPEND_MAX)
+> 
+> And as for your orientation question, I can't really tell you because I don't know either.
+> The names were taken directly from the macOS driver,
+> and when testing I wasn't able to get an orientation interrupt at all,
+> so I can't really tell what it means.
 
-What's wrong with using the actual type for the iterator?
+Orientation is a less obvious fit.
+       case SMC_INT_SMS_ORIENTATION:
+               code = IIO_MOD_EVENT_CODE(IIO_ACCEL, 0, IIO_MOD_X_OR_Y_OR_Z,
+                                         IIO_EV_TYPE_CHANGE, IIO_EV_DIR_NONE);
+               break;
 
-	for (suspend_state_t i = PM_SUSPEND_MIN; i < PM_SUSPEND_MAX; i++)
-  
->  static int alarmtimer_rtc_add_device(struct device *dev)
->  {
->  	struct rtc_device *rtc = to_rtc_device(dev);
->  	struct platform_device *pdev;
-> +	int state;
->  
->  	if (wakeup_ctl.rtc)
->  		return -EBUSY;
-> @@ -96,22 +119,30 @@ static int alarmtimer_rtc_add_device(struct device *dev)
->  	if (!device_may_wakeup(rtc->dev.parent))
->  		return -1;
->  
-> -	pdev = platform_device_register_data(dev, "alarmtimer",
-> +	if (!try_module_get(rtc->owner))
-> +		return -1;
-> +
-> +	pdev = platform_device_register_data(NULL, "alarmtimer",
->  					     PLATFORM_DEVID_AUTO, NULL, 0);
-> -	if (IS_ERR(pdev))
-> +	if (IS_ERR(pdev)) {
-> +		module_put(rtc->owner);
->  		return PTR_ERR(pdev);
-> -
-> -	device_init_wakeup(&pdev->dev, true);
-> -
-> -	if (!try_module_get(rtc->owner)) {
-> +	}
-> +	/* Keep the device after the RTC in dpm_list, so it suspends first */
-> +	if (!device_link_add(&pdev->dev, dev, DL_FLAG_STATELESS)) {
->  		platform_device_unregister(pdev);
-> -		return -1;
-> +		module_put(rtc->owner);
-> +		return -ENODEV;
->  	}
-> +	device_init_wakeup(&pdev->dev, true);
-> +	wakeup_ctl.pdev = pdev;
->  
->  	WRITE_ONCE(wakeup_ctl.rtc, rtc);
->  	/* Hold a reference so it doesn't go away */
->  	get_device(dev);
->  
-> +	for (state = ALARMTIMER_STATE_MIN; state < ALARMTIMER_STATE_MAX; state++)
-> +		alarmtimer_link_state(state, dev);
->  	return 0;
->  }
+Normally that's just a course threshold on a specific accelerometer axis and
+so has a clean mapping.  Might as simple as whatever axis is normally down when
+laptop is on the desk has a reduction in magnitude to the point that some other
+axis must be 'more down'.
 
-Instead of cramming this all into this function, the whole pdev
-management wants to be moved into a helper.
+Do we have any info on what triggers it in this case?  A bit of experimentation
+on moving the laptop through various orientation changes might allow it
+to be figured out and perhaps we can map it to something simpler!
 
-But it's going to go there due to the SUSPEND=n cleanup.
+A directionless change event on 'something' is rather non obvious.
 
-Thanks,
+There are a few events that are really non obvious mappings due to complex
+maths (double tap for example) for those we have no way to describe them
+generically.
 
-        tglx
+Here if we were to have an ORIENTATION event, it could mean radically different
+things on different devices, hence we need a more precise definition if possible.
 
+Jonathan
+
+
+
+
+> 
 
