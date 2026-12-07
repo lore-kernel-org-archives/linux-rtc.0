@@ -1,54 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796680541;
-	b=XOE9lKpGA0p+NL3m4hAMzVlNNVh3tpx42Ep/Wr6HTtNTnp1eZUH+/95HgqRmp2Kw1MFZ
-	 SptECeP1CwPe3WtL4CHGd/Szs2f0yNXeTxxj17ysASPN8z2suIQSwPkyJkb3Q5LPxCHmU
-	 f9hRBZiQ/8oyhf0f3+EehXsfMGEf9WXGWhxNwwr4faMsv9DU7osI30LjjL9a+mftrqlpZ
-	 CN0buEjRtbpJA5RI6XtnvDlKW6GFA10O9sN49oYvfuHs3skrtKKZH/C04hxzT99q9YGI7
-	 27wadftZTMm4XK/TF3+6JYmSUfpdcNSwny89sdq4IT7SdSVaKe/YdWEkVJKN9nXuq6g==
+	t=1796682854;
+	b=wTU/xUiR0g6gtMWem9WNnTzrI/JKzHWijdlQBnOdM+zbncLPEL08hvmOLsmUB4fjjRCy
+	 2Md1G5tMIt4wDq29AilMe+4QwsPb000fAKEGiES4B5DCkLeI3UA5jbft047udCxyX5w1N
+	 ZeZSaBbeqPCKu5Qti/MdPha1R3oil5W73AAve+LBabzWDkOpqFpgjCbDlpJBzyXNPEZ+h
+	 +8TF2w2GG533fT6Oa3Z1S4WafIqaA3pkV12EmdkNDuBAF0I+jWyWwT7SGNbGO7k4bH/Yy
+	 dJetWUGfGjrpiUV78RrX8R/etQS3qaWjPvhAt1ScV9vafoXp3GnrTWwgyIptueAo51w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796680541;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796682854;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=6aBpHozBLvCPyU3uWuGrwuiJ1dsOAeDCyy551JeMK8I=;
-	b=TMmdQBhW41a2KAkREdWxxn18O6KvKlACmtMc3b8bKZyfreKvO90X3nFavusYQFqo1/qE
-	 XlBLQ6aJkz65bauBxBdGJhEffX11J+VSfus5AZl+8RFW8/9Q+smPqesSmG6hrZcNzBeBA
-	 6R17W2AneoxkczLNg5EZQWlY0+ebQQGdkFGjY38OFx9/hjs60glj/S6cqmVdAbN4hKYD3
-	 +Pr2+AmkS6ugd7k/GaPoLKMDiB/OB4LW3/33x3quuYo6nLRWP9PbTrje2sk6XkC/Uwqi9
-	 86rT5hW1jPJd97MN0GTM9FmtZ5ZfgKMBj5VBs09Q2ucw8AC2VYaJ0RXmpZ9FcAsSL2A==
+	bh=y5I12yQI7SHW+Gb/Es886LTN4jK0B3EsD6CCUVt7KwI=;
+	b=u4ZsbjweKeevVbnpJI0Q71PESW5rbXdnx1d8Ztvhj5MRuuhFmp0yTFCYl1keD/lvGn8Q
+	 aYNamlo95kUX92jnDtAOTf7HuUdFv5Xg3ltne7fAkGcjz6rqYbud2fLTYkQrHo77nRFvy
+	 iHHvL5htL1/ZIjPS2D2ds7ojYVef9Nv3sw3kEOKcZXzBN1KtxEuPxlsSIliypV7nGejyG
+	 5FZl/b3s40YktRdjdZK3LcPXIyRBUZoFwuFM9vlGUvDrw1pvqCV3OH08q4FjDS9dmLX5O
+	 AiMtG/gubJ72xOmNDMjTtT5qzgWm9YMDdFS1uBRtoTusljfzoS9LtV7jeG2wXoWQf8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lXdMGS7+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CzUi8zWo;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D155E606A31C;
-	Mon,  7 Dec 2026 21:55:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2649E606A33A;
+	Mon,  7 Dec 2026 22:34:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lXdMGS7+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 725F51F00936;
-	Mon,  7 Dec 2026 21:55:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CzUi8zWo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7779A1F00936;
+	Mon,  7 Dec 2026 22:34:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796680541;
-	bh=6aBpHozBLvCPyU3uWuGrwuiJ1dsOAeDCyy551JeMK8I=;
+	s=k20260515; t=1796682853;
+	bh=y5I12yQI7SHW+Gb/Es886LTN4jK0B3EsD6CCUVt7KwI=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=lXdMGS7+4pia/JZ8PstN6HPby6v+iR/HsOM6oHT6O4x6oUpInRf5BvFwdQFCFeIWx
-	 o/GUaeNTApzWgyW6AsIs8Y8ab29qM5ooZU6KIjpxnvo61D24leoC2XgUQvfkjNQMVV
-	 khxrYiaUyR2EdbUd37yD/JWm0f8jMuGF4f4bOoEXTL3t3hLWbX9j3MyMQJjs8alX+2
-	 xVkqkllT8fSQ7HKj7nM/CvOPHrwH552361tkVc3znaz7DgmKOTuT98lMbQGaYwGH6G
-	 R4N4JhMuJ6WGg8cJ0PGScj6tLcDZ7W4SurdxpaoEuRVZpCiNmIKOfj1aGHmqLxc9FD
-	 7LorxLj+pBtFg==
-Date: Mon, 7 Dec 2026 15:55:39 -0600
-From: Rob Herring <robh@kernel.org>
-To: Lakshay Piplani <lakshay.piplani@nxp.com>
-Cc: alexandre.belloni@bootlin.com, linux-rtc@vger.kernel.org,
-	linux-kernel@vger.kernel.org, potin.lai.pt@gmail.com,
-	krzk+dt@kernel.org, conor+dt@kernel.org, devicetree@vger.kernel.org,
-	pankit.garg@nxp.com, vikash.bansal@nxp.com, priyanka.jain@nxp.com
-Subject: Re: [PATCH v13 1/2] dt-bindings: rtc: Add pcf85053 support
-Message-ID: <20261207215539.GA3434397-robh@kernel.org>
-References: <20261207104101.3113844-1-lakshay.piplani@nxp.com>
+	b=CzUi8zWolsRAqDVP9CVrKPtucq8140FFlYBqe0rjdc/f+MdE7e9lIVMKGf7BXnS+V
+	 GbAXbPo6fTnKVXYy9uEaLl9GZzRCa5YWZ8UHTdmCuws3/g+0qbZvnjxxs1t/SvvESv
+	 IVbW4hDCduif0VNObHJNra2NNe1ds+9lnQCxh9dXPNMK4IAlRoF9B4niENNbmrp/1Q
+	 mDd9OuV+dJ62yEXhkC5CHa73hOKIJEPMJNUi+ed1QzW1W6YRcqY95rGOcPIjSKr6L0
+	 Wa+hDrL7X10yIvyAimAoYL7LLrFW56HcS74rtNAwFsGijmVMo/NHMxrdIrrQFwFUlQ
+	 /1jFIo/dlnmZA==
+Date: Mon, 7 Dec 2026 16:34:11 -0600
+From: "Rob Herring (Arm)" <robh@kernel.org>
+To: Shiv Prakash Gupta <shivprakash.gupta@nxp.com>
+Cc: devicetree@vger.kernel.org, linux-hwmon@vger.kernel.org,
+	linux-rtc@vger.kernel.org, krzk+dt@kernel.org,
+	alexandre.belloni@bootlin.com, wim@linux-watchdog.org,
+	vikash.bansal@nxp.com, priyanka.jain@nxp.com,
+	linux-kernel@vger.kernel.org, conor+dt@kernel.org,
+	linux@roeck-us.net, lakshay.piplani@nxp.com,
+	linux-watchdog@vger.kernel.org
+Subject: Re: [PATCH v8 1/4] dt-bindings: rtc: Add NXP PCF8525 RTC
+Message-ID: <179668285091.3541617.17180446727293726535.robh@kernel.org>
+References: <20261207051209.1600357-1-shivprakash.gupta@nxp.com>
+ <20261207051209.1600357-2-shivprakash.gupta@nxp.com>
 X-Mailing-List: linux-rtc@vger.kernel.org
 List-Id: <linux-rtc.vger.kernel.org>
 List-Post: <mailto:linux-rtc@vger.kernel.org>
@@ -60,94 +64,23 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261207104101.3113844-1-lakshay.piplani@nxp.com>
+In-Reply-To: <20261207051209.1600357-2-shivprakash.gupta@nxp.com>
 
-On Mon, Dec 07, 2026 at 04:11:00PM +0530, Lakshay Piplani wrote:
-> Add device tree bindings for NXP PCF85053 RTC chip.
+
+On Mon, 07 Dec 2026 10:42:06 +0530, Shiv Prakash Gupta wrote:
+> Add a Devicetree binding for the NXP PCF8525 I2C RTC. Describe the
+> optional INTA interrupt used for RTC alarm and timestamp events, and
+> the INTB interrupt used by the watchdog.
 > 
-> Signed-off-by: Pankit Garg <pankit.garg@nxp.com>
+> Add a property to select the temperature-compensation crystal model.
+> 
 > Signed-off-by: Lakshay Piplani <lakshay.piplani@nxp.com>
+> Signed-off-by: Shiv Prakash Gupta <shivprakash.gupta@nxp.com>
 > ---
-> V12 -> V13: - Split primary and secondary interface examples into separate
-> 	      examples using standard I2C node names.
->             - Place vendor-specific properties after standard properties in
-> 	      the examples.
->             - Drop Reviewed-by from Conor Dooley due to binding changes.
-> V11 -> V12: - Drop the nxp,write-access property as write ownership
-> 	      is no longer configured statically.
-> 	    - Describe nxp,interface in terms of the two hardware
-> 	      I2C interfaces.
-> 	    - Update the single-host and dual-host examples.
-> V10 -> V11: - no changes
-> V9 -> V10: - Add description for the active-low level alarm interrupt.
->            - Move the PCF85053 MAINTAINERS entry to the driver patch.
-> V8 -> V9: - Document optional CLKOUT clock provider and add it to the example.
->           - Disallow interrupts and nxp,write-access on the secondary interface.
->           - Describe the alarm interrupt as active-low level triggered.
->           - Use 'const' for the single compatible string.
-> V7 -> V8: - Use 'unevaluatedProperties: false' instead of 'additionalProperties:
->             false'.
->           - Fix typo in 'nxp,interface' description ("ready only" -> "read only").
-> V6 -> V7: - no changes
->           - Added Reviewed-by: Conor Dooley <conor.dooley@microchip.com>
-> V5 -> V6: - Dropped driver-specific commentary from property descriptions.
->           - Simplified and clarified descriptions for better readability.
-> V4 -> V5: - Updated schema validation logic to enforce correct combinations of
->             'nxp,interface' and 'nxp,write-access' using oneOf clauses.
->           - Refined property descriptions for clarity and hardware alignment.
-> V3 -> V4: Add dedicated nxp,pcf85053.yaml.
->           Remove entry from trivial-rtc.yaml.
-> V2 -> V3: Moved MAINTAINERS file changes to the driver patch
-> V1 -> V2: Handled dt-bindings by trivial-rtc.yaml
->  .../devicetree/bindings/rtc/nxp,pcf85053.yaml | 100 ++++++++++++++++++
->  1 file changed, 100 insertions(+)
->  create mode 100644 Documentation/devicetree/bindings/rtc/nxp,pcf85053.yaml
+>  .../devicetree/bindings/rtc/nxp,pcf8525.yaml  | 82 +++++++++++++++++++
+>  1 file changed, 82 insertions(+)
+>  create mode 100644 Documentation/devicetree/bindings/rtc/nxp,pcf8525.yaml
 > 
-> diff --git a/Documentation/devicetree/bindings/rtc/nxp,pcf85053.yaml b/Documentation/devicetree/bindings/rtc/nxp,pcf85053.yaml
-> new file mode 100644
-> index 000000000000..01da2693bf6d
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/rtc/nxp,pcf85053.yaml
-> @@ -0,0 +1,100 @@
-> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-> +# Copyright 2025-2026 NXP
-> +%YAML 1.2
-> +---
-> +$id: http://devicetree.org/schemas/rtc/nxp,pcf85053.yaml#
-> +$schema: http://devicetree.org/meta-schemas/core.yaml#
-> +
-> +title: NXP PCF85053 Real Time Clock
-> +
-> +maintainers:
-> +  - Pankit Garg <pankit.garg@nxp.com>
-> +  - Lakshay Piplani <lakshay.piplani@nxp.com>
-> +
-> +properties:
-> +  compatible:
-> +    const: nxp,pcf85053
-> +
-> +  reg:
-> +    maxItems: 1
-> +
-> +  interrupts:
-> +    maxItems: 1
-> +    description: |
-
-Don't need '|' here.
-
-> +      Alarm interrupt output. The ALRT pin is active-low and should be
-> +      configured as a level-low interrupt.
-> +
-> +  "#clock-cells":
-> +    const: 0
-> +    description: |
-
-Don't need '|' here.
-
-With those 2 fixed,
 
 Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
 
-> +      Present when the CLKOUT pin is exposed as a clock provider. In a
-> +      dual-host configuration, only one PCF85053 interface node should
-> +      expose CLKOUT as a clock provider.
