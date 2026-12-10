@@ -1,59 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.111
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796891141;
-	b=krfQveAJDcyIdIJ2ACYq8yk9Fq/yqqXwxxIRc7zGJAthBQkzH9iLx5wUKAEFIUyEdHFB
-	 lHn5uzz1h9HG8VDIFF9lC3Ak24UItGmREeMPYroNbtWKJGddU55xLC73BAn0VauchQn3V
-	 R3KX4cvI5sBmWTJwlF/T04AWpHouVr0m07oCSsqS2QFN/IVSo2XJ82ja7jK4xq93YLBZH
-	 OJAGbbX1H9s5vHBs6RSCBKUdiBLN4bwGfC5ofezb0h11GePR13YE8GqQ2KTJN7zctcwWD
-	 Zai7uE79O7s8ln5baY3ogcv/3wopuI6CsXpKOjkwbO/sIZtAnINsg+RdRU6GOqsUPRg==
+	t=1796891698;
+	b=JevUtIrRk+/tJMuR0uuRNAIdJVx4tzETQb+9DnaAc4tdKm2xVQgAQPOJHdh0xONydsCq
+	 QeaRX7OXZPFM3DTBWMUD90PoQhmhHKhxQFtlawMUImvIaVNNgB08A9LP9YYzysas32oKj
+	 zJfCL933wxdYET/uGLaG9QEAiTV8/xj16pdiQa+WQoPNvINaboylskRvbmRcCYz6PyWGK
+	 9wFdIG4WCk77WxbCUxMpcZI36OpgNJOH2bPLG1HP5SNMo6p0gO505gaVmyqU2w1qS4fAj
+	 3PAneOTwYBQZPA3KBpZG/uEpMBodJW29fl/VUSYjTP7JMIkFa0yoegDqpDGzjwGV93w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796891141;
-	h=DMARC-Filter:DKIM-Signature:Subject:Content-Transfer-Encoding:
-	 Content-Type:Date:From:Message-Id:X-Original-From:X-Mailer:To:Cc:
-	 Mime-Version:X-Lms-Return-Path;
-	bh=Ft7ktWc8yUknvd61b2jbH9wUu8qtXkLaWU3EvcwfeYM=;
-	b=iEUaE/n2JdeQKorsJt09PnnGhtNFSEfgJ9wPF4iyRW7o1/D/VKbDSVmIDUAyb4lFSGcv
-	 cvDVIzRdQNEgv4YV61DN8yl+8zRXkPKBBl+0tsWDsJva3An+rKSCZFJHxFcNYSz81SuJ2
-	 bhot/gasjgn9tRSzMY6UoXpkSjpPJyGMJeRb8AM8RrAmMSt+qmK6A4ymjlSfPpuJJnsj+
-	 HOIr/w2Zn8HQU11Y7nGpbNRFdjrxtKATVqnnJ1QLv+vNQYdWqEY+20kpjeoTRaKQ6BXwb
-	 7We2g0mevftUonZho9qgNKble9/biUI1mHs4ha+5WL8VcOpXklRXQdVGgeHok2VcH6A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796891698;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=GhWwUP/SOjZ80BbvvOzo7+o+HrWvXl/51f/+iyavN4A=;
+	b=PjSNuM7sY7D7VMCuAChqbb++gAJdnKSpcxPmwk+EgLOb+5AxiwnnUV8QuNi9EbHWOzM5
+	 ql8OlSvz8uH/LCxDpmwmrqx4psEpvIj54+TDGEV3adPMdDVJ59JNzq2ye9EVzBRC/mbb6
+	 dGkUb2k/hE1C2kFYEvgYR0BDieAIfhdvJCGKEW7BQgWljfg6aA0cLOEcgXJ7vKJFCpwyO
+	 kHyhs5wTwR5S4QGtxRpT1zvN75LMu/mpby0ykKIzxnM3tmPDqJs2WyjbfgdnBlF2Ad9Gk
+	 5pwZYErTUD1lY2KcKIiz4p+Ce/AhOIzDj/vYQpJs7aTSG4XEhUPeR3KMqp0XCbrCqGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bytedance.com;
-	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=Fi1x37r8;
-	arc=none smtp.remote-ip=209.127.231.111
-Received: from va-2-111.ptr.blmpb.com (va-2-111.ptr.blmpb.com [209.127.231.111])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=St3PL5Rh;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C462A606A338
-	for <linux-rtc@vger.kernel.org>; Thu, 10 Dec 2026 08:25:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C462A606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7674606A31A
+	for <linux-rtc@vger.kernel.org>; Thu, 10 Dec 2026 08:34:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=Fi1x37r8
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=2212171451; d=bytedance.com; t=1796891129; h=from:subject:
- mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
- mime-version:in-reply-to:message-id;
- bh=Ft7ktWc8yUknvd61b2jbH9wUu8qtXkLaWU3EvcwfeYM=;
- b=Fi1x37r84AjsfOZwsKt6260Nt178pAqb/nmsIwLavTVnWCGV0ZgpPSNjbB1GQjG+ay51OE
- 4EfZvNTKSKkC8/Ru8QkK6uiEdebI1szWcaCUICJxWMuSir8sUvtFSollIUXRzfSt81X1vI
- 1E4Zps3N4vu3MtwTxQuNoLsOR6F0r5nCUE/Tk/cygYBVCiN92PWfDGWrFFPIm4csMadVbq
- +2lUm0dPcCe3Qr328+kYoabe+Bgn7wkX1Q+4wG7F0svAWh9sSjNiJFWiF3kFZyNlDEhmU3
- GKY0WH1uQAVaaazxFOS0kuZe+HGqjDctVT0+neTpiSbE1dC9Aa+YzvIyZtaPFA==
-Subject: [PATCH] rtc: test: avoid adding a pending alarm timer
-Content-Transfer-Encoding: 7bit
-Content-Type: text/plain; charset=UTF-8
-Date: Thu, 10 Dec 2026 16:24:58 +0800
-From: "Zhao Gongyi" <zhaogongyi@bytedance.com>
-Message-Id: <20261210082458.34924-1-zhaogongyi@bytedance.com>
-X-Original-From: Zhao Gongyi <zhaogongyi@bytedance.com>
-X-Mailer: git-send-email 2.39.5 (Apple Git-154)
-To: "Alexandre Belloni" <alexandre.belloni@bootlin.com>
-Cc: <linux-rtc@vger.kernel.org>, <linux-kernel@vger.kernel.org>, 
-	<stable@vger.kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=St3PL5Rh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 37C9F1F0092B;
+	Thu, 10 Dec 2026 08:34:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796891698;
+	bh=GhWwUP/SOjZ80BbvvOzo7+o+HrWvXl/51f/+iyavN4A=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=St3PL5RhkgpCYx9pwPpFpc1cEYgG45c6fJOXX2zRjAl7VnMHTm74qT9JpXjiQi7HV
+	 iqZAn+opRAImex4rBQgjL5qOisRdgNmk4EeJr1/uKBgA99DxgiFLFEGKhKF86WAZnQ
+	 4WZusEcAFAdg43jcT8+YiENG14sLAjmoM/kzkUbpJRrxx3NT8CD1JBmJ0mqL0jrKGP
+	 OZEIkGmDblbxaKwTnGBgUhjP5sc4W8El6b5oDMarjtR5yKWgB87lg99FHLBXlZAOAV
+	 j58jmz6JNZiA1ifwcRW1UsBZU799k4P80rHp4GBS0OS2u9T0EkZzexxYkEWtUeGey6
+	 oVzYeIU3JvmPw==
+Message-ID: <sashiko-outbox-260537@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] rtc: test: avoid adding a pending alarm timer
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Zhao Gongyi" <zhaogongyi@bytedance.com>
+Cc: linux-rtc@vger.kernel.org, "Alexandre Belloni" <alexandre.belloni@bootlin.com>
+In-Reply-To: <20261210082458.34924-1-zhaogongyi@bytedance.com>
+References: <20261210082458.34924-1-zhaogongyi@bytedance.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-rtc@vger.kernel.org
 List-Id: <linux-rtc.vger.kernel.org>
 List-Post: <mailto:linux-rtc@vger.kernel.org>
@@ -62,50 +58,28 @@ List-Subscribe: <mailto:linux-rtc+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-rtc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rtc+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-Lms-Return-Path: <lba+26b1a61f7+ae5f2a+vger.kernel.org+zhaogongyi@bytedance.com>
+MIME-Version: 1.0
+Date: Thu, 10 Dec 2026 08:34:57 +0000
 
-test_rtc_set_alarm() arms the alarm timer when RTC_WKALM_SET enables
-an alarm. A subsequent RTC_AIE_ON calls test_rtc_alarm_irq_enable(),
-which adds the pending timer again and triggers a warning in
-add_timer():
+> test_rtc_set_alarm() arms the alarm timer when RTC_WKALM_SET enables
+> an alarm. A subsequent RTC_AIE_ON calls test_rtc_alarm_irq_enable(),
+> which adds the pending timer again and triggers a warning in
+> add_timer():
+>=20
+>   add_timer
+>   test_rtc_alarm_irq_enable
+>   rtc_alarm_irq_enable
+>   rtc_dev_ioctl
+>=20
+> Only add the timer if it is not already pending, leaving an armed
+> alarm and its expiry unchanged.
+>=20
+> Fixes: 8be090299402 ("rtc: test: emulate alarms using timers")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Zhao Gongyi <zhaogongyi@bytedance.com>
 
-  add_timer
-  test_rtc_alarm_irq_enable
-  rtc_alarm_irq_enable
-  rtc_dev_ioctl
+Sashiko has reviewed this patch and found no issues.
 
-Only add the timer if it is not already pending, leaving an armed
-alarm and its expiry unchanged.
-
-Fixes: 8be090299402 ("rtc: test: emulate alarms using timers")
-Cc: stable@vger.kernel.org
-Signed-off-by: Zhao Gongyi <zhaogongyi@bytedance.com>
----
- drivers/rtc/rtc-test.c | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
-
-diff --git a/drivers/rtc/rtc-test.c b/drivers/rtc/rtc-test.c
-index 9214497ece0a5..65d6a3c15b33e 100644
---- a/drivers/rtc/rtc-test.c
-+++ b/drivers/rtc/rtc-test.c
-@@ -83,10 +83,12 @@ static int test_rtc_alarm_irq_enable(struct device *dev, unsigned int enable)
- 	struct rtc_test_data *rtd = dev_get_drvdata(dev);
- 
- 	rtd->alarm_en = enable;
--	if (enable)
--		add_timer(&rtd->alarm);
--	else
-+	if (enable) {
-+		if (!timer_pending(&rtd->alarm))
-+			add_timer(&rtd->alarm);
-+	} else {
- 		timer_delete(&rtd->alarm);
-+	}
- 
- 	return 0;
- }
-
-base-commit: 07aa4b02beee4a457f4d96b3a26d1a51faa2538f
--- 
-2.39.5 (Apple Git-154)
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210082458.3492=
+4-1-zhaogongyi@bytedance.com?part=3D1
