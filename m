@@ -1,51 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796979053;
-	b=h+Mi0/C8zaKQMonLKandsibb7exGbbs38NXcRTAY5TfrfsR2RlfNyxTpJc9mSw44wLao
-	 MODXdS4KK2Hk9Ggvgp52DGE4bx9A55nvpnpIDUxrXaq5270eDUu2Xt20rQ0eWt2MHiEJA
-	 7+q55QP/Fl+uTZgjr4mZ1NRKRbLQ4YfE/3YdBd4X0wFghKZG+YsKWKQdTa5e8f74iNVov
-	 efHnFmlHSKeANyUnTpOnfq456zPjwixK1pDzhDtF2WIeWRCFCjQE7lRoBDmJnrSGUF6xc
-	 k13wWjnRomcQtCBeX9Yiolm8yXrcFMJXMbj3n8l90TmDGyH9+7j1jDW3hkbIK/kokaA==
+	t=1796979670;
+	b=vGUj9zRgobM/5MDRwgDslxN+7gg3+NH4jJjulMzz/imS/JaKa/QwEY6QR350ogHQd3zC
+	 ahJzpxyH2mjxHbD82TVIky2RgvlxJw9yr90P41YkHsuLKbtBkT1AcqppViO+8jNhMAskK
+	 KbTezYgo3D4de6igCyLhWH1ufzXgGINCrSwyBPNnZUY+g0818s/xqUkb/YhIFM8av97UF
+	 tzseaWfbxGngWUMo+mIlUnFtiOl94gDvH+wC1c5FN0mB79UD+F+p6jnHZrSqXEBcYCpKI
+	 ACERHWT+CAdHxOA54xOMMwrAx3pyiQqcFJtIoDxKb/+7IsSXiJBS/hOZqBzFtLmjqTw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796979053;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=9VGKpx2EQAralMOTG7em0vktfafpL/9Dkf8YQWx8ghI=;
-	b=a21E22Xl1lWcJoYh8bH0uaEy+/jTZX8Pzwl9QnpkBp704SBSl4/fJs6fVP+a8TlDUQMa
-	 x2eoGreNW+guEX01xbT8mULtl0XUKBPkxxKfmaRWaSMMf7FOqwkgPyWzPylLQjpIYJJs7
-	 7YJbFgJyZqjkARH4KiNu1KSGR9G8cd5pVNhHqZ9ZXD0yLZ5wqtR8w10QGx9zCwRKdvtgO
-	 155In4S9CdoqkGKygX/tQxbth6PtzmX3oIAryy/ka5i38vPm6hl1DXQQUqewLxMFEirP5
-	 nL1aaKzVVTF0t7I4+39qEddOS71ODB1bh5SZz+YCtkkXX9U3S87tKubqWWt1FTz9XlA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796979670;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=BkxPTVcaB5+4LvjtdpkBB1k5MCwsIExNJGMeWEGAkmw=;
+	b=XyL7ZEyUj/cYh+rOJWFQsCojBO0Acjn9nM7mIwgh8MmyznfUHsXDi6RWolVJdBBGh5tB
+	 QAHob1MFYlhfpr3cwEhy06bb1bUWRv0mpLqIjerWAhPlXbSA2eAnUrEB4uiIdwOLgfHBr
+	 7rQhhaE3Nfv6MA+yT5eGfjDm5FrlDQeNwhsUNlLK6p99FHaRGAbvkMJc+j1T6k+BV8r5G
+	 hDs7a/r40GLVHmxQDYSbYnTFbSVQRNdV8JToHfQt5Y5Wqw6pqtPAfDoT/vpFIR6fkcduO
+	 em8CONAE19VEDGxYbkMBfZO4klGgrljYYemG7YLhg/Udt6iO56XnuUSJaE3SFfy8PCA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.pku.edu.cn;
-	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b="BDdml/v0";
-	arc=none smtp.remote-ip=101.71.155.101
-Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="E1aQlnr/";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E9F6606A68B;
-	Fri, 11 Dec 2026 08:50:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E9F6606A68B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3068A606A687
+	for <linux-rtc@vger.kernel.org>; Fri, 11 Dec 2026 09:01:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=BDdml/v0
-Received: from AAStation.lan (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 7094fcf69;
-	Fri, 11 Dec 2026 16:50:48 +0800 (GMT+08:00)
-From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-To: Vincent Shih <vincent.sunplus@gmail.com>,
-	Alexandre Belloni <alexandre.belloni@bootlin.com>,
-	linux-rtc@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] rtc: sunplus: fix IRQ setup ordering in sp_rtc_probe
-Date: Fri, 11 Dec 2026 16:50:46 +0800
-Message-ID: <20261211085046.453621-1-yuanfuxie@stu.pku.edu.cn>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E1aQlnr/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AE3081F00A10;
+	Fri, 11 Dec 2026 09:01:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796979669;
+	bh=BkxPTVcaB5+4LvjtdpkBB1k5MCwsIExNJGMeWEGAkmw=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=E1aQlnr/noT6C6SyeAG+XKkgk/1LwbrB7Mllz8Ava6cqeUcPnCm8egGDcNfqmBOTD
+	 9U9M2Lr4nnI8wXG0nK9xGxVLv2EvKR2uXYE8yYdbQt/erN7Lk5ByYtRFFcMHWVBxI3
+	 F8PcgLaNGR9ng4UxzQ+HnROVoJ4YxYD2naKI5O2PYQTnwTQYY3JkcO5+K9gCu6hwyW
+	 /Qt+LeVNOenZ9IC0PMQG5pSes0g2qZ0wTjwRjaOzFb1J2cFPrkmWz74huMV478/wZ6
+	 Vi9jSOnqVWxhvNFvuYPd1wR3r/ZKv5gD6TwcWL3fztF4SKus9lfSNBGbt0aVEq4zac
+	 HniWlxCcm+GEg==
+Message-ID: <sashiko-outbox-262945@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] rtc: atcrtc100: initialize the alarm work before
+ requesting the IRQ
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Yuanfu Xie" <yuanfuxie@stu.pku.edu.cn>, linux-rtc@vger.kernel.org
+Cc: "Alexandre Belloni" <alexandre.belloni@bootlin.com>
+In-Reply-To: <20261211085006.452223-1-yuanfuxie@stu.pku.edu.cn>
+References: <20261211085006.452223-1-yuanfuxie@stu.pku.edu.cn>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-rtc@vger.kernel.org
 List-Id: <linux-rtc.vger.kernel.org>
 List-Post: <mailto:linux-rtc@vger.kernel.org>
@@ -55,79 +60,112 @@ List-Unsubscribe: <mailto:linux-rtc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rtc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa2644c3e7703a1kunm4741bf45cdbb3
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaHk5LVkkZTU1DSB1IShoZQ1YeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
-	NMVUpLS1VLWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=BDdml/v0t0l+5V4sDf7xggKl0FgAo5dXYLb7ZKEAhlawWtXf3GYUVo5BQYZfgD0GpzDm/iPYkKBxVYTZp7UgE77FmJJwNgRNA+b41oeODWMYQLg4HeJAM4JwDHOrUQUV8dRYPe3keF8NYSMq4cmqyfHJ+PDdx8XQepldF6I3cXQ=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=9VGKpx2EQAralMOTG7em0vktfafpL/9Dkf8YQWx8ghI=;
-	h=date:mime-version:subject:message-id:from;
+Date: Fri, 11 Dec 2026 09:01:09 +0000
 
-sp_rtc_probe() requests the RTC interrupt before the driver data and
-the RTC device are set up.  The line is live as soon as request_irq()
-returns, and sp_rtc_irq_handler() reads dev_get_drvdata() and
-dereferences sp_rtc->rtc without a NULL check, so an interrupt in the
-window oopses.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [High] rtc: atcrtc100: uncancelled rtc_work causes UAF in
+  atcrtc_alarm_clear()
+- [Medium] rtc: atcrtc100: late rtc_dev->ops assignment races with alarm
+  IRQ in probe
+--
 
-Allocate the RTC device and store it as driver data before requesting
-the IRQ.  The allocation failure path reuses free_reset_assert; the
-clock and reset pointers are still NULL there and both release helpers
-accept NULL.
+commit b76e7015b6d536de225531da5537a04b9867eb60
+Author: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 
-Fixes: fad6cbe9b2b4 ("rtc: Add driver for RTC in Sunplus SP7021")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
----
+rtc: atcrtc100: initialize the alarm work before requesting the IRQ
 
-Tested on v7.3 (c03c1a14507d, KASAN + lockdep, x86_64 QEMU, driver
-built out of tree against that kernel, virtual platform device with a
-named "rtc" MMIO resource and a synthetic IRQ): with the probing CPU
-held for 3 s after request_threaded_irq(), the unmodified driver hit
-BUG: KASAN: null-ptr-deref in sp_rtc_irq_handler in 3 of 3 runs; with
-this change the same trigger produced no splat in 1 of 1 run.  Builds
-without new warnings (default and W=1) and checkpatch --strict is
-clean.  Reproducer available on request.
+This commit moves RTC device allocation and rtc_work initialization in
+atcrtc_probe() ahead of devm_request_irq() so that an early alarm
+interrupt does not schedule uninitialized work.
 
- drivers/rtc/rtc-sunplus.c | 15 ++++++++-------
- 1 file changed, 8 insertions(+), 7 deletions(-)
+> diff --git a/drivers/rtc/rtc-atcrtc100.c b/drivers/rtc/rtc-atcrtc100.c
+> index 25183331a158d..2b77a945253cb 100644
+> --- a/drivers/rtc/rtc-atcrtc100.c
+> +++ b/drivers/rtc/rtc-atcrtc100.c
+> @@ -301,6 +301,14 @@ static int atcrtc_probe(struct platform_device *pdev)
+>  				     "Failed to get IRQ for alarm\n");
+>  	atcrtc_dev->alarm_irq =3D ret;
+> =20
+> +	atcrtc_dev->rtc_dev =3D devm_rtc_allocate_device(&pdev->dev);
+> +	if (IS_ERR(atcrtc_dev->rtc_dev))
+> +		return dev_err_probe(&pdev->dev, PTR_ERR(atcrtc_dev->rtc_dev),
+> +				     "Failed to allocate RTC device\n");
+> +
+> +	set_bit(RTC_FEATURE_ALARM, atcrtc_dev->rtc_dev->features);
+> +	INIT_WORK(&atcrtc_dev->rtc_work, atcrtc_alarm_clear);
+> +
+>  	ret =3D devm_request_irq(&pdev->dev,
+>  			       atcrtc_dev->alarm_irq,
+>  			       atcrtc_alarm_isr,
 
-diff --git a/drivers/rtc/rtc-sunplus.c b/drivers/rtc/rtc-sunplus.c
-index aeff6f1d259f..3444a37c9206 100644
---- a/drivers/rtc/rtc-sunplus.c
-+++ b/drivers/rtc/rtc-sunplus.c
-@@ -246,6 +246,14 @@ static int sp_rtc_probe(struct platform_device *plat_dev)
- 	if (sp_rtc->irq < 0)
- 		return sp_rtc->irq;
- 
-+	sp_rtc->rtc = devm_rtc_allocate_device(&plat_dev->dev);
-+	if (IS_ERR(sp_rtc->rtc)) {
-+		ret = PTR_ERR(sp_rtc->rtc);
-+		goto free_reset_assert;
-+	}
-+
-+	dev_set_drvdata(&plat_dev->dev, sp_rtc);
-+
- 	ret = devm_request_irq(&plat_dev->dev, sp_rtc->irq, sp_rtc_irq_handler,
- 			       IRQF_TRIGGER_RISING, "rtc irq", plat_dev);
- 	if (ret)
-@@ -270,13 +278,6 @@ static int sp_rtc_probe(struct platform_device *plat_dev)
- 		goto free_reset_assert;
- 
- 	device_init_wakeup(&plat_dev->dev, true);
--	dev_set_drvdata(&plat_dev->dev, sp_rtc);
--
--	sp_rtc->rtc = devm_rtc_allocate_device(&plat_dev->dev);
--	if (IS_ERR(sp_rtc->rtc)) {
--		ret = PTR_ERR(sp_rtc->rtc);
--		goto free_reset_assert;
--	}
- 
- 	sp_rtc->rtc->range_max = U32_MAX;
- 	sp_rtc->rtc->range_min = 0;
--- 
-2.43.0
+[Severity: High]
+Can an early alarm interrupt cause a use-after-free in atcrtc_alarm_clear()
+when a later probe step fails or the driver is unbound?
 
+Once devm_request_irq() succeeds, a pending alarm IRQ triggers
+atcrtc_alarm_isr() and schedules rtc_work.  If device_init_wakeup(),
+dev_pm_set_wake_irq(), or devm_rtc_register_device() then fails (or the
+device is later unbound, since atcrtc_platform_driver has no remove
+callback), devres teardown calls free_irq() without cancelling rtc_work:
+
+CPU0 (probe)                        CPU1 (kworker)
+devm_request_irq()
+  <hardirq> atcrtc_alarm_isr()
+    schedule_work(&rtc->rtc_work)
+device_init_wakeup() fails
+devres_release_all()
+  free_irq()
+  rtc_device_release()
+  devm_regmap_release()
+  devm_kfree(atcrtc_dev)
+                                    atcrtc_alarm_clear()
+                                      guard(rtc_ops)(rtc->rtc_dev)
+                                        <-- use-after-free
+
+atcrtc_alarm_clear() then locks the freed rtc_dev->ops_lock and accesses
+the freed regmap and unmapped MMIO space.  Using devm_work_autocancel()
+between devm_rtc_allocate_device() and devm_request_irq() would ensure
+LIFO devres unwind calls free_irq() first and cancel_work_sync() before
+freeing rtc_dev, regmap, and atcrtc_dev.
+
+[ ... ]
+
+> @@ -332,7 +334,6 @@ static int atcrtc_probe(struct platform_device *pdev)
+> =20
+>  	atcrtc_dev->rtc_dev->ops =3D &rtc_ops;
+> =20
+> -	INIT_WORK(&atcrtc_dev->rtc_work, atcrtc_alarm_clear);
+>  	return devm_rtc_register_device(atcrtc_dev->rtc_dev);
+>  }
+
+[Severity: Medium]
+Does leaving rtc_dev->ops assigned here race with an alarm IRQ firing
+after devm_request_irq()?
+
+Because rtc_dev is now non-NULL when the IRQ goes live, an early alarm
+interrupt calls rtc_update_irq(), which schedules rtc_timer_do_work().
+rtc_timer_do_work() reads rtc->ops under ops_lock in __rtc_read_time()
+while atcrtc_probe() writes rtc_dev->ops without holding ops_lock:
+
+CPU0 (probe)                        CPU1 (kworker)
+devm_request_irq()
+  <hardirq> atcrtc_alarm_isr()
+    rtc_update_irq()
+      pm_stay_awake()
+      schedule_work(&rtc->irqwork)
+                                    rtc_timer_do_work()
+                                      mutex_lock(&rtc->ops_lock)
+                                      __rtc_read_time()
+atcrtc_dev->rtc_dev->ops =3D &rtc_ops     if (!rtc->ops)  <-- data race
+
+In addition, if the IRQ fires after device_init_wakeup() and
+rtc_timer_do_work() observes rtc->ops =3D=3D NULL, __rtc_read_time() returns
+-ENODEV and rtc_timer_do_work() returns early without calling pm_relax(),
+leaving the wakeup source active and blocking system suspend.  Assigning
+atcrtc_dev->rtc_dev->ops =3D &rtc_ops before devm_request_irq() avoids both
+issues.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211085006.4522=
+23-1-yuanfuxie@stu.pku.edu.cn?part=3D1
