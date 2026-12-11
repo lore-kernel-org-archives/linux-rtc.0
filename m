@@ -1,56 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796995874;
-	b=eW5iLsFCoXnVR+Jfh98V/ghjmbA+hXZyyrk8j8uQmL2WO6eALvsBpo3RHdiqAIN50DXp
-	 Z8hQnTLKQNnq2U7bEVzlOlZMOrrFGix+XdF2tV17pNOr9x/3qFeh6GTWMwS3Mf6wGB08i
-	 sASs/gvfaiSyahR9NrwvVIcIC8rW+qDxPqAg4N5EgCirIEA8jNjWugQhtFrTbdHQHg4hY
-	 /k6/GLG5fILm7SXomPgus1LljC56tLerPg0jISJ1HxJjHXMiFP/H0BvQgAMWIGXf7zDj7
-	 u5M9Dyk5vhLVq8zy0z+jmzuaY+q50hF0U4CKEX4saVZZUpvlYMetT2e59fUaJTkvfkw==
+	t=1797016826;
+	b=UD8O927elcVhGErut+BzpzmZLK/vT6jjlUw4pTIsDXMMAbt+Ig8QBiBdbp1f8O/hVqvB
+	 Ua6PAgGsXsXG9xCOLg9+NCgCkYxvUSUeCxXBS+YKPFyuyIahqXiWTNWTPl73BtwuTy8ek
+	 MXcx9Gapeshi9DjeAEzNIPLy9SoUcx07OGpdjU5ldsFJNAGzu50LEDYzj43ZbVqN46Lu1
+	 bsCZvpl7SiGoxeVeitdVSRtFUDWUwhneOs2t2kcUGM6KPOu/7NkNCmJGa5ZnIyL5rmY66
+	 lQ3V7btQ6qIpc3GMCYcN1J5/Y181BI9ct/MwBKdUnLKa3TS5D3495bIf/jIKK33jBjA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796995874;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=/p6H5eP1ongQxVoO5bFrfgf6vsUTes7mXI4DuVdSxh4=;
-	b=fWSePeybUmzjEXw70nZA45XN5ZMVlPfpMVpTdAHxKEorco5nogQmua4vzrx7J90y8cug
-	 E1jFe+hNbu7yvOSU6JFrVTEWXoTXWlQymWHpRfXTnrXPA3GWMiOQboXJr/DggJTPp8mWe
-	 fb3w9XnOEBsLzkkmJH5PpEBr1+s05bSVPxqR+326gO38gMm2oeizl3yOatfDrkME2llL7
-	 HwTdL1Z4xDh0Mfto/EAHGTLoRS6onI6C/2G4K+/BZk8GNZE5pbkUTS3lg7HdK9PO8Sj/V
-	 88F1Io5jN8uDlm+iYHHG0qjYnOPcUTgBdBzJ3uOdwh8wafKT859Sby2v12Vb+Xz2kbQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797016826;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:In-Reply-To:References:X-Rvlab-Draft:Date:
+	 Message-ID:MIME-Version:Content-Type;
+	bh=uKQQzqXqFSZnKCxECYzOlZecigBJ3Q20BVdk6EqGL3c=;
+	b=XvB7QEuw1qHJA0fxM/G+ys6fp7NL+c/6VQeHdZqvQHVUMwoq77RVMgJcZuT/VvdvDVDP
+	 U9u4/UJCaxRU2vH5afLeSfX+EEJ7raR6FTw8KeYNUtjFkuodWykim+NYoBNQcElzVuoWo
+	 CykbFqQaYH2jBECi4IKwU4bMdxAJ2khF2HNmI5aj1S3Rxhepib7d313s6qwYvL2yOvOzn
+	 Q/A9vgdHX3T/xBu0vdpnt/Y3dMYhJkSgD27HzAHAUuUywH24KprnIFzcXLVQUWnKwePob
+	 pASx0D12boGHYXlekbwsXjbBe6iqo5UGiFQx/K12K7ek9sNeh/ObBKMhXXjIW2SIcRA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="mcb/W6ne";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=baylibre.com;
+	spf=pass smtp.mailfrom=baylibre.com;
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=XXpNoSOL;
+	arc=none smtp.remote-ip=209.85.210.182
+Received: from mail-pf1-f182.google.com (mail-pf1-f182.google.com [209.85.210.182])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14AE8606A327
-	for <linux-rtc@vger.kernel.org>; Fri, 11 Dec 2026 13:31:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0E05606A32E
+	for <linux-rtc@vger.kernel.org>; Fri, 11 Dec 2026 19:20:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0E05606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mcb/W6ne
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 836C51F0092B;
-	Fri, 11 Dec 2026 13:31:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796995873;
-	bh=/p6H5eP1ongQxVoO5bFrfgf6vsUTes7mXI4DuVdSxh4=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=mcb/W6nehBkt9zM1M/XAYFBKYSSwQv2uFoLqDJtp0tU7uG/E791Dp0O0nANwkQ18l
-	 1DkCeUatErxQGDmeU98W/N/pZqLjdzzryujQlLjuIg8yXXlvNe6kzJRpVbu5Hgp7PR
-	 zs6/7WbJdkoEfQ2vye36p14VOhwhS7+VTlZSKN1vObmSuG56jcZhMYT9xHVbyiu81q
-	 HFMyftceSFZXRNAmNWnkVJVeHNSPV/S3pAE7zAM+7kzH5lYguSBt0AS9RoprkqJa1x
-	 1aDIcO0LlyyJLFUczG2IO4/Ub77TmAYdh5dlCmDEX1Wkv3QP2+pZfxbsjpYJpHPvTr
-	 XqJ9tbvlSvXmw==
-Message-ID: <sashiko-outbox-263517@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3] rtc: sunplus: fix IRQ setup ordering in sp_rtc_probe
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Yuanfu Xie" <yuanfuxie@stu.pku.edu.cn>, linux-rtc@vger.kernel.org
-Cc: "Alexandre Belloni" <alexandre.belloni@bootlin.com>
-In-Reply-To: <20261211132054.1354835-1-yuanfuxie@stu.pku.edu.cn>
-References: <sashiko-outbox-263123@kernel.org>
- <20261211132054.1354835-1-yuanfuxie@stu.pku.edu.cn>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=XXpNoSOL
+Received: by mail-pf1-f182.google.com with SMTP id d2e1a72fcca58-8e32ddf6faaso608818b3a.1
+        for <linux-rtc@vger.kernel.org>; Fri, 11 Dec 2026 11:20:25 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=baylibre.com; s=google; t=1797016825; x=1797621625; darn=vger.kernel.org;
+        h=content-type:mime-version:message-id:date:references:in-reply-to
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=uKQQzqXqFSZnKCxECYzOlZecigBJ3Q20BVdk6EqGL3c=;
+        b=XXpNoSOL7yXExosCD75elqI3kwF5FQU6mRakkcRGpwyH1sy6kgbXXVc44FWEcjeUsb
+         DPLh+G2Xx6b7/yt2UeDPo+NeCryerc9/z8WhrOPTe84/C9d4Ub8nGluaWmzgKa0pC545
+         aPErbdJFr32z81ucbblJeSXBfoFNvkh+WTAgJA/mob5C98Y5b+gyPnTJtjlv4LQJyF/2
+         z1QsunnnBq9lEpCGzeJBjVxuNRyjZLl9cV4sJ1PY12e8JPtE82VcX2rk09TC62kd0lFT
+         hcQ5iSH/INFgfDsdpCAHIvTqbE3YLFu4dkGc32hVplqCGaETYVhis1gt2S6x2FM0caC6
+         fQjQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797016825; x=1797621625;
+        h=content-type:mime-version:message-id:date:references:in-reply-to
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=uKQQzqXqFSZnKCxECYzOlZecigBJ3Q20BVdk6EqGL3c=;
+        b=ZQDaLus+1G7CXhGonF3/awthtIdtNZRz/+JoOzNYK9v1le3Ktw6e2/q75CKqS6yzfA
+         OHrBcFiRB4GB+Jc/5BjxZhhv64S/1TnE7W7kpHmqxHiTzGNXAeKsYKSo12s0s49SNAg9
+         nROPuCkXrmk0l2tueiTMwBYsJP+nkQyJNTbWJgxXT2N8tB1qs1243zm+O9ZTzsbHbwlJ
+         yCdaHlAf12f425hulfAFp3Cs3/TPety16VYPNsOHvJDDwT9yLvyIu8pP0wrZSplo5yhT
+         kubzijSo9ZuRWo81IUNIEQ6iigRquNKcQaM/fbb0y10EOFzZVhzcPIURtk5RbIMji64k
+         uTsg==
+X-Forwarded-Encrypted: i=1; AL+hErHhFiW18GfuO69+ccS4FXzJBpXUSodFpDG5PanwBNWTE9xLVSna6fbSytYiD/+4y1Eph7BdiObEjBw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF6Y3hi/TYS6/W179ssMfrhqPdghIckJuNVhrrXkhLhcJ9Puhvt
+	FgNphAXbhvHy3BGBY5uL2zKnal/RfjouDHgBdto8LNxX4HK/MVkhMUpas+JV5a3t88E=
+X-Gm-Gg: AZFdTZd6JfgDn8k90JkdU7+R2Vr70DiELRI8Rhbc43U5YVzcirf+YWyF259W4DZt4v6
+	yCys7yjqkzG1+JubDihuU3lCRbt9Mip9sfxPPe8R8AWjCfxOvfb/ONStF/J8xLmH/NghMlK+/iZ
+	yb0QQNgVfTA1NxqfsrN7rRXxNFy6Oq0beJK2dbdNCkOR+89pn23DZJgKmnFDAGzJ+aHSGEmNxMd
+	GkCUWxGIu1XH/nxsItSwgh3QshPWj03piM+EaB1hK6QAsdlZOnFA9jrziqtS3voWm5Yudygcqws
+	WihkR6mpWEGm53AXEdpIkM2xwiKqkscGk9oI7tGJOaPDML9YpVrzGIbU4FY2DlYXth4IkmJSWWk
+	h18kXt4iz0qQiY4MFbqmep3XNFML8XrG1Rv4MVRbnC+uiXeWvU0Kg7LVB/P1EUo0c/5k8ZxTMmp
+	7ZXDNH1jAsnWijJ9ksxFQ9irDxmMNxSbRKRcA12epKM6QI/HVRy91me+nwmwfhqFq43uPSzFnWk
+	CnbIktZKV5zw3VfVGHQEBrS7FVcBU97tVg8QFPBuw23VKabVHR569Sb4WvPQdq7YI+kY9MrFXZb
+	eMkTpFAURkQ8wbh4EJNOgvUyIGcR87wzUEXv+yJuAeSJkd4=
+X-Received: by 2002:a05:6a00:17a7:b0:8e0:bf84:7187 with SMTP id d2e1a72fcca58-8e93ccaea07mr203397b3a.9.1797016825044;
+        Fri, 11 Dec 2026 11:20:25 -0800 (PST)
+Received: from localhost ([71.212.200.170])
+        by smtp.gmail.com with UTF8SMTPSA id d2e1a72fcca58-8e7f1f781bbsm2432774b3a.29.2026.12.11.11.20.24
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 11:20:24 -0800 (PST)
+From: Kevin Hilman <khilman@baylibre.com>
+To: Owen O'Hehir <oo.hehir@gmail.com>,
+	Alexandre Belloni <alexandre.belloni@bootlin.com>,
+	linux-rtc@vger.kernel.org
+Cc: Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Emil Renner Berthing <kernel@esmil.dk>,
+	Paul Walmsley <pjw@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>,
+	Alexandre Ghiti <alex@ghiti.fr>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-riscv@lists.infradead.org,
+	Hal Feng <hal.feng@starfivetech.com>,
+	"ziv.xu" <ziv.xu@starfivetech.com>,
+	Conor Dooley <conor@kernel.org>,
+	Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>,
+	E Shattow <e@freeshell.de>
+Subject: Re: [PATCH v3 0/4] rtc: Add StarFive JH7110 RTC support
+In-Reply-To: <20261109154501.63762-1-oo.hehir@gmail.com>
+References: <20261109154501.63762-1-oo.hehir@gmail.com>
+X-Rvlab-Draft: True
+Date: Fri, 11 Dec 2026 11:20:24 -0800
+Message-ID: <7h4icjmxon.fsf@baylibre.com>
 X-Mailing-List: linux-rtc@vger.kernel.org
 List-Id: <linux-rtc.vger.kernel.org>
 List-Post: <mailto:linux-rtc@vger.kernel.org>
@@ -60,70 +114,28 @@ List-Unsubscribe: <mailto:linux-rtc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rtc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 13:31:13 +0000
+Content-Type: text/plain
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] rtc: sunplus: registering RTC before devm_request_irq()
-  breaks alarmtimer
---
+On Mon, 09 Nov 2026, Owen O'Hehir <oo.hehir@gmail.com> wrote:
+> The JH7110 has an RTC in its always-on domain that mainline does not
+> support. This series adds a binding, a driver, a MAINTAINERS entry and
+> the SoC DT node.
 
-commit fa3bf06dd8f71ceb495250b92d44f9fa0c2e7cfa
-Author: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+[...]
 
-rtc: sunplus: fix IRQ setup ordering in sp_rtc_probe
+> Known behaviour: the RTC loses about the length of a reboot across a
+> warm reboot; the counter appears to stop during reset. After the
+> StarFive vendor kernel the first boot found an invalid time.
 
-This commit moves devm_request_irq() after devm_rtc_register_device() in
-sp_rtc_probe() and converts the clock, reset, and wakeup handling to
-devres, removing sp_rtc_remove().
+FWIW, I see the invalid time too on a VisionFive 2 v1.2A after a cold
+power-on (hwclock: RTC_RD_TIME: Invalid argument), so it doesn't seem
+specific to the vendor kernel having run before.
 
-Link: https://lore.kernel.org/r/20261211101227.687542-1-yuanfuxie@stu.pku.e=
-du.cn
+Otherwise, on top of riscv for-next (v7.4-rc4-26) the RTC probes,
+setting it from the system time reads back the same, it advances at
+the expected rate over a few seconds, and a wakealarm can be set and
+cleared.
 
-> diff --git a/drivers/rtc/rtc-sunplus.c b/drivers/rtc/rtc-sunplus.c
-> index aeff6f1d259f2..0c81edc831996 100644
-> --- a/drivers/rtc/rtc-sunplus.c
-> +++ b/drivers/rtc/rtc-sunplus.c
+Tested-by: Kevin Hilman <khilman@baylibre.com> # VisionFive 2 v1.2A
 
-[ ... ]
-
-> @@ -284,7 +272,12 @@ static int sp_rtc_probe(struct platform_device *plat=
-_dev)
-> =20
->  	ret =3D devm_rtc_register_device(sp_rtc->rtc);
->  	if (ret)
-> -		goto free_reset_assert;
-> +		return ret;
-> +
-> +	ret =3D devm_request_irq(&plat_dev->dev, sp_rtc->irq, sp_rtc_irq_handle=
-r,
-> +			       IRQF_TRIGGER_RISING, "rtc irq", plat_dev);
-> +	if (ret)
-> +		return dev_err_probe(&plat_dev->dev, ret, "devm_request_irq failed:\n"=
-);
-
-[Severity: Medium]
-Can calling devm_rtc_register_device() before devm_request_irq() leave
-alarmtimer permanently bound to a dead rtc_device if devm_request_irq()
-fails?
-
-During devm_rtc_register_device(), alarmtimer_rtc_add_device() binds
-wakeup_ctl.rtc to sp_rtc->rtc and takes a module and device reference.
-alarmtimer_rtc_interface has no .remove_dev callback, so devres cannot
-detach it if devm_request_irq() fails (e.g. with -EPROBE_DEFER).
-
-Unwinding then clears rtc->ops while wakeup_ctl.rtc stays latched, which
-breaks alarmtimer_suspend(), blocks later RTCs with -EBUSY, and leaks
-both references.
-
-Exposing /dev/rtcN and enqueueing any existing alarm before
-devm_request_irq() also leaves a window where a rising-edge alarm
-interrupt can be missed.
-
-Requesting the IRQ after setting sp_rtc->rtc->ops and finishing the
-hardware setup, with devm_rtc_register_device() last, avoids both
-issues.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211132054.1354=
-835-1-yuanfuxie@stu.pku.edu.cn?part=3D1
+Kevin
