@@ -1,50 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796979015;
-	b=oWjczMxc7mU5JKXi2r58guRyE8lUrstGg42pyQwMlPMaUoHckzgWOGRP93oz2VT3ceZc
-	 fmrjFBPjwA6C6+wWJ8uvQlWRwBcrw23/ShGh0J6F4eZyZe1NH/cAb/TKw7L0xGyDRd2MU
-	 VojRx31oo0/hLoXFfrJeAmNodaXFQ+0g9RsCOeX0ULNIffV09DhyyVROB6GexKrqGXmRs
-	 DijlJ2OUV2ILmLIhanqhVXqRrt39Hyzo9i8ljnuhQTKLyvSQmV07wrRR+C1mvTsjm2Dgc
-	 Y3nHBeNobeJ6RuF/1mrhSu2ZY7RLN9bveFbLi4FvIQvUhmdIXAh3w3JGsAxp4ADC/Gw==
+	t=1796979053;
+	b=h+Mi0/C8zaKQMonLKandsibb7exGbbs38NXcRTAY5TfrfsR2RlfNyxTpJc9mSw44wLao
+	 MODXdS4KK2Hk9Ggvgp52DGE4bx9A55nvpnpIDUxrXaq5270eDUu2Xt20rQ0eWt2MHiEJA
+	 7+q55QP/Fl+uTZgjr4mZ1NRKRbLQ4YfE/3YdBd4X0wFghKZG+YsKWKQdTa5e8f74iNVov
+	 efHnFmlHSKeANyUnTpOnfq456zPjwixK1pDzhDtF2WIeWRCFCjQE7lRoBDmJnrSGUF6xc
+	 k13wWjnRomcQtCBeX9Yiolm8yXrcFMJXMbj3n8l90TmDGyH9+7j1jDW3hkbIK/kokaA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796979015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796979053;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
 	 X-HM-Spam-Status:DKIM-Signature;
-	bh=hca1dyjbbea93tBs9bwnic8WbA3Idlei96ht21GAzO4=;
-	b=3RV53jKLRPwSyP+WhU+wB7lXomw9Fj5XQ6BCdMPESUWe3RY6MI1gCSftx9QsXCB84kdQ
-	 KN426QhyvS01yIeuNtVFH5IkOss/K4ljtuesB+LKvQF/uVkx+HUElFw5Kw4L/Z3H36pee
-	 RDz4pBmKelh9/C0VYozlf7Ow65baDcV01bjV1UXubbh0a3IHel1f1sSdwhCFUDNM3Yd62
-	 YAfHtRrntm0aP8Pxuu/DUmwnqBeOhNjTNlvxMNq8UaxIFN6nI/R5DH+6GExqjEkmIF524
-	 XUmat+SlIPmx66/i3IVMdilUzZBOKMcnhhmODzr066pSSDMd9TrhVj92KJALz4boftw==
+	bh=9VGKpx2EQAralMOTG7em0vktfafpL/9Dkf8YQWx8ghI=;
+	b=a21E22Xl1lWcJoYh8bH0uaEy+/jTZX8Pzwl9QnpkBp704SBSl4/fJs6fVP+a8TlDUQMa
+	 x2eoGreNW+guEX01xbT8mULtl0XUKBPkxxKfmaRWaSMMf7FOqwkgPyWzPylLQjpIYJJs7
+	 7YJbFgJyZqjkARH4KiNu1KSGR9G8cd5pVNhHqZ9ZXD0yLZ5wqtR8w10QGx9zCwRKdvtgO
+	 155In4S9CdoqkGKygX/tQxbth6PtzmX3oIAryy/ka5i38vPm6hl1DXQQUqewLxMFEirP5
+	 nL1aaKzVVTF0t7I4+39qEddOS71ODB1bh5SZz+YCtkkXX9U3S87tKubqWWt1FTz9XlA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=stu.pku.edu.cn;
 	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=JAZQhGxr;
-	arc=none smtp.remote-ip=45.254.49.198
-Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b="BDdml/v0";
+	arc=none smtp.remote-ip=101.71.155.101
+Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D33D606A695;
-	Fri, 11 Dec 2026 08:50:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1D33D606A695
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E9F6606A68B;
+	Fri, 11 Dec 2026 08:50:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E9F6606A68B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=JAZQhGxr
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=BDdml/v0
 Received: from AAStation.lan (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 7094f698d;
-	Fri, 11 Dec 2026 16:50:09 +0800 (GMT+08:00)
+	by smtp.qiye.163.com (Hmail) with ESMTP id 7094fcf69;
+	Fri, 11 Dec 2026 16:50:48 +0800 (GMT+08:00)
 From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-To: CL Wang <cl634@andestech.com>,
+To: Vincent Shih <vincent.sunplus@gmail.com>,
 	Alexandre Belloni <alexandre.belloni@bootlin.com>,
 	linux-rtc@vger.kernel.org
 Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH] rtc: atcrtc100: initialize the alarm work before requesting the IRQ
-Date: Fri, 11 Dec 2026 16:50:06 +0800
-Message-ID: <20261211085006.452223-1-yuanfuxie@stu.pku.edu.cn>
+Subject: [PATCH] rtc: sunplus: fix IRQ setup ordering in sp_rtc_probe
+Date: Fri, 11 Dec 2026 16:50:46 +0800
+Message-ID: <20261211085046.453621-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-rtc@vger.kernel.org
 List-Id: <linux-rtc.vger.kernel.org>
@@ -56,86 +56,78 @@ List-Owner: <mailto:linux-rtc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa2644ba93d03a1kunme5634c94cdb23
+X-HM-Tid: 0aa2644c3e7703a1kunm4741bf45cdbb3
 X-HM-MType: 10
 X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCHkxMVktIGBlIGU0aGENIH1YeHw
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaHk5LVkkZTU1DSB1IShoZQ1YeHw
 	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
 	NMVUpLS1VLWQY+
 DKIM-Signature: a=rsa-sha256;
-	b=JAZQhGxriVPYsoV5aOXch99Nd20edRAmTgZONqA8o0v28ciJIslG+DomE+6DayfyYZArEdU7bH5TA1QJQhqSWPIEjrenysnkXFoxDzXWq3PvgKZXMxFo0tXjhgWfIUjD3IAq1c544TOU95ti5JlgBIq/MKln8M7EXmbaKI+bgCI=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=hca1dyjbbea93tBs9bwnic8WbA3Idlei96ht21GAzO4=;
+	b=BDdml/v0t0l+5V4sDf7xggKl0FgAo5dXYLb7ZKEAhlawWtXf3GYUVo5BQYZfgD0GpzDm/iPYkKBxVYTZp7UgE77FmJJwNgRNA+b41oeODWMYQLg4HeJAM4JwDHOrUQUV8dRYPe3keF8NYSMq4cmqyfHJ+PDdx8XQepldF6I3cXQ=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=9VGKpx2EQAralMOTG7em0vktfafpL/9Dkf8YQWx8ghI=;
 	h=date:mime-version:subject:message-id:from;
 
-atcrtc_probe() requests the alarm interrupt before rtc_dev is allocated
-and before rtc_work is initialized.  The interrupt line is live as soon
-as request_irq() returns, so an alarm status left pending (warm reboot,
-kexec, or a wakeup alarm) enters atcrtc_alarm_isr() with rtc_work still
-zeroed and passes it to schedule_work(), which warns in __queue_work()
-because the work list entry is empty and drops the work.
+sp_rtc_probe() requests the RTC interrupt before the driver data and
+the RTC device are set up.  The line is live as soon as request_irq()
+returns, and sp_rtc_irq_handler() reads dev_get_drvdata() and
+dereferences sp_rtc->rtc without a NULL check, so an interrupt in the
+window oopses.
 
-Allocate the RTC device and initialize the work before requesting the
-IRQ.  rtc_dev is devres-managed, so the later failure paths release it
-unchanged.
+Allocate the RTC device and store it as driver data before requesting
+the IRQ.  The allocation failure path reuses free_reset_assert; the
+clock and reset pointers are still NULL there and both release helpers
+accept NULL.
 
-Fixes: 7adca706fe16 ("rtc: atcrtc100: Add ATCRTC100 RTC driver")
+Fixes: fad6cbe9b2b4 ("rtc: Add driver for RTC in Sunplus SP7021")
 Cc: stable@vger.kernel.org
 Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 ---
 
 Tested on v7.3 (c03c1a14507d, KASAN + lockdep, x86_64 QEMU, driver
-built against that tree, virtual platform device with a memmap-backed
-register page and a synthetic alarm IRQ): with the probing CPU held for
-3 s after request_threaded_irq(), the unmodified driver hit
-WARNING: kernel/workqueue.c:2432 at __queue_work in 3 of 3 runs (the
-call trace contains atcrtc_alarm_isr); with this change the same
-trigger produced no warning in 1 of 1 run and the alarm-clear work ran.
-Builds without new warnings (default and W=1) on v7.3 and
-checkpatch --strict is clean.  Reproducer available on request.
+built out of tree against that kernel, virtual platform device with a
+named "rtc" MMIO resource and a synthetic IRQ): with the probing CPU
+held for 3 s after request_threaded_irq(), the unmodified driver hit
+BUG: KASAN: null-ptr-deref in sp_rtc_irq_handler in 3 of 3 runs; with
+this change the same trigger produced no splat in 1 of 1 run.  Builds
+without new warnings (default and W=1) and checkpatch --strict is
+clean.  Reproducer available on request.
 
- drivers/rtc/rtc-atcrtc100.c | 15 ++++++++-------
+ drivers/rtc/rtc-sunplus.c | 15 ++++++++-------
  1 file changed, 8 insertions(+), 7 deletions(-)
 
-diff --git a/drivers/rtc/rtc-atcrtc100.c b/drivers/rtc/rtc-atcrtc100.c
-index 25183331a158..2b77a945253c 100644
---- a/drivers/rtc/rtc-atcrtc100.c
-+++ b/drivers/rtc/rtc-atcrtc100.c
-@@ -301,6 +301,14 @@ static int atcrtc_probe(struct platform_device *pdev)
- 				     "Failed to get IRQ for alarm\n");
- 	atcrtc_dev->alarm_irq = ret;
+diff --git a/drivers/rtc/rtc-sunplus.c b/drivers/rtc/rtc-sunplus.c
+index aeff6f1d259f..3444a37c9206 100644
+--- a/drivers/rtc/rtc-sunplus.c
++++ b/drivers/rtc/rtc-sunplus.c
+@@ -246,6 +246,14 @@ static int sp_rtc_probe(struct platform_device *plat_dev)
+ 	if (sp_rtc->irq < 0)
+ 		return sp_rtc->irq;
  
-+	atcrtc_dev->rtc_dev = devm_rtc_allocate_device(&pdev->dev);
-+	if (IS_ERR(atcrtc_dev->rtc_dev))
-+		return dev_err_probe(&pdev->dev, PTR_ERR(atcrtc_dev->rtc_dev),
-+				     "Failed to allocate RTC device\n");
++	sp_rtc->rtc = devm_rtc_allocate_device(&plat_dev->dev);
++	if (IS_ERR(sp_rtc->rtc)) {
++		ret = PTR_ERR(sp_rtc->rtc);
++		goto free_reset_assert;
++	}
 +
-+	set_bit(RTC_FEATURE_ALARM, atcrtc_dev->rtc_dev->features);
-+	INIT_WORK(&atcrtc_dev->rtc_work, atcrtc_alarm_clear);
++	dev_set_drvdata(&plat_dev->dev, sp_rtc);
 +
- 	ret = devm_request_irq(&pdev->dev,
- 			       atcrtc_dev->alarm_irq,
- 			       atcrtc_alarm_isr,
-@@ -312,12 +320,6 @@ static int atcrtc_probe(struct platform_device *pdev)
- 				     "Failed to request IRQ %d for alarm\n",
- 				     atcrtc_dev->alarm_irq);
- 
--	atcrtc_dev->rtc_dev = devm_rtc_allocate_device(&pdev->dev);
--	if (IS_ERR(atcrtc_dev->rtc_dev))
--		return dev_err_probe(&pdev->dev, PTR_ERR(atcrtc_dev->rtc_dev),
--				     "Failed to allocate RTC device\n");
--
--	set_bit(RTC_FEATURE_ALARM, atcrtc_dev->rtc_dev->features);
- 	ret = device_init_wakeup(&pdev->dev, true);
+ 	ret = devm_request_irq(&plat_dev->dev, sp_rtc->irq, sp_rtc_irq_handler,
+ 			       IRQF_TRIGGER_RISING, "rtc irq", plat_dev);
  	if (ret)
- 		return dev_err_probe(&pdev->dev, ret,
-@@ -332,7 +334,6 @@ static int atcrtc_probe(struct platform_device *pdev)
+@@ -270,13 +278,6 @@ static int sp_rtc_probe(struct platform_device *plat_dev)
+ 		goto free_reset_assert;
  
- 	atcrtc_dev->rtc_dev->ops = &rtc_ops;
+ 	device_init_wakeup(&plat_dev->dev, true);
+-	dev_set_drvdata(&plat_dev->dev, sp_rtc);
+-
+-	sp_rtc->rtc = devm_rtc_allocate_device(&plat_dev->dev);
+-	if (IS_ERR(sp_rtc->rtc)) {
+-		ret = PTR_ERR(sp_rtc->rtc);
+-		goto free_reset_assert;
+-	}
  
--	INIT_WORK(&atcrtc_dev->rtc_work, atcrtc_alarm_clear);
- 	return devm_rtc_register_device(atcrtc_dev->rtc_dev);
- }
- 
+ 	sp_rtc->rtc->range_max = U32_MAX;
+ 	sp_rtc->rtc->range_min = 0;
 -- 
 2.43.0
 
