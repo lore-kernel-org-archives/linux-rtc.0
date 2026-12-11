@@ -1,48 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796980813;
-	b=3pTJmiK0IFDrpNAHIP0dIhPgBidDnvfHGNI/rruzAOfSTE4OJ1Z7Mkc8RDuGIvmfQoD/
-	 HLohH3iExpsJnfU2I2UT355SDf+o4ErZTYrVrLoVPvQ4kYjWpo3GvTMBv+xheqDasytSb
-	 5X2dCcWIun1+NOGugsrLwYvuzMrnimgkGC5ZYj3XFksPnq7PxwDcQc7ar1EkNdIE/3A9R
-	 IRVOCIDG4NELXdIWmKUu35o7e6d1GkW+igSW3grVVQtIkpTv4gE7tIG01TZyOIJGL2qlt
-	 cHIGzlvEA+eLq+VsfU3I9SyeCStrqHcCBsM3NL9vsql6biA0vYVPA5XZB97dbPOGZ5w==
+	t=1796980988;
+	b=qLEqMakvDGO2D9qj/ME8aee66OB6StrLhSEbUSbS6d+tv0XAZbiePX9ODjjUMj7uud/s
+	 0IFj719MwAQreVXnXT6BEPGeKZnivPBO9NY293l33DhyqOfDPprQA6qPBm4vSnVBboJHx
+	 7yFIfHVCsLzvqH137PS9NksU78MUUnQ+bRIcQ0OFcyWf998Eo5kl1JH/qhX5DecwYs521
+	 xYkIc819TL3mHg4C7rFnAYlUyfFXlePnqVtBSHSItMws+iUTGRE+yYK7Dh2AMQaPqRD3k
+	 L1A306JK3w2lRECZ5nL0s0EzPd2XBf/PerPkohX2BVxrTVJiNgluZz0GLlNf/yY0fNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796980813;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=JpmvOxFPFEqZysh4V3+7bofG8nAqrpZYfTZZy9K8k9o=;
-	b=BMJf4blzkrs430C5ct6B1wsyyWFnNVUN0UfwqW8ASCOHJ92WtZFN285wjDbqfZaEAGOD
-	 lyyKEYYX+TBzuuBdWcZESmPLXjGVbA0H96ca5ck0ZnmgSILV6+neYjfRndxk97EoK5Hes
-	 veXSZPhwUWlBPSDiEg/692Awgfjj+Bkvjac3zw0ozH7P4VATqJ8Ur0gp4v4Wq2ybws4LS
-	 L1Px4jyBYL46JObzul4ePZC9Iw5TILR2VZ8tT9oTOf8HkPxEvBMgbRXbnRCe7anlGc2/H
-	 /v5YQCW+DTRuhf8nF0E/ma/xnSkDU9gL01HwSZsFPGxyALHJz6CBl/NN8XlJZV086Xw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796980988;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=SINjZp0xdcJvYewB3tRX/lPLuUV8O6c8vqyWRlvp8z4=;
+	b=DDIIlljk6AJzX+MDef0YrmBbspnZR6G6bQBVVwIDnU6JiWOHWk4sn42zYKIGcehKeDzS
+	 tziS1aRPnsZCNojvaFt+n2ztcONLwvGO4LbsN5+QsRTe9ew2aeK8svgUsXUuv7c0wARAX
+	 0a0sCq1eTAoAwjnXvoelo0MUkipfTeM67/F9IGSXuOLis3gAzsIhrexDgs08oWyzBxFOR
+	 T0brpjIP9B9PZqbrCJEKeD2qneMj6XVWOLq4GO9/BlEwQTfxBKz7SXARmpc6PMBmILzBC
+	 3KjBQIMFDS6TGCI71ahw1vEPZ+1eysTNE2WG1Nyb94QrT76RgDeRwX1uVAt8bmZWMCA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mail.sdu.edu.cn;
-	spf=pass smtp.mailfrom=mail.sdu.edu.cn;
-	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=X84V6P74;
-	arc=none smtp.remote-ip=101.71.155.101
-Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="iU3/Cp7F";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 260F6606A339
-	for <linux-rtc@vger.kernel.org>; Fri, 11 Dec 2026 09:20:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 260F6606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mail.sdu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.sdu.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FB70606A325
+	for <linux-rtc@vger.kernel.org>; Fri, 11 Dec 2026 09:23:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=X84V6P74
-Received: from user.localdomain (unknown [223.80.110.101])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70965a91f;
-	Fri, 11 Dec 2026 17:20:09 +0800 (GMT+08:00)
-From: Tian Xuechen <202300460064@mail.sdu.edu.cn>
-To: alexandre.belloni@bootlin.com
-Cc: linux-rtc@vger.kernel.org
-Subject: [PATCH] rtc: ds1307: Remove clock providers on device teardown
-Date: Fri, 11 Dec 2026 17:20:08 +0800
-Message-Id: <20261211092008.1139383-1-202300460064@mail.sdu.edu.cn>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iU3/Cp7F
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED51D1F00A06;
+	Fri, 11 Dec 2026 09:23:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796980988;
+	bh=SINjZp0xdcJvYewB3tRX/lPLuUV8O6c8vqyWRlvp8z4=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=iU3/Cp7FbNm7DQPOMlMDtvUOy3id8TzuxTwWkWV05t0Sdwp+gItJ1mj3mXnJcwke5
+	 +Se6gTiW1kH1Xr59Jz+b+Ihb6xE25fiIqAmQU8kN3x4mxhh/gI3FH9tvxxKiMsIig+
+	 +NanwktGlYBb21Vi7DuQlC2yQVm+XZ5gkVpmZx3il9ZssJKOPdNolplNlG6N1bGh7D
+	 2kvVkKCgzoQtusOLdZzKevauCdzghZphtNTSpcs3ujExz28koyv/Cm4kZOxpdOIRO4
+	 M7pbgjP3WA2FDtvhRnNPa1Ch5iuh+/oSx+SRWlMgnZA7GauzShZbDHR1GuJfqQGfVf
+	 VQlU9YbVJYAlw==
+Message-ID: <sashiko-outbox-262995@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] rtc: ds1307: reject an invalid day of the week for
+ rx8130
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Guanglei Zhu" <zhugl3@xiaopeng.com>
+Cc: linux-rtc@vger.kernel.org, "Alexandre Belloni" <alexandre.belloni@bootlin.com>
+In-Reply-To: <20261211090607.1807148-1-zhugl3@xiaopeng.com>
+References: <20261211090607.1807148-1-zhugl3@xiaopeng.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-rtc@vger.kernel.org
 List-Id: <linux-rtc.vger.kernel.org>
 List-Post: <mailto:linux-rtc@vger.kernel.org>
@@ -52,107 +60,57 @@ List-Unsubscribe: <mailto:linux-rtc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rtc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa264671de303a2kunm7ef0434ab61dc
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCTx5CVk4YTUoeH08dTh4dSlYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJSUhVQ0tVSkpLVUpLSllXWRYaDxIVHRRZQVlPS0hVSktJQk
-	NDTFVKS0tVS1kG
-DKIM-Signature: a=rsa-sha256;
-	b=X84V6P74S26IBZnT9QoyNJe2+IZrEYm+ruPuAHi4pJ1UymXCQMQD2WK5sk7s67FpvIcQDcwpw4D8ZfEWH025FsGR4XnaoM8gwT9nzP141utlM4kQW46QsWJJd5JFTHwxJlTjAC4B3d1QtbBZDweunaZQyuHCUoOS/vUiadwC3rE=; c=relaxed/relaxed; s=default; d=mail.sdu.edu.cn; v=1;
-	bh=JpmvOxFPFEqZysh4V3+7bofG8nAqrpZYfTZZy9K8k9o=;
-	h=date:mime-version:subject:message-id:from;
+Date: Fri, 11 Dec 2026 09:23:07 +0000
 
-The DS3231 and DS1307 clock providers outlive their managed clock
-data. Use managed hardware clock providers so their registrations
-are removed before the clocks and lookup data are released.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] rtc: ds1307_set_time() breaks RTC_SET_TIME UAPI on unset or
+  invalid tm_wday
+--
 
-We found this issue with a static analyzer we are developing to track
-memory objects that escape to kernel frameworks.
+commit 8744d7537b172d6cb4f229066b093102917125bd
+Author: Liu Chao <liuc63@xiaopeng.com>
 
-Fixes: 6c6ff145b334 ("rtc: ds1307: add clock provider support for DS3231")
-Fixes: 18d39c71e317 ("rtc: ds1307: add support for clock provider in ds1307")
-Signed-off-by: Tian Xuechen <202300460064@mail.sdu.edu.cn>
----
- drivers/rtc/rtc-ds1307.c | 34 ++++++++++++++++------------------
- 1 file changed, 16 insertions(+), 18 deletions(-)
+rtc: ds1307: reject an invalid day of the week for rx8130
 
-diff --git a/drivers/rtc/rtc-ds1307.c b/drivers/rtc/rtc-ds1307.c
-index 8ab28cc2f181..b9e42d20a73f 100644
---- a/drivers/rtc/rtc-ds1307.c
-+++ b/drivers/rtc/rtc-ds1307.c
-@@ -1619,18 +1619,15 @@ static struct clk_init_data ds3231_clks_init[] = {
- static int ds3231_clks_register(struct ds1307 *ds1307)
- {
- 	struct device_node *node = ds1307->dev->of_node;
--	struct clk_onecell_data	*onecell;
--	int i;
-+	struct clk_hw_onecell_data *onecell;
-+	int i, ret;
- 
--	onecell = devm_kzalloc_obj(ds1307->dev, *onecell);
-+	onecell = devm_kzalloc(ds1307->dev, struct_size(onecell, hws, ARRAY_SIZE(ds3231_clks_init)),
-+			       GFP_KERNEL);
- 	if (!onecell)
- 		return -ENOMEM;
- 
--	onecell->clk_num = ARRAY_SIZE(ds3231_clks_init);
--	onecell->clks = devm_kzalloc_objs(ds1307->dev, onecell->clks[0],
--					  onecell->clk_num);
--	if (!onecell->clks)
--		return -ENOMEM;
-+	onecell->num = ARRAY_SIZE(ds3231_clks_init);
- 
- 	/* optional override of the clockname */
- 	device_property_read_string_array(ds1307->dev, "clock-output-names",
-@@ -1650,14 +1647,14 @@ static int ds3231_clks_register(struct ds1307 *ds1307)
- 		init.name = ds3231_clks_names[i];
- 		ds1307->clks[i].init = &init;
- 
--		onecell->clks[i] = devm_clk_register(ds1307->dev,
--						     &ds1307->clks[i]);
--		if (IS_ERR(onecell->clks[i]))
--			return PTR_ERR(onecell->clks[i]);
-+		ret = devm_clk_hw_register(ds1307->dev, &ds1307->clks[i]);
-+		if (ret)
-+			return ret;
-+		onecell->hws[i] = &ds1307->clks[i];
- 	}
- 
- 	if (node)
--		of_clk_add_provider(node, of_clk_src_onecell_get, onecell);
-+		return devm_of_clk_add_hw_provider(ds1307->dev, of_clk_hw_onecell_get, onecell);
- 
- 	return 0;
- }
-@@ -1768,8 +1765,8 @@ static const struct clk_ops ds1307_clk_sqw_ops = {
- static int rtc_ds1307_clks_register(struct ds1307 *ds1307)
- {
- 	struct device_node *node = ds1307->dev->of_node;
--	struct clk *clk;
- 	struct clk_init_data init = {0};
-+	int ret;
- 
- 	init.name = "ds1307_clk_sqw";
- 	init.ops = &ds1307_clk_sqw_ops;
-@@ -1777,12 +1774,13 @@ static int rtc_ds1307_clks_register(struct ds1307 *ds1307)
- 	ds1307->clks[0].init = &init;
- 
- 	/* Register the clock with CCF */
--	clk = devm_clk_register(ds1307->dev, &ds1307->clks[0]);
--	if (IS_ERR(clk))
--		return PTR_ERR(clk);
-+	ret = devm_clk_hw_register(ds1307->dev, &ds1307->clks[0]);
-+	if (ret)
-+		return ret;
- 
- 	if (node)
--		of_clk_add_provider(node, of_clk_src_simple_get, clk);
-+		return devm_of_clk_add_hw_provider(ds1307->dev, of_clk_hw_simple_get,
-+						  &ds1307->clks[0]);
- 
- 	return 0;
- }
+This commit adds a range check in ds1307_set_time() that returns -EINVAL on
+rx8130 devices when tm_wday is outside 0..6, avoiding an out-of-range shift
+when encoding the weekday bit.
 
-base-commit: 07aa4b02beee4a457f4d96b3a26d1a51faa2538f
+> diff --git a/drivers/rtc/rtc-ds1307.c b/drivers/rtc/rtc-ds1307.c
+> index 8ab28cc2f1815..03efe96e72349 100644
+> --- a/drivers/rtc/rtc-ds1307.c
+> +++ b/drivers/rtc/rtc-ds1307.c
+> @@ -356,6 +356,16 @@ static int ds1307_set_time(struct device *dev, struc=
+t rtc_time *t)
+>  		return -EINVAL;
+>  #endif
+> =20
+> +	/*
+> +	 * The rx8130 takes the day of the week as a bit position, and the RTC
+> +	 * core does not check tm_wday.  A value above 6 names no day of the
+> +	 * week, and a negative value or one of 32 or more shifts by at least
+> +	 * the width of the operand.
+> +	 */
+> +	if (ds1307->type =3D=3D rx_8130 &&
+> +	    (t->tm_wday < 0 || t->tm_wday > 6))
+> +		return -EINVAL;
+
+[Severity: High]
+Does rejecting tm_wday outside 0..6 break RTC_SET_TIME backwards
+compatibility on rx8130?
+
+rtc_valid_tm() intentionally does not require userspace to populate tm_wday,
+and ds1307_get_time() returns tm_wday =3D -1 when the rx8130 weekday regist=
+er
+reads 0.  Callers that leave tm_wday unset or write back a time from
+RTC_RD_TIME now fail with -EINVAL instead of setting the clock.
+
+Since rtc_valid_tm() has already verified the Gregorian date before
+ds1307_set_time() runs, could it derive tm_wday from rtc_tm_to_time64(t) via
+rtc_time64_to_tm() when tm_wday is out of range, as pl031_stv2_tm_to_time()
+does?
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211090607.1807=
+148-1-zhugl3@xiaopeng.com?part=3D1
