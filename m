@@ -1,47 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.221
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.123
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796979976;
-	b=T1Jbu83mSezsBO0QX77D0piL4vSu1qs06HrCMBxeoncwilRsjXMZp/uYbUp9qyvZNb0Z
-	 EaU6OCG5coTPkoJ/JL3fLiJ7Qa4FGdBgMMKfNWCKbEUzMLnNfug4PS+TfFlvHyXTPjo3M
-	 jR7akcz7sdS7Pis5DehFWRTWzvlMIRSUkUSj1yd1vKj/OHEISvKip324IQzbUmYfspBcF
-	 s4WPYfmDh6KpgZqYf6d+LaPwpUdgeQm3mppR+iVWZAs5tUh9xT2ewCReAsiUH1y7n6kye
-	 cM9sxWFbyeDn/s7YlMdiKhA0Y3VaNkZnOxUaXClFnPbrsMOcZcfcWNAIAs+F2CvQSvw==
+	t=1796979982;
+	b=Ox4VqQt5xch1RotCChKhuELAd/KuOs8zlQ2U3JHV+2SAiPbfCRz2ws4fuBxzn0ypVC6m
+	 qdNWGogd8RDnqwPYRJE8lwlZIuSc+06WmMrCsaMUsKLbKUaEI5ZrJujMynXVm0shFInMJ
+	 cydE+xWp7tvi6yHreLACUuPxnK7WEC9zeP9zCb/8JZv5vt2qhigKPHPi6y5wAygMpfQGx
+	 s1Q3BWMrAi3+lKOc+Dw10DtrLPh37lEGTxu5a2ZqyQIwFUNVCbtl5JBdeY62/ZJTOLYIr
+	 M/jiCuclFn57OuL+b+7gXgaRlnrOglBi4pm3ig7u2QDBM9fCzqY4RAT0BxVCUjzNNgA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796979976;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796979982;
 	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
 	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=r8Ws1KOd0/ko/5SyP+S0sKE3LU9pC3JFXmPuyErbURY=;
-	b=1AO1pr9SUlqv9i+ny1DmPK1ekEjbU58ljvOE2+YvC+HPI3OU5Cu+3t9wtMd30aDrgFih
-	 uRBmbMeT5DUzDi4C/YRjjVzz4VZplIO5O/JEf3TlnBBATt6zDCb6OmoOg4zEzT+AGPpI/
-	 MyVa1Y6Hg48Rih5uEaOL5jYMXGZcPXFHFnp0o6rgen3c/bMfV2JSU368WPCxoNx2UHIub
-	 HRyUMvi676OnUAJg/7pgyub8+YEpSBc00aIzXkltyHcYe6DlVqARAwGT9QBJk5bw0nGEz
-	 olnWMnr+o21S1fdlfCxO5BIoRNoRyV9OUcXnhVdVbfdUjcT3Bg1J/vJFgqblGS8LkQw==
+	bh=u4dtz1ttkCoBjtx8AjHjEkah4ee+oCk0ywyXDpjjSlE=;
+	b=4ezQagST8n2Z8a2f3UfgnYiPY/A/bwc1gFovyBQKSTn+eUltZtuIlvi/Mbjgco7mBFRf
+	 JSK+bBxVNngk2sVLzvSj+0CfWpEW6YqXN7Oy+nu67fWcrzZYfNkY1Ms1bM+jsUfIa90wU
+	 AeHZsRy+wTGigXjh5yATSeVYsoreDh/hdzm8MeY6IMmBWiQAz51p9VNG93eBQTxfjdCkR
+	 G13rot2RL/jQnxicy2lW864lqdD3oJai1btGb+/1uM0W2kvzAlUz0xxmTOsWF5zF9XfYW
+	 MG8Vgqy159Bly6/LMRvBw+a3h2zkTKXleTTr2iFblTBQjiQOuoyEJOgNoeHB94OmzaQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=xiaopeng.com;
 	spf=pass smtp.mailfrom=xiaopeng.com;
-	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=O9faMW+M;
-	arc=none smtp.remote-ip=115.124.28.221
-Received: from out28-221.mail.aliyun.com (out28-221.mail.aliyun.com [115.124.28.221])
+	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b="uG/fmu2t";
+	arc=none smtp.remote-ip=115.124.28.123
+Received: from out28-123.mail.aliyun.com (out28-123.mail.aliyun.com [115.124.28.123])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C83B0606A33E;
-	Fri, 11 Dec 2026 09:06:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C83B0606A33E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81866606A685;
+	Fri, 11 Dec 2026 09:06:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 81866606A685
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=O9faMW+M
+	dkim=pass (1024-bit key) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=uG/fmu2t
 DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=xiaopeng.com; s=default;
-	t=1796979970; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=r8Ws1KOd0/ko/5SyP+S0sKE3LU9pC3JFXmPuyErbURY=;
-	b=O9faMW+MdPUOPLQxtShS0/pIntyu/gyyrFPatxGTnDOqT1Kj/h6bbac5ZOJNnzRC02Q4O0IRDFNO8e/Gce+oDD8A5LmMDhY0F2pMVIgzgVZX09oBlaUjvgZ9u1Wf4ZqSS976icSV/3bJNbrZWq8d8QSfuQgOQb2O5SBQL4A/H6c=
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.08178311|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.00915847-0.0012473-0.989594;FP=11660198966253399256|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033045139068;MF=zhugl3@xiaopeng.com;NM=1;PH=DS;RN=6;RT=6;SR=0;TI=SMTPD_---.kLSiKww_1796979969;
-Received: from DESKTOP-UL5U09E.xiaopeng.local(mailfrom:zhugl3@xiaopeng.com fp:SMTPD_---.kLSiKww_1796979969 cluster:ay29)
+	t=1796979969; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=u4dtz1ttkCoBjtx8AjHjEkah4ee+oCk0ywyXDpjjSlE=;
+	b=uG/fmu2t0kgV70ORZ5Aibk4wTv7kicyP9k7mOAr1sRq5q8xq4GEePyTgYwkJg4F0qHs7vd5i/XD5wsgCOUCuq2ZnyPI3jP3J/ldlDTqU4xZaJ9mwaqTCWpqPBT68r8ncaW24PSeApac9JHuwk2Gqu8F+7KA26C6exiw+n8l+E3o=
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07519828|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.0238163-0.0011546-0.975029;FP=10901660196792876199|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037033194;MF=zhugl3@xiaopeng.com;NM=1;PH=DS;RN=6;RT=6;SR=0;TI=SMTPD_---.kLW3jOt_1796979968;
+Received: from DESKTOP-UL5U09E.xiaopeng.local(mailfrom:zhugl3@xiaopeng.com fp:SMTPD_---.kLW3jOt_1796979968 cluster:ay29)
           by smtp.aliyun-inc.com;
-          Fri, 11 Dec 2026 17:06:09 +0800
+          Fri, 11 Dec 2026 17:06:08 +0800
 From: Guanglei Zhu <zhugl3@xiaopeng.com>
 To: alexandre.belloni@bootlin.com
 Cc: linux-rtc@vger.kernel.org,
@@ -49,9 +49,9 @@ Cc: linux-rtc@vger.kernel.org,
 	guozh23@xiaopeng.com,
 	Liu Chao <liuc63@xiaopeng.com>,
 	stable@vger.kernel.org
-Subject: [PATCH] rtc: rv3028: fix an out of bounds read of clkout_rates[]
-Date: Fri, 11 Dec 2026 17:06:09 +0800
-Message-ID: <20261211090609.1807182-1-zhugl3@xiaopeng.com>
+Subject: [PATCH] rtc: ds1307: reject an invalid day of the week for rx8130
+Date: Fri, 11 Dec 2026 17:06:07 +0800
+Message-ID: <20261211090607.1807148-1-zhugl3@xiaopeng.com>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-rtc@vger.kernel.org
 List-Id: <linux-rtc.vger.kernel.org>
@@ -66,56 +66,65 @@ Content-Transfer-Encoding: 8bit
 
 From: Liu Chao <liuc63@xiaopeng.com>
 
-rv3028_clkout_recalc_rate() indexes the table of the clock output
-frequencies with the divider field read back from the chip:
+The rx8130 stores the day of the week as a bit position rather than as
+a BCD value:
 
-	clkout &= RV3028_CLKOUT_FD_MASK;
-	return clkout_rates[clkout];
+        /* rx8130 is bit position, not BCD */
+        if (ds1307->type == rx_8130)
+                regs[DS1307_REG_WDAY] = 1 << t->tm_wday;
 
-FD is three bits wide while the table only holds the six frequencies of
-FD = 000 to 101, so FD = 110 and FD = 111 read past the end of the
-array.
+rtc_valid_tm() does not check tm_wday, so the value that userspace
+passes through RTC_SET_TIME reaches the shift unchanged.  A value above
+6 encodes no day of the week, and the driver stores a bit that no date
+can match.  The shift is performed on the int constant 1, so a negative
+value, or one of 32 or more, shifts by at least the width of the
+operand, which is undefined behaviour.
 
-Both are valid settings of the chip, not reserved values: FD = 110
-selects the periodic countdown timer as the source of the output
-instead of a frequency, and FD = 111 holds CLKOUT low.  The CLKOUT
-register is one of the settings kept in the EEPROM and restored at
-power-on, so a board that disables the clock output that way reaches
-the out of bounds read each time the driver probes, because the rate of
-the clock is recomputed when the clock is registered.
+Refuse the call, as the other fields of the time are refused, when the
+day of the week does not name a day.  RTC_SET_TIME requires
+CAP_SYS_TIME, so only a privileged user can reach the shift.
 
-Report no rate for these two settings.
+The check is limited to the rx8130 on purpose.  The other chips take
+the day of the week as a BCD value, and ds1307_get_time() reports a day
+of the week of -1 when their weekday register reads 0.  A tool that reads
+the time and writes it back unchanged must keep succeeding for them.
+On an rx8130 whose weekday register reads 0, the same read-modify-write
+now fails with EINVAL as well; the register holds no day of the week in
+that case.
 
-Fixes: f583c341a515 ("rtc: rv3028: add clkout support")
+Fixes: 204756f01672 ("rtc: ds1307: Fix wday settings for rx8130")
 Cc: stable@vger.kernel.org
 Signed-off-by: Liu Chao <liuc63@xiaopeng.com>
 Signed-off-by: Guanglei Zhu <zhugl3@xiaopeng.com>
 
 ---
- drivers/rtc/rtc-rv3028.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+ drivers/rtc/rtc-ds1307.c | 9 +++++++++
+ 1 file changed, 10 insertions(+)
 
 Verified by compiling an x86-64 allmodconfig kernel with this
-change applied; reaching the clkout rounding path requires the real
-rv3028 hardware, so this was not exercised at runtime.
-diff --git a/drivers/rtc/rtc-rv3028.c b/drivers/rtc/rtc-rv3028.c
-index 44afac8..9750e2d 100644
---- a/drivers/rtc/rtc-rv3028.c
-+++ b/drivers/rtc/rtc-rv3028.c
-@@ -728,6 +728,13 @@ static unsigned long rv3028_clkout_recalc_rate(struct clk_hw *hw,
- 		return 0;
+change applied; the check triggers only on the rx8130 variant, whose
+set_time path cannot be exercised without the real hardware.
+diff --git a/drivers/rtc/rtc-ds1307.c b/drivers/rtc/rtc-ds1307.c
+index 8ab28cc..03efe96 100644
+--- a/drivers/rtc/rtc-ds1307.c
++++ b/drivers/rtc/rtc-ds1307.c
+@@ -356,6 +356,16 @@ static int ds1307_set_time(struct device *dev, struct rtc_time *t)
+ 		return -EINVAL;
+ #endif
  
- 	clkout &= RV3028_CLKOUT_FD_MASK;
 +	/*
-+	 * FD = 110 selects the periodic countdown timer and FD = 111 keeps
-+	 * CLKOUT low, neither of them selects a frequency.
++	 * The rx8130 takes the day of the week as a bit position, and the RTC
++	 * core does not check tm_wday.  A value above 6 names no day of the
++	 * week, and a negative value or one of 32 or more shifts by at least
++	 * the width of the operand.
 +	 */
-+	if ((unsigned int)clkout >= ARRAY_SIZE(clkout_rates))
-+		return 0;
++	if (ds1307->type == rx_8130 &&
++	    (t->tm_wday < 0 || t->tm_wday > 6))
++		return -EINVAL;
 +
- 	return clkout_rates[clkout];
- }
- 
+ 	regs[DS1307_REG_SECS] = bin2bcd(t->tm_sec);
+ 	regs[DS1307_REG_MIN] = bin2bcd(t->tm_min);
+ 	regs[DS1307_REG_HOUR] = bin2bcd(t->tm_hour);
 -- 
 2.43.0
 
