@@ -1,58 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796984223;
-	b=aPyYY5kpo8/G/dOQNHOOFyTh8vn2y0pzR5KgPjGmtKaiXgZ82eADRvEA2VZ6nXVZnTm6
-	 4x6fT5B788M8AB7Z7SBxygByA1wptGjz3PrgmHqgsKiV+efycAAFr/r3X4VMElvoCoFVp
-	 ka+OMGxCHYzBGXaqAiD14qD4wOfmuBH+ondve1ZtE5RtTO/gpAJ58zr+HLQbz4xfcoHJz
-	 DWx4e/y5xRgferGpHs1q5QhAdUl/M598uwDjN+HtRdFLa6XDeVDD4WHwuDigCRdihqC+u
-	 m2/+0p3UvIpBlNZ3sRiWG1982ZbtaxOjC30EhcOtQRjKJJMjGP70SpjJg1K06BN5i0g==
+	t=1796984959;
+	b=nUsoyIyJDsVrtSg73wuPWwk8Ph4vGnmxrhQBRQJa0fRM865aLnANXu9SZvUI856MH9gP
+	 ZxRQl7FTd28lRworcpCSpLJpWWux9O3CGIBa7RLlVH7Cz83bO1VsxFl24uIZR/zwJbtWE
+	 OCzh/97O8GE4GfNGFdcSnEzjznNMzabqkOduHBNEqn6ufC2vzJ6lVVoSz4glMxidjJqvf
+	 07/+QrKidxV8YZg+CFrMHi21+BWWI2IcaPt+U6OJQvRasWGeGk/4UJQmTm8RNuAa+A/lp
+	 5n2tdGsFzYESC1P4XPLdDwkvHqkkx6BXjkrCW0fUwjPK8+eG34JpXVuYXbjnPxR8IFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796984223;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=3by/qY7f1dylzJTz2mM2zouNgeHSAxrfEsRDQlirvQ8=;
-	b=GVn4vsj7Y+L+r3Mdjo4oMgJ6stOyAJhznH0CVEL/nNQVNUGUXVPf4hJqSJ5cuyXv+qKO
-	 qeNYbEEpHsX+deUjF4KvBsv15xxL020OjNjN+pdQbNsIf7cYJxNT3syws2vGb24cHbdj6
-	 z1nVlFEJ9QqYOITHXpuceaeLF+QczQ/Y7qbYcgBePxmAtxXLdP9LycKGPIfoCOWhKhOf/
-	 NxMUc7sjiRG5twczskR/9KqYVSp947zDUkfYD/kdbBIBkDYLAtwm5DZ7TtHfGYG0i+H66
-	 lM2uleQC9QZVpfKX5z2Gr4pvysN0XkLj6oy1m2ALvzCgTBUyYl+U9ZsgtIMsCgwup+A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796984959;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 X-HM-Tid:X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
+	bh=ftm0FqcQE5AGBHqFAUWSmLLIW6MzNRU2UDYxIsVqAVg=;
+	b=W0WlqhMRAiCeWERzoetzMeWiHpplPlPsjZRqkw+HggLQ3WRyiDQUTedYjGq5JZOUzQlm
+	 W5G/z7I2LSW8jVYT1pfOX88KHDmlabZIQJdhbJVFTcCa6bztEFcDXy6ZyD/SXtZU+ifDL
+	 ZoXE4rXL2z9dOlSDesypURNj2qYxsMLnWxwh1IVH62V7c+90+hQmRpouN5T7C57x90Lok
+	 bODEmbOom+w9gheYliT0fXXKvR1hFBWg86SCfd/Tp4SYbKVoT+Q9gpH4l0NmphgOjgPL2
+	 qnVKRgh0NBb8PcJvu374wMJ54GJaQD5lHw+RAcFIdUH9QEG/cU74iMnSwZVet3XaJFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=xiaopeng.com;
-	spf=pass smtp.mailfrom=xiaopeng.com;
-	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=DhJrNssF;
-	arc=none smtp.remote-ip=115.124.28.3
-Received: from out28-3.mail.aliyun.com (out28-3.mail.aliyun.com [115.124.28.3])
+	dmarc=pass header.from=stu.pku.edu.cn;
+	spf=pass smtp.mailfrom=stu.pku.edu.cn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=GbnWlhBS;
+	arc=none smtp.remote-ip=45.254.49.197
+Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB083606A690;
-	Fri, 11 Dec 2026 10:17:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB083606A690
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E95C1606A31D;
+	Fri, 11 Dec 2026 10:29:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E95C1606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=DhJrNssF
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=xiaopeng.com; s=default;
-	t=1796984215; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=3by/qY7f1dylzJTz2mM2zouNgeHSAxrfEsRDQlirvQ8=;
-	b=DhJrNssFkBuKUTgkHypNUkrRnSQAvCH1riMdy4yvceSQN7+g19wdCUg05fxwKUoOYJDQIXYaPma1I96sTcsxqlpj8IGGc5vAQLmgQ7+k1iIXMetSSDc+kyzUemlvr1Cv73tPG/Rci+WN7lZ5XW0V9jh6TWE+bT1xizdVemJz+jU=
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.08416548|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.0125296-0.000815197-0.986655;FP=10901029086307126439|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037032112;MF=zhugl3@xiaopeng.com;NM=1;PH=DS;RN=6;RT=6;SR=0;TI=SMTPD_---.kLg4qm4_1796984214;
-Received: from DESKTOP-UL5U09E.xiaopeng.local(mailfrom:zhugl3@xiaopeng.com fp:SMTPD_---.kLg4qm4_1796984214 cluster:ay29)
-          by smtp.aliyun-inc.com;
-          Fri, 11 Dec 2026 18:16:54 +0800
-From: Guanglei Zhu <zhugl3@xiaopeng.com>
-To: alexandre.belloni@bootlin.com
-Cc: guozh23@xiaopeng.com,
-	linux-rtc@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Liu Chao <liuc63@xiaopeng.com>,
-	Guanglei Zhu <zhugl3@xiaopeng.com>
-Subject: [PATCH] rtc: rx8581: reject a set_time call with an invalid day of the week
-Date: Fri, 11 Dec 2026 18:16:54 +0800
-Message-ID: <20261211101654.1859852-1-zhugl3@xiaopeng.com>
+	dkim=pass (1024-bit key, unprotected) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=GbnWlhBS
+Received: from AAStation.lan (unknown [58.206.232.49])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 7098ee5c5;
+	Fri, 11 Dec 2026 18:29:13 +0800 (GMT+08:00)
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+To: CL Wang <cl634@andestech.com>,
+	Alexandre Belloni <alexandre.belloni@bootlin.com>,
+	linux-rtc@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v2 0/2] rtc: atcrtc100: fix probe ordering and alarm work teardown
+Date: Fri, 11 Dec 2026 18:29:06 +0800
+Message-ID: <20261211102909.714942-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <sashiko-outbox-262945@kernel.org>
+References: <sashiko-outbox-262945@kernel.org>
 X-Mailing-List: linux-rtc@vger.kernel.org
 List-Id: <linux-rtc.vger.kernel.org>
 List-Post: <mailto:linux-rtc@vger.kernel.org>
@@ -63,43 +58,41 @@ List-Owner: <mailto:linux-rtc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa264a659b803a1kunm6ca818cfd5945
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZQ0keVhpMTE4fTB1DSxpOTlYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVCQklOS1
+	VKS0tVSkJLQlkG
+DKIM-Signature: a=rsa-sha256;
+	b=GbnWlhBSb55TjLQm4uJlgUTTOSGE2PQX7/bBIAdRGL7hZ1CVmBonn7s6Ja9PauehhnMzmwqA451St075ayRiLBUQA8aOlxjAbaOD0T+RZojSO9OATLBNp4IaOEpmhJqYdOB8p88wJBt8zRu9FvUA01bDx3RdLFn/XV0BhgUJtRU=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=ftm0FqcQE5AGBHqFAUWSmLLIW6MzNRU2UDYxIsVqAVg=;
+	h=date:mime-version:subject:message-id:from;
 
-From: Liu Chao <liuc63@xiaopeng.com>
+This series fixes two issues in the atcrtc100 RTC driver's probe and
+teardown paths:
 
-The day of the week is stored as a bit position:
+1/2 initializes the RTC device, the alarm work and rtc_dev->ops before
+the alarm interrupt is requested, so a pending alarm interrupt cannot
+schedule uninitialized work or race with the ops assignment.
 
-    buf[RX8581_REG_DW] = (0x1 << tm->tm_wday);
+2/2 registers the alarm work with devm_work_autocancel() so it is
+cancelled on teardown instead of running after the device has been
+freed.
 
-The RTC core validates the seconds, minutes, hours, day, month and year of
-a struct rtc_time, but not the day of the week, so the value that
-userspace passes to RTC_SET_TIME reaches the shift unchanged and a day
-above 31 shifts by more than the width of the operand.
+V1 -> V2: assign rtc_dev->ops before devm_request_irq() as well, and add
+2/2 for the teardown issue, as suggested by the sashiko review.
 
-Refuse a day that does not name a day.
+Link: https://lore.kernel.org/r/20261211085006.452223-1-yuanfuxie@stu.pku.edu.cn
 
-Signed-off-by: Liu Chao <liuc63@xiaopeng.com>
-Signed-off-by: Guanglei Zhu <zhugl3@xiaopeng.com>
----
- drivers/rtc/rtc-rx8581.c | 3 +++
- 1 file changed, 3 insertions(+)
+Yuanfu Xie (2):
+  rtc: atcrtc100: initialize the alarm work and ops before requesting
+    the IRQ
+  rtc: atcrtc100: cancel the alarm work on teardown
 
-Verified by compiling an x86-64 allmodconfig kernel with this
-change applied (zero warnings).
-Requires the real RTC hardware; not exercised at runtime.
-diff --git a/drivers/rtc/rtc-rx8581.c b/drivers/rtc/rtc-rx8581.c
-index cf4dab94c337..4c3bc6d98557 100644
---- a/drivers/rtc/rtc-rx8581.c
-+++ b/drivers/rtc/rtc-rx8581.c
-@@ -140,6 +140,9 @@ static int rx8581_rtc_set_time(struct device *dev, struct rtc_time *tm)
- 		tm->tm_sec, tm->tm_min, tm->tm_hour,
- 		tm->tm_mday, tm->tm_mon, tm->tm_year, tm->tm_wday);
- 
-+	if (tm->tm_wday < 0 || tm->tm_wday > 6)
-+		return -EINVAL;
-+
- 	/* hours, minutes and seconds */
- 	buf[RX8581_REG_SC] = bin2bcd(tm->tm_sec);
- 	buf[RX8581_REG_MN] = bin2bcd(tm->tm_min);
+ drivers/rtc/rtc-atcrtc100.c | 23 ++++++++++++++---------
+ 1 file changed, 14 insertions(+), 9 deletions(-)
+
 -- 
-2.50.1
+2.43.0
 
