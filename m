@@ -1,96 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.50
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797052052;
-	b=qDsQjdt5JPNe/jS7//HNOcWgazbJfPmat9Tf8ZCHkqic6NezdIrQ1LzjzPLs01/HyOnj
-	 ZpMbj5jz+yxG0U1hwPVU68Q19v9ya8LPgqDWN3jIucTMTvogKvPaBfqfSeStPl/44u8VY
-	 JOy7DA5SwnOxdDQuE5yI2keeDV+YL6ZkveuoG8FWvQq+LUWIwRWCxYlWCpkUXy3cez4M4
-	 d3qmaM2VLvrfy+v0AeyJd/WRm3UytKGHOUbpDLs/7nnA1Y9JO16FN4tun1d8HaPZoVYlC
-	 7UMlok1wrLIXyjmJMVuU89qiwen52wJAedrfUEMefTPtITH0VjgLKKIiIMhbxNr+brA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797052052;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
-	bh=WrYWFLJA/7Kna3DPZ4bxql/9l9HgJTLfuRVvAyRXluo=;
-	b=EEmfQGep4AEP18BPFEyOCQmCm4uFdA9I2qM9A62C8kUKFbMSR66ll37EvW6rro02KYP1
-	 w48aOeaLNrudcOjT9p9DqBfXd+9n+7d0Fwqfc6P4eGl5c9pp8IDKtTGs1XGPdUBdZoiPO
-	 6wmU7HOxl44rse1H+2joN1PQfxGFm65cqsaDvTDiET1DmZ/ZBmwCc2mHcGGeJ98NNteFd
-	 tU7KKtLrDMTTqTbmHe4jOwrY9mcgBjcU6HSKHHKPB9tpcKwcmMx4OWPwQfYwZzIXjQW3d
-	 pj9Ro5P5SB8rexsD6mvCrUn+EGp76f4Q3z2JzvqGboNU2dEi2tCJq+GPBW1NWzXK7pA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BwJ2qkKb;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.50
-Received: from mail-ed1-f50.google.com (mail-ed1-f50.google.com [209.85.208.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797083644;
+	b=qRgU5JVK7WYchpxyWb30QQD/GD120ATIUBxPtg9Z1TENsSTZoFRmSVB7d9za5S8wUwUO
+	 n4oiGI7nQxGgpzg16VCSX17Fkx51lS3GxJKWwgTOFw4nQ0kgbyegx1xe5OQGgEBNxN590
+	 9QcUg+YfnXZVkY29uTCY65bDhYYjq1y/MpHM+Vclu38+VsyzBmCnXz7AKaoAZGMmZsRtb
+	 RYwwJwFzjxawtjmh0noFn/prVMKk23ZwjAKyNbBCSGHXq62q/Hwd0cyUIX6gLWeym8/sd
+	 3+b+mf36+GGtxScW0I+b3W9cTKuhC/XHjVMQr5O8PPx6+NUy8mOnzMPuKDdvQdjOkTQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797083644;
+	h=DMARC-Filter:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:In-Reply-To:
+	 References:To:Cc:X-Mailer:X-HM-Tid:X-HM-MType:X-HM-Spam-Status:
+	 DKIM-Signature;
+	bh=wdwmIvhgxfJEGJzQx6uX2MFIfXX3sZn8C2BQfbY4XRY=;
+	b=rXT6/OghwRqm+WuVQrTed6wi8F93kmV6JuQ+6JV7LW3qvOW2f2WqVMRqfmZnx2wwTQox
+	 oFEXiQmFuljMaLqzxiVYiGJhXAo6+YvyCbqCdAj4RMC6eZKj9H1GOlhjnhyT/cvmgiJ2m
+	 qcmRhFkqcN5Gl/c3y/8VbjGR8NLTYOf9gKiCRbEE1h/mQ1Q3LGfZZ/V/LSeKIYPhwYxWP
+	 +j4dFO5Qj5UYxecFStNYMcBcuQNY0+pfPizsNx8jIoRcZRJ56/Z2mV0tnyjB/R9Os+bec
+	 tOCIh3SVRCfM1gU9t1DvSu9+BurrA4PcP3KSWnQcIbQ/BR24n68l2MJ6aR0WT/1DlWA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=stu.pku.edu.cn;
+	spf=pass smtp.mailfrom=stu.pku.edu.cn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=L2ba3Mfq;
+	arc=none smtp.remote-ip=45.254.49.198
+Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67415606A31A
-	for <linux-rtc@vger.kernel.org>; Sat, 12 Dec 2026 05:07:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67415606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5301A606A327;
+	Sat, 12 Dec 2026 13:54:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5301A606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BwJ2qkKb
-Received: by mail-ed1-f50.google.com with SMTP id 4fb4d7f45d1cf-6b8c60e0d39so1986913a12.2
-        for <linux-rtc@vger.kernel.org>; Fri, 11 Dec 2026 21:07:31 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797052050; cv=none;
-        d=google.com; s=arc-20260327;
-        b=oiwYIy8JZsNOVF9RGrmUjGohGeH9ix1TuwTuzmMdMaAgf89pPjibEocNEqN7vf/yN9
-         v9kLjVmYcl7UasBEVjuVLc0Gs1dEnluL+optTcOQ5G18fz+irJppOzLKFYA6WbtSBZIY
-         fVmTT6Ctps5j8HUdp+oo1pInLOjgJqIPjdr0TWeCq9DaTmEdiS3H5M69un/ALI+Pk67l
-         KrokoXtIygMaZbV5D94TsUzOZunCq0BoVKdcjhBXt+luHhcN5Ii97ZQ++zxqNJPFM+Hp
-         gARAEPM8c8sgZOtnDA3N0IFNeDIxO5ayhU4MEyebw+LeJ8EinIbs78fJVHrQgtrkBGKY
-         A8Vg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=WrYWFLJA/7Kna3DPZ4bxql/9l9HgJTLfuRVvAyRXluo=;
-        fh=ozc3MlGMwTWaSG2rso4qF41Np4PYRK/wupXZhk576ik=;
-        b=gcYiaVkKbK5je61uoav0VDQj3vUivYMyRpYgZJHW1jVTfU031jgJlAj1rwuRS7Pv/a
-         ZqpQwuZYrOInK+eTTRPMGBN+rMeeR1LyzULDlOHqYdJTYDnMRz9rdUG5TrHa4JJyRFNG
-         1rjhADztRKok72ZvtmmUfbWrQNtfT1ZJNkFqmjxvupuS9NAZHQ1aHX1z7aS6DBzIr+9D
-         TXXgzb47Vwca695SgEPgBeP6+oKGiv1Lzh1IkQv1Ic3TwlbkBJw4O0K5fAdplpj0xB9u
-         Xa/QN92PlIuxzS7bxwsPUZs3Txs4BUXEad+fclPfTZz4QJjPiABTGG/FL1pQHHbm6BdW
-         k4Mw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797052050; x=1797656850; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=WrYWFLJA/7Kna3DPZ4bxql/9l9HgJTLfuRVvAyRXluo=;
-        b=BwJ2qkKbfNOP9cpocKsQzTGnYXYURS7EIy0AiAB615ar67Fj54cbGQQPRNdkz9cLnb
-         BVpucwn5f6UoWoHfe14D83ZiuVW1duoEj9mkcQ3F8l8czM/hMFF8ysuiuDEd7R3XJz9P
-         g6wRddQiaIpuVpgKBLVs2vl8abNkhGYu3VaOnxZE0QNUkHKPc/0mDnH3M/jii4dJ/VdP
-         9FQgz1h8oV7n3eqnCrYv4CnC431mXORGnaqmFX2txedhTLVC949ypgGuJGgIoJb2uB8U
-         pM9SUy+c/y0+xa4lyqZcDETmt37AUmRjSjnroFLOtRA+rp8W/ReUxg73IQW9+X9tiIPu
-         xsyw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797052050; x=1797656850;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=WrYWFLJA/7Kna3DPZ4bxql/9l9HgJTLfuRVvAyRXluo=;
-        b=Xq7w5QTJSEMN0kJjP5xFToXYPhfecYN6qXO8v2Tr4WDGWSXmFEGjjlfMo5NbS3bb8I
-         ye1L0VWtacwyGRkLBYv7TJ0x8vNs+bwxLz4KIkrGEohCk3xiX+hIHqc6dKDzFGz6/5tt
-         XvPTAJDvbdgbQq3hnfKqEJT/LfbCgOvXJmPcUh6lcLStsOxPtHRCeEFmiJb9vARndV+G
-         mIXsq613i+/7b3zJBqStu174fqHlGSgVATIZ0ZSQgdg1mJXjiES9Cl4X4LprmSDxzrse
-         rr9N9q+ZvJrrLTyDpfirqS0jggM2cR+lXP1juIpdFdbEaLBDV5npsLq3Xru154t7eptP
-         95/w==
-X-Gm-Message-State: AB4q+uFTAurZIB7TQj8oEU35byKEPiDDfu5v93F6ehSev+6jrT9tyey6
-	9AR5lT8KfovMUdhAlV+jkcZJOWsc80xr8pJbzrXLD1noCUOkqiB749M642+ef8feV86S0fBJ4bf
-	pUCQVWVXZANqkZFmCUiw0Ee6FMRSfyHolZccgrTbfUw==
-X-Gm-Gg: AZFdTZcuBMnUZmcb+05yK3oc4UAKT7c+QtnBxhzsU7a0o8bINpFubF1U+GRLh4eQHcz
-	pZGFOxsBtrcdkFfj2avifIO2VBaneoUeu8Den6doc+fZ517XJ48MW9stMGzPQl7Y3ZLySRt9sdn
-	4ieGZ1GWAvOvnfz8jwy41k1DSsj9DdsYVFA1puXljjuhDyKXoh3QubO0UMS+CcdXvwF4HzvXvu1
-	gvH7BKetGblwc9NAQrVYev4rpkEHdhlwKyu202hHMrey8SVSXiSNEk7+S+TjpJ9B7wKnh8YoTn7
-	RqYxlRr1pSpMKS4qq6bygqaN1XEEW94ecKpdpd/n22c09i/WLOa/kki+XKryQpkIpG3yYeDylxL
-	BCdMLskHMCmVp1XwWKAnZ69DULlOoyzb8fjlwWq7I0UNsbqmPNpSCH7slCiko55qWXihQYz/iRu
-	pHOQG683BfGXvDudXAixe13i3gogvPhCxcoCbaWosgQVW3lE/P
-X-Received: by 2002:a05:6402:210b:b0:6c2:8ab6:600d with SMTP id
- 4fb4d7f45d1cf-6c28ab6617dmr1512729a12.24.1797052050426; Fri, 11 Dec 2026
- 21:07:30 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=L2ba3Mfq
+Received: from [127.0.1.1] (unknown [58.206.232.49])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70afe7cb0;
+	Sat, 12 Dec 2026 21:53:59 +0800 (GMT+08:00)
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Date: Sat, 12 Dec 2026 21:54:00 +0800
+Subject: [PATCH v2] rtc: m48t59: request shared IRQ after rtc setup
 X-Mailing-List: linux-rtc@vger.kernel.org
 List-Id: <linux-rtc.vger.kernel.org>
 List-Post: <mailto:linux-rtc@vger.kernel.org>
@@ -100,51 +49,146 @@ List-Unsubscribe: <mailto:linux-rtc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rtc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: Carson White <carsonwhite060@gmail.com>
-Date: Sat, 12 Dec 2026 14:07:19 +0900
-X-Gm-Features: Aa3M54r-dQ0djbG5dPMDJSWuunQbtKKd-RUG9eX3m858DoWvU7DzdxFXQ5B897A
-Message-ID: <CAMrKeeGJiMY4FJ7md8_YTgt=NQN-3767tMYfJEiPBPWop2hwmQ@mail.gmail.com>
-Subject: [PATCH] rtc: optee: Sign-extend the 32-bit calibration offset
-To: clement.leger@linux.dev, alexandre.belloni@bootlin.com
-Cc: linux-rtc@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261212-b145-v2-v2-1-e9a85d92e44b@stu.pku.edu.cn>
+X-B4-Tracking: v=1; b=H4sIAPdRHWsC/z3MQQqDMBCF4avIrJtgxlRMV71HcaFxrEMhSmKCI
+ t69qYsu/8fjOyCQZwrwKA7wlDjw7HLgrQA7de5NgofcgCXWChWKXum7SChsZTXZZuxNZyC/F08
+ jb5f0anNPHNbZ7xec1G/9G6XWVVlLNFWDRgkl9ti5MW5Mz7BGuXyipCFK66A9z/MLKJAT/aMAA
+ AA=
+In-Reply-To: <20261212044306.2938291-1-yuanfuxie@stu.pku.edu.cn>
+References: <20261212044306.2938291-1-yuanfuxie@stu.pku.edu.cn>
+To: alexandre.belloni@bootlin.com
+Cc: linux-rtc@vger.kernel.org, stable@vger.kernel.org
+X-Mailer: b4 0.13.0
+X-HM-Tid: 0aa26a882f3803a1kunm9746d0f611e184
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCGB5MVkJPSUMdGRgZTx9JQlYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
+	NMVUpLS1VLWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=L2ba3MfqEaDua6dmWPrd2r+S/0V6o8SfFKPDM2eopqIbLxOI+4l/Bo+XrXj+US9ovZaDcND7pkp+eVVXgn8AA0Ik1j+JrdBjrL+hw6/Cip0ZMmlPoQ6LPSqAxgCBPnRZH9B8SuTI7Y3lU594PNcMAiJJirPuzYRpkjwkE+hzFLU=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=wdwmIvhgxfJEGJzQx6uX2MFIfXX3sZn8C2BQfbY4XRY=;
+	h=date:mime-version:subject:message-id:from;
 
-From: carson white <carsonwhite060@gmail.com>
+m48t59_rtc_probe() registers the shared interrupt handler
+m48t59_rtc_interrupt() with devm_request_irq() before spin_lock_init()
+and platform_set_drvdata() have run. The handler unconditionally calls
+dev_get_drvdata() and spin_lock(&m48t59->lock), so any interrupt on the
+shared line between devm_request_irq() returning and
+platform_set_drvdata() completing runs the handler with
+m48t59 == NULL in hard interrupt context. pdata->offset, which the
+handler's M48T59_READ() uses, is likewise only set after that point.
 
-PTA_CMD_RTC_GET_OFFSET returns a signed 32-bit value. The RTC PTA
-passes its bit pattern through a uint32_t and the TEE client
-receives it in a u64. Assigning that directly to a 64-bit long
-turns a negative offset into a large positive one. For example,
-0xfffffe0c is reported as 4294966796 instead of -500 ppb.
+Observed on a v7.3 kernel with KASAN and lockdep, with an unmodified
+rtc_m48t59 module bound to a platform device that provides MMIO and a
+shared IRQ (shared with the serial console, whose traffic triggered
+it); a test module widened the probe window for 1.5 s:
 
-Cast the returned value to s32 before widening it to long.
+ BUG: KASAN: null-ptr-deref in range [0x0000000000000030-0x0000000000000037]
+ Oops: general protection fault, probably for non-canonical address 0xdffffc0000000006: 0000 [#1] SMP KASAN NOPTI
+ CPU: 1 UID: 0 PID: 82 Comm: sh Tainted: G           O        7.3.0 #1 PREEMPT(lazy)
+ Call Trace:
+  <IRQ>
+  __kasan_check_byte+0x14/0x50
+  lock_acquire+0x106/0x2f0
+  _raw_spin_lock+0x31/0x40
+  m48t59_rtc_interrupt+0x3a/0xb0 [rtc_m48t59]
+  __handle_irq_event_percpu+0x115/0x430
+  handle_irq_event+0x59/0xc0
+  handle_edge_irq+0x1a1/0x360
+  common_interrupt+0x79/0x90
+  </IRQ>
 
-Coevon helped locate the offset callback. Codex assisted with
-checking the PTA interface, the fix, test and commit message.
+0x30 is the offset of the lockdep dep_map of struct m48t59_private.lock
+seen from a NULL m48t59 pointer; on a kernel without KASAN and lockdep
+the first access is the qspinlock write at &NULL->lock (0x18).  The
+kernel panics with "Fatal exception in interrupt".  Note that no
+in-tree user of this driver passes an IRQ resource, so the request_irq
+branch is only reachable on platforms that provide one.
 
-Fixes: 81c2f059ab90 ("rtc: optee: add RTC driver for OP-TEE RTC PTA")
+Stopping at driver data and lock initialization is not enough: with
+M48T59_FLAGS_AF already set in the battery-backed RTC, the handler can
+still run before m48t59->rtc->ops and the timestamp range are assigned.
+rtc_update_irq() then schedules rtc_timer_do_work(), whose
+__rtc_read_time() sees rtc->ops == NULL, returns -ENODEV and skips
+rtc_alarm_disable() and pm_relax(), leaving the alarm armed and the
+wakeup count unbalanced.
+
+Move devm_rtc_allocate_device(), the pdata->offset switch,
+spin_lock_init(), platform_set_drvdata() and the rtc->ops/range setup
+ahead of devm_request_irq(), and make the request after the NVRAM
+registration, immediately before devm_rtc_register_device() publishes
+the RTC.  All handler and RTC state is then in place before the
+interrupt is published, and a stale alarm interrupt is handled
+normally: rtc_timer_do_work() finds the timer queue empty and disables
+the alarm.  Failure paths are unchanged: every resource taken before
+the moved request is devm-managed and released by devres_release_all()
+on probe failure.
+
+Fixes: 2e774c7caf84 ("rtc: add support for the ST M48T59 RTC")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 ---
-An isolated Clang test used a 64-bit destination to model Linux
-LP64. All 13 values passed, including zero-extended and sign-extended
-encodings of negative offsets. No kernel or hardware test was run.
+Changes in v2:
+- Move devm_request_irq() after rtc->ops/range and NVRAM setup,
+  immediately before devm_rtc_register_device(), so an early interrupt
+  cannot race the remaining rtc state.
+- Link to v1: https://lore.kernel.org/r/20261212044306.2938291-1-yuanfuxie@stu.pku.edu.cn
 
-PTA implementation:
-https://github.com/OP-TEE/optee_os/blob/master/core/pta/rtc.c#L116-L135
+Testing: v1 was run in a QEMU guest on a v7.3 kernel with KASAN and
+lockdep, with the rtc_m48t59 module built from unmodified v7.3 source and
+bound to a synthetic platform device with a shared IRQ (serial console
+traffic triggered it): the unmodified driver crashed 3/3, while the v1
+patch gave no report in 1/1 run. v2 compile-tested with default and W=1;
+v2 runtime negative control was not rerun.
 
- drivers/rtc/rtc-optee.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+A reproducer is available privately on request.
+---
+ drivers/rtc/rtc-m48t59.c | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
 
-diff --git a/drivers/rtc/rtc-optee.c b/drivers/rtc/rtc-optee.c
-index 256f60f1800a..45fbab4fe4a0 100644
---- a/drivers/rtc/rtc-optee.c
-+++ b/drivers/rtc/rtc-optee.c
-@@ -244,7 +244,7 @@ static int optee_rtc_readoffset(struct device
-*dev, long *offset)
-        if (ret < 0 || inv_arg.ret != 0)
-                return ret ? ret : -EPROTO;
+diff --git a/drivers/rtc/rtc-m48t59.c b/drivers/rtc/rtc-m48t59.c
+index 4e608bc8bbd3..4c23a064c86c 100644
+--- a/drivers/rtc/rtc-m48t59.c
++++ b/drivers/rtc/rtc-m48t59.c
+@@ -407,14 +407,6 @@ static int m48t59_rtc_probe(struct platform_device *pdev)
+ 	if (m48t59->irq <= 0)
+ 		m48t59->irq = NO_IRQ;
+ 
+-	if (m48t59->irq != NO_IRQ) {
+-		ret = devm_request_irq(&pdev->dev, m48t59->irq,
+-				m48t59_rtc_interrupt, IRQF_SHARED,
+-				"rtc-m48t59", &pdev->dev);
+-		if (ret)
+-			return ret;
+-	}
+-
+ 	m48t59->rtc = devm_rtc_allocate_device(&pdev->dev);
+ 	if (IS_ERR(m48t59->rtc))
+ 		return PTR_ERR(m48t59->rtc);
+@@ -448,6 +440,14 @@ static int m48t59_rtc_probe(struct platform_device *pdev)
+ 	if (ret)
+ 		return ret;
+ 
++	if (m48t59->irq != NO_IRQ) {
++		ret = devm_request_irq(&pdev->dev, m48t59->irq,
++				       m48t59_rtc_interrupt, IRQF_SHARED,
++				       "rtc-m48t59", &pdev->dev);
++		if (ret)
++			return ret;
++	}
++
+ 	ret = devm_rtc_register_device(m48t59->rtc);
+ 	if (ret)
+ 		return ret;
 
--       *offset = param[0].u.value.a;
-+       *offset = (s32)param[0].u.value.a;
+---
+base-commit: c03c1a14507dfaf8b856c2608f9ac216021fc222
+change-id: 20261212-b145-v2-c3c4ec8fb9a9
 
-        return 0;
- }
+Best regards,
+-- 
+Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+
