@@ -1,78 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797150858;
-	b=M6AmqGzJC6roGM5gXb8TCeSE8F0cuu6saMqN+kuNGaC4fL5anWXZN/JSeIQMtxxrTaTv
-	 C7B0CoK5tojIbPQmlT9PUJHsaX8UfL/a5qlgqjhQHcYkofU+fQOw6s/nT19NUDxZxDO+a
-	 k7oYUyu/aEs4DewIOe9ZN3kUYTvK2/KxClQWl1mm1vYw2+8qQvK+uesxQrO9kpgiHmluu
-	 ClTxaRIULXfh9IvSIDAwMsbII0Ras1k/JakAP/fIbIOpc8Ccg6BhF173mwSMmuzNFHSJI
-	 C2Yo53de1uKezFl7o1zGNFwEBKIT7PuBjDTTMu6mJAHejGYbg/iV8z44Ewxw8B16YdA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797150858;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=dIn1HufFNt0YdqTUXvz7440RASxkwxXz0YspIP3KjAA=;
-	b=jqLFUYyzCzYi7/56VK2Gji/IX2d/HfvMsPfAykq4tugqFYiXoNWkpway3sMhtXcTY9Cj
-	 vHWAfv+WyG4yrBIw5Zvui6rLeQcVpkJZaFgmYRduEjvfQYkihRP4a2EbWhg88SU33/wjZ
-	 7MAP/ZYujHBwWwJO4nS8J10r/r3FUeSGyATEA3+tmTVsui/XN7uqlF928wRsB11zoCMFd
-	 VSmE5R73wvuBxeUt7Sn1BLgHwmuaWXOxmD2h/hbiSvn4TGmI56IWVwhIFHydcDzbaMzR0
-	 pH9+q2Jn/iG7+qQnDIeBTM3kSB/zvhpU0bGOMe5dQaP3zAekI3BaliSjYx5hY+bbnRA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O1em0DLL;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797151987;
+	b=L4bXxjK4jUaN2IQWj40+0sMBi+yR3L2t3Qf8qFWm1o69pEapverThOOXha5+Y6cDuglo
+	 BpuCEWzGlcu98C/HY1R8hJtuYrWidlMc8g8+6IcgU1Xcc8HQtldIZO+SWKZKlW6ttOyqe
+	 nmYk13n5bXGF2zClpzp+FNJCjLIDhMUP0Nv4dO6zXJlmdEj2a47ImVaZZMVQK6To5jqXw
+	 ulVfS2/sGBkrw5xVuAOZtwPITlOZPmKvERn7N59UVSHfFJ6zdx64GGvbZEhsCeLdqzRS4
+	 rdxNjkpX9FEp2LOzIfHcfr8YHaY6h1UxJwRw9G2r0I3vi6LrwdQYALyaoJMnezN90rQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797151987;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=HubDJmQDF9Ic4C7troHaiBlIkRvPbT0PaJrjtvlElmM=;
+	b=RE0gmyCGAO9K34JzvnGs95I1l/tFpBwmDEMDpGekj3jZcqmcuxt7rEEjJILSi20+7+ng
+	 gaNspnRLnoXqf2LhuTgOHMu74Cd0vt5SorG6CwG0y8zUz1J2CFugtipdqevcunjGOMDzb
+	 /Q/R+BmW6UTcOdA0/0sm2T94aH78baJlZOVp71Mn1Lrr7YndCeGu9Ya1N1XripfMuaKhy
+	 9Gk3zYjiajLNrqWjVd3+jFa4idt9ZAqIjghexJTYRrOaWLRg75JODfN43nIX5S6VrfK3e
+	 vciYm0bgmSuwBbyogPdDuhnfx9OAEIGqFr6qcFN5wL7bGnXlz8t6ziQYsVa5RXsra0A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XsZCW8qe;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D28B606C20E;
-	Sun, 13 Dec 2026 08:34:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB054606A31D;
+	Sun, 13 Dec 2026 08:53:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O1em0DLL
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797150857;
-	b=hmVh7qgxkH3fhQQhWwdEEGCSAdz3X31ingVk1G+hlXdOlges1NGesdusF4aZ/s1TFvaP
-	 6goV8mfs0Xl1XV7u4B/ekvFrQ89Ulx1mRQwZlqJuvwx2BosfdCsMJpaIaedY7L9wbtCLm
-	 /6GjJT+WPNVb/rI3V/dvPF9w1qJVxzfu8l5HFc75CqWJHNNpFldkIc/4XDxaMBFZN35dZ
-	 nw4V9bykwqI+68AyVz27Blp+PlbTmSFlVly9wl7oGoOV3Reupb0yicOQ59qKgQ44Wr9X7
-	 yaq3W/bU667cabbiWPZ5//LpMvDAzWVasQDv0LSrx2n5P6uxD4E/CFwF0XB0NHlFZww==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797150857;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=dIn1HufFNt0YdqTUXvz7440RASxkwxXz0YspIP3KjAA=;
-	b=L6jnJQVpIzMylDSeaw7hy5rtrrp/PPtgu1u8hytspat7zJwQdTRq+fmq5SKfApxBOXHl
-	 U2ELR1nm0hs4s0bQeJHM1QBAjjs9BMtPcCWXh8N15xEbQLM7LIFAmRlalW7HDpEhXWcsm
-	 MRmVp6jRetcGj3diY4kq7sbHJHlH80IowSG1j6gKs0VGfRZHc4pUJGmVB+t4VCTdoNV0r
-	 kGxoj9FjcJaObmQQnVJU4BMgeMN9FX7FyiV00+WtIxATg1UAq7TVU3e3UClh/jUYrG/1g
-	 9DOGH6IYKRH9inJ2E/0UrumFPJ3k5xs72ksTWeVS92fpQkcKWhfMYQjuxJtIeTjFhPw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 9C5E11F01812;
-	Sun, 13 Dec 2026 08:34:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XsZCW8qe
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 44A101F01569;
+	Sun, 13 Dec 2026 08:53:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797150857;
-	bh=dIn1HufFNt0YdqTUXvz7440RASxkwxXz0YspIP3KjAA=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=O1em0DLLzAiWqjGRVFh1mn+dTR1ZkC8zkr98Epl0/bNoEVZuGeBcTxZD1KIkTJ9z3
-	 zB4dmX27Dhhx3Q3XI3OBw62EFo/gmkIqiM2c629nGR2uNCwQWVQscCEbo2jwaa7mOb
-	 aqve45/iXy1deB2dq2JDEPuItL2TdohqQU/Sp2j+/frPa1mkgXLV64Xera1Pg+yQUd
-	 EhlsrCWQnnJwryxmEYlkksiHD+0hI1b/CHcHo/owOKGIpqcjcbW6EKJzTu7BPiMC/Y
-	 JnlsrDqaJlh57OPoQ3LB7jNrCpdb6988EtPWUvm5Aysu2+CMLGTdmBWe1YZr1YWMwJ
-	 sKn4JbgPFTHTg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 281B453348;
-	Sun, 13 Dec 2026 08:34:16 +0000 (UTC)
-From: Venkat Yadlapati via B4 Relay <devnull+venkat.yadlapati.yahoo.com@kernel.org>
-Date: Sun, 13 Dec 2026 14:04:17 +0530
-Subject: [PATCH 3/4] rtc: mt6397: Add a year offset and alarm quirks
+	s=k20260515; t=1797151987;
+	bh=HubDJmQDF9Ic4C7troHaiBlIkRvPbT0PaJrjtvlElmM=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=XsZCW8qei0n/wJEA03ZtGkM3MPSf6nzyfFaKZxB1dVh8rPMb96knWXvhfoNQyOcFK
+	 pUBC6ZNkOxz40U99X+xX4B7wXTM9jcMEeK0dLQCKEZqAQo5ihO/UHax6UOeXo3axUr
+	 /jyHiJMZske6fJYNdt3M2jAfyc/Vz0OKRQMXXwbpMTZC/tH/ERDChoDzBD3eh8H6jX
+	 RM+Wuq5LpWPd45B3v7wHmaUu3PN6mJMmI1E7puHmxvmjyC9bRsYPgQlBEQltgjFae0
+	 gdQbrPfK90fRlKjhM4LRGLiAqstQq6y6MO3J6lT0SdayZct3dKIJ6+hdaKa87foa7W
+	 VxN1mvlpgEHpg==
+Message-ID: <sashiko-outbox-266491@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 2/4] rtc: mt6397: Allow other spare bytes
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Venkat Yadlapati" <venkat.yadlapati@yahoo.com>
+Cc: linux-rtc@vger.kernel.org, devicetree@vger.kernel.org, mfd@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, "Alexandre
+ Belloni" <alexandre.belloni@bootlin.com>, lee@kernel.org
+In-Reply-To: <20261213-aries-rtc-v1-2-f47b95696e4f@yahoo.com>
+References: <20261213-aries-rtc-v1-0-f47b95696e4f@yahoo.com>
+ <20261213-aries-rtc-v1-2-f47b95696e4f@yahoo.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-rtc@vger.kernel.org
 List-Id: <linux-rtc.vger.kernel.org>
 List-Post: <mailto:linux-rtc@vger.kernel.org>
@@ -82,201 +61,170 @@ List-Unsubscribe: <mailto:linux-rtc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rtc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261213-aries-rtc-v1-3-f47b95696e4f@yahoo.com>
-References: <20261213-aries-rtc-v1-0-f47b95696e4f@yahoo.com>
-In-Reply-To: <20261213-aries-rtc-v1-0-f47b95696e4f@yahoo.com>
-To: Alexandre Belloni <alexandre.belloni@bootlin.com>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Eddie Huang <eddie.huang@mediatek.com>, Sean Wang <sean.wang@mediatek.com>, 
- Lee Jones <lee@kernel.org>
-Cc: linux-rtc@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-mediatek@lists.infradead.org, mfd@lists.linux.dev, 
- phone-devel@vger.kernel.org, Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150854; l=6295;
- i=venkat.yadlapati@yahoo.com; s=20261023; h=from:subject:message-id;
- bh=ufNvR+n0n6Co6eNf6R5fA8E8e8QZVNjTqI22dhctPAw=;
- b=AQgtaHbpKtn72qQrWvvXcgzh4eG2BSQwPNwAMvcY/jEURWlvQTcRlQZq3B22Hrxg5R8MJL+Xj
- XE8QIo6mFmGBCubyUSMT9DJ8CqJLWI3fc/z3gSejD8B4wlNdaNHg26v
-X-Developer-Key: i=venkat.yadlapati@yahoo.com; a=ed25519;
- pk=e8KStCtEMvUP1Se/riB/KVnDAQFEVR2Dw2PcuA8/eME=
-X-Endpoint-Received: by B4 Relay for venkat.yadlapati@yahoo.com/20261023
- with auth_id=1303
-X-Original-From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-Reply-To: venkat.yadlapati@yahoo.com
-Content-Transfer-Encoding: 7bit
+Date: Sun, 13 Dec 2026 08:53:06 +0000
 
-From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [High] rtc: mt6397: NULL pointer dereference of rtc->data in
+  mtk_rtc_spares()
+- [High] rtc: mt6397: regmap_update_bits() breaks keyed spare writes
+- [Low] rtc: mt6397: mtk_rtc_nvram_write() conflates empty key with
+  write trigger
+- [Low] rtc: mt6397: open-coded __ffs() shifts instead of
+  field_get()/field_prep()
+--
 
-The MT6685 RTC differs from the MT6397 family in a few ways:
-- its year counter starts in 1968, as set by the vendor software that may
-  share it, instead of 1900;
-- the alarm status in BBPU must be reset before the next alarm can fire;
-- in one-shot mode, the alarm enable is cleared before the alarm
-  interrupt status latches, so the alarm never raises an interrupt.
+commit 8a006c11408e4cb9d648e41cc07f331c590880ad
+Author: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-Add SoC data for these.
+rtc: mt6397: Allow other spare bytes
 
-No functional change for the existing PMICs.
+This commit generalizes the MT6397 RTC nvmem spare bytes into a table of
+register, mask, and optional unlock key entries so SoC data can describe
+dedicated spare registers in addition to the default alarm register spares.
 
-Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
----
- drivers/rtc/rtc-mt6397.c       | 49 ++++++++++++++++++++++++++++++++++--------
- include/linux/mfd/mt6397/rtc.h | 11 ++++++++++
- 2 files changed, 51 insertions(+), 9 deletions(-)
+> diff --git a/drivers/rtc/rtc-mt6397.c b/drivers/rtc/rtc-mt6397.c
+> index ab402f9f85c3c..5bac0836f4fe7 100644
+> --- a/drivers/rtc/rtc-mt6397.c
+> +++ b/drivers/rtc/rtc-mt6397.c
+> @@ -249,32 +249,49 @@ static const struct rtc_class_ops mtk_rtc_ops =3D {
 
-diff --git a/drivers/rtc/rtc-mt6397.c b/drivers/rtc/rtc-mt6397.c
-index 5bac0836f4fe..840617635640 100644
---- a/drivers/rtc/rtc-mt6397.c
-+++ b/drivers/rtc/rtc-mt6397.c
-@@ -38,6 +38,21 @@ static int mtk_rtc_write_trigger(struct mt6397_rtc *rtc)
- 	return ret;
- }
- 
-+static int mtk_rtc_reset_alarm_status(struct mt6397_rtc *rtc)
-+{
-+	int ret;
-+
-+	if (!rtc->data->reset_alarm_status)
-+		return 0;
-+
-+	ret = regmap_write(rtc->regmap, rtc->addr_base + RTC_BBPU,
-+			   RTC_BBPU_KEY | RTC_BBPU_PWREN | RTC_BBPU_RESET_AL);
-+	if (ret)
-+		return ret;
-+
-+	return mtk_rtc_write_trigger(rtc);
-+}
-+
- static irqreturn_t mtk_rtc_irq_handler_thread(int irq, void *data)
- {
- 	struct mt6397_rtc *rtc = data;
-@@ -52,6 +67,7 @@ static irqreturn_t mtk_rtc_irq_handler_thread(int irq, void *data)
- 		if (regmap_write(rtc->regmap, rtc->addr_base + RTC_IRQ_EN,
- 				 irqen) == 0)
- 			mtk_rtc_write_trigger(rtc);
-+		mtk_rtc_reset_alarm_status(rtc);
- 		mutex_unlock(&rtc->lock);
- 
- 		return IRQ_HANDLED;
-@@ -78,7 +94,7 @@ static int __mtk_rtc_read_time(struct mt6397_rtc *rtc,
- 	tm->tm_mday = data[RTC_OFFSET_DOM];
- 	tm->tm_wday = data[RTC_OFFSET_DOW];
- 	tm->tm_mon = data[RTC_OFFSET_MTH] & RTC_TC_MTH_MASK;
--	tm->tm_year = data[RTC_OFFSET_YEAR];
-+	tm->tm_year = data[RTC_OFFSET_YEAR] + rtc->data->year_offset;
- 
- 	ret = regmap_read(rtc->regmap, rtc->addr_base + RTC_TC_SEC, sec);
- exit:
-@@ -120,7 +136,7 @@ static int mtk_rtc_set_time(struct device *dev, struct rtc_time *tm)
- 	data[RTC_OFFSET_DOM] = tm->tm_mday;
- 	data[RTC_OFFSET_DOW] = tm->tm_wday;
- 	data[RTC_OFFSET_MTH] = tm->tm_mon;
--	data[RTC_OFFSET_YEAR] = tm->tm_year;
-+	data[RTC_OFFSET_YEAR] = tm->tm_year - rtc->data->year_offset;
- 
- 	mutex_lock(&rtc->lock);
- 	ret = regmap_bulk_write(rtc->regmap, rtc->addr_base + RTC_TC_SEC,
-@@ -166,7 +182,8 @@ static int mtk_rtc_read_alarm(struct device *dev, struct rtc_wkalrm *alm)
- 	tm->tm_hour = data[RTC_OFFSET_HOUR] & RTC_AL_HOU_MASK;
- 	tm->tm_mday = data[RTC_OFFSET_DOM] & RTC_AL_DOM_MASK;
- 	tm->tm_mon = data[RTC_OFFSET_MTH] & RTC_AL_MTH_MASK;
--	tm->tm_year = data[RTC_OFFSET_YEAR] & RTC_AL_YEA_MASK;
-+	tm->tm_year = (data[RTC_OFFSET_YEAR] & RTC_AL_YEA_MASK) +
-+		      rtc->data->year_offset;
- 
- 	tm->tm_mon--;
- 
-@@ -202,7 +219,8 @@ static int mtk_rtc_set_alarm(struct device *dev, struct rtc_wkalrm *alm)
- 	data[RTC_OFFSET_MTH] = ((data[RTC_OFFSET_MTH] & ~(RTC_AL_MTH_MASK)) |
- 				(tm->tm_mon & RTC_AL_MTH_MASK));
- 	data[RTC_OFFSET_YEAR] = ((data[RTC_OFFSET_YEAR] & ~(RTC_AL_YEA_MASK)) |
--				(tm->tm_year & RTC_AL_YEA_MASK));
-+				((tm->tm_year - rtc->data->year_offset) &
-+				 RTC_AL_YEA_MASK));
- 
- 	if (alm->enabled) {
- 		ret = regmap_bulk_write(rtc->regmap,
-@@ -217,7 +235,8 @@ static int mtk_rtc_set_alarm(struct device *dev, struct rtc_wkalrm *alm)
- 		ret = regmap_update_bits(rtc->regmap,
- 					 rtc->addr_base + RTC_IRQ_EN,
- 					 RTC_IRQ_EN_ONESHOT_AL,
--					 RTC_IRQ_EN_ONESHOT_AL);
-+					 rtc->data->alarm_no_oneshot ?
-+					 RTC_IRQ_EN_AL : RTC_IRQ_EN_ONESHOT_AL);
- 		if (ret < 0)
- 			goto exit;
- 	} else {
-@@ -385,6 +404,10 @@ static int mtk_rtc_probe(struct platform_device *pdev)
- 	rtc->regmap = mt6397_chip->regmap;
- 	mutex_init(&rtc->lock);
- 
-+	ret = mtk_rtc_reset_alarm_status(rtc);
-+	if (ret)
-+		return dev_err_probe(&pdev->dev, ret, "Failed to reset the alarm status\n");
-+
- 	platform_set_drvdata(pdev, rtc);
- 
- 	rtc->rtc_dev = devm_rtc_allocate_device(&pdev->dev);
-@@ -405,10 +428,18 @@ static int mtk_rtc_probe(struct platform_device *pdev)
- 	device_init_wakeup(&pdev->dev, true);
- 
- 	rtc->rtc_dev->ops = &mtk_rtc_ops;
--	rtc->rtc_dev->range_min = RTC_TIMESTAMP_BEGIN_1900;
--	rtc->rtc_dev->range_max = mktime64(2027, 12, 31, 23, 59, 59);
--	rtc->rtc_dev->start_secs = mktime64(1968, 1, 2, 0, 0, 0);
--	rtc->rtc_dev->set_start_time = true;
-+	if (rtc->data->year_offset) {
-+		/* 7 bit year counter starting in 1900 + year_offset */
-+		rtc->rtc_dev->range_min = mktime64(1900 + rtc->data->year_offset,
-+						   1, 1, 0, 0, 0);
-+		rtc->rtc_dev->range_max = mktime64(1900 + rtc->data->year_offset + 127,
-+						   12, 31, 23, 59, 59);
-+	} else {
-+		rtc->rtc_dev->range_min = RTC_TIMESTAMP_BEGIN_1900;
-+		rtc->rtc_dev->range_max = mktime64(2027, 12, 31, 23, 59, 59);
-+		rtc->rtc_dev->start_secs = mktime64(1968, 1, 2, 0, 0, 0);
-+		rtc->rtc_dev->set_start_time = true;
-+	}
- 
- 	ret = devm_rtc_register_device(rtc->rtc_dev);
- 	if (ret)
-diff --git a/include/linux/mfd/mt6397/rtc.h b/include/linux/mfd/mt6397/rtc.h
-index 0f43ae61af52..019e473d6b09 100644
---- a/include/linux/mfd/mt6397/rtc.h
-+++ b/include/linux/mfd/mt6397/rtc.h
-@@ -15,6 +15,8 @@
- #include <linux/rtc.h>
- 
- #define RTC_BBPU               0x0000
-+#define RTC_BBPU_PWREN         BIT(0)
-+#define RTC_BBPU_RESET_AL      BIT(3)
- #define RTC_BBPU_CBUSY         BIT(6)
- #define RTC_BBPU_KEY            (0x43 << 8)
- 
-@@ -80,6 +82,15 @@ struct mtk_rtc_spare {
- 
- struct mtk_rtc_data {
- 	u32                     wrtgr;
-+	/* Years between 1900 and the year 0 of the hardware, if not handled by the core */
-+	int                     year_offset;
-+	/* The alarm status in BBPU must be reset before the next alarm */
-+	bool                    reset_alarm_status;
-+	/*
-+	 * In one-shot mode the alarm enable is cleared before the alarm
-+	 * interrupt status is latched, so no interrupt is ever raised
-+	 */
-+	bool                    alarm_no_oneshot;
- 	/* Spare bytes, if not the ones of the alarm registers */
- 	const struct mtk_rtc_spare *spares;
- 	unsigned int            num_spares;
+[ ... ]
 
--- 
-2.56.1
+> +static const struct mtk_rtc_spare *mtk_rtc_spares(struct mt6397_rtc *rtc,
+> +						  unsigned int *num)
+> +{
+> +	if (rtc->data->spares) {
+> +		*num =3D rtc->data->num_spares;
+> +		return rtc->data->spares;
+> +	}
+> +
+> +	*num =3D ARRAY_SIZE(mtk_rtc_alarm_spares);
+> +	return mtk_rtc_alarm_spares;
+> +}
 
+[Severity: High]
+Can rtc->data be NULL here and cause a NULL pointer dereference during prob=
+e?
 
+In drivers/mfd/mt6397-core.c, the mt6397-rtc cell is registered with
+MFD_CELL_OF().  When a board DT omits a mediatek,mt6397-rtc child node (for
+example arch/arm64/boot/dts/mediatek/mt8173-evb.dts), mfd_add_device() still
+registers the platform device with pdev->dev.of_node set to NULL, and
+mtk_rtc_driver binds by name.  of_device_get_match_data() in mtk_rtc_probe()
+then returns NULL.
+
+Before this patch, mtk_rtc_probe() did not dereference rtc->data, so probing
+succeeded.  Now mtk_rtc_probe() calls mtk_rtc_spares() unconditionally, whi=
+ch
+would oops at boot on those boards.  Validating rtc->data in mtk_rtc_probe()
+or providing fallback match data would avoid this regression.
+
+[ ... ]
+
+>  	while (bytes--) {
+> -		ret =3D regmap_read(rtc->regmap,
+> -				  rtc->addr_base + mtk_rtc_spare_reg[offset++],
+> -				  &data);
+> +		const struct mtk_rtc_spare *sp =3D &spares[offset++];
+> +
+> +		ret =3D regmap_read(rtc->regmap, rtc->addr_base + sp->reg, &data);
+>  		if (ret)
+>  			break;
+> =20
+> -		*buf++ =3D FIELD_GET(RTC_SPARE_MASK, data);
+> +		*buf++ =3D (data & sp->mask) >> __ffs(sp->mask);
+>  	}
+
+[Severity: Low]
+Can this and mtk_rtc_nvram_write() use field_get() and field_prep() from
+linux/bitfield.h instead of open-coding shifts with __ffs(sp->mask)?
+
+This file already includes linux/bitfield.h, which provides field_get() and
+field_prep() for non-constant masks, whereas __ffs() relies on an indirect
+include of linux/bitops.h and leaves linux/bitfield.h unused.
+
+[ ... ]
+
+> @@ -286,31 +303,48 @@ static int mtk_rtc_nvram_write(void *priv, unsigned=
+ int offset, void *val,
+>  			       size_t bytes)
+>  {
+
+[ ... ]
+
+>  	while (bytes--) {
+> -		ret =3D regmap_update_bits(rtc->regmap,
+> -					 rtc->addr_base + mtk_rtc_spare_reg[offset++],
+> -					 RTC_SPARE_MASK,
+> -					 FIELD_PREP(RTC_SPARE_MASK, *buf++));
+> +		const struct mtk_rtc_spare *sp =3D &spares[offset++];
+> +
+> +		if (sp->key[0] || sp->key[1] || sp->key[2]) {
+> +			for (i =3D 0; i < ARRAY_SIZE(sp->key); i++) {
+> +				ret =3D regmap_write(rtc->regmap,
+> +						   rtc->addr_base + sp->reg,
+> +						   sp->key[i]);
+> +				if (ret)
+> +					goto out;
+> +			}
+> +		} else {
+> +			trigger =3D true;
+> +		}
+> +
+> +		ret =3D regmap_update_bits(rtc->regmap, rtc->addr_base + sp->reg,
+> +					 sp->mask,
+> +					 (u32)*buf++ << __ffs(sp->mask));
+>  		if (ret)
+>  			goto out;
+>  	}
+
+[Severity: High]
+Does regmap_update_bits() break the unlock key sequence for keyed spare
+registers?
+
+regmap_update_bits() calls _regmap_update_bits() with force_write set to
+false.  Because the regmap does not set reg_update_bits or force_write_fiel=
+d,
+_regmap_update_bits() reads sp->reg after the key writes and skips the final
+_regmap_write() whenever the masked value is unchanged.
+
+When a caller writes the same byte back (or updates a range where one byte =
+is
+unchanged), sp->key[0..2] are sent without a following data write, leaving
+the register unlock sequence armed so the next write latches sp->key[0] as
+data.  Even when the value changes, the intervening read of sp->reg sits
+between sp->key[2] and the data write.
+
+Reading sp->reg before writing sp->key[0..2], computing the new value, and
+either skipping unchanged bytes or writing the keys followed by
+regmap_write() would keep the sequence intact.
+
+>  	/*
+> -	 * None of it reaches the always-on domain until the write trigger,
+> -	 * which commits every pending alarm register at once -- so this runs
+> -	 * under the same lock the alarm paths take, rather than landing in
+> -	 * the middle of one of them.
+> +	 * The alarm register bytes do not reach the always-on domain until
+> +	 * the write trigger, which commits every pending alarm register at
+> +	 * once -- so this runs under the same lock the alarm paths take,
+> +	 * rather than landing in the middle of one of them.
+>  	 */
+> -	ret =3D mtk_rtc_write_trigger(rtc);
+> +	if (trigger)
+> +		ret =3D mtk_rtc_write_trigger(rtc);
+
+[Severity: Low]
+Does setting trigger only when sp->key is all zero match the commit message?
+
+The commit message says dedicated spare registers "may need a key sequence"
+and that alarm registers are only committed when a spare byte lives in one =
+of
+them.  However, mtk_rtc_nvram_write() sets trigger whenever sp->key is all
+zero, so a dedicated spare register without a key would still invoke
+mtk_rtc_write_trigger(), while a keyed spare that needs WRTGR cannot be
+described.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213-aries-rtc-=
+v1-0-f47b95696e4f@yahoo.com?part=3D2
