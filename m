@@ -1,110 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797263042;
-	b=3LGZ0CZw4w56LVIgXePLOo39ELYohDbipO/o/tfakQD72XGmZMmHWagjlfLm5Sp7xYh0
-	 b5Ag1f1cJn4/7F2IJAezwMrqndhXSR8UnO596UaiZldREXsfuteMN7ipLQzfRCwk1Gaiu
-	 H1yXQ8qL0Vs6cT9+Gt67Ecp3vioGjq+LWWhNSg9zbkpDH4Mkse7v8e7zn7i9Fac/thErD
-	 J4ptuabmLUdO4yd0kUhJf+vES0+0jF6+QEJq7YHcZBY+0V/AaxUZR9NU0TJXKezd0x+CI
-	 COPtQb2cdEt/iF7he6ep2tL4Wug+5aN183g9wlv+YgZwfnhsgyjhcPL8id0TCWE8C6Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797263042;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:X-Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
-	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=iifCinxmAGZVsBefXb+46VDrxCNTJK+hjsdhI4ALflI=;
-	b=GFgIDq6i93OqNNficSy2XVFRu9yZZ4x+sPNmbjmJBCMCeebqrggoUSVDWZk6HoaNGq1f
-	 F3Ui5ELQWEiZXS/vGYKHuzuG0NBmJ9kmZWOxyxaXcqaVzWeQWnUEz9lZ+5WR4QM03uCfI
-	 ps3Em0ZCh2b4pPH4YrcFDTptCUkFippAncpeAl0BJDxYxtthqz2Ws1tMHH/yAgzrtn07U
-	 2K68H7X3zSl4uVuw94n5EOGymw9EUWfywX+ZtdTdlyZHONcqYTAIFD2J7pe1FgJR/7kRz
-	 kWFMrnLl48j9Hl+T7S3tXQW80QI2ZjMBOmtuP4DgKqr+9E/ii9C3incbprJRzyKpCOQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ge32Qbk6;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="JUAjpbd/";
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797288382;
+	b=sghdvQVeQ1hU45yM1XcPoqBV50E5X7bXOTxjTkM4pYxVbOFoBFs2MRMLS3uYvOS4ITYu
+	 z6jOYERmsaN/CG2eQxgv8ze8C/wCs497wwILo8v0nKhPW6ckciIuZSKEQdTrXhzEjF25t
+	 k7lX2w2q+NJfmFQdRiadJ4hwn/fyPbRUgVN/bNWHyyPBOaWGAzJfsm+szVRqQmmP4/6wT
+	 +aBtU6q3RHTXZtK2pCtaLc4ykDPfDW6R+YzLgckKjeCG/Yj2llNY8Ni7aF1xYHuPmKD6e
+	 H+U6yvm+m5PMt4uVj7hburOB1U7Yr+bsm9b0tGZIRD5GCJxC7gvWgsm6FhLMxM8V7yQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797288382;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=i6fyJky9afdjweNt12rbXZCjPBMeU6d9m1E9fSJUjYI=;
+	b=SlQ5eAxHfLEgR9QUcwZteU0jWnPymLM3q2QtF8TXiQFneiaUK+KgfygIpUAs2aka/Rlr
+	 w7aqApP/ZVzNryHv6oj2gLYsWEJw2S/o7LGr+Q2+l7N0+8bZce5e1u9bEcQ4KQnMFHHG8
+	 aFeEzadLN2n6NNdFS9YKKisqw5kCLucMNqvqCMdH9wmVt16/92a/JydbbgknACC7zYA+G
+	 jy7sJVipNr4ePqZOnrFSG2a/7VZKWVyB48bVy1s+nGq+MEIRxiH6GSlFo5VkgZ0a6MXJ9
+	 ochyUOKdom8D+D1Hz+uP6y7z461JVCw2M0esaLa3FNB20XlN/5RinBpBMI5VJVblD5w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oWNlWmuR;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 802B6606A31D;
+	Mon, 14 Dec 2026 22:46:22 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oWNlWmuR
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797288382;
+	b=p8V1QweTwer5K+gtSHw2jh55y6868p+Jzwscg/aeZe2ETuCqov+Y+2EhP81cbCM127/b
+	 NzzHyEfh+DtwzzhOUb7TQ5YfqfvAUDkzbzDyx/eUjwISUr1jcb2Qtjkszy2kEiWzcb7MF
+	 XZPg3VflkW13AIHNB3P/SoL0gCcnCbeTUQ0ulfNUuikzXZydmL6FmPRUgqXtV6ivqnjD0
+	 GdPp0PePYiKmNGpGvIxc9a033VTxJazCBCdXYbDAUzh4hOxkk6AcTVJmvsUv+3B9wmU4V
+	 s0PW5h/B79tEQ9uxBgl6sbRS8P4vtxj8bJC0cYYAZRZdwUQqLIIKJs2HYHZ9hm2P0Iw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797288382;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=i6fyJky9afdjweNt12rbXZCjPBMeU6d9m1E9fSJUjYI=;
+	b=jeXnbX9hk5alziv4Jfc0njR23ssXb7hLMKDm2npNlTaJDgUxtkQGXxWfWx2Gznk7gMHf
+	 JgWqs5i4YAJA77QQvesZVADwn0FdBkC7bIFD0UaleW9Ojkn6VCV95JVBmGrEULWhfLKn/
+	 D0p4vLT16S1j6WKl6QaaAaTJd1qpSjuF/8tCiBXXqXk6T6stAFPatfMpHCtzymbvfar+P
+	 87T1Aqvp7ksVQ6O2oa9CojgelQmf19UTpvl4i1NcsoesIJ3U625dqTfaz7jAw9YjrCaik
+	 jihmOcbd/MTZ9aPyMSmGjXr3VIyK7Wt6WTqHPGK9H+wHJAY6T5QwkOyWnS5Ypm7ewHw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E86B606A31D
-	for <linux-rtc@vger.kernel.org>; Mon, 14 Dec 2026 15:44:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E86B606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ge32Qbk6;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=JUAjpbd/
-Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BEDjxjB2297550
-	for <linux-rtc@vger.kernel.org>; Mon, 14 Dec 2026 15:44:01 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	iifCinxmAGZVsBefXb+46VDrxCNTJK+hjsdhI4ALflI=; b=ge32Qbk6Y16iAHyj
-	Dr1D7rsy5EptNba41ebTPbk6RG6kR/eM4azUEcqwwufq7A0QAI/Q4ER73yvWwlLY
-	be7tA8i04SeSezrWGufDcGvUj2aOjiL+vJEbyMJKgo2SKh1eDEHTdyfUxCqkvpql
-	zJHwSOV1XaixvVXQ5f9pz+nyRiEbpMntAbYyz9SVmLcvHeqrqc6IscrFlImf85nS
-	gBSe6G/BmCUw8w13SCYyEaITndEsYkGLPwYD2AcDS3K++I/oo/NugcJ+igahyVrP
-	eRorQ12IAYonnabpz+hBup1SNMu5BgwmcTHkFHvla/Ucd6/LNHoI1Jqb+Ve2CR/u
-	p8MjNw==
-Received: from mail-pl1-f197.google.com (mail-pl1-f197.google.com [209.85.214.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjdnu9gn3-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-rtc@vger.kernel.org>; Mon, 14 Dec 2026 15:44:01 +0000 (GMT)
-Received: by mail-pl1-f197.google.com with SMTP id d9443c01a7336-2f4dfa4b9d6so8405855ad.1
-        for <linux-rtc@vger.kernel.org>; Mon, 14 Dec 2026 07:44:01 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797263040; x=1797867840; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=iifCinxmAGZVsBefXb+46VDrxCNTJK+hjsdhI4ALflI=;
-        b=JUAjpbd/5o80ULACg90KUFgn8t1FijN/aiuWseC3YM3f16s6jC5zXRvEARYtl4BSWA
-         A+vSbI2JpcF4P4agDIk0znGR1wmHAJ4D2386ro8dOyrc6LahvE122K+G7PumxpXfylIF
-         8IhFHHx820bcrJ5QWr7DO4IEAI1vSpi1WYk1g2sMu5PYBNm+PD+8Co9JTQ9LK5PuFF7l
-         wRGj+YGEj4fd2UCKtwNSmiLiAvoa42nC0OZ2rb+lGGdyom2klh4oGGAyi5QmJ30GIqn0
-         NL/JKVKRtNkZThsEHEJ+LY3UUNpeRx/MB35u26gL8yKUENBm3Rf15tKzmP71q/C5EU/6
-         Km0w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797263040; x=1797867840;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=iifCinxmAGZVsBefXb+46VDrxCNTJK+hjsdhI4ALflI=;
-        b=dgg04+1Jz0WWwvATyacbr5TzGSZ++iLXiAM74S6Y75fDYHuowYY1rtrFNdx/dm6ncI
-         sDbFOrpQRtRWVYQknm7/le7qrqezl0Ge91VQUdU7z6PUQUTkmJ9IAOj2WCItDkluFU1C
-         b9gNJ5ShN3/Ivw7R2S4aEEO6LsFIu8ohLDHIpIUJpNT7z+p9uQePwIdMksW9dPeyjZXh
-         xeP0ESvjN8ySROi3Gj+tLL7OwQNPEstCVw8iTbPVa9gwErEcAif3g8zSjTaYXK7ejhRI
-         Djc1PjTGO8yOIDIkGqq+jmWgxQZblT3mFmrFAi0DW52GwxipRgj3frEI0DrXAfHcu/tW
-         MB9A==
-X-Gm-Message-State: AB4q+uGIS0VzP6CotFnG3ucyRpFmOwubr9piXnWLkyYFmf8+TNaQzw5M
-	O+lZ6Ryh6zyhQxXfdwvrzLn3CGGfFxi1+IJjrRIAI38nBlMVndIrLjsJOhk4cayYSDziWizNWaZ
-	uYM0KSzk5QERDJ+jsCkAJFtujE0c0mUZ62PdCKGLm1VXb+Wdwsn09UhI8qYw31Zk=
-X-Gm-Gg: AZFdTZdO5iMoeu8C6TRyOJgl1jNBy7eGokOgito4a2bmURNCLTcbmuSXqYGiu6wZQXn
-	5Ef2UOgNpwfHgMNCZxShwkXCFOK6/qqZ+yp8zDnsi1aeOWLzvlG+028Fy9Zse0UelJyl3ny2f68
-	VOj5bKHqPKHi6pnDGpDSelWN6p1sUlIchbtlUo5w7/Qyld+eNSH9dCT+EfE8zPQb46c8qkhHNnY
-	lmR63jYDuQvF3uoGYSRxGXUVzQ6fxGuYR8US+1swxB+XRtzznBPgvRi1H5UV9wt/P3V1PrDO6E4
-	5JRdZ49RcgSRyT7Talx8g6XVu03iG54vxYUDi0FTNb4NYn6CxJZZdbYU9YlkyRKDQOV9FjoDdHd
-	YSaPJ4GAoP188qr3XPeTiwOcEcYRuda4Itotd7ok3QX9ZR2dQA1uRE2ntC7RuxA8b0uJMil5xsl
-	Z4tce3xyjje1iYdKGuuN/0n2heieFv
-X-Received: by 2002:a17:903:18c:b0:2ed:1b26:2bf2 with SMTP id d9443c01a7336-2f49f389e47mr56455325ad.3.1797263040082;
-        Mon, 14 Dec 2026 07:44:00 -0800 (PST)
-X-Received: by 2002:a17:903:18c:b0:2ed:1b26:2bf2 with SMTP id d9443c01a7336-2f49f389e47mr56455105ad.3.1797263039447;
-        Mon, 14 Dec 2026 07:43:59 -0800 (PST)
-Received: from [10.133.33.43] (tpe-colo-wan-fw-bordernet.qualcomm.com. [103.229.16.4])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f4b307aa49sm49507395ad.25.2026.12.14.07.43.57
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 14 Dec 2026 07:43:59 -0800 (PST)
-Message-ID: <22f9e072-bde8-461e-b997-15daa1d80f4d@oss.qualcomm.com>
-Date: Mon, 14 Dec 2026 23:43:56 +0800
+	by smtp.kernel.org (Postfix) with ESMTPS id 9B40F1F00936;
+	Mon, 14 Dec 2026 22:46:21 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797288382;
+	bh=i6fyJky9afdjweNt12rbXZCjPBMeU6d9m1E9fSJUjYI=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=oWNlWmuRvLNpw3U/r+/zc9xds7VhoytD/1cI9t+Wk8qqKlw4NUCXyk8FQB+0wfjoG
+	 VV1/grlDL41IEYFhq/SNPrycV3JVUyUiW+33gXiWCvJpPw+FJ8cKb7NzOfrApyhs6g
+	 XSsEYZ9olYodEOWhioz4om2zHfD6q41JOFA1nOoU1k8vWuWG+C98eZNKRyuzqrzk7j
+	 biKgehNHUUVChQEhkakTf77ayqQXDE2WCzzB3FvDcZSVh4/Zhbm5xYv/rFdHOG2gxB
+	 1WlJ0PKeaFuAm8LHIf8AChaCE5On+IFUmMOi1o6lOKRSupYQmDR+h6f4pRRSpPGssV
+	 Dvf9xj+Ygfwwg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 2C74153D92;
+	Mon, 14 Dec 2026 22:46:21 +0000 (UTC)
+From: Karp Arabachyan via B4 Relay <devnull+karpacho8.gmail.com@kernel.org>
+Date: Tue, 15 Dec 2026 01:46:20 +0300
+Subject: [PATCH] rtc: mt6397: Add alarm_irq_enable()
 X-Mailing-List: linux-rtc@vger.kernel.org
 List-Id: <linux-rtc.vger.kernel.org>
 List-Post: <mailto:linux-rtc@vger.kernel.org>
@@ -114,163 +82,112 @@ List-Unsubscribe: <mailto:linux-rtc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rtc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 2/4] soc: qcom: pmic_glink: Add GIO pmic_glink instance
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-rtc@vger.kernel.org,
-        Alexandre Belloni <alexandre.belloni@bootlin.com>
-References: <20261213-gio-framework-rtc-driver-2026-10-12-v4-0-0de36b8ff895@oss.qualcomm.com>
- <20261213-gio-framework-rtc-driver-2026-10-12-v4-2-0de36b8ff895@oss.qualcomm.com>
- <sashiko-outbox-267793@kernel.org>
-Content-Language: en-US
-From: Fenglin Wu <fenglin.wu@oss.qualcomm.com>
-In-Reply-To: <sashiko-outbox-267793@kernel.org>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261215-rtc-mt6397-alarm-off-v1-1-9e06fe9bb62a@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQ6CMBBA0auQWTsJLbQGr2JclGGKYwTMtBoTw
+ t2psnyL/1dIrMIJLtUKyh9JsswF5lQB3cM8MspQDLa23ljjUDPhlH3TnTE8g064xIiucX3o2Pm
+ WCEr6Uo7y/W+vt8Pp3T+Y8u8F27YDJGvjvXgAAAA=
+X-Change-ID: 20261215-rtc-mt6397-alarm-off-535ba9e564cc
+To: Eddie Huang <eddie.huang@mediatek.com>, 
+ Sean Wang <sean.wang@mediatek.com>, 
+ Alexandre Belloni <alexandre.belloni@bootlin.com>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Cc: linux-arm-kernel@lists.infradead.org, 
+ linux-mediatek@lists.infradead.org, linux-rtc@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
+ Karp Arabachyan <karpacho8@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797288380; l=2776;
+ i=karpacho8@gmail.com; s=20261214; h=from:subject:message-id;
+ bh=Ln0nRp769/FJS6tHA1bmtFzIW0sRvby85asT7bAM4s8=;
+ b=L5TkBTtTemKvvvvzl0dLc5ZDYtPW4TPMGm5q3jhOq/9gnFt3pGaxOvWIM7M/w3KJ5nr9qxrlz
+ BwPRXlT3GtKDKbCK4Dj3cjtBAcC/fRbnLkufA56YTP5q1j36QL5avKQ
+X-Developer-Key: i=karpacho8@gmail.com; a=ed25519;
+ pk=isAeDsLzAggQuxLMx36bYb1MGG32Hqe0nigmU/noZRY=
+X-Endpoint-Received: by B4 Relay for karpacho8@gmail.com/20261214 with
+ auth_id=1881
+X-Original-From: Karp Arabachyan <karpacho8@gmail.com>
+Reply-To: karpacho8@gmail.com
 Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDA2MiBTYWx0ZWRfX5TyiHNsR63sb
- PruAYLT+ECKx9hZ5NjhcRRgW4Lap4db7AfOg3a/hPcbvRkC2IEYYiYzzT0n41H4QElmQHpb+vaS
- v/P73EEmnssAa7CewJ1gM9NhXaOnzlGdDXkBXLoHLLQ78C0l1dsfPGLppPAN7Yus2xHxF6wmXpe
- 5BvfkmYCVsivIvj82hVBWRtlz0whHa8zcb6wF0xkCybRePm6jaWVoBpah4W4c9Bgr1yXDGmwKSk
- vzf4axKiw2IO0FObyc12zpb4/ndpIcNthr+eM0Zdjaz7PpvMyl7GrCeo1yKRFXzXzceWA/8PR5d
- GJdTBvu9T1hO2Xq6GNsO/NufK9HpHl0Qtiemx6xCfAVgS2ictkz2liGHOGtbF6qnCj/NZ0B+5qt
- 2e1fvTI4y6BknMkRMswnxQPx+cQ3vp8P3CjrLGnu0WOQULvtNhfRYodSgFaa6aM7k74dGMvjP6n
- jwQS0BrWwDJYFMMVsXQ==
-X-Authority-Analysis: v=2.4 cv=KqzYSmWN c=1 sm=1 tr=0 ts=6b200ec1 cx=c_pps
- a=cmESyDAEBpBGqyK7t0alAg==:117 a=nuhDOHQX5FNHPW3J6Bj6AA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22
- a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=BS3yry8h4jeDpEB8kd0A:9 a=QEXdDO2ut3YA:10
- a=1OuFwYUASf3TG4hYMiVC:22
-X-Proofpoint-ORIG-GUID: vC8vr92q8PTRIOGVckeK0SUHndG29wV9
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDA2MiBTYWx0ZWRfX1gMECvbqicX2
- ww8J0b6jFi5+KJu/0UefiTW+GY6ED8NKkxZBSMRNkJ25FPu1YBH6uLm1ybJAOCiNfsh1MbXLt7W
- 4s4FRKUKeLwc6JWC/62DisYpw/8QDD4=
-X-Proofpoint-GUID: vC8vr92q8PTRIOGVckeK0SUHndG29wV9
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-14_03,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 suspectscore=0 phishscore=0 impostorscore=0 priorityscore=1501
- bulkscore=0 lowpriorityscore=0 clxscore=1015 malwarescore=0 adultscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612140062
+
+From: Karp Arabachyan <karpacho8@gmail.com>
+
+The driver has no alarm_irq_enable() callback, so the RTC core cannot
+disable the alarm: writing 0 to wakealarm, the RTC_AIE_OFF ioctl and
+the removal of the last RTC timer all leave the alarm armed in the
+PMIC, and a cancelled alarm still fires.
+
+Add the callback. It sets or clears the one-shot alarm interrupt
+enable bits and commits them with the write trigger, as
+mtk_rtc_set_alarm() does.
+
+Fixes: fc2979118f3f ("rtc: mediatek: Add MT6397 RTC driver")
+Cc: stable@vger.kernel.org
+Signed-off-by: Karp Arabachyan <karpacho8@gmail.com>
+---
+Found on a Samsung Galaxy A13 (SM-A137F, MediaTek MT6768 with the
+MT6358 PMIC) while adding power-on alarm support for it, by reading the
+driver and the RTC core: rtc_alarm_disable() does nothing without this
+callback. With the patch, after a wakealarm is set and then cleared
+with `echo 0 > /sys/class/rtc/rtc0/wakealarm`, /proc/driver/rtc shows
+"alarm_IRQ: no".
+
+Tested on v7.3 on the phone. Rebased onto next-20261214, where it
+builds without new warnings with W=1 (arm64) and passes checkpatch
+--strict.
+
+How this patch was made: the fix comes from my port of Linux to this
+phone, whose code Claude (an AI coding assistant by Anthropic) and I
+write together. I decided what to fix and how, and tested the fix on
+the phone. The version posted here is Claude's work: Claude brought it
+to upstream standards, rebased it onto linux-next, checked the facts
+against the driver and the RTC core and wrote this message. I have
+read the code and I am responsible for it.
+---
+ drivers/rtc/rtc-mt6397.c | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
+
+diff --git a/drivers/rtc/rtc-mt6397.c b/drivers/rtc/rtc-mt6397.c
+index ab402f9f8..9061b5505 100644
+--- a/drivers/rtc/rtc-mt6397.c
++++ b/drivers/rtc/rtc-mt6397.c
+@@ -238,11 +238,28 @@ static int mtk_rtc_set_alarm(struct device *dev, struct rtc_wkalrm *alm)
+ 	return ret;
+ }
+ 
++static int mtk_rtc_alarm_irq_enable(struct device *dev, unsigned int enabled)
++{
++	struct mt6397_rtc *rtc = dev_get_drvdata(dev);
++	int ret;
++
++	mutex_lock(&rtc->lock);
++	ret = regmap_update_bits(rtc->regmap, rtc->addr_base + RTC_IRQ_EN,
++				 RTC_IRQ_EN_ONESHOT_AL,
++				 enabled ? RTC_IRQ_EN_ONESHOT_AL : 0);
++	if (!ret)
++		ret = mtk_rtc_write_trigger(rtc);
++	mutex_unlock(&rtc->lock);
++
++	return ret;
++}
++
+ static const struct rtc_class_ops mtk_rtc_ops = {
+ 	.read_time  = mtk_rtc_read_time,
+ 	.set_time   = mtk_rtc_set_time,
+ 	.read_alarm = mtk_rtc_read_alarm,
+ 	.set_alarm  = mtk_rtc_set_alarm,
++	.alarm_irq_enable = mtk_rtc_alarm_irq_enable,
+ };
+ 
+ /*
+
+---
+base-commit: 18bc3012f24ca15c0650f707cbaf55e49d3d64f8
+change-id: 20261215-rtc-mt6397-alarm-off-535ba9e564cc
+
+Best regards,
+--  
+Karp Arabachyan <karpacho8@gmail.com>
 
 
-
-On 12/14/2026 12:25 PM, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [High] soc: qcom: unscoped __free(kfree) in switch in
->   pmic_glink_gio_callback()
-> - [Low] soc: qcom: timeout-completion race in pmic_glink_gio_wait_ack()
-> --
-> 
-> commit 149ffc5df73b06299e194bf1e8fd1507d4301013
-> Author: Fenglin Wu <fenglin.wu@oss.qualcomm.com>
-> 
-> soc: qcom: pmic_glink: Add GIO pmic_glink instance
-> 
-> This commit adds the pmic_glink.gio auxiliary driver to expose SoCCP GIO
-> register reads, writes, and alerts over PMIC GLINK, and enables the GIO
-> auxiliary device on Glymur.
-> 
->> diff --git a/drivers/soc/qcom/pmic_glink_gio.c b/drivers/soc/qcom/pmic_glink_gio.c
->> new file mode 100644
->> index 0000000000000..ccc0b9a54ca2f
->> --- /dev/null
->> +++ b/drivers/soc/qcom/pmic_glink_gio.c
->> @@ -0,0 +1,523 @@
-> 
-> [ ... ]
-> 
->> +static int pmic_glink_gio_wait_ack(struct pmic_glink_gio *pgio)
->> +{
->> +	unsigned long left;
->> +	int ret;
->> +
->> +	left = wait_for_completion_timeout(&pgio->ack, PMIC_GLINK_SEND_TIMEOUT);
->> +
->> +	scoped_guard(spinlock_irqsave, &pgio->lock) {
->> +		ret = pgio->ack_error;
->> +		pmic_glink_gio_reset_transaction(pgio);
->> +	}
-> 
-> [ ... ]
-> 
->> +	if (!left) {
->> +		dev_err(pgio->dev,
->> +			"GIO transaction timed out, response may still be in flight\n");
->> +		return -ETIMEDOUT;
->> +	}
->> +
->> +	return ret;
->> +}
-> 
-> [Severity: Low]
-> Can pmic_glink_gio_wait_ack() return -ETIMEDOUT even after the transaction
-> has already completed?
-> 
-> CPU0                                CPU1
-> pmic_glink_gio_wait_ack()
->   wait_for_completion_timeout() -> 0
->                                     pmic_glink_gio_callback()
->                                       spin_lock_irqsave(&pgio->lock)
->                                       memcpy(pgio->buf, rx_resp->data, ...)
->                                       pmic_glink_gio_complete_transaction()
->                                         pgio->pending = false
->                                       spin_unlock_irqrestore(&pgio->lock)
->   spin_lock_irqsave(&pgio->lock)
->   ret = pgio->ack_error
->   pmic_glink_gio_reset_transaction()
->   spin_unlock_irqrestore(&pgio->lock)
->   if (!left)
->     return -ETIMEDOUT  <-- discards completed result
-> 
-> When wait_for_completion_timeout() returns 0, pgio->pending stays true until
-> pgio->lock is acquired, so a racing callback can still copy the response
-> into pgio->buf and clear pgio->pending.  Checking only !left then logs a
-> timeout and returns -ETIMEDOUT instead of the completion result.
-> 
-> Recording timed_out = !left && pgio->pending under pgio->lock before
-> resetting the transaction and testing timed_out would report the actual
-> outcome.
-> 
-> [ ... ]
-> 
->> +	switch (opcode) {
-> 
-> [ ... ]
-> 
->> +	case GIO_OPCODE_ALERT_IND:
-> 
-> [ ... ]
-> 
->> +		struct gio_alert_work *alert_work __free(kfree) =
->> +				kmalloc_obj(*alert_work, GFP_ATOMIC);
->> +		if (!alert_work)
->> +			return;
-> 
-> [ ... ]
-> 
->> +		break;
->> +	default:
->> +		break;
->> +	}
-> 
-> [Severity: High]
-> Does declaring alert_work with __free(kfree) directly inside the switch
-> block break the default: branch?
-> 
-> Because case GIO_OPCODE_ALERT_IND: has no enclosing braces, default: falls
-> inside alert_work's scope and jumps past its initialization.  This fails to
-> compile under Clang, and under GCC calls kfree() on an uninitialized stack
-> pointer when an unrecognized opcode arrives.
-> 
-> Wrapping the GIO_OPCODE_ALERT_IND case body in braces (or moving alert
-> handling into a helper) confines alert_work to that case.
-> 
-I will fix this HIGH severity comment, as well as other LOW severity
-comments in the other patches
-
-Thanks
-Fenglin
