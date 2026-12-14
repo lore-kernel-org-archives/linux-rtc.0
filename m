@@ -1,56 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797245815;
-	b=aV+67yMPVwzZQvc3dYwzyX2yEKL9yCOVU9CKJS/4JMjz0Fbq4UybBODzaBs7BD/zc6nV
-	 rOM+GHnMxDoYSkmu5ZeEQUDV7/bmAjsiOrtOjp+NkcxTqV13uC88+3z2BrOfWbnEXfsA+
-	 80GkesaDERODvu43dwQoGV4+ZvWhvQWf0IZaJZTnOZif1Z9pam5llLc0GEkYHeV5e6kiC
-	 bZIif6FdzmqgKbXfhbRfxSadn0tswgfAdaUah7BU1Aw042ARO9CXAngwTD6Mnlk4yMkyq
-	 XyGRT9dl5eGdmFXvYFCgvHd6zxDt5gyxF5+CNb1epR+Sws6Qh0lVcCdM7MSb/aqGMNA==
+	t=1797248389;
+	b=tPjJRw8+4IyLHVsBwJ22ZiY/G+lk/MyY2RwaMP0vWH6Zk/SbY02oB/Ddh0wVXUI3R49J
+	 hWcUOP24RnPEWDvFuL0Lh/L5hNgRqxoj5oVxXmsgPkIePbod3ph81z59QMwrKiOf79h1i
+	 VsP6C3VZ58Gd2P9MiBL7AaxWJV0P3dLq78o3tMJw2R/Cl/Dt5c5fq9W5+eqxO58iwu8hQ
+	 y1rlseYAJ7ORCe0uiuKRubyeSK5ZkHsNoa86/C610QhVWpnXZnvoUewi0xCgp718IBFIy
+	 68MFuFCF5iPFX+zX5TG38GDidrCG5wSM/2dLIuK+dDAl7sd3QhJHwH7d5Rfn1NhF7cQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797245815;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=xsX5/LGwwh/5yNgK6zycDdPwCQXNLAEhblUjseYo4y0=;
-	b=VludROGJXCGNkAh7EVUSkuzst8AqJths9XO4C+Hs7L2C3uiQJtg8nzg+skAzMUr+9JxX
-	 SgQ7Zovj+L86VCAJ9oobiVx5GaKBGUYsOar9Fs6ZuKz4PsP4TkTGhqEUyV7l4op5zA0TO
-	 K1Kcn9V+6GL9y/KOkvuT4ZvygpKMYi9kLlIbr7kJCVmgTLNEqCVSwtv1ZwtwVVt+iUE8j
-	 nEwhyJCECWVD+HtBjwOeIoT/N+l1C6Zy1aPF+Lo2fE/0eqG1HSU3bUnEnnC53N5SU68f0
-	 9u8GS58/7GKOO81yGDu/QhR05PpkdIdoepwr9LOebPcZX0W41ZFQ3lQSFoWVX1u9uvA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797248389;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=RRQXgRAon/lntCEvy5oN7L4zmK4GzbQdHtcj6sN3qHQ=;
+	b=LCwABfrB4GSWKiqGc/q3+kfuTB5PkbyREwB8F3n/QHgxiEkbja82XQf7qA3Abv3rf8Bh
+	 KWLWfH7Vnoq5Ystv1idMqsEimxhdybKulzuCk3IZw+wF+6KgWcbAv5BWJ7TvXXBQayYEH
+	 fLdOyxJO87GHcgkunjz/mrSUtdGxkNlGleRjJoyKNs1JWn7nbNBxm65tRPxaPeGv2fwly
+	 MqAUrY3iRHsXSx5sLxDx53zuTP5GRhBcJjZq5L94gl48eRtZ+4tgjsAy+WCj3DBdCQ3ZH
+	 oNlu5haN9p/MIQbqPdqty3UCF4GAmiTpToPeiVgokxo8CE4QpNNGuq1jfji0UpzZdZw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="i2zY4n/N";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=f+Ne7cQl;
+	arc=none smtp.remote-ip=209.85.215.179
+Received: from mail-pg1-f179.google.com (mail-pg1-f179.google.com [209.85.215.179])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBDA560A2603;
-	Mon, 14 Dec 2026 10:56:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C05A606A329
+	for <linux-rtc@vger.kernel.org>; Mon, 14 Dec 2026 11:39:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C05A606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i2zY4n/N
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 30AB51F01563;
-	Mon, 14 Dec 2026 10:56:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797245815;
-	bh=xsX5/LGwwh/5yNgK6zycDdPwCQXNLAEhblUjseYo4y0=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=i2zY4n/NydQDA/JtyiPVpvPXA94YVa2/HNcXx/lj0BqbSOvFr1HxCVu6eIb2RB5qx
-	 ZrsmSXHI9PfGjfYn6Xj5iQSRLfyz5gNbkz6PfC8E8zLKq2NIFkfXRUlBg1DZd5c1Ux
-	 zPNk6pyvh9RdZOnImppfqkD5LNTwkMdxUSIwttKDHc/8tLB99NvZJ4nrbrmWXCnlIi
-	 k3+flWR9URSgQ50knCovi+TRmVkUIYOwZTAHwchL2nh2Mk1eYnxs8n/I6WFyZ7ZMY+
-	 NG0kIUov/wjYG93xUqRstpKgYLkAFjYHs+w17nn/XBPdBqDnkCilreGC4M266YqnH7
-	 Xz4fBIpXktftA==
-Message-ID: <sashiko-outbox-268353@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v9 2/4] rtc: pcf8525: Add NXP PCF8525 RTC driver
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Shiv Prakash Gupta" <shivprakash.gupta@nxp.com>, linux-rtc@vger.kernel.org, linux-hwmon@vger.kernel.org, linux-watchdog@vger.kernel.org, devicetree@vger.kernel.org
-Cc: robh@kernel.org, conor+dt@kernel.org, "Alexandre Belloni" <alexandre.belloni@bootlin.com>
-In-Reply-To: <20261214104116.8216-3-shivprakash.gupta@nxp.com>
-References: <20261214104116.8216-1-shivprakash.gupta@nxp.com>
- <20261214104116.8216-3-shivprakash.gupta@nxp.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=f+Ne7cQl
+Received: by mail-pg1-f179.google.com with SMTP id 41be03b00d2f7-cd69954c755so2401895a12.3
+        for <linux-rtc@vger.kernel.org>; Mon, 14 Dec 2026 03:39:49 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797248389; x=1797853189; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=RRQXgRAon/lntCEvy5oN7L4zmK4GzbQdHtcj6sN3qHQ=;
+        b=f+Ne7cQlvzXkLqg3hUkBHtXonC42f23VTtMe7ocoHq3X/SNGBg59KRpVj+l6/PWKUs
+         eL9/cOTwUKj9e3WN/3vDfCXgeY8na/qQnTHamVrr5ztIlLfx5BYUjk7QWsjLVLgO0PHg
+         c+o9zKJqArhBn7yNu4APVAQzSznqWPuavwk2TZILYplds2oq4RAKC4VoOEI4cKqNClrG
+         E6g413e6KkWz7bKQV2tYscVMlG0qqDhjt/RJ6G/aLVgaWDt6c/eGUZbThgJfZJRkTTxV
+         cM21kCuJKfA3ZXK+rBDZxrLOAGtOsCXIv57y+O0W3s/gdAaLv9ixpmydRK17jFnz4mSj
+         lNNg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797248389; x=1797853189;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=RRQXgRAon/lntCEvy5oN7L4zmK4GzbQdHtcj6sN3qHQ=;
+        b=z/n5zsQO75jn5rLbno1A9hZ+P/sTOQQZOwwKi/hczzLFEDLpdIGBdsps6QVNP2D/ve
+         X77Rz6wT4K5ERx2DSccthDAcyyymQMBabC+P/J8UTX8pWDdciGKxhyK48YmexznkbP8X
+         MXGU7Afg/hHeDE45h6AlCu0i1VYxoE5zDu25E0rDLywnuDa6n9IOlod1WAaj6vQySixs
+         LlLk9PPNxc77fq5IEWdFSN3+SWJPyma8TaecXdd7DUn/zzwkepM2YkC83uDt1vDKrbzk
+         WjWsg+Y5lUlfBOd+EqY7fvb4A6hi8GWkcHoxXuSmRNwwchxqp8awFHU+75H/L2OuDC7D
+         hHUg==
+X-Forwarded-Encrypted: i=1; AL+hErGQNo2N/qckMPfwWoZpIcsaOLlkLKkylSVCTpTYmGh9wNEM6Ewln2Bc1NhaIlX6j4OMTPTBCY67/Tc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHiWSu5oeoMUAxxSkJAt32q+5URMWpPzaVxAVvPIM2iiPjnDug+
+	Q6YlI4NJ9RLJHY2drJFuVuJgcR2Gq/xpknp7cu8fzwCEXfJTXgy6cwAA
+X-Gm-Gg: AZFdTZcUbD5NN1zKy68QJct2bkF6MYmTOxgX2VAFfd3PNy5S1w5IJxoHxZm0ZvUXDey
+	Q4q6kTCY5PfEZCgMSkaQOHCqKQ9ZRgmc5VVjYbEtsx4Rdch9gEa0RnlA6Vg3BjSTTppjieV9LPr
+	PJvsDVLoZaqdjfvY2G3NTHSUho5SDkhYtg4rDsjJ0wfPsnV4l1a97Q9kEh3+z4ho1GMNtPyYXx+
+	heHLOw6iXhJNZaAx33aJvHXzaU/+ueetysYr4R+I2A6u7c//QqOctDNv/+GizV4HDdDWwhhGTJZ
+	8N7EklF20SVZP19pjbZXGENz2hyb2LFSZ8oMFu9EGWKj9i80K0DDSBbZAzrYNhgBtbbYRyR8C84
+	i+pYE9Uo29JMO6XmAHvKGFmB1RfWE8GWeW8tExbpuspl4+yuXp+meb43SC38PC7Uv00Bmzqq9jy
+	Sj0ndbe7aDVfBlvRQ/PRwVfEspnQBxWnLeWg7RUcE7Xm4yHDtcq+LWRFHwdTrPtJfjnVlIbHdN4
+	fifGq9itU97sRlYyd3oLsTbpRYbV0VDGveFFgrujo8IxDq/bNqerbd/cGh3yAEhYYiQeaSDd/Pl
+	zjMnKAYblOO2thEBgqo4F0E=
+X-Received: by 2002:a17:902:d542:b0:2f0:25ea:8fca with SMTP id d9443c01a7336-2f4a92b56e4mr48445195ad.26.1797248388716;
+        Mon, 14 Dec 2026 03:39:48 -0800 (PST)
+Received: from server-31.. ([64.112.43.92])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f4b307aa49sm42798565ad.25.2026.12.14.03.39.42
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 03:39:48 -0800 (PST)
+From: Teng Wu <wutengaa@gmail.com>
+To: alexandre.belloni@bootlin.com,
+	linux-rtc@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	Teng Wu <wutengaa@gmail.com>,
+	stable@vger.kernel.org,
+	Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Subject: [PATCH] rtc: sh: free the alarm IRQ before disabling the clock
+Date: Mon, 14 Dec 2026 11:35:57 +0000
+Message-ID: <20261214113557.1247693-1-wutengaa@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-rtc@vger.kernel.org
 List-Id: <linux-rtc.vger.kernel.org>
 List-Post: <mailto:linux-rtc@vger.kernel.org>
@@ -60,144 +97,53 @@ List-Unsubscribe: <mailto:linux-rtc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rtc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 10:56:54 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] rtc: pcf8525_set_time() discards return value of CTRL1_STOP
-  clear retry
-- [Low] rtc: pcf8525_ts_apply_offset() duplicates rtc_add_offset() via
-  private fields
-- [Low] rtc: pcf8525_rtc_ioctl() reads 2 calendar bytes instead of full
-  7-byte transfer
---
+sh_rtc_remove() disables the RTC module clock while the alarm interrupt
+handler is still registered: devm_request_irq() hands the IRQ to devres,
+and devres_release_all() only runs after ->remove() has returned.  An
+alarm interrupt delivered in that window runs sh_rtc_alarm() with the
+clock already disabled, and the handler reads and writes the RTC
+registers.  On SH/RZ the RTC module clock is gated by the SoC clock
+controller (CPG).  Accessing the RTC registers while that clock is
+stopped is not allowed, and may hang the bus.
 
-commit e28ababfbfbabd66459555c060340237caefed69
-Author: Shiv Prakash Gupta <shivprakash.gupta@nxp.com>
+Free the IRQ explicitly before disabling the clock, so that no handler
+can run past that point.  devm_free_irq() also removes the devres entry,
+so the later devres cleanup does not free it a second time.
 
-rtc: pcf8525: Add NXP PCF8525 RTC driver
+Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Fixes: 0209affa6eef ("rtc: rtc-sh: use devm_*() functions")
+Cc: stable@vger.kernel.org
+Signed-off-by: Teng Wu <wutengaa@gmail.com>
+---
 
-This commit adds an I2C RTC driver for the NXP PCF8525 with alarm, aging
-offset, backup power switchover, and sysfs attributes for external
-timestamp capture and the last calendar write.
+Tested on 7.4.0-rc6 with the driver built out-of-tree (RTC_DRV_SH is
+limited to SUPERH/ARCH_RENESAS) against a stub platform device, a stub
+gate clock and a software-triggered alarm IRQ, widening sh_rtc_remove()
+after clk_disable() with a kretprobe.  The unmodified driver executed
+sh_rtc_alarm() 250 times inside that window with the module clock gated
+off; with this change the same run executes it 0 times.  Not tested on
+real SH/RZ hardware.  Builds cleanly with gcc 13.3.  checkpatch --strict
+reports two expected warnings: Reported-by has no Link: because there is
+no URL for the report, and the Fixes commit is missing from the shallow
+test tree.
+---
+ drivers/rtc/rtc-sh.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-> diff --git a/drivers/rtc/rtc-pcf8525.c b/drivers/rtc/rtc-pcf8525.c
-> new file mode 100644
-> index 0000000000000..2075f44d6820c
-> --- /dev/null
-> +++ b/drivers/rtc/rtc-pcf8525.c
-> @@ -0,0 +1,1115 @@
+diff --git a/drivers/rtc/rtc-sh.c b/drivers/rtc/rtc-sh.c
+index 49f737206..c4d205dd6 100644
+--- a/drivers/rtc/rtc-sh.c
++++ b/drivers/rtc/rtc-sh.c
+@@ -450,6 +450,7 @@ static void __exit sh_rtc_remove(struct platform_device *pdev)
+ 
+ 	sh_rtc_alarm_irq_enable(&pdev->dev, 0);
+ 
++	devm_free_irq(&pdev->dev, rtc->alarm_irq, rtc);
+ 	clk_disable(rtc->clk);
+ }
+ 
+-- 
+2.43.0
 
-[ ... ]
-
-> +static int pcf8525_set_time(struct device *dev, struct rtc_time *tm)
-> +{
-
-[ ... ]
-
-> +	ret2 =3D regmap_clear_bits(pcf8525->regmap, PCF8525_REG_CTRL1,
-> +				 PCF8525_CTRL1_STOP);
-> +	/* Retry once to avoid leaving the clock stopped on a transient error. =
-*/
-> +	if (ret2)
-> +		regmap_clear_bits(pcf8525->regmap, PCF8525_REG_CTRL1,
-> +				  PCF8525_CTRL1_STOP);
-> +
-> +	/* The write cleared OSF, so refresh the OTP even if STOP failed. */
-> +	if (!ret && pcf8525->otp_pending) {
-> +		int otp_ret =3D pcf8525_otp_refresh(pcf8525);
-> +
-> +		if (!otp_ret)
-> +			pcf8525->otp_pending =3D false;
-> +		if (!ret2)
-> +			ret2 =3D otp_ret;
-> +	}
-> +
-> +	if (ret)
-> +		return ret;
-> +
-> +	return ret2;
-> +}
-
-[Severity: Medium]
-Should the retry of regmap_clear_bits() update ret2?
-
-If the first attempt fails with a transient I2C error and the retry
-succeeds, ret2 still holds the stale error.  pcf8525_set_time() then
-returns failure despite restarting the clock, and when otp_pending is
-set, the !ret2 check masks any error from pcf8525_otp_refresh().
-
-> +
-> +static int pcf8525_rtc_ioctl(struct device *dev, unsigned int cmd,
-> +			     unsigned long arg)
-> +{
-> +	struct pcf8525 *pcf8525 =3D dev_get_drvdata(dev);
-> +	unsigned int flags =3D 0;
-> +	unsigned int val;
-> +	u8 status[2];
-> +	int ret;
-> +
-> +	switch (cmd) {
-> +	case RTC_VL_READ:
-> +		scoped_guard(mutex, &pcf8525->io_lock) {
-> +			ret =3D regmap_read(pcf8525->regmap, PCF8525_REG_CTRL3, &val);
-> +			if (ret)
-> +				return ret;
-> +
-> +			if (val & PCF8525_CTRL3_BF)
-> +				flags |=3D RTC_VL_BACKUP_SWITCH;
-> +
-> +			ret =3D regmap_bulk_read(pcf8525->regmap, PCF8525_REG_SECONDS,
-> +					       status, sizeof(status));
-> +			if (ret)
-> +				return ret;
-> +
-> +			if (status[0] & PCF8525_SC_OSF)
-> +				flags |=3D RTC_VL_DATA_INVALID;
-> +			if (status[1] & PCF8525_MN_VLF)
-> +				flags |=3D RTC_VL_ACCURACY_LOW;
-> +		}
-
-[Severity: Low]
-Is a 2-byte read from PCF8525_REG_SECONDS safe here?
-
-pcf8525_probe() checks single-transfer support for PCF8525_CAL_READ_LEN
-(7 bytes) for calendar access, and pcf8525_set_time() reads all 7 bytes
-even though it only inspects PCF8525_SC_OSF.  If the hardware requires a
-full calendar read, RTC_VL_READ should read PCF8525_CAL_READ_LEN bytes.
-
-[ ... ]
-
-> +/* Apply the start-year offset as the RTC core does for the calendar. */
-> +static time64_t pcf8525_ts_apply_offset(struct pcf8525 *pcf8525, time64_=
-t ts)
-> +{
-> +	struct rtc_device *rtc =3D pcf8525->rtc;
-> +	time64_t range_max =3D rtc->range_max;
-> +
-> +	if (!rtc->offset_secs)
-> +		return ts;
-> +
-> +	if ((rtc->start_secs > rtc->range_min && ts >=3D rtc->start_secs) ||
-> +	    (rtc->start_secs < rtc->range_min &&
-> +	     ts <=3D rtc->start_secs + (range_max - rtc->range_min)))
-> +		return ts;
-> +
-> +	return ts + rtc->offset_secs;
-> +}
-
-[Severity: Low]
-Can this use a shared RTC core helper instead of reading internal
-struct rtc_device fields directly?
-
-No other RTC driver reads rtc->offset_secs or rtc->start_secs; both are
-private to drivers/rtc/class.c and rtc_add_offset() in
-drivers/rtc/interface.c.  Casting range_max to time64_t only here also
-diverges from calendar reads if the expanded range ends before 1970.
-
-Fixing the arithmetic in rtc_add_offset() and exporting a shared helper
-would avoid duplicating the logic and keep both paths consistent.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214104116.8216=
--1-shivprakash.gupta@nxp.com?part=3D2
