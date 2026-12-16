@@ -1,96 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797434808;
-	b=Gt+1maGAnKvk1rrUO0wXdcXvTaJVIcptNA5jDKQvLy7EjVpRMekG0OWxv0Jw6SGpLoYK
-	 RjQ3ovkqA6YXKjoRLmFLeyjWzSYcWXB9ZMSoKXcLVmtObFApgHFhiWTCs7ArKRUUQ6pjc
-	 DJfrvlX2MozMAbnC62qd2+uh5gGxFdcoe5TO2Tq8pC4ve6XpqZD/HxU65C6WDhNe+PiQp
-	 PCBSMHgUTNJkB2kJ9GAF7R2JMv0N+oE4f4MhEPOIto8NoATSqsKiqT5mcIpJseDe6RhL/
-	 mL2hFYnzJDPDYS6GfWAvnD89YLY69y8GAuZHZgEVEC9VWOlmb7iBVC0IBnzUyNiV8Vg==
+	t=1797435406;
+	b=m3ihX82rwbNbKPRsQstX0redFyQVzWD93ovte75t89Cvbm6SWv3uZTCn0MpGWGHRKAZQ
+	 2w6RiiEg+iuz+18a9B/pW4KRvU0Y7GMqCXZipQWgi7aQHZLQ2l/R5ckP2DIB90/S/w5zw
+	 YEneeMqjX2pHJrN7cXtU/kIYC/aVY2EDFKhYxbVUNHSEz10AXMYt+IiUu6BtW0SXGuWWg
+	 kPlP9I3K3E8csBulGpoiQMQoAkNvJpe6Avi++W+CQYcExLDTO53O028hQT//QaWTo6akW
+	 4e54Oa+0EGn8khSvVtp08QOwe/m7dv/9/QGi8lSYm1+zvNQQwgzV1EfyxKl6+B5uvwA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797434808;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=VNYAp5dpbwAvgGuz3CiDpwrf0IVF5iimIWbG76yrzBk=;
-	b=VpTTXfYWGMzk82ciIrqAvZAnSAtFy5xujH3PHtg7EkCopuuUjN+/AGCYNMvorxpWBeHT
-	 y6yo3cj3wH5xY7xNNM+s8wy+n2YWB0uq7woaBNDQwZgJFe72hbahQz+ysvDa6rpzeGwm7
-	 L0jX8/WJIn7qhhgZz/ELKk1jUNtDndWdQNQDbNO8hk5fZedq1y1FeohiJHcDg4zGUMF0K
-	 s6jglRx2MlMnt77FYd9jxMevpjYCGd6stO1bkCio49YxSfnv+cSBXygG+a1UCEXLgMgJS
-	 F2if96RjeHGV7w40+vaBvqhP4vsqaV9C62L04afHMFpytEFvpp7UQoPhug59K+Yln3A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797435406;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=mcgcjT/lyu6aRsARdRWgY2CdWldTLO3DgG5rFoUdGoA=;
+	b=3LJZUT0fF9g/U5C2jvmzHmWqXXaZDNd4I6QGooOxZjMLHDpuUIn/TXCA7lS5mQp3b/a+
+	 QiCTTlCNny+mTfB29xhlmORXpA7vtxQHUX3kLakmJbIwflRd+aDUWEMhZaopnxs2qOCcM
+	 giUsMYFjAO9j1V3z8+cO1qiKq1KID/zBt0pDpojyW4mEC9te3JxL1rIoQqtTrKDO7CwBC
+	 R4lpuuduVLYSa3OBxKE8Ag8lvjZybLEj1CgxZ3ydZjLHnyfQTtvrieto4kua93xJMhR1R
+	 ryq4lM2iuNJZPi+cijXGvBL8s0d0qkagqcnMVXH5SRDyKjrdoHJBgXVnrOih6UmNQ1g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BNP6VlWe;
-	arc=none smtp.remote-ip=74.125.82.174
-Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nu6eglZ1;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 615CC606A326
-	for <linux-rtc@vger.kernel.org>; Wed, 16 Dec 2026 15:26:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 615CC606A326
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F2DC606A321
+	for <linux-rtc@vger.kernel.org>; Wed, 16 Dec 2026 15:36:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BNP6VlWe
-Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-386d1859e1cso142142eec.0
-        for <linux-rtc@vger.kernel.org>; Wed, 16 Dec 2026 07:26:48 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797434807; x=1798039607; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=VNYAp5dpbwAvgGuz3CiDpwrf0IVF5iimIWbG76yrzBk=;
-        b=BNP6VlWek870oBy5tExpgonjAiITS2VzTL65P3Lg61g14n7y3H/OBOnmloCJKgT7ZJ
-         5pa87REN1gYeIu7SATZMuEvMqEPihhzCK2UwZB5wmmTLq2ryzrxBCIDsMYgZhT/IzZ6m
-         6mzh1SEGQsPE8mZciV9g4cFdhLRYwouKWdjgQZT9YhrM6No3a4BZQaEUv3By/Wmh8n9Y
-         sBXVje56b2WwP4Hv7crfyKHZzcfTsXMTDn/BfnNnm/iRk5Mb3X3QDPBMzXOZS7I3MOBV
-         mAGAm2UWerh8K4Kb2obhv7SW4m83Dv16UNHYjeDV0dTg4EZV/o+yilx0FKvttEn7C+K6
-         EPSw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797434807; x=1798039607;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=VNYAp5dpbwAvgGuz3CiDpwrf0IVF5iimIWbG76yrzBk=;
-        b=X34ZwRX4oZCsVGZUX6oEhIveRD5TfKQQhE6r48+UwEpMYQbGw9zo6/2xustBitLu4M
-         XSfOPHVJguosSX18nNInEAfNU0XxLqH87DhYNjAH+evdho7d6r3fabg42pVf/FBK4P10
-         z5RS7fmQac1fME5qRq77SGtQqRRFzoLj+aJOAyzGKaEpH0WTnW+dexDdydwYJHs143td
-         wcT3jjWAiEbjpz4M3DpSlXgNaCf3JXbSBNpgd3dKpuXg3iOW/ZdF2JmkYtphLPG85vDw
-         KVpN0i3bbhTz6jrdCVm0Cr0yW446ZxD09ZNk40abRX6ZTPDsEf6KJ+o3E+bxI4sW/nBN
-         zYWQ==
-X-Forwarded-Encrypted: i=1; AL+hErEbcH4dyPepRBm0M2nqYhQxcctzLHjgY05n8W7P6MuZOb+Vv2m7kHHkBsLyaffr8fTnxQbAH7XOEQc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF+C7WRuZA6LEBbjVVAk+uFO+xGnXKyP1SYzDc+5GFE/133QVvj
-	0N4sm++/Pgnf80mIqLL6GvIZN+QXrCmv55gq2oVbNUKDnhLbrV6LvSgP
-X-Gm-Gg: AZFdTZf11C6Pc6J1WYosVgy/apK8QpvF3PiJKM7EMbLC3EFwy583dPjOVLeNIpSMwa9
-	FWmt8Oq45PaIXs5E5pvBeHFgqNfrxoL4f9lXS6aXYswKzOYK8PaadcpVXsYP0ZReQKNBzxEvLUF
-	OUROhWSY2cFvsq53x/UsO0x5cGfrJ5XcGmNYbr4fs5xCrdnMHvMCleyYVyc33S/cznXUdYy0gVI
-	rsWVUo5UfGddt22DXoNYLgYB+EN0uVPj0EdkdSs3qTYO7m7hjwTUovClooYhrgH2ku//qDYAd0H
-	ZkVuqoIl9GCp7d/gacPyi26uenOcn0M0svFUta2k7fEtS60dipfMHeq9EyHJBg8oHgrzl05CM3N
-	n4FIW60dtMQ1px7ecAmelcWXZE27ApOj1f7Iak9YQdt/qhML9f9RW9/xfZmQpHPQ2rhEh9vxHao
-	qzxtrvX8WuM6RSZi9wlGyzqMFLKHv6QWVDeU18GPv6sXpvCZa0Ibuo9Yxll3bdRcwbVsGofuJ6G
-	detkZ/WAKaTHCYZuI+Tcl9fDaBL7h78sBldnERM08s2ifNLfEULOtQdu60r94diWPs0H/6vDK2Q
-	sIHTdJ4vtCBbabSiYDNJAWTJdV9Cpe/bQMWid1krVfQqsw53w1q91KuIu5iywMfbITew
-X-Received: by 2002:a05:7300:ec11:b0:36a:79cd:12df with SMTP id 5a478bee46e88-38a6583457emr420225eec.9.1797434807116;
-        Wed, 16 Dec 2026 07:26:47 -0800 (PST)
-Received: from fedora.taila337d.ts.net ([191.253.4.28])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a419f7f6csm13711255eec.10.2026.12.16.07.26.44
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 07:26:46 -0800 (PST)
-From: Mateus Seiboth <mateusseiboth@gmail.com>
-To: John Stultz <jstultz@google.com>,
-	Thomas Gleixner <tglx@kernel.org>
-Cc: Stephen Boyd <sboyd@kernel.org>,
-	Miroslav Lichvar <mlichvar@redhat.com>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Alexandre Belloni <alexandre.belloni@bootlin.com>,
-	linux-pm@vger.kernel.org,
-	linux-rtc@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] alarmtimer: Do not abort suspend when pm_trace has overwritten the RTC
-Date: Wed, 16 Dec 2026 11:26:28 -0400
-Message-ID: <20261216152628.3413013-1-mateusseiboth@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nu6eglZ1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 126941F01562;
+	Wed, 16 Dec 2026 15:36:42 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797435406;
+	bh=mcgcjT/lyu6aRsARdRWgY2CdWldTLO3DgG5rFoUdGoA=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=nu6eglZ17aPpqeeg8QEK24Ob1PLZSgcbZlOabzwFOs8CSeVpO/wVhcY3D4/hN0yAf
+	 Jgq55S2DO4RL1KG3GgGYcjSsgupVLCbm05xZmbtirzo8kPeWjtHsmPx6vgCPnvCf7R
+	 jaGBiA13dvUbSP5Y9MHKvjO81RITf4HUAR4zoiB4iWZ/DbgzcXV5YamV7PSxwDjdwv
+	 Toa2sg+eG5offXACh/cHcH2OiV659eC0uoMXmlqZBwBs7i653WRLCqgbYiyUHxEroq
+	 DaNfYDo4zsYbz41zieKB8SFl+Ps2CqU+BTxUkdosLdMCpQiDqMgYzpa81l1lXsp0Qe
+	 H5rvcQkl3Vvag==
+Message-ID: <sashiko-outbox-273346@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] alarmtimer: Do not abort suspend when pm_trace has
+ overwritten the RTC
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Mateus Seiboth" <mateusseiboth@gmail.com>
+Cc: linux-rtc@vger.kernel.org, "Alexandre Belloni" <alexandre.belloni@bootlin.com>
+In-Reply-To: <20261216152628.3413013-1-mateusseiboth@gmail.com>
+References: <20261216152628.3413013-1-mateusseiboth@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-rtc@vger.kernel.org
 List-Id: <linux-rtc.vger.kernel.org>
 List-Post: <mailto:linux-rtc@vger.kernel.org>
@@ -100,69 +60,91 @@ List-Unsubscribe: <mailto:linux-rtc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rtc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Wed, 16 Dec 2026 15:36:40 +0000
 
-With /sys/power/pm_trace enabled, device_suspend() writes a hash of the
-device into the CMOS RTC before each suspend callback and sets
-pm_trace_rtc_abused. Until PM_POST_SUSPEND, cmos_read_time() then
-returns -EIO.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Low] alarmtimer: missing Fixes trailer for commit ba58d1020a54
+- [Low] alarmtimer: non-CMOS RTC -EIO misclassified as pm_trace abuse
+--
 
-alarmtimer_suspend() ignores the failed rtc_read_time(), but
-rtc_timer_start() reads the time again in rtc_timer_enqueue() and
-alarmtimer_suspend() returns that -EIO:
+commit 2c2f265868a7fa7a90066f9109c9e139af96b1f9
+Author: Mateus Seiboth <mateusseiboth@gmail.com>
 
-  alarmtimer alarmtimer.0.auto: PM: failed to suspend: error -5
+> alarmtimer: Do not abort suspend when pm_trace has overwritten the RTC
+>
+> With /sys/power/pm_trace enabled, device_suspend() writes a hash of the
+> device into the CMOS RTC before each suspend callback and sets
+> pm_trace_rtc_abused. Until PM_POST_SUSPEND, cmos_read_time() then
+> returns -EIO.
+>
+> alarmtimer_suspend() ignores the failed rtc_read_time(), but
+> rtc_timer_start() reads the time again in rtc_timer_enqueue() and
+> alarmtimer_suspend() returns that -EIO:
+>
+>   alarmtimer alarmtimer.0.auto: PM: failed to suspend: error -5
+>
+> So while an alarm is pending, which is always the case on Android, no
+> suspend can complete with pm_trace enabled, and a resume hang cannot be
+> traced on such a system.
+>
+> When the RTC read fails with -EIO and pm_trace_rtc_valid() is false,
+> suspend without the RTC wakeup alarm and say so once. Other RTC errors
+> still abort the suspend. Nothing changes with pm_trace disabled or
+> without CONFIG_PM_TRACE.
+>
+> Seen on a MacBookAir7,2 and a MacBookPro11,1, where every suspend
+> failed while pm_trace was enabled. Tested with S3 on QEMU q35 with
+> rtc-cmos and on the MacBookPro11,1.
+>
+> Link: https://github.com/mateusseiboth/android_device_pc_x86_64/issues/326
+> Signed-off-by: Mateus Seiboth <mateusseiboth@gmail.com>
 
-So while an alarm is pending, which is always the case on Android, no
-suspend can complete with pm_trace enabled, and a resume hang cannot be
-traced on such a system.
+[Severity: Low]
+This fixes the suspend failure introduced when cmos_read_time() started
+returning -EIO while pm_trace is active.  Should this include:
 
-When the RTC read fails with -EIO and pm_trace_rtc_valid() is false,
-suspend without the RTC wakeup alarm and say so once. Other RTC errors
-still abort the suspend. Nothing changes with pm_trace disabled or
-without CONFIG_PM_TRACE.
+  Fixes: ba58d1020a54 ("timekeeping: Ignore the bogus sleep time if pm_trac=
+e is enabled")
 
-Seen on a MacBookAir7,2 and a MacBookPro11,1, where every suspend
-failed while pm_trace was enabled. Tested with S3 on QEMU q35 with
-rtc-cmos and on the MacBookPro11,1.
+> diff --git a/kernel/time/alarmtimer.c b/kernel/time/alarmtimer.c
+> index 82f5dd62b3c1a..94946d4222e7b 100644
+> --- a/kernel/time/alarmtimer.c
+> +++ b/kernel/time/alarmtimer.c
 
-Link: https://github.com/mateusseiboth/android_device_pc_x86_64/issues/326
-Signed-off-by: Mateus Seiboth <mateusseiboth@gmail.com>
----
- kernel/time/alarmtimer.c | 13 ++++++++++++-
- 1 file changed, 12 insertions(+), 1 deletion(-)
+[ ... ]
 
-diff --git a/kernel/time/alarmtimer.c b/kernel/time/alarmtimer.c
-index aa80f10b1..e7e8801be 100644
---- a/kernel/time/alarmtimer.c
-+++ b/kernel/time/alarmtimer.c
-@@ -21,6 +21,7 @@
- #include <linux/alarmtimer.h>
- #include <linux/mutex.h>
- #include <linux/platform_device.h>
-+#include <linux/pm-trace.h>
- #include <linux/posix-timers.h>
- #include <linux/workqueue.h>
- #include <linux/freezer.h>
-@@ -299,7 +300,17 @@ static int alarmtimer_suspend(struct device *dev)
- 
- 	/* Setup an rtc timer to fire that far in the future */
- 	rtc_timer_cancel(rtc, &wakeup_ctl.timer);
--	rtc_read_time(rtc, &tm);
-+	ret = rtc_read_time(rtc, &tm);
-+	/*
-+	 * With pm_trace enabled, the CMOS RTC holds trace data instead of
-+	 * the time and rtc-cmos refuses to read it. No alarm can be set
-+	 * against it, so suspend without the wakeup alarm rather than
-+	 * failing every suspend.
-+	 */
-+	if (ret == -EIO && !pm_trace_rtc_valid()) {
-+		pr_warn_once("alarmtimer: RTC holds pm_trace data, alarms will not wake the system\n");
-+		return 0;
-+	}
- 	now = rtc_tm_to_ktime(tm);
- 
- 	/*
--- 
-2.56.1
+> @@ -296,7 +297,17 @@ static int alarmtimer_suspend(struct device *dev)
+> =20
+>  	/* Setup an rtc timer to fire that far in the future */
+>  	rtc_timer_cancel(rtc, &wakeup_ctl.timer);
+> -	rtc_read_time(rtc, &tm);
+> +	ret =3D rtc_read_time(rtc, &tm);
+> +	/*
+> +	 * With pm_trace enabled, the CMOS RTC holds trace data instead of
+> +	 * the time and rtc-cmos refuses to read it. No alarm can be set
+> +	 * against it, so suspend without the wakeup alarm rather than
+> +	 * failing every suspend.
+> +	 */
+> +	if (ret =3D=3D -EIO && !pm_trace_rtc_valid()) {
+> +		pr_warn_once("alarmtimer: RTC holds pm_trace data, alarms will not wak=
+e the system\n");
+> +		return 0;
+> +	}
 
+[Severity: Low]
+Can this misclassify a genuine -EIO from a non-CMOS RTC when pm_trace is
+enabled?
+
+pm_trace only clobbers the legacy MC146818 CMOS RTC in set_magic_time()
+and exposes a single global pm_trace_rtc_abused flag.  Meanwhile,
+alarmtimer_rtc_add_device() binds wakeup_ctl.rtc to whichever
+wakeup-capable alarm RTC registers first, such as rtc-efi.
+
+If a non-CMOS RTC returns a real -EIO during suspend while pm_trace is
+active, this logs a misleading pm_trace warning and returns 0 instead of
+aborting suspend.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216152628.3413=
+013-1-mateusseiboth@gmail.com?part=3D1
