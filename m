@@ -1,93 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797426609;
-	b=h1MGsz16fKIJRes/aj6vs4oDCPbRbp6+Mv6xwynVZjs2jSFXrGXobIAoa93qiHHJP1Fg
-	 egecMMLv7e+RZ9olG/16pmk2s2PZhv8lWm3wwOrzUrIx5C3T9zJzeC32RQECWOTyDud8j
-	 2+nxIma2tgdr59DfOshDkZa6CVF8IKHS3gURxJ13KrIrw66KZRVmy4Baov/Si9liyxxRi
-	 DJXLJryiX4mqAeK2BGljsNRIUcWu5ky0ibF7ArJ/pwOyqADZAcDuiJTPdOsYX7Op6nscq
-	 oAuF09uRZCL4Ky8/BV4YVVfXvC+MfM/mO6ZZvlqw8Trtbj6/Ydk+Uf2TgTWnWCJwGqg==
+	t=1797426818;
+	b=P4aE4RanDTqIvMJBEtmkCKIii1rT1jXp/jeXzFeiT1Bq1ZHWMvypUwVmjAT8iiH7chD2
+	 xgwkBqtGPxzF/3sGt4UVDdLAXVRNMdxufacakDMeBPNZguTPRBGBnmLKEpDRhPSXqdW/f
+	 o9H8oScXUNRCbtZH2Cz0X7V70Q0Yjd8v0Xp//zaUSiLtWvZt8M5PKwNDL0mlNWf1vyngz
+	 54NCuPDznzdzGOsd4vWQXgJWRWt3YO19cKkksxfDVtmBeHxTP0EftSlGawrJhTT1OVHiL
+	 lchH5mRl8traF2ieiPmIEMgtmXsyB5qraL7T1+eqPHAbqmHktyU5nQ0BLaBcKD9vQxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797426609;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:Reply-To:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=TA8W5+90+mOHuNIXRRpwn8U9ux88+LqhC7il7YH5iIQ=;
-	b=LwxVveWylZBaglz2j8ChO5KTWIDyyhuEDTng4HPRTJdXN16pLlh/MGjSjgqWKhq1EH89
-	 Zgefv2ZyD1rCq3bNfPwip2J+l/Q1H+o+1MVAAY/7D9VhZIYRhyDqdfqQGcnmzWoF5Ceyc
-	 V8mf9BK8ZugvCiwWUwQguvQcXpaqYPvDeO4ErwzRhzziVjBNpuFFdyrpmWyHlth/n2G8y
-	 AG3aQq3BhHB6hcqkZF2SHiw3PqP0xCGX0neEuCcg6NRWLD6AznrL52ocvoCMi3xE8/HDX
-	 elk4fxTRH3m/0UGFxRAOQqQkxKgoG+n/C0npUI9Thk/ZI8B1phrPLZnCM4McfpWrX/g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797426818;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=y4R3366U6w1cISQI12zi+/Vp+mSr9ffpFYFXDJqzqgk=;
+	b=g2xDhMxyH5+7o8bhG9XDrD3Y3qL2undP9H9oo+4kAj0dqejghfLyBrq85P+tPCRSkjl9
+	 FWP4Dl2eHOwormTLBO1w2Di8UGee89BLAq+2hjs2geIh9GjWu4Ad+hZoS8JR4Ji1O0/Rr
+	 ZgirScYLTPgWUhyVp4n0p3Z8Iz0/6szA+BwdSWi3Ppx/7O9iaiF2Uoz9FheGsTQwWu6Ho
+	 ET/njc0SHiYyM5HA3ue5rE370A4JICoT0Ec87Oqhm1h49zzldn5uKb15IkiyvhBKJf5Mq
+	 S0cDovKh6EykDPtLUSl2kr4DvaCWqXKovJjaca6c0FnjJZtp7vaUtRncy20vDSsaNAg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mvista.com;
-	spf=pass smtp.mailfrom=mvista.com;
-	dkim=pass header.d=mvista.com header.i=@mvista.com header.a=rsa-sha256 header.s=google header.b=McSvAER+;
-	arc=none smtp.remote-ip=209.85.210.54
-Received: from mail-ot1-f54.google.com (mail-ot1-f54.google.com [209.85.210.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HcuZJfot;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A5BA606A321
-	for <linux-rtc@vger.kernel.org>; Wed, 16 Dec 2026 13:10:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A5BA606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mvista.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mvista.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64122606A32D;
+	Wed, 16 Dec 2026 13:13:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mvista.com header.i=@mvista.com header.a=rsa-sha256 header.s=google header.b=McSvAER+
-Received: by mail-ot1-f54.google.com with SMTP id 46e09a7af769-866259bd6eeso176674a34.0
-        for <linux-rtc@vger.kernel.org>; Wed, 16 Dec 2026 05:10:08 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=mvista.com; s=google; t=1797426607; x=1798031407; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:reply-to:message-id:subject:cc:to:from:date:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=TA8W5+90+mOHuNIXRRpwn8U9ux88+LqhC7il7YH5iIQ=;
-        b=McSvAER+thEI4CdrZXTyare69asl1eCCFvpAySBRqPhhTqy8owFMEfp1B5urWCiLcR
-         ZvVhYmfdLYqK25ZXaN4Dxy246ZLcR/jy5AVs/+4A1bprZdqEdUItAz6TFkLPU8U/xXQL
-         YuSTqwB1fFGal51qUd0N2TahAknDhfY1gfmwA=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797426607; x=1798031407;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:reply-to:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=TA8W5+90+mOHuNIXRRpwn8U9ux88+LqhC7il7YH5iIQ=;
-        b=tHTr7GgT66A0CIZRU21W4pNgiPbCCGTlHA9P7DkYou0I1p36meQTNsxPjOw03sbEYT
-         gJ6rPaZmw8Dhw0BWqpL+lxEoaqoHqKACOX39/6vSogEFWRH0ZBKNi38ZjDfAMM2ZtIl2
-         DMdMzeHmcfH7yRKgdCATJxNNG3VxaHyAThlEoWkkZMHFf4ZdKQXro57EIAv+UgA5hKBQ
-         M5tEAnlfto1qxedTiGZJbi20FtnSz4RuEOIX902mvXVqUcMc8snZJj7K96pVXwwRsuWJ
-         6jxRF/oCU7hfs7MPxyRKOGr2k1cj/Kv+roLEiDYm7sn5Zmhc8rR4xBsaD61F4vT/IHg5
-         DatQ==
-X-Forwarded-Encrypted: i=1; AL+hErHINnLmrTQ2Pdo9VoXvJj4NF3aI9ciUCP9SJtxz9BsbN8iXWwXGH36b0F0Z5y4GE5N+0dMYZLpS9PM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG4yaRxpxl20akqKm5TCTRviZlEXLK2PVsM3T0pOGHUDLJ5+zJM
-	/6uKvb41rbjX/KUgKoVRF9xrT9PRHIYDz8j5ZtrVOVDqveqU0I3HvBx/VVekhYuDliY=
-X-Gm-Gg: AZFdTZdSAfqq1uvXx0X0Sf7tk3BfRjTv+KQKnd8lPMYU/3cyGnlvWW/QdabU/1lGY2L
-	pAGl+7h6EXwUb2PQ74v2CcTeJtS7mZi5VQVHQB5D9iqzGCGNGKtZcvMNHlJEdgJUu6oCdIIb2/3
-	Ucu+YdkTRV0zDfO61RVJkFPRZKRZebuRZFQYQCNLxA5hdQF8CoEJe++EyzAa57Nn9X3JpkmL6UW
-	Vp+wtf6ZhrRj4/o/DORQIdZvHrKYLYy4Tzu/3D31Nl7qnU1GXipLPfsotpZQenINVVhXytuTiPM
-	jM/WeOiju0/18WSNSS/tgyWqX7uQo1ilq7cdz+rjy4JZL2SlAXLY7vPFvMw6YbM8A/G1T/ocsHo
-	gAzT8XhMWrgqqERldlavuKcs658FTGn/qUCSBoeZNo0HoOMj2c3crAH2A3UiOfwIxKFWexp/ChB
-	BVi2XhC2yoiLXObrfcapUKQSmT/ci+c3xTQe/UwGMbMNeo9rrVeLXXrfHlkRnt0jd1PL3iNvdIn
-	oaU8S06YKRPzClz+RQf4xk+H2FdAuLlhRkPaWneUQW/WU3FGZDynPYMCEPoUplWxQ2ixm9ZNO90
-	W4J8DtTVPkkifvg1YIsLJYcCJo1EHvLUZMd4z63F+VcyKNI+ZVyAv/zjpQZoZq8jQKLce6OfUwJ
-	5RyZNXso11WhG
-X-Received: by 2002:a4a:e148:0:b0:71b:7fa1:c960 with SMTP id 006d021491bc7-71f57c20245mr1883829eaf.3.1797426606882;
-        Wed, 16 Dec 2026 05:10:06 -0800 (PST)
-Received: from mail.minyard.net ([2001:470:b8f6:1b:2f32:e466:d3ef:5b82])
-        by smtp.gmail.com with ESMTPSA id 006d021491bc7-71dfa27184csm4800034eaf.5.2026.12.16.05.10.03
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 05:10:04 -0800 (PST)
-Date: Wed, 16 Dec 2026 07:09:59 -0600
-From: Corey Minyard <cminyard@mvista.com>
-To: Changwei Zou <changwei.zou@canonical.com>
-Cc: alexandre.belloni@bootlin.com, linux-rtc@vger.kernel.org,
-	linux-kernel@vger.kernel.org, nmydeen@mvista.com,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v2] rtc: m41t80: Write the time after kickstarting the
- oscillator
-Message-ID: <ayKNp9Kv0A3ew8Of@mail.minyard.net>
-Reply-To: cminyard@mvista.com
-References: <20261216064220.1777049-1-changwei.zou@canonical.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HcuZJfot
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 97FAA1F00936;
+	Wed, 16 Dec 2026 13:13:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797426817;
+	bh=y4R3366U6w1cISQI12zi+/Vp+mSr9ffpFYFXDJqzqgk=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=HcuZJfotq3W6EGNafS3kXEu4Ztj4OqYkBIOleB6WAoOwMN9e2n39Y1K9fqIrb74w4
+	 Iao0UAYLBY28Z8CA84A5GsbeBCBdHYrsxhjEvfRHrvBNnHBnjM4G9FAw3DyaPPW2b1
+	 Gi/iPUz3/dWqaoVZE+fWKbv5GjS2Gsr9KI0K187/5IxyxhSJkXkQn+qaw4GqMIi7wy
+	 wa2Cj735hzW8SWiVJGiMCvS15NrOq6UHXXaeCE6RfUn5gBH4jo+3bOFXTDwfuFw9uB
+	 Goy8KF/kawnQe2chTb/K7RJZYO1jFCJ8cEwg777WCRAzMUbOoTnVWHmkArDIrbRV6Z
+	 C4WUBfEOxvIPQ==
+Date: Wed, 16 Dec 2026 13:13:25 +0000
+From: Lee Jones <lee@kernel.org>
+To: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
+Cc: Ihor Odainyi <pv4k@odayny.com>, Antoine Sidem <sidemantoine@gmail.com>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Len Brown <lenb@kernel.org>, Linus Walleij <linusw@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>, Sven Peter <sven@kernel.org>,
+	Janne Grunau <j@jannau.net>, Neal Gompa <neal@gompa.dev>,
+	Guenter Roeck <linux@roeck-us.net>,
+	Jonathan Cameron <jic23@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>, Pavel Machek <pavel@kernel.org>,
+	Griffin Kroah-Hartman <griffin@kroah.com>,
+	Hans de Goede <hansg@kernel.org>,
+	Ilpo =?iso-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	Sebastian Reichel <sre@kernel.org>,
+	Alexandre Belloni <alexandre.belloni@bootlin.com>,
+	Wim Van Sebroeck <wim@linux-watchdog.org>,
+	Jarkko Sakkinen <jarkko@kernel.org>,
+	Mimi Zohar <zohar@linux.ibm.com>,
+	Roberto Sassu <roberto.sassu@huawei.com>,
+	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
+	Eric Snowberg <eric.snowberg@oracle.com>,
+	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>, linux-kernel@vger.kernel.org,
+	linux-pci@vger.kernel.org, linux-acpi@vger.kernel.org,
+	linux-gpio@vger.kernel.org, asahi@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org, linux-hwmon@vger.kernel.org,
+	linux-iio@vger.kernel.org, linux-leds@vger.kernel.org,
+	mfd@lists.linux.dev, platform-driver-x86@vger.kernel.org,
+	linux-pm@vger.kernel.org, linux-rtc@vger.kernel.org,
+	linux-watchdog@vger.kernel.org, linux-integrity@vger.kernel.org,
+	keyrings@vger.kernel.org, linux-security-module@vger.kernel.org
+Subject: Re: [PATCH 06/14] leds: add support for macsmc kbl
+Message-ID: <179681566585.43862.9041056175331497097@kernel.org>
+References: <20261204131619.5059-1-atharvatiwarilinuxdev@gmail.com>
+ <20261204131619.5059-7-atharvatiwarilinuxdev@gmail.com>
 X-Mailing-List: linux-rtc@vger.kernel.org
 List-Id: <linux-rtc.vger.kernel.org>
 List-Post: <mailto:linux-rtc@vger.kernel.org>
@@ -97,199 +91,230 @@ List-Unsubscribe: <mailto:linux-rtc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rtc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; protocol="application/x-pkcs7-signature";
-	micalg=sha-256; boundary="++5Gz0jcczuzt11Q"
-Content-Disposition: inline
-In-Reply-To: <20261216064220.1777049-1-changwei.zou@canonical.com>
-
-
---++5Gz0jcczuzt11Q
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+In-Reply-To: <20261204131619.5059-7-atharvatiwarilinuxdev@gmail.com>
 
-On Wed, Dec 16, 2026 at 05:42:20PM +1100, Changwei Zou wrote:
-> When the OF (oscillator failure) flag is set, setting the time on an
-> M41T8x gives a wrong result on some chips. To reproduce, on an M41T83
-> with no backup battery (here rtc1), remove power long enough for the
-> oscillator to stop, then boot. At boot, the driver reports
-> "Oscillator failure", which means OF is set. Then set the time, check
-> that the driver took the OF path, and read the time back:
->=20
->   $ hwclock --set --date '2026-12-14 12:00:30' -f /dev/rtc1
->   $ dmesg | grep -o 'OF bit.*'
->   OF bit is still set, kickstarting clock.
->   $ hwclock -r -f /dev/rtc1
->   2026-12-14 12:00:18.237742+00:00
->=20
-> Why 12:00:18:
->=20
-> On the M41T8x, the seconds register (0x01) holds two things:
->=20
->   - bit 7:    ST (Stop). 1 stops the oscillator, 0 lets it run.
->   - bits 0-6: the seconds, in BCD: each hex digit is one decimal
->               digit, e.g. 0x30 =3D 30 seconds, 0x14 =3D 14 seconds.
->=20
-> Because they share one register, every write that changes ST also
-> writes the seconds.
->=20
-> When OF is set, m41t80_rtc_set_time() does:
->=20
->   time +=3D 4;                   /* add 4 s to the given time     */
->   write time registers;        /* RTC =3D given time + 4 s        */
->   write(SEC, 0x80);            /* ST=3D1, oscillator stopped      */
->   write(SEC, flags & ~0x80);   /* ST=3D0, seconds =3D flags         */
->   msleep(4000);                /* let the oscillator settle     */
->   write(FLAGS, flags & ~OF);   /* clear OF                      */
->=20
-> The write that clears ST uses flags, the value of the Flags register
-> (0x0f), not the seconds. With no backup battery, the Flags register
-> holds OF (0x04) and BL (battery low, 0x10). Reading it after boot,
-> before the time is set, confirms this:
->=20
->   $ i2cget -f -y 2 0x68 0x0f
->   0x14
->=20
-> So the seconds register gets 0x14, which in BCD is 14 seconds, and
-> the seconds that were just written are lost. By the time the RTC is
-> read back, 12:00:14 has become 12:00:18.
->=20
-> However, there is no guarantee that the oscillator is running until
-> OF has been cleared, and how it behaves before then can differ between
-> chips and situations.
->=20
-> Fix this by writing the time registers only after the oscillator has
-> been restarted and OF has been cleared. The ST writes then no longer
-> affect the seconds, because the time registers are written after
-> them, and the 4 s added to the time accounts for the 4 s sleep before
-> the time is written.
->=20
-> Fixes: 1a7ed2fffbe3 ("rtc: m41t80: kickstart ocillator upon failure")
-> Cc: stable@vger.kernel.org
-> Suggested-by: Corey Minyard <cminyard@mvista.com>
-> Signed-off-by: Changwei Zou <changwei.zou@canonical.com>
+Please review, explain or fix the Sashiko review(s).
+If this is a set, this request includes the other patches too.
 
-This looks correct.
-
-Reviewed-by: Corey Minyard <cminyard@mvista.com>
-
+> Add a LED class driver to control the keyboard backlight.
+>
+> This replaces the keyboard backlight support in applesmc.
+>
+> Tested-by: Ihor Odainyi <pv4k@odayny.com>
+> Tested-by: Antoine Sidem <sidemantoine@gmail.com>
+> Signed-off-by: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
 > ---
-> Changes in v2:
-> - Write the time after the oscillator has been restarted and OF has
->   been cleared, instead of before (suggested by Corey Minyard). The
->   rest of the code is unchanged, apart from dropping a redundant
->   return.
-> - Reword the subject and description.
->=20
-> Link to v1:
-> https://lore.kernel.org/all/20261215123342.120479-1-changwei.zou@canonica=
-l.com/
->=20
->  drivers/rtc/rtc-m41t80.c | 11 +++++------
->  1 file changed, 5 insertions(+), 6 deletions(-)
->=20
-> diff --git a/drivers/rtc/rtc-m41t80.c b/drivers/rtc/rtc-m41t80.c
-> index cfab27aaa518..ba023fdfb0d6 100644
-> --- a/drivers/rtc/rtc-m41t80.c
-> +++ b/drivers/rtc/rtc-m41t80.c
-> @@ -259,12 +259,6 @@ static int m41t80_rtc_set_time(struct device *dev, s=
-truct rtc_time *in_tm)
->  		buf[M41T80_REG_WDAY] |=3D (val & 0xf0);
->  	}
-> =20
-> -	err =3D i2c_smbus_write_i2c_block_data(client, M41T80_REG_SSEC,
-> -					     sizeof(buf), buf);
-> -	if (err < 0) {
-> -		dev_dbg(&client->dev, "Unable to write to date registers\n");
-> -		return err;
-> -	}
->  	if (flags & M41T80_FLAGS_OF) {
->  		/* OF cannot be immediately reset: oscillator has to be restarted. */
->  		dev_warn(&client->dev, "OF bit is still set, kickstarting clock.\n");
-> @@ -295,6 +289,11 @@ static int m41t80_rtc_set_time(struct device *dev, s=
-truct rtc_time *in_tm)
->  		}
->  	}
-> =20
-> +	err =3D i2c_smbus_write_i2c_block_data(client, M41T80_REG_SSEC,
-> +					     sizeof(buf), buf);
-> +	if (err < 0)
-> +		dev_dbg(&client->dev, "Unable to write to date registers\n");
+>  drivers/leds/Kconfig       | 11 +++++
+>  drivers/leds/Makefile      |  1 +
+>  drivers/leds/leds-macsmc.c | 91 ++++++++++++++++++++++++++++++++++++++
+>  drivers/mfd/macsmc-core.c  | 11 +++++
+>  4 files changed, 114 insertions(+)
+>  create mode 100644 drivers/leds/leds-macsmc.c
+>
+> diff --git a/drivers/leds/Kconfig b/drivers/leds/Kconfig
+> index 7ec2c8d78..30cd64d41 100644
+> --- a/drivers/leds/Kconfig
+> +++ b/drivers/leds/Kconfig
+> @@ -729,6 +729,17 @@ config LEDS_ADP5520
+>  	  To compile this driver as a module, choose M here: the module will
+>  	  be called leds-adp5520.
+>
+> +config LEDS_MACSMC
+> +	tristate "Keyboard Backlight support for Intel-Macs"
+> +	depends on LEDS_CLASS
+> +	depends on MACSMC_ACPI
+> +	help
+> +	  This option enables support for the Keyboard backlight in
+> +	  Intel-Macs using macsmc.
 > +
->  	return err;
->  }
-> =20
-> --=20
-> 2.53.0
->=20
+> +	  To compile this driver as a module, choose M here: the module will
+> +	  be called leds-macsmc.
+> +
+>  config LEDS_MAX5970
+>  	tristate "LED Support for Maxim 5970"
+>  	depends on LEDS_CLASS
+> diff --git a/drivers/leds/Makefile b/drivers/leds/Makefile
+> index 4d4b08915..1ef8b970d 100644
+> --- a/drivers/leds/Makefile
+> +++ b/drivers/leds/Makefile
+> @@ -63,6 +63,7 @@ obj-$(CONFIG_LEDS_LP8864)		+= leds-lp8864.o
+>  obj-$(CONFIG_LEDS_LT3593)		+= leds-lt3593.o
+>  obj-$(CONFIG_LEDS_LTC3208)		+= leds-ltc3208.o
+>  obj-$(CONFIG_LEDS_LTC3220)		+= leds-ltc3220.o
+> +obj-$(CONFIG_LEDS_MACSMC)		+= leds-macsmc.o
+>  obj-$(CONFIG_LEDS_MAX5970)		+= leds-max5970.o
+>  obj-$(CONFIG_LEDS_MAX77650)		+= leds-max77650.o
+>  obj-$(CONFIG_LEDS_MAX77705)		+= leds-max77705.o
+> diff --git a/drivers/leds/leds-macsmc.c b/drivers/leds/leds-macsmc.c
+> new file mode 100644
+> index 000000000..095653765
+> --- /dev/null
+> +++ b/drivers/leds/leds-macsmc.c
+> @@ -0,0 +1,91 @@
+> +// SPDX-License-Identifier: GPL-2.0 OR MIT
+> +/*
+> + * Apple SMC Keyboard backlight driver
+> + *
+> + * Copyright (C) 2026 Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
+> + *
+> + * Based on drivers/hwmon/applesmc.c
+> + * Copyright (C) 2007 Nicolas Boichat <nicolas@boichat.ch>
+> + * Copyright (C) 2010 Henrik Rydberg <rydberg@euromail.se>
 
---++5Gz0jcczuzt11Q
-Content-Type: application/x-pkcs7-signature
-Content-Disposition: attachment; filename="smime.p7s"
-Content-Transfer-Encoding: base64
+Most new drivers have origins in others.
 
-MIINIQYJKoZIhvcNAQcCoIINEjCCDQ4CAQExDzANBglghkgBZQMEAgEFADALBgkqhkiG9w0B
-BwGgggpVMIIFXzCCBEegAwIBAgIQD/rh8xorQzw9muFtZDtYizANBgkqhkiG9w0BAQsFADBl
-MQswCQYDVQQGEwJVUzEVMBMGA1UEChMMRGlnaUNlcnQgSW5jMRkwFwYDVQQLExB3d3cuZGln
-aWNlcnQuY29tMSQwIgYDVQQDExtEaWdpQ2VydCBBc3N1cmVkIElEIFJvb3QgRzIwHhcNMTkw
-OTIzMTIyNTMyWhcNMzQwOTIzMTIyNTMyWjBqMQswCQYDVQQGEwJVUzEVMBMGA1UEChMMRGln
-aUNlcnQgSW5jMRkwFwYDVQQLExB3d3cuZGlnaWNlcnQuY29tMSkwJwYDVQQDEyBEaWdpQ2Vy
-dCBBc3N1cmVkIElEIENsaWVudCBDQSBHMjCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoC
-ggEBAOqxRa06rLwKBvrDb/qQ8RtXfeKA9o0A42oZbLF4GYr4Xdt9JE8r3PJRIOUZD1U3mEln
-4S/aZoS54Q+5Ecs3q2GGT/Z82VeAPLeGvJoT0LS5t/zXeUcbMuDFWgyj33kiesnuusnOWvpI
-SoxN+oBH4oo0+oUiHI65mMjMAlb93x6sabh9kKvHQvHC4x2u7wYv5+NXjnbOhJS/1NjGq+ug
-LMXeldFMz0O5qFIDpn3aQGU0htyJQ2SZyxEqlUrgunsrYj9wgfW7XuhAi2j0y5d9oMT0SuVe
-KFFnQhTEk5B3fq+OBOW0AU2JdW1r929UtRbAr8RpLt05WI2G2RNVVlHYaU0CAwEAAaOCAgQw
-ggIAMB0GA1UdDgQWBBSlYiBQ3LtbV5etI4814lRsqX75TjAfBgNVHSMEGDAWgBTOw0q5mVXy
-uNtgv6l+vVa1lzan1jAOBgNVHQ8BAf8EBAMCAYYwTAYDVR0lBEUwQwYIKwYBBQUHAwIGCCsG
-AQUFBwMEBgorBgEEAYI3CgMEBgorBgEEAYI3FAICBgorBgEEAYI3CgMMBgkqhkiG9y8BAQUw
-EgYDVR0TAQH/BAgwBgEB/wIBADA0BggrBgEFBQcBAQQoMCYwJAYIKwYBBQUHMAGGGGh0dHA6
-Ly9vY3NwLmRpZ2ljZXJ0LmNvbTBFBgNVHR8EPjA8MDqgOKA2hjRodHRwOi8vY3JsMy5kaWdp
-Y2VydC5jb20vRGlnaUNlcnRBc3N1cmVkSURSb290RzIuY3JsMIHOBgNVHSAEgcYwgcMwgcAG
-BFUdIAAwgbcwKAYIKwYBBQUHAgEWHGh0dHBzOi8vd3d3LmRpZ2ljZXJ0LmNvbS9DUFMwgYoG
-CCsGAQUFBwICMH4MfEFueSB1c2Ugb2YgdGhpcyBDZXJ0aWZpY2F0ZSBjb25zdGl0dXRlcyBh
-Y2NlcHRhbmNlIG9mIHRoZSBSZWx5aW5nIFBhcnR5IEFncmVlbWVudCBsb2NhdGVkIGF0IGh0
-dHBzOi8vd3d3LmRpZ2ljZXJ0LmNvbS9ycGEtdWEwDQYJKoZIhvcNAQELBQADggEBAHZrbCQC
-o3MAIqR0kekGYrC70EAGRDRq11COufNEXhcpv3YH6BMhUoVinPPNgfo5HPrZAFrLK/KPXYdJ
-dgkASGsINabAfY2ljUaJwKlpIewwjS6KuGEn59MgidaAUPh6lbetIoRsLhCqCzAnX1aL99fj
-CMf4NMWLUC8TqotnnrKNuw4JSjx4fcQs+U5T1bbgnyDx+8ybONuIEDvinHdKDu2VjoECzez2
-y/1IVTPlh57zBfjHJQFqLWzHdou8M+ucdJtr2swXII6s3nkq4pfEn7KnbzMS9quFSuyOGILc
-g/3qVwaHNLM5R+8nB5gPI5+u5Uh56w1i+9Ds1pjYAiTHdeUwggTuMIID1qADAgECAhAImztE
-U4o9odkEsuVgiJc8MA0GCSqGSIb3DQEBCwUAMGoxCzAJBgNVBAYTAlVTMRUwEwYDVQQKEwxE
-aWdpQ2VydCBJbmMxGTAXBgNVBAsTEHd3dy5kaWdpY2VydC5jb20xKTAnBgNVBAMTIERpZ2lD
-ZXJ0IEFzc3VyZWQgSUQgQ2xpZW50IENBIEcyMB4XDTI0MDUwMzAwMDAwMFoXDTI2MDUwNjIz
-NTk1OVowQjEcMBoGA1UEAwwTY21pbnlhcmRAbXZpc3RhLmNvbTEiMCAGCSqGSIb3DQEJARYT
-Y21pbnlhcmRAbXZpc3RhLmNvbTCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAJm1
-ZE9brEiQnF7EKiV+aYzHyqPFJ+z1wwdJ4wvNiwUCgXJejBxFj04Z7A62Yx6Sp59vfjbo05eA
-IOyaLOFp3vbMBQAe8Qe4XrFv7wPcKZxwS+sgCuBvNs4NVGKYGjiKZW8WPq9ZcEl5BM8BLMrl
-rchAUHJJcMdcEJUsed6rIB//EtnGOe74/vR1Tz3sN1WzC1Wa9COvcbLgVvWC/o4WysUfC9+f
-9/5JzAiib7U7S/iRigkmEahibZgYKB7y6F1v9hxUwHxfa7GtJ8cv6LtRcPLhAO86GgXMfpgq
-k3fxzQu8uwACpINbmQNLcRzg6mHFDYRK3mFp4puUnHO5EUJ8RgUCAwEAAaOCAbYwggGyMB8G
-A1UdIwQYMBaAFKViIFDcu1tXl60jjzXiVGypfvlOMB0GA1UdDgQWBBQiHrUOKuj1vJe3OXAz
-gOP5Qbl2FTAeBgNVHREEFzAVgRNjbWlueWFyZEBtdmlzdGEuY29tMBQGA1UdIAQNMAswCQYH
-Z4EMAQUBATAOBgNVHQ8BAf8EBAMCBaAwHQYDVR0lBBYwFAYIKwYBBQUHAwIGCCsGAQUFBwME
-MIGLBgNVHR8EgYMwgYAwPqA8oDqGOGh0dHA6Ly9jcmwzLmRpZ2ljZXJ0LmNvbS9EaWdpQ2Vy
-dEFzc3VyZWRJRENsaWVudENBRzIuY3JsMD6gPKA6hjhodHRwOi8vY3JsNC5kaWdpY2VydC5j
-b20vRGlnaUNlcnRBc3N1cmVkSURDbGllbnRDQUcyLmNybDB9BggrBgEFBQcBAQRxMG8wJAYI
-KwYBBQUHMAGGGGh0dHA6Ly9vY3NwLmRpZ2ljZXJ0LmNvbTBHBggrBgEFBQcwAoY7aHR0cDov
-L2NhY2VydHMuZGlnaWNlcnQuY29tL0RpZ2lDZXJ0QXNzdXJlZElEQ2xpZW50Q0FHMi5jcnQw
-DQYJKoZIhvcNAQELBQADggEBADkBdRyx41eUGmsYXBXt3WCsYeDr26rJL7lbx2PvqaZyRCJm
-J9CN2TljF0YHsXSPU+un1RfUlYz+PtcNFIqNuSf3N5fGU0bEpSzXozd/nZ32yWFLkd5CzYyN
-F1xrpbyP2a87jKM0uqEHXZFl7NPiAfEchjFCddciHTOXjN66L+kJ/ZsOoNJLG8yFN401EGew
-Nk8z/hJjWqR7DG0/YWn9h7jQ5SmqkqyhLwTO9s6KoByacWuKpKWSc/DaOuWmROlROrOA1hD8
-0sKqC6jGeLxNpiYzSwBy8qKF0weZdhcHUeO1HOm1csrvWl1UghnlR7SLir3bb5LiesTVvSuR
-Q3aDywAxggKQMIICjAIBATB+MGoxCzAJBgNVBAYTAlVTMRUwEwYDVQQKEwxEaWdpQ2VydCBJ
-bmMxGTAXBgNVBAsTEHd3dy5kaWdpY2VydC5jb20xKTAnBgNVBAMTIERpZ2lDZXJ0IEFzc3Vy
-ZWQgSUQgQ2xpZW50IENBIEcyAhAImztEU4o9odkEsuVgiJc8MA0GCWCGSAFlAwQCAQUAoIHk
-MBgGCSqGSIb3DQEJAzELBgkqhkiG9w0BBwEwHAYJKoZIhvcNAQkFMQ8XDTI2MTIxNjEzMDk1
-OVowLwYJKoZIhvcNAQkEMSIEICxC51o6qe1YN8lvmKgxfd6RSB51xTkst6yZTuKIMoQMMHkG
-CSqGSIb3DQEJDzFsMGowCwYJYIZIAWUDBAEqMAsGCWCGSAFlAwQBFjALBglghkgBZQMEAQIw
-CgYIKoZIhvcNAwcwDgYIKoZIhvcNAwICAgCAMA0GCCqGSIb3DQMCAgFAMAcGBSsOAwIHMA0G
-CCqGSIb3DQMCAgEoMA0GCSqGSIb3DQEBAQUABIIBAIcVM5DiWhQb8mMpnaTXUOl8Za7552z8
-eLXypOlWhswcsakplSwQFQUgM4Efv98nxOfdhCJb3AcwQ1+nl0SDeTMZE6yCZHhAWTetpiQd
-BeoxgMPBwY+Wr0fSGUuZkhlayI5HfH6WlXn5CeBAq2hTrSAL/UwVFqr+2w4wxhgVPkcVDFnI
-iP2X5JuWcCxttZN/SGTmM3IDiX2KdD96Uu2BWrP4fG0Jqlf5/HeWw3ETROQxc/dT8v2p0K23
-hbeqsn0TnUvB2huW2+wi5rbXINzBoSOoT07qjXt1m6/++tcxKlE/VcgKGsx4iV+nS8tkuqle
-DAD4D/bPkbbZ6Mo8vz3PbyQ=
+This is not generally required.
 
---++5Gz0jcczuzt11Q--
+> + */
+> +
+> +#include <linux/leds.h>
+> +#include <linux/mfd/macsmc.h>
+> +#include <linux/platform_device.h>
+> +
+> +struct macsmc_led {
+> +	struct led_classdev cdev;
+> +	struct apple_smc *smc;
+> +	u8 brightness;
+> +};
+
+The LED core already maintains 'cdev->brightness' and uses it as the
+default when 'brightness_get' is not provided.  Can we drop this field
+and macsmc_led_get_brightness() completely?
+
+> +
+> +static enum led_brightness macsmc_led_get_brightness(struct led_classdev *cdev)
+> +{
+> +	struct macsmc_led *drv = container_of(cdev, struct macsmc_led, cdev);
+> +
+> +	return drv->brightness;
+> +}
+> +
+> +static int macsmc_led_set_brightness(struct led_classdev *cdev, enum led_brightness value)
+> +{
+> +	struct macsmc_led *drv = container_of(cdev, struct macsmc_led, cdev);
+> +	int ret;
+> +
+> +	ret = apple_smc_write_u16(drv->smc, SMC_KEY(LKSB), (u16) (value & 0xFF));
+> +	if (ret < 0)
+> +		return ret;
+> +
+> +	drv->brightness = value & 0xFF;
+> +
+> +	return 0;
+> +}
+
+Since 'max_brightness' is 255, 'value' will never exceed 0xFF.  With
+'drv->brightness' removed, this can simply be:
+
+    return apple_smc_write_u16(drv->smc, SMC_KEY(LKSB), value);
+
+> +
+> +static int macsmc_led_probe(struct platform_device *pdev)
+> +{
+> +	struct macsmc_led *drv;
+
+This should be called ddata or led everywhere, depending on what it is.
+
+It looks like it's per-led to me, so 'led' is fine.
+
+> +	drv = devm_kzalloc(&pdev->dev, sizeof(*drv), GFP_KERNEL);
+> +	if (!drv)
+> +		return -ENOMEM;
+> +
+> +	drv->smc = dev_get_drvdata(pdev->dev.parent);
+> +
+> +	drv->cdev.name = "smc::kbd_backlight";
+> +	drv->cdev.max_brightness = 255;
+> +	drv->cdev.brightness_get = macsmc_led_get_brightness;
+> +	drv->cdev.brightness_set_blocking = macsmc_led_set_brightness;
+> +	drv->cdev.dev = &pdev->dev;
+
+devm_led_classdev_register() allocates and sets 'cdev.dev' internally.
+Setting it here will just be overwritten.  Also, could you set
+'LED_CORE_SUSPENDRESUME' in 'cdev.flags' so the LED core handles suspend
+and resume for you, allowing you to drop macsmc_led_resume() and
+'macsmc_led_pm'?
+
+> +
+> +	platform_set_drvdata(pdev, drv);
+
+Ah so 'drv' isn't per-led?  In which case it should be ddata.
+
+> +
+> +	return devm_led_classdev_register(&pdev->dev, &drv->cdev);
+> +}
+> +
+> +static int macsmc_led_resume(struct device *dev)
+> +{
+> +	struct macsmc_led *drv = dev_get_drvdata(dev);
+> +	int ret;
+> +
+> +	ret = apple_smc_write_u16(drv->smc, SMC_KEY(LKSB), (u16) (drv->brightness));
+> +	if (ret < 0)
+> +		return ret;
+> +
+> +	return 0;
+> +}
+> +
+> +static DEFINE_SIMPLE_DEV_PM_OPS(macsmc_led_pm, NULL, macsmc_led_resume);
+> +
+> +static struct platform_driver macsmc_led_driver = {
+> +	.probe = macsmc_led_probe,
+> +	.driver = {
+> +		.name = "macsmc-led",
+> +		.pm = pm_sleep_ptr(&macsmc_led_pm),
+> +	},
+> +};
+> +module_platform_driver(macsmc_led_driver);
+> +
+> +MODULE_AUTHOR("Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>");
+> +MODULE_DESCRIPTION("LED keyboard backlight driver for Intel-macs using macsmc");
+> +MODULE_LICENSE("Dual MIT/GPL");
+> +MODULE_ALIAS("platform:macsmc-led");
+> diff --git a/drivers/mfd/macsmc-core.c b/drivers/mfd/macsmc-core.c
+> index 6567d2f1f..bc4200f57 100644
+> --- a/drivers/mfd/macsmc-core.c
+> +++ b/drivers/mfd/macsmc-core.c
+
+This does not belong in this patch. Please break it out.
+
+> @@ -33,6 +33,10 @@ static const struct mfd_cell apple_smc_acpi_common[] = {
+>  	MFD_CELL_NAME("macsmc-power"),
+>  };
+>
+> +static const struct mfd_cell apple_smc_acpi_led[] = {
+> +	MFD_CELL_NAME("macsmc-led"),
+> +};
+> +
+>  static const struct mfd_cell apple_smc_acpi_light[] = {
+>  	MFD_CELL_NAME("macsmc-light"),
+>  };
+> @@ -179,6 +183,13 @@ int apple_smc_probe(struct device *dev, const struct apple_smc_backend_ops *ops,
+>  			if (ret < 0)
+>  				return ret;
+>  		}
+> +
+> +		if (apple_smc_key_exists(smc, SMC_KEY(LKSB))) {
+> +			ret = devm_mfd_add_devices(dev, -1, apple_smc_acpi_led,
+> +				ARRAY_SIZE(apple_smc_acpi_led), NULL, 0, NULL);
+
+Please use 'PLATFORM_DEVID_NONE' instead of magic '-1'.
+
+> +			if (ret < 0)
+
+if (ret)
+
+> +				return ret;
+> +		}
+>  	} else
+>  		ret = devm_mfd_add_devices(dev, -1, apple_smc_rtkit_devs,
+>  			ARRAY_SIZE(apple_smc_rtkit_devs), NULL, 0, NULL);
+> -- 
+> 2.55.0
+>
+>
+
+-- 
+Lee Jones
