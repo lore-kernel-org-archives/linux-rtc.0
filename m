@@ -1,55 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.31
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797540194;
-	b=vrkCbhsli6xY4dTFCYz8oU//7L7ZT0XxRsnrYse6Ogd88M524QCSW/w5DeJUdqvbwSfh
-	 GLwzyw4tbucbMHUCqYgD6YfE5HFyQh3+LZhwhbpVwSYaue/uDhGjYGZDiQmffKViUpsW8
-	 sA8jgo4qPLUMEV6YPOwFIV0/kOZ4PlTVhRscFqg2zJ6MFUlOf4rzD0dpWKaOBVCyOjsv5
-	 bwBTnZvxZmGDObF2pdDU7i3dBe9AT2VQDK4JzHgtxXxjfWR/QXf75UkSQarwWoErV6Vla
-	 H5Kvqet2FHxSFxpmh8g8eW2lGAg5pnVFB7lu4vFGFSPdEIaWN7ZFgHKaYj+Gtuvciyg==
+	t=1797541711;
+	b=4uKlEVwLMZbAW1RJkOceXVTIZvyY/DHYuSkVLuXZbAMysvFlaShzjs9Is+ai2Fdacmo6
+	 Kt1hexscXnr4//n/FUawikCbHllqc9BnDg64mZb6AfAkpqiYGK5QdhVDLj93/2N/2v2OD
+	 6MTscz4HamFtc/kcswns5ZTDJ9CIY88SoV/mvTM08MhwMYyjlr5rqpMrZDB/N+JvTaQxU
+	 BaywkJmpFHgwMUQ6DJQgiOU5OSarCpwShEixUKBP1dwk37PudYsn6hxqROgpn7bOb9gDO
+	 nRLYX8vGy0gW8hhjYpqI/z30nR56R8qx16LE5IPzJ/zI0LC6ew+MDtkrcGhfkN3jABQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797540194;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=EsM01ffgDaXtt8R7zldnrFNcQAtbkY1KksDUXsy45D8=;
-	b=LObxsKsoV1S5CnG3m9i7odxwHVg4wJFH14gKkb9FSVkyWLFZ0TaY7B/mBU1c+cCp2kIW
-	 Bge9bU1drTjVqu+KiWjA1QFWyEZeldNl7cTFJPwydwujEoXpGGLh6BnKt3k5ycxhpAZ0g
-	 076hLpSPHhJixUg8TpsyILAbq8N6zEtpOCey0I1J6KwmLweI5WH6RBKB+l3wZkBZOcdtz
-	 XldE4bru+zbnhqXD7w/+n5551rmVcw7cI9rbWstzbd6Q+ZQXoZCQdxoSEHEMDqnHWE9S+
-	 M2R7DNTjgbPAhstEo+sqbx2/A69lKW6N1yGqz/1TUWZzUu+ZayKA23Qr6nMOG30AYdA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797541711;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=UXEqwHdwOKFGNUIkG8YUUpJDZFTgPHM65EVHOtDW8DU=;
+	b=BSIi4L4EBkVB0AEzGdO25YQUQ5jcqB5/SEm7nYKdnEc4Nj0om7avt6ScyNWCfIiFl8fO
+	 yqje502wLCVAtTaPiCPVq4TDd4P/8kS1ThCYBMH9nYjrFXM6hPQSv/DeGofDVs7dfr1pq
+	 +zCC0Pb3iSPuCBzRt6lUrlgYL3pbXbZg74yb63uzH6QDQEX+Sr5u/CqKD6ti/i3UbdTjZ
+	 IWnQK++eXDp3LuijGk0c41LH6MSGV9D/yX6nreBT5woEvy+cuO8cna/n9EWNOy4cRIhk5
+	 rVHbzDtBbggJrclp6pILObh/Zi/aB6BEsMP/5+DlAdhcQvxC/PiJqVas2Qpns1o6fUg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nS2MzerE;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=protonmail.com;
+	spf=pass smtp.mailfrom=protonmail.com;
+	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=ad2aLZ6m;
+	arc=none smtp.remote-ip=79.135.106.31
+Received: from mail-10631.protonmail.ch (mail-10631.protonmail.ch [79.135.106.31])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 600F7606A31D
-	for <linux-rtc@vger.kernel.org>; Thu, 17 Dec 2026 20:43:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CE68606A323
+	for <linux-rtc@vger.kernel.org>; Thu, 17 Dec 2026 21:08:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8CE68606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nS2MzerE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1E6E91F000DA;
-	Thu, 17 Dec 2026 20:43:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797540194;
-	bh=EsM01ffgDaXtt8R7zldnrFNcQAtbkY1KksDUXsy45D8=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=nS2MzerEjQ1yeQak4ZqsvNCi6Fr9rz1X4u5QlApY8lwjjm72XZl4l06Ly4p4R/Zs7
-	 j8oCQXFcFMyB4jTqPmq1xL+EnkRLsGx8EYBQ3txlVQtZfPvt3dBA+ZvbbHAyR02tv2
-	 jl2gZZiMvvoX8Aoe0d5sPLZcGGxJz0cbvj8F1s3dzD9BYNyik3AI+32ZX7xAxIIdGm
-	 bgYY28a4lJfYZ9oikg36NCG4znJ+wvM6EGN8OJvDsiRlQal42VgQM4XGa+k6JHS9Ix
-	 R5rHlAFgxOL+66tT1IMU1OFiLuCk/gKeA11H0OzfZOzhfcZTQrIBIURZRGlpsQKmyk
-	 1wkwjY5xjP0aA==
-Message-ID: <sashiko-outbox-276196@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [RESEND v2 00/10] rtc: assorted bug fixes across RTC drivers
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Lee Jones" <lee@kernel.org>
-Cc: linux-rtc@vger.kernel.org, "Alexandre Belloni" <alexandre.belloni@bootlin.com>
-In-Reply-To: <20261217202727.3810229-1-lee@kernel.org>
-References: <20261217202727.3810229-1-lee@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=ad2aLZ6m
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
+	s=protonmail3; t=1797541707; x=1797800907;
+	bh=UXEqwHdwOKFGNUIkG8YUUpJDZFTgPHM65EVHOtDW8DU=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=ad2aLZ6m6iaZ/r+9XaiQn8nZSq6Ji5cHdmT00KLEDDEz7uCFGuyLKFqMVGje2yxFz
+	 pbKbzvopHsYX/rzjKchGpH0g5tIEQnRBvRQp7Lrp95VbIj7C3j2ycnYnRsYwmbb4CT
+	 YhyOzGjQNlfj18mPVpULux7Cm4CFMI5voUnUIfZARO5oKEAl1JNsI47i2Gq37cka/s
+	 akL3bQz25dlvseobLXCXcgoTm0pAgspC+eWF0J+J+FfkXAgqQNhSn+ia02ldxx6MET
+	 FCfTve5LJHjSt0WxMWaCwEDTv8jTi0pWIRPtbT6Y/4Xh7nruZ96itJqHg7GGd+m5Y3
+	 iXNMyhBuLqYaA==
+Date: Thu, 17 Dec 2026 21:08:21 +0000
+To: Lee Jones <lee@kernel.org>
+From: Roman Vivchar <rva333@protonmail.com>
+Cc: Eddie Huang <eddie.huang@mediatek.com>, Sean Wang <sean.wang@mediatek.com>, Alexandre Belloni <alexandre.belloni@bootlin.com>, Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Ryan Brue <ryanbrue.dev@gmail.com>, "Tianping.Fang" <tianping.fang@mediatek.com>, Sebastian Reichel <sre@kernel.org>, Ran Bi <ran.bi@mediatek.com>, Yingjoe Chen <yingjoe.chen@mediatek.com>, Nicolas Boichat <drinkcat@chromium.org>, linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, linux-rtc@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [RESEND v2 02/10] rtc: mt6397: handle non-DT platform device matching in probe
+Message-ID: <qzanBnYO-_c8T26KGeBpw8F4o0hrtDnfbtbcP8oIMIMzJ8Gwp5Gl_4uCrCalUV8ERczP2ergCUVEqOyJx2q6X6B2eXSvCOgz9lazsJxuKh4=@protonmail.com>
+In-Reply-To: <20261217202727.3810229-3-lee@kernel.org>
+References: <20261217202727.3810229-1-lee@kernel.org> <20261217202727.3810229-3-lee@kernel.org>
+Feedback-ID: 173184497:user:proton
+X-Pm-Message-ID: 58c02ed83c9b8ce54490661444cbb751acea7cd8
 X-Mailing-List: linux-rtc@vger.kernel.org
 List-Id: <linux-rtc.vger.kernel.org>
 List-Post: <mailto:linux-rtc@vger.kernel.org>
@@ -59,25 +64,40 @@ List-Unsubscribe: <mailto:linux-rtc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rtc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 20:43:13 +0000
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Sashiko has finished reviewing this 10-patch series:
+Hi,
 
-- Patches 1, 6-8, and 10: no issues found.
-- Patch 2 ("rtc: mt6397: handle non-DT platform device matching..."): 1
-  potential issue (1 Medium)
-- Patch 3 ("rtc: ma35d1: allocate RTC device before requesting i..."): 1
-  potential issue (1 Medium)
-- Patch 4 ("rtc: mpc5121: get interrupts via platform_get_irq()"): 1
-  potential issue (1 Medium)
-- Patch 5 ("rtc: m41t80: use devm helpers for square-wave clock..."): 1
-  potential issue (1 Low)
-- Patch 9 ("rtc: omap: prevent NULL and dangling pointer derefer..."): 2
-  potential issues (2 Medium)
+On Thursday, December 17th, 2026 at 10:28 PM, Lee Jones <lee@kernel.org> wr=
+ote:
 
-Detailed reviews have been sent as separate replies to patches 2-5 and
-9.
+> The parent MediaTek PMIC MFD driver instantiates RTC platform
+> subdevices even when the optional RTC child Device Tree node is omitted,
+> and devices can also be bound via sysfs driver_override.  In those
+> cases, of_device_get_match_data() returns NULL, yet mtk_rtc_probe()
+> succeeds with rtc->data left NULL and mtk_rtc_write_trigger()
+> subsequently crashes when dereferencing rtc->data->wrtgr.
+>=20
+> Provide a platform_device_id table covering the MediaTek PMIC RTC cells
+> and fall back to platform_get_device_id() when no OF match data is
+> present, returning -ENODEV if neither match path provides driver data.
+>=20
+> Fixes: 29ee40091e27 ("rtc: mt6397: Add support for the MediaTek MT6358 RT=
+C")
+> Closes: https://sashiko.dev/#/bug/linux-35993d35-d776-4f86-9bd2-42c6ee078=
+f88
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Lee Jones <lee@kernel.org>
+> ---
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217202727.3810=
-229-1-lee@kernel.org
+I'm not really sure if this bug can be observed during normal usage,
+since all mt6323, 6357, 6358, 6359 and 6397 have RTC nodes in their DTs,
+but I have reproduced the issue by removing DT node and triggering RTC
+alarm. The driver doesn't dereference NULL pointer anymore and alarm
+works as expected.
+
+Tested-by: Roman Vivchar <rva333@protonmail.com> # mt6358
+
+Best regards,
+Roman
