@@ -1,57 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797539319;
-	b=47WMrSh2atVkrtFhJvs2v81TUVQOhlU9DNrEOc0WfQH42xt6yxz4Lz1Tr1t/yfN2O1vb
-	 /Yw4G0PKSKDl1D33+rBowkpr7rF0VgnLRpimhg3olPJRmk8dwG7bxE16PO+DRpnHXoobK
-	 WkyxuZ1RhwgSXgat765Ri7wTxFGyYXgimX6YxFpeV9Hwkmylto2fLZd7eSfaJ/AKxxzWH
-	 o6bRmwHIpx36Q7DGN6k6c5HYOydDEysDc/hjLP+1Lp2GAzUQX9keKfvWKsqHL2VKQl4+l
-	 1gx6DAWGP3nCisUpvcrM6WiTUqrIoKo2F70B/4LjeOnx21B4R0BY5LLpFu/dJJRv8MQ==
+	t=1797539327;
+	b=L1zQf6uu7BvLrrtCpZUoGBJ/HFG7PuM84KNbxCwgiszAdpHjn74H1qD8n0Obc5cCEvS2
+	 dbhnFb3PDy6hK2T4WcGy3swZpHGyUmoFA+B5XZjgD2YeZu5mO572DT6gxnbY1BPD55F7K
+	 LIFpQrqM0pw7n0fknf55i8b3Eo93HIXYIA5ID4NfEPRfVH/weF+FcNrzk6fiOcJo4LYow
+	 v0hCe+Rzqsk5rA+wtsMX6nL7J8f3hbzLfxKZAp05OVUTGx6hzKKXvoCtp1tQ+UgO6Udj+
+	 fbP8C3AcJ3l03O4BtyBgY0S7HWfAnyCCOeasBqdukiza+Fcfj7uD4URF6VkMxkhz0rQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797539319;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797539327;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=G7mBVLn+ez7VKdCOJdTIaU6cUImHDipKYkzuMDa4M+k=;
-	b=NjJsdTDZIhFybWThKJ2frE7r9BT+ix9yO+sTrPMUjd5zDuAV7/9ZPNR6+Krn9IlgxWTH
-	 uhNsdKCyiSv31EdzgqoVKKYB6Nc7ovumdY5BmJPyZUXgNGkUUNIdwRokzoMucuvNtDCBL
-	 4yA/JFCxvsIDVpumvTjWW/32Y48x+Kq7lMKFHEZpLjbqvUENV9ag+SnoF5RK/Rpj7zV16
-	 GUlqgC4dfYjjj9f9/6D4p5KuLOYPTy2/PkAQXauQqLWmu+FO1B4BU7GdKbU7IUEyGtX5q
-	 iX2cGYB1nyHueGjm2ILfOS8dwdpwI4TjUXGEuBOY1tDZQIZfEmzkgl1LiHiPzPWpCag==
+	bh=rxyRVe1aqxir5kYvdbZSy49h/HLPmBWjV/sh4oOvJIk=;
+	b=gWy/NcEHunccXT/5mN4h78YEJXl1ngCNX2xJxJJFAJ4FyfAhwkQyJPeU9gSzK4FcVmLo
+	 TAZfxxz54urWQ32kuDTbnIb8saq/cM4nJ6lgu5zEx0TLDM87XfPwlY7vRnteoCuRf5qAo
+	 yF7Ps0e2UHqBZKhoUZSWuAGrj5YZkPPsCOWN5genOS+ggyedSWNsE3P8i0PfXN6hJUlf2
+	 mb9F81n1SjwjWkECeh5V7bzLQ3GsLnW8mjj8Q2pu05TjK8NVHeQJHP8xfVvUBQpQeuquh
+	 wC17w+bpXm0YusnWcQ8taJJWZZYKtDhS6NoWGqnhplrY2/8nz59lRkIodEijoFGyXww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CKuCwZB8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TGy7oebM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA97E606A31D;
-	Thu, 17 Dec 2026 20:28:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA68A606A31D;
+	Thu, 17 Dec 2026 20:28:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CKuCwZB8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BBF821F000D9;
-	Thu, 17 Dec 2026 20:28:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TGy7oebM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 074601F000D9;
+	Thu, 17 Dec 2026 20:28:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797539319;
-	bh=G7mBVLn+ez7VKdCOJdTIaU6cUImHDipKYkzuMDa4M+k=;
+	s=k20260515; t=1797539326;
+	bh=rxyRVe1aqxir5kYvdbZSy49h/HLPmBWjV/sh4oOvJIk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=CKuCwZB8x8Yn0v4eyNGzIPoEneqWqhbMmdxiQlgTE3DpbwLoCOaqtiwGovo+a5/qL
-	 hMA2/B/00LP+XGXa2Rr9i2e336wLi42Ra55JINvGd6NMF6vF2PIPVQh83Q3FDOuFTR
-	 giZnFjTcfruSAJ0+ovTgZS6pnXmuRby+7bg0aM9KfqEVSCnNkPEG0wBk62uP6sKhaU
-	 DfRhKOkJ7ElQuGriYbVmBDf1PcyEqTV/Ogdco9FQ+HeNr9z08yhMMeAYYR0WOFe3Ra
-	 8TwzVS7Jvrt6eTNhjioUzuVDka5wIHcNrKuK8didwkD8yqPUOI71u8oZ3tsue1zfvb
-	 /BhAPvXFOsjXg==
+	b=TGy7oebMzKuZ/lDslyFzOLbdlC4sQzH1RqhBmwLbVDL7Q1yaMaoPXJp4XK0BEhHTa
+	 C7/kX9uW4F+jIhgyuGlwo116iV82jAHyfElaRhOXbg0GufCHefVB1DfLq47T+uJEul
+	 tShV4vW5Q5k8YamOmrqVLQSA24in7tyyI6GC4j5f6dEoX2Sbz61ub9XXUFpoOE9xaR
+	 mPyg7Uh3VIF4YdLKiRxAzNQbk5ejE69RDlZ8Q7d4bm5X8VuC7xGT82iEnLpvMifBRu
+	 vripf3YXJdsL/X7k71BNazo/gwEPyqSdj8DLyEpikwpDYjuyk44dNbFPWIxxHU1ijk
+	 P1d8/y9+O3Gxg==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
-	Joshua Kinard <linux@kumba.dev>,
 	Alexandre Belloni <alexandre.belloni@bootlin.com>,
-	Imre Kaloz <kaloz@kernel.org>,
-	Matthias Fuchs <matthias.fuchs@esd-electronics.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
+	"George G. Davis" <gdavis@mvista.com>,
+	or <source@mvista.com>,
+	Johan Hovold <johan@kernel.org>,
+	Keerthy <j-keerthy@ti.com>,
+	Tony Lindgren <tony@atomide.com>,
+	Dave Gerlach <d-gerlach@ti.com>,
 	linux-rtc@vger.kernel.org
 Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [RESEND v2 08/10] rtc: ds1685: check driver data for NULL in ds1685_rtc_poweroff()
-Date: Thu, 17 Dec 2026 20:26:31 +0000
-Message-ID: <20261217202727.3810229-9-lee@kernel.org>
+Subject: [RESEND v2 09/10] rtc: omap: prevent NULL and dangling pointer dereferences in power-off path
+Date: Thu, 17 Dec 2026 20:26:32 +0000
+Message-ID: <20261217202727.3810229-10-lee@kernel.org>
 X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
 In-Reply-To: <20261217202727.3810229-1-lee@kernel.org>
 References: <20261217202727.3810229-1-lee@kernel.org>
@@ -66,52 +68,66 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-ip32_poweroff() invokes ds1685_rtc_poweroff() with the static
-ip32_rtc_device platform device.  If ds1685_rtc_probe() previously
-failed or the device was unbound, platform_get_drvdata() returns NULL
-even though pdev is non-NULL, causing a NULL pointer dereference at
-rtc->irq_num instead of entering the intended fallback spin loop.
+omap_rtc_power_off_program() is exported and called directly from
+am33xx_rtc_only_idle() during suspend without checking whether
+omap_rtc_power_off_rtc is NULL, causing a NULL pointer dereference if
+omap_rtc_power_off_rtc was never assigned or was cleared on unbind.
+Furthermore, omap_rtc_remove() only clears omap_rtc_power_off_rtc if
+pm_power_off still equals omap_rtc_power_off; if another driver
+overwrote pm_power_off after probe, unbinding the RTC leaves
+omap_rtc_power_off_rtc pointing to freed memory for subsequent calls to
+omap_rtc_power_off_program().
 
-Verify that platform_get_drvdata() is non-NULL alongside pdev before
-dereferencing rtc.
+Return -ENODEV from omap_rtc_power_off_program() when
+omap_rtc_power_off_rtc is NULL, and always clear omap_rtc_power_off_rtc
+when removing the matching RTC instance.
 
-Fixes: aaaf5fbf56f1 ("rtc: add driver for DS1685 family of real time clocks")
-Closes: https://sashiko.dev/#/bug/linux-0a1838c9-65d2-4d1c-bc21-35a6a2582144
+Fixes: 5a99ae0092fe ("soc: ti: pm33xx: AM437X: Add rtc_only with ddr in self-refresh support")
+Closes: https://sashiko.dev/#/bug/linux-97b795c5-f68f-4228-948f-547a106c6775
 Cc: stable@vger.kernel.org
-Tested-by: Imre Kaloz <kaloz@kernel.org>
+Reviewed-by: Johan Hovold <johan@kernel.org>
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
 
-Resent rebased onto latest linux-next with Imre Kaloz's Tested-by tag
-folded (no functional change).
+Resent rebased onto latest linux-next with Johan Hovold's Reviewed-by
+tag folded (no functional change).
 
 v1 => v2:
- - No changes
+ - Update Fixes: tag to 5a99ae0092fe ("soc: ti: pm33xx: AM437X: Add
+   rtc_only with ddr in self-refresh support") and reword the commit
+   message accordingly (Johan)
+ - Drop the unrelated refactoring in omap_rtc_power_off() (Johan)
 
- drivers/rtc/rtc-ds1685.c | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+ drivers/rtc/rtc-omap.c | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/rtc/rtc-ds1685.c b/drivers/rtc/rtc-ds1685.c
-index f27d6ae4f783..c577adf8414d 100644
---- a/drivers/rtc/rtc-ds1685.c
-+++ b/drivers/rtc/rtc-ds1685.c
-@@ -1370,14 +1370,12 @@ ds1685_rtc_poweroff(struct platform_device *pdev)
- 	struct ds1685_priv *rtc;
+diff --git a/drivers/rtc/rtc-omap.c b/drivers/rtc/rtc-omap.c
+index 3c978edd6c2c..f82bf47c2789 100644
+--- a/drivers/rtc/rtc-omap.c
++++ b/drivers/rtc/rtc-omap.c
+@@ -416,6 +416,9 @@ int omap_rtc_power_off_program(void)
+ 	int seconds;
+ 	u32 val;
  
- 	/* Check for valid RTC data, else, spin forever. */
--	if (unlikely(!pdev)) {
-+	rtc = pdev ? platform_get_drvdata(pdev) : NULL;
-+	if (unlikely(!rtc)) {
- 		pr_emerg("platform device data not available, spinning forever ...\n");
- 		while(1);
- 		unreachable();
- 	} else {
--		/* Get the rtc data. */
--		rtc = platform_get_drvdata(pdev);
--
- 		/*
- 		 * Disable our IRQ.  We're powering down, so we're not
- 		 * going to worry about cleaning up.  Most of that should
++	if (!rtc)
++		return -ENODEV;
++
+ 	rtc->type->unlock(rtc);
+ 	/* enable pmic_power_en control */
+ 	val = rtc_readl(rtc, OMAP_RTC_PMIC_REG);
+@@ -913,9 +916,9 @@ static void omap_rtc_remove(struct platform_device *pdev)
+ 	struct omap_rtc *rtc = platform_get_drvdata(pdev);
+ 	u8 reg;
+ 
+-	if (pm_power_off == omap_rtc_power_off &&
+-			omap_rtc_power_off_rtc == rtc) {
+-		pm_power_off = NULL;
++	if (omap_rtc_power_off_rtc == rtc) {
++		if (pm_power_off == omap_rtc_power_off)
++			pm_power_off = NULL;
+ 		omap_rtc_power_off_rtc = NULL;
+ 	}
+ 
 -- 
 2.98.0.rc1.278.g4ba0cf19fe-goog
 
