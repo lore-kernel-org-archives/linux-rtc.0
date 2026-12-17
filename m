@@ -1,56 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.125.188.123
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797435406;
-	b=m3ihX82rwbNbKPRsQstX0redFyQVzWD93ovte75t89Cvbm6SWv3uZTCn0MpGWGHRKAZQ
-	 2w6RiiEg+iuz+18a9B/pW4KRvU0Y7GMqCXZipQWgi7aQHZLQ2l/R5ckP2DIB90/S/w5zw
-	 YEneeMqjX2pHJrN7cXtU/kIYC/aVY2EDFKhYxbVUNHSEz10AXMYt+IiUu6BtW0SXGuWWg
-	 kPlP9I3K3E8csBulGpoiQMQoAkNvJpe6Avi++W+CQYcExLDTO53O028hQT//QaWTo6akW
-	 4e54Oa+0EGn8khSvVtp08QOwe/m7dv/9/QGi8lSYm1+zvNQQwgzV1EfyxKl6+B5uvwA==
+	t=1797508338;
+	b=t+E59ltBm28fvn0ba4LooEyE2b8DSdd3Gl/45Hc1lTJxia1NaTqUYXLv8h48oz5npQLS
+	 85XYoh0FPGxMKzyHIim4b2ZCHX4UseQDxJ0fKfYiO9jOI9GKHFw322jaWIWzkQyydyaLX
+	 m9q8WGo/YWdxJsyQG/3O8Lk3H2ol2WlKMuBQsjBOVhd4fgNToAKrkpQCcQke9yMuyhu64
+	 Hu1AXuBIL9eBoVmUH0btBhoe7s1zRmEPRs4L/gnwf1TE45P4u0slmazuZv6u+AhmmylGo
+	 qnN1KTrrSVOssqWg8Ruscroi3zgn5+zkcuqU4oIXK350lZaPEd9Ss7y2fo9ePQCxjbA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797435406;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=mcgcjT/lyu6aRsARdRWgY2CdWldTLO3DgG5rFoUdGoA=;
-	b=3LJZUT0fF9g/U5C2jvmzHmWqXXaZDNd4I6QGooOxZjMLHDpuUIn/TXCA7lS5mQp3b/a+
-	 QiCTTlCNny+mTfB29xhlmORXpA7vtxQHUX3kLakmJbIwflRd+aDUWEMhZaopnxs2qOCcM
-	 giUsMYFjAO9j1V3z8+cO1qiKq1KID/zBt0pDpojyW4mEC9te3JxL1rIoQqtTrKDO7CwBC
-	 R4lpuuduVLYSa3OBxKE8Ag8lvjZybLEj1CgxZ3ydZjLHnyfQTtvrieto4kua93xJMhR1R
-	 ryq4lM2iuNJZPi+cijXGvBL8s0d0qkagqcnMVXH5SRDyKjrdoHJBgXVnrOih6UmNQ1g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797508338;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:
+	 X-Google-DKIM-Signature:X-Forwarded-Encrypted:X-Gm-Message-State:
+	 X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=3wVcGGhlhStcRL0Du6JRzbauPa0XBn2nuhxm5UOT1fg=;
+	b=oLithti1d2Nu7vZG19XpXXeoziXCo+piezX02eekYC19JTTB1Jfs20h4m2Ff6kc+3/DS
+	 HLp1QkIMoox68FGHKPcK+wQjDjAwRAZDr2UnMkRAEro5G1VjaVoyGbH9u/fRzh68OM54a
+	 LANU9ineEBeQpAZikBjQfyIXCBe1QmD+cLTYGmSJX0Srg16/L2CT67XjPAOJdhKPsuB2L
+	 v3hsN4Mp6M9Y91VFH+LQk+sF7Gb0hC2g0tMxoaj/gFxZf8GRGXBqZoh3vEQ5PYu0v2zed
+	 XVlruMBU4sLdX/AL+d0Q6l6WgHPOGH+/7IR3XqF/Di31vV6H2LcMxqiwBERVY+zI8+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nu6eglZ1;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=canonical.com;
+	spf=pass smtp.mailfrom=canonical.com;
+	dkim=pass header.d=canonical.com header.i=@canonical.com header.a=rsa-sha256 header.s=20251003 header.b=lTicy0Rx;
+	arc=none smtp.remote-ip=185.125.188.123
+Received: from smtp-relay-internal-1.canonical.com (smtp-relay-internal-1.canonical.com [185.125.188.123])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F2DC606A321
-	for <linux-rtc@vger.kernel.org>; Wed, 16 Dec 2026 15:36:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 678C0606A31D
+	for <linux-rtc@vger.kernel.org>; Thu, 17 Dec 2026 11:52:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 678C0606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=canonical.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=canonical.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nu6eglZ1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 126941F01562;
-	Wed, 16 Dec 2026 15:36:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797435406;
-	bh=mcgcjT/lyu6aRsARdRWgY2CdWldTLO3DgG5rFoUdGoA=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=nu6eglZ17aPpqeeg8QEK24Ob1PLZSgcbZlOabzwFOs8CSeVpO/wVhcY3D4/hN0yAf
-	 Jgq55S2DO4RL1KG3GgGYcjSsgupVLCbm05xZmbtirzo8kPeWjtHsmPx6vgCPnvCf7R
-	 jaGBiA13dvUbSP5Y9MHKvjO81RITf4HUAR4zoiB4iWZ/DbgzcXV5YamV7PSxwDjdwv
-	 Toa2sg+eG5offXACh/cHcH2OiV659eC0uoMXmlqZBwBs7i653WRLCqgbYiyUHxEroq
-	 DaNfYDo4zsYbz41zieKB8SFl+Ps2CqU+BTxUkdosLdMCpQiDqMgYzpa81l1lXsp0Qe
-	 H5rvcQkl3Vvag==
-Message-ID: <sashiko-outbox-273346@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] alarmtimer: Do not abort suspend when pm_trace has
- overwritten the RTC
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Mateus Seiboth" <mateusseiboth@gmail.com>
-Cc: linux-rtc@vger.kernel.org, "Alexandre Belloni" <alexandre.belloni@bootlin.com>
-In-Reply-To: <20261216152628.3413013-1-mateusseiboth@gmail.com>
-References: <20261216152628.3413013-1-mateusseiboth@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (4096-bit key, unprotected) header.d=canonical.com header.i=@canonical.com header.a=rsa-sha256 header.s=20251003 header.b=lTicy0Rx
+Received: from mail-lj1-f197.google.com (mail-lj1-f197.google.com [209.85.208.197])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-relay-internal-1.canonical.com (Postfix) with ESMTPS id 51E463F937
+	for <linux-rtc@vger.kernel.org>; Thu, 17 Dec 2026 11:52:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=canonical.com;
+	s=20251003; t=1797508329;
+	bh=3wVcGGhlhStcRL0Du6JRzbauPa0XBn2nuhxm5UOT1fg=;
+	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version;
+	b=lTicy0RxVKL/fKaeEBMDmAm1GGhLDSRQEIyae4VGehGyioFxry1IfwLtFL5ZwLE1g
+	 daNU0NdyrmtGELeXQVGZjDU4ZMtpVo5ryXT1o+StiK8lB4SDR9XJdfPgMK4+8o1eBw
+	 tWlZO/uweqJoB1rkDPwXU4p7E65OgHzRKO1tSC84febY1WGIBoN2mgfvvurWrnekfx
+	 V1LaqnNbfTTs5za2Eh4fDiQc+bJQo5094qUHAuII8RxsGCtpPlAtDuaqAhGJcdGz8x
+	 pQbN9hbXWbf0Od9ai0xdw0lnmaEZEidHO8t2BpTNInrFtrleEIiAVuREFmL8uc8hqU
+	 TNAVOd9Da5FGDIpRoXXVlrvun0QJrRroZMszsMZF2zaNy3SXNdBlNA7SpEYR4+tZyB
+	 Ep8mXn2cJFzgANXdIpNmpNsZGMoJTc2nZDAZ4pUlm/mR/UWXZZcEQOu9zyZ1AbUdgs
+	 uAVYJdLa+V9uO6fX63RzU+BTr204laFY7cc8q/4UTiwrM19QWaG20kOyqb1Wd/IfJ9
+	 nk1Dw5gnneFfxKle99mTrzeU/Ws69/17fmd+BWkXcInDpn4RVVIldewcJdmCInGmFQ
+	 zL/+qubMvuxCS7+ql9OjrCHhyAwr6tAD5jY3udYB0fVQOx7/zp97LDyczzss5yjRZa
+	 BQHNWKQKSbYmX8dy6E32dKYI=
+Received: by mail-lj1-f197.google.com with SMTP id 38308e7fff4ca-3afee43bd48so3011321fa.3
+        for <linux-rtc@vger.kernel.org>; Thu, 17 Dec 2026 03:52:09 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797508328; x=1798113128;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=3wVcGGhlhStcRL0Du6JRzbauPa0XBn2nuhxm5UOT1fg=;
+        b=s6qQyZ1cg8koJkmvrdruHQNHzotZwDkiyKfYBBFvKieAGDAHL+KU8HGzSWZSa6FP20
+         T1ZcY0bGuy9spBG9NwgrCKLGFsrCobgAiTdwq7tTxFfgsgtJcDWPyzFXFQSk7sEbDct7
+         i4eDfAG3W/K8QzhPswiHDt1iX3RD/lhFNWlVXS9/yxiKs8Zsp1u2g3tFdDkQ260lfp9m
+         2csCpD0KS+5zHwKUQD1yQkuE0AGD5HWRB0vJq+eVh8NOpyC7tJSzvn7mxu6FyGqSDvCR
+         FcLxerbl3+UERf+Iir7g+TcKS9Lr/dEOIu4h8mZmIQhSOuCeTAgBsWBHOuMhk6pQa4CI
+         Zcwg==
+X-Forwarded-Encrypted: i=1; AL+hErHupyybVC+OSxrn3c7d2xJ/u+czdo7svLiQu5vZAT8leCl106SQrMQqSYfrbPl3Z6BWoz1NWYhDOxY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH785lpB1CJH4tHzxcTx/U70ynyAmXjQBym4OpIAT+HxdGhXjdb
+	iHwPV00jh93jzZxUNDLmU9c+zNztQphi3e9wnkazXvRDRHa0pkGqK1RAVzUk6T3/hL1k/3s17e7
+	R/FlTTAkLSJyp7PJfo8MxnK3S5CzCc6IoVZTQbbS90lRW4YUC/GtsXehyukW018HBcWdXaVBR+s
+	XFYQ==
+X-Gm-Gg: AZFdTZdCz9x4qoCrXC2BqQsg7t9yBuf+1JEmpZAEwxEZsp4DKfi3M3z7qjp/bcE62TW
+	CcRfe6+TVTFAfU5infiXgdbQZiXlBoRlZsn0L3ex0Q1n2gIaAHRUMBYOvLgzUq8La8PdGYwH+5+
+	Y0kJUVxE91n6osJBhUEnBUmaD+lB3wo76Ag+ZEtYB8IeN8Dxc5mhIDpSKUxMZMbpRE0LB4ufUhE
+	16paIQ7M4eW9x2zB3SWICQIp7jyDhtSV1No2SyVnr78Dl3cFWiSeU/ZO5dhGHO+Vsek9BjhpxY5
+	qQZRyfm86fHHT3DwVEjr+gM3uO39VLqnzwzyO1dQLv47Y9kSi71tOJ2ZIAOwjOfGzecyhXjzHqY
+	w6ITqiiqxlA8prjci9shvttZF/JgWoIA8KIKL6yrR3XakfW6aiRXPurb0VmGkiJiT+kDp9HJoZy
+	ZFI1Hzt4QlFMhhvwN5joFNITIo5SNjWl+tROOgZIzG1wCWDErO9J9GmiXbc/htqUz7wjLCvrBkt
+	RB15qOWpFmf
+X-Received: by 2002:a05:651c:a32c:b0:3ac:429f:6d99 with SMTP id 38308e7fff4ca-3bba1c52ff7mr4514701fa.2.1797508328633;
+        Thu, 17 Dec 2026 03:52:08 -0800 (PST)
+X-Received: by 2002:a05:651c:a32c:b0:3ac:429f:6d99 with SMTP id 38308e7fff4ca-3bba1c52ff7mr4514641fa.2.1797508328150;
+        Thu, 17 Dec 2026 03:52:08 -0800 (PST)
+Received: from localhost ([2001:67c:1560:8007::aac:c3b3])
+        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3bc43bd1281sm351711fa.31.2026.12.17.03.52.07
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 03:52:07 -0800 (PST)
+From: Krystian Kaniewski <krystian.kaniewski@canonical.com>
+To: Alexandre Belloni <alexandre.belloni@bootlin.com>
+Cc: Michal Simek <michal.simek@amd.com>,
+	Harini T <harini.t@amd.com>,
+	Tomas Melin <tomas.melin@vaisala.com>,
+	linux-rtc@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	Krystian Kaniewski <krystian.kaniewski@canonical.com>
+Subject: [PATCH] rtc: zynqmp: reprogram an implausible calibration at probe
+Date: Thu, 17 Dec 2026 12:52:04 +0100
+Message-ID: <20261217115204.3539127-1-krystian.kaniewski@canonical.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-rtc@vger.kernel.org
 List-Id: <linux-rtc.vger.kernel.org>
 List-Post: <mailto:linux-rtc@vger.kernel.org>
@@ -60,91 +112,105 @@ List-Unsubscribe: <mailto:linux-rtc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rtc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 15:36:40 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Low] alarmtimer: missing Fixes trailer for commit ba58d1020a54
-- [Low] alarmtimer: non-CMOS RTC -EIO misclassified as pm_trace abuse
---
+On boards without an RTC battery, RTC_CALIB_RD holds an arbitrary value
+after a cold power-on instead of the reset value 0 given in the Xilinx
+RTC driver headers. On KV260, 0x001fffff and 0x001fffbf were read, i.e.
+max_tick close to 0xffff. Since commit 07dcc6f9c762 ("rtc: zynqmp: Add
+calibration set and get support") probe programs the calibration only
+when the register reads 0, so such a value is kept. The RTC then
+increments its seconds counter about every 65536 cycles of the 32768 Hz
+oscillator instead of every 32768 cycles and runs at about half speed.
 
-commit 2c2f265868a7fa7a90066f9109c9e139af96b1f9
-Author: Mateus Seiboth <mateusseiboth@gmail.com>
+Keep a retained calibration only when its max_tick is within 1% of the
+nominal value, derived from the rtc clock or the calibration property,
+which is far beyond crystal compensation, and program the nominal value
+otherwise. A calibration set through set_offset within that range is
+still preserved across reboots.
 
-> alarmtimer: Do not abort suspend when pm_trace has overwritten the RTC
->
-> With /sys/power/pm_trace enabled, device_suspend() writes a hash of the
-> device into the CMOS RTC before each suspend callback and sets
-> pm_trace_rtc_abused. Until PM_POST_SUSPEND, cmos_read_time() then
-> returns -EIO.
->
-> alarmtimer_suspend() ignores the failed rtc_read_time(), but
-> rtc_timer_start() reads the time again in rtc_timer_enqueue() and
-> alarmtimer_suspend() returns that -EIO:
->
->   alarmtimer alarmtimer.0.auto: PM: failed to suspend: error -5
->
-> So while an alarm is pending, which is always the case on Android, no
-> suspend can complete with pm_trace enabled, and a resume hang cannot be
-> traced on such a system.
->
-> When the RTC read fails with -EIO and pm_trace_rtc_valid() is false,
-> suspend without the RTC wakeup alarm and say so once. Other RTC errors
-> still abort the suspend. Nothing changes with pm_trace disabled or
-> without CONFIG_PM_TRACE.
->
-> Seen on a MacBookAir7,2 and a MacBookPro11,1, where every suspend
-> failed while pm_trace was enabled. Tested with S3 on QEMU q35 with
-> rtc-cmos and on the MacBookPro11,1.
->
-> Link: https://github.com/mateusseiboth/android_device_pc_x86_64/issues/326
-> Signed-off-by: Mateus Seiboth <mateusseiboth@gmail.com>
+Fixes: 07dcc6f9c762 ("rtc: zynqmp: Add calibration set and get support")
+Signed-off-by: Krystian Kaniewski <krystian.kaniewski@canonical.com>
+---
 
-[Severity: Low]
-This fixes the suspend failure introduced when cmos_read_time() started
-returning -EIO while pm_trace is active.  Should this include:
+Notes:
+    Tested on KV260 with this change backported to a 6.8-based kernel: after
+    a cold power-on without a battery, probe reported "Invalid calibration
+    0x1fffbf, setting 0x7fff" and the RTC advanced 60 s per minute instead
+    of 30 s. The mainline version is build-tested only.
+    
+    The 1% limit is a judgement call: set_offset accepts any max_tick from 1
+    to 0xffff, so a deliberate offset beyond 1% would no longer survive a
+    reboot. Crystal tolerances are in the ppm range, so 1% leaves a wide
+    margin while rejecting the observed values.
 
-  Fixes: ba58d1020a54 ("timekeeping: Ignore the bogus sleep time if pm_trac=
-e is enabled")
+ drivers/rtc/rtc-zynqmp.c | 29 +++++++++++++++++++++++++++--
+ 1 file changed, 27 insertions(+), 2 deletions(-)
 
-> diff --git a/kernel/time/alarmtimer.c b/kernel/time/alarmtimer.c
-> index 82f5dd62b3c1a..94946d4222e7b 100644
-> --- a/kernel/time/alarmtimer.c
-> +++ b/kernel/time/alarmtimer.c
+diff --git a/drivers/rtc/rtc-zynqmp.c b/drivers/rtc/rtc-zynqmp.c
+index 5bcb7536e973..9d063b9c1fa9 100644
+--- a/drivers/rtc/rtc-zynqmp.c
++++ b/drivers/rtc/rtc-zynqmp.c
+@@ -44,6 +44,8 @@
+ #define RTC_FR_MASK		0xF0000
+ #define RTC_FR_MAX_TICKS	16
+ #define RTC_PPB			1000000000
++/* A retained max_tick may differ from the nominal one by up to 1% */
++#define RTC_CALIB_TOLERANCE_DIV	100
+ 
+ struct xlnx_rtc_dev {
+ 	struct rtc_device	*rtc;
+@@ -273,6 +275,23 @@ static irqreturn_t xlnx_rtc_interrupt(int irq, void *id)
+ 	return IRQ_HANDLED;
+ }
+ 
++/*
++ * The calibration register is kept across reboots and, with a battery, across
++ * power cycles, so a value set through set_offset survives. Without a battery
++ * it can come up with an arbitrary value instead of the reset value 0. Keep a
++ * retained value only if its max_tick is close to the nominal value.
++ */
++static bool xlnx_rtc_calib_valid(struct xlnx_rtc_dev *xrtcdev, u32 calibval)
++{
++	int max_tick = calibval & RTC_TICK_MASK;
++	int freq = xrtcdev->freq;
++
++	if (calibval & ~RTC_CALIB_MASK)
++		return false;
++
++	return abs(max_tick - freq) <= freq / RTC_CALIB_TOLERANCE_DIV;
++}
++
+ static int xlnx_rtc_probe(struct platform_device *pdev)
+ {
+ 	struct xlnx_rtc_dev *xrtcdev;
+@@ -280,6 +299,7 @@ static int xlnx_rtc_probe(struct platform_device *pdev)
+ 	u32 pending_alrm_irq;
+ 	u32 current_time;
+ 	u32 alarm_time;
++	u32 calibval;
+ 	int ret;
+ 
+ 	xrtcdev = devm_kzalloc(&pdev->dev, sizeof(*xrtcdev), GFP_KERNEL);
+@@ -352,9 +372,14 @@ static int xlnx_rtc_probe(struct platform_device *pdev)
+ 		return -EINVAL;
+ 	}
+ 
+-	ret = readl(xrtcdev->reg_base + RTC_CALIB_RD);
+-	if (!ret)
++	calibval = readl(xrtcdev->reg_base + RTC_CALIB_RD);
++	if (!xlnx_rtc_calib_valid(xrtcdev, calibval)) {
++		if (calibval)
++			dev_warn(&pdev->dev,
++				 "Invalid calibration 0x%x, setting 0x%x\n",
++				 calibval, xrtcdev->freq);
+ 		writel(xrtcdev->freq, (xrtcdev->reg_base + RTC_CALIB_WR));
++	}
+ 
+ 	xlnx_init_rtc(xrtcdev);
+ 
 
-[ ... ]
+base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
+-- 
+2.53.0
 
-> @@ -296,7 +297,17 @@ static int alarmtimer_suspend(struct device *dev)
-> =20
->  	/* Setup an rtc timer to fire that far in the future */
->  	rtc_timer_cancel(rtc, &wakeup_ctl.timer);
-> -	rtc_read_time(rtc, &tm);
-> +	ret =3D rtc_read_time(rtc, &tm);
-> +	/*
-> +	 * With pm_trace enabled, the CMOS RTC holds trace data instead of
-> +	 * the time and rtc-cmos refuses to read it. No alarm can be set
-> +	 * against it, so suspend without the wakeup alarm rather than
-> +	 * failing every suspend.
-> +	 */
-> +	if (ret =3D=3D -EIO && !pm_trace_rtc_valid()) {
-> +		pr_warn_once("alarmtimer: RTC holds pm_trace data, alarms will not wak=
-e the system\n");
-> +		return 0;
-> +	}
-
-[Severity: Low]
-Can this misclassify a genuine -EIO from a non-CMOS RTC when pm_trace is
-enabled?
-
-pm_trace only clobbers the legacy MC146818 CMOS RTC in set_magic_time()
-and exposes a single global pm_trace_rtc_abused flag.  Meanwhile,
-alarmtimer_rtc_add_device() binds wakeup_ctl.rtc to whichever
-wakeup-capable alarm RTC registers first, such as rtc-efi.
-
-If a non-CMOS RTC returns a real -EIO during suspend while pm_trace is
-active, this logs a misleading pm_trace warning and returns 0 instead of
-aborting suspend.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216152628.3413=
-013-1-mateusseiboth@gmail.com?part=3D1
