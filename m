@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797568086;
-	b=OTs49zGntIw9SaBkkYYBuH0WkHBbQKObeL+Mkzb1CT03fqzLE08UdgFg8vHIVgCQ8xHX
-	 vmQkHQ8GlFy+oEdfZ2YFyehjK/u4uMErBNDLKG/CpCQmxwlbyeg6ePJzYa+cDXIL4q1Vp
-	 ecKvEZ7ggrp1Xnbw6yV4PXHT6n5Ot4sJdrLSFcBZ9C3vVqLk8UJMYczBWwT3vS3/aRs50
-	 cs9pVZHhzGZEJvWR/Gb7k2Gk2syUZYZ7MRqusSim9/T05d8EUuuTOKzHRgCDKZhk6wFp3
-	 xI3uCvVn+EfkOYIjx8oM1qPIuQDr/flDgtPhs5W09wKxDWxAVNaUrsqITzbYC7i4new==
+	t=1797568223;
+	b=Tj7MBLHDUo/90I+Qj7enhco9e9izirkzt2GvvZWIi1qHdGPbzofvZRuk2SOZC7iy3QTS
+	 O6OaY9McrKLi0JEZ5rA+sG31VJiMrWI8OReq3ORazYYEUTPFNdWN+L/edaXi776qgMYMr
+	 ckfl8fVASYVZTYi2QdjmSXkBRts99J/s7jlGCsQD5ZlVRNGtGu8D3zqBJ1w2OWntJFnK8
+	 XgKQMR8KcOs7v9TfpOfpPpmQC3mJfjOaD8Plp6XExgEogaUASYmBiMjJWOUnNlUPkDvVK
+	 sYOWkMsI+S4SZ+ClBSbYkDITQtdk+eFyDFK0P9bNuNL8TIBVeuqnC2kQtXplntgI6RA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797568086;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797568223;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=BYxOZQsuzEznrd7A9KCyPbHRsCt8CDB/TSk4Cbs9OxU=;
-	b=NtYX2YGOGIBrq2JROryRhfBDSl5C/3TfkYp1B9JqgJR3qxhrGv57lJNiliQm1M8cCyXP
-	 zCo/aVpRLmRvSRo8eCS1dBShlrpuapK9dFxwdCFHU6LvyjqEg4fOzhMl6OiAzMGouCcxZ
-	 9tlinUiSQDC/2Xw/bx7yuLDf4NCum5a2xbVm0Y2sIcPhNNTb+gh0/YbK4ZmTz//3jakPS
-	 7xmuS//NZ2vdI5FthTa/iv1j5zXQFCICYdPGskjbAEiJvozNMS+dSx51/NEUFkshG1HTl
-	 Q48BavDEFnyRX9QPvG2U7y1VI+TCvi/wXZUpBu5uzRAG4+znJ7hzcz4FigCInM+6Dlw==
+	bh=9aLc7PUdPZtpJWTlLujCJbeGNix9DN5vLaOe2cquZ/g=;
+	b=viOrPCBgmQJGMq9SrsmLV3HUWFN4qgtFU842ezcN1oWchL14lxSBh+DRwDdrlD2mY1Pg
+	 EARSomR+rjgoC0wrfMPaRp+v0LuDdfaUbs2bICVxAoiHpj0IQKkT6Dkt2yYE7u4AZKb3u
+	 ZWPxkKpoGt33qu59OkY1LGaiXvsfz7WQbhXx6755EmyfMMi6UrOdM3juk/iulAHtCRMkw
+	 WUVffNnC/+AxR8e/YiHfrLuk9E+uvqgk2wL2XY/FcDksFoVT5bXmQVGiCVMiE0+d/1x4U
+	 rU+1cONnIfFmdSKsQcAtYpK9deSfXyo/SN2Ql0yw9ASmUPRlZuOSsgIZZJgBhsShu5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GHz7sWP6;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d1K6t6ue;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEBC9606A32C
-	for <linux-rtc@vger.kernel.org>; Fri, 18 Dec 2026 04:28:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7049D606A31D
+	for <linux-rtc@vger.kernel.org>; Fri, 18 Dec 2026 04:30:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GHz7sWP6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6C8621F000DB;
-	Fri, 18 Dec 2026 04:28:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d1K6t6ue
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D1B5F1F000D9;
+	Fri, 18 Dec 2026 04:30:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797568085;
-	bh=BYxOZQsuzEznrd7A9KCyPbHRsCt8CDB/TSk4Cbs9OxU=;
+	s=k20260515; t=1797568223;
+	bh=9aLc7PUdPZtpJWTlLujCJbeGNix9DN5vLaOe2cquZ/g=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=GHz7sWP6d0SxhrHr5JqklGNHCkcQWhnlejdQBr9aVa0aNi6dJxauxWys9+ymIILUg
-	 orgiItymE8Qg+KFhKo2sELQzWVaqsnbaKAQkzk6TBBDw+PIX5cWaNQUe5Y8XgTty5f
-	 CSlsQFxXXwLylLyt1h8xQCprfcp0jNkF8345SUCxMjtMuc23sQ8/vEJP2eHwc828XE
-	 wT7ebZSgwE0Tf3EHDeBg00KlQPKCF5t1iMNUr+nY+6QCnspWcMDRktRi8h8tmA73q0
-	 GMcWdFw6hzjAGol78ZJQaU4CNkr9jdsww3zoIEZJnKu0qPbotnxRF8H5wiJYAABcGh
-	 W4giQp48F/kYA==
-Message-ID: <sashiko-outbox-276695@kernel.org>
+	b=d1K6t6ue5QR3rcepLbJYNk9E65fF2qu8dzZU51tMQFUzHUbicbXtgVg2iIqiyqpOX
+	 0/1UE4pNUOBNjQQkqujPUmvd6QLlizdv+Di8DJCW/BhgMZ95yqtgDCuEbL2o4u76Je
+	 9abzR0v2fuJekeJtM9IiNSVNWFoOzRJ8p4lZhhVxLKKCVRlEYRVebaZP/VRl60Pnk7
+	 0mZ5KOogOBLzsrqLleef81fLbODUm2ex7S/AQX6zuqlEWxcmU/AULBWuYC7/yJ6olT
+	 z2uadi1u9iDOlfvwBifMC0n5eyE7SG84QCaj8x6YlN9B6Ok6HK5qQ126eg3l9xjID9
+	 h25kzrOEZ7qiw==
+Message-ID: <sashiko-outbox-276696@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 2/4] soc: qcom: pmic_glink: Add GIO pmic_glink
- instance
+Subject: Re: [PATCH v5 1/4] soc: qcom: Add pmic-gio GIO framework driver
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Fenglin Wu" <fenglin.wu@oss.qualcomm.com>
 Cc: linux-rtc@vger.kernel.org, "Alexandre Belloni" <alexandre.belloni@bootlin.com>
-In-Reply-To: <20261217-gio-framework-rtc-driver-2026-10-12-v5-2-28d08690b655@oss.qualcomm.com>
+In-Reply-To: <20261217-gio-framework-rtc-driver-2026-10-12-v5-1-28d08690b655@oss.qualcomm.com>
 References: <20261217-gio-framework-rtc-driver-2026-10-12-v5-0-28d08690b655@oss.qualcomm.com>
- <20261217-gio-framework-rtc-driver-2026-10-12-v5-2-28d08690b655@oss.qualcomm.com>
+ <20261217-gio-framework-rtc-driver-2026-10-12-v5-1-28d08690b655@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-rtc@vger.kernel.org
@@ -61,115 +60,82 @@ List-Unsubscribe: <mailto:linux-rtc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rtc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 04:28:04 +0000
+Date: Fri, 18 Dec 2026 04:30:22 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] soc: qcom: pmic_glink_gio: prepare-then-send race sends
-  aborted request
-- [Low] soc: qcom: pmic_glink_gio: open-coded
-  devm_alloc_ordered_workqueue()
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] soc: qcom: pmic_gio: missing sync and barrier in
+  pmic_gio_set_state()
 --
 
-commit 7001e20b62d184e790efcfcbc66098c1dd8092c4
+commit 62b43d89b3183d65dc29cc5ae0c55091de56264c
 Author: Fenglin Wu <fenglin.wu@oss.qualcomm.com>
 
-soc: qcom: pmic_glink: Add GIO pmic_glink instance
+soc: qcom: Add pmic-gio GIO framework driver
 
-This commit adds the pmic_glink_gio auxiliary driver to expose Qualcomm
-SoCCP GIO register access and alert notifications over PMIC GLINK, and
-enables the GIO client on Glymur.
+This commit adds the Qualcomm PMIC GIO framework driver, providing a
+regmap abstraction over transport-supplied read/write ops, a virtual
+irqchip for firmware alerts, and state tracking with atomic notifiers for
+auxiliary consumer drivers.
 
-> diff --git a/drivers/soc/qcom/pmic_glink_gio.c b/drivers/soc/qcom/pmic_gl=
-ink_gio.c
+> diff --git a/drivers/soc/qcom/pmic_gio.c b/drivers/soc/qcom/pmic_gio.c
 > new file mode 100644
-> index 0000000000000..50aaf87c0087d
+> index 0000000000000..15f18191d2421
 > --- /dev/null
-> +++ b/drivers/soc/qcom/pmic_glink_gio.c
-> @@ -0,0 +1,530 @@
+> +++ b/drivers/soc/qcom/pmic_gio.c
 
 [ ... ]
 
-> +static int pmic_glink_gio_read(struct pmic_gio_device *gio, unsigned int=
- reg,
-> +			       void *val, size_t val_size)
+> +void pmic_gio_set_state(struct pmic_gio_device *gio, enum pmic_gio_state=
+ state)
 > +{
-
-[ ... ]
-
-> +	ret =3D pmic_glink_gio_prepare_transaction(pgio, GIO_OPCODE_BLOCK_READ,=
- val, val_size);
-> +	if (ret)
-> +		return ret;
+> +	bool online;
 > +
-> +	ret =3D pmic_glink_send(pgio->client, &req, sizeof(req));
-> +	if (ret) {
-> +		dev_err(pgio->dev, "Failed to send GIO read request to 0x%05x: %d\n", =
-reg, ret);
+> +	if (!gio)
+> +		return;
 > +
-> +		scoped_guard(spinlock_irqsave, &pgio->lock) {
-> +			pmic_glink_gio_reset_transaction(pgio);
-> +		}
+> +	online =3D state =3D=3D PMIC_GIO_STATE_UP;
+> +	if (READ_ONCE(gio->online) =3D=3D online)
+> +		return;
 > +
-> +		return ret;
-> +	}
-> +
-> +	ret =3D pmic_glink_gio_wait_ack(pgio);
+> +	WRITE_ONCE(gio->online, online);
+> +	atomic_notifier_call_chain(&gio->state_notifiers, state, gio);
+> +}
+> +EXPORT_SYMBOL_GPL(pmic_gio_set_state);
 
 [Severity: Medium]
-Can pmic_glink_gio_read() and pmic_glink_gio_write() transmit a request
-over GLINK after the transaction has already been aborted?
+Can a consumer miss a PMIC_GIO_STATE_UP or PMIC_GIO_STATE_DOWN transition
+when racing with pmic_gio_set_state()?
 
-pmic_glink_gio_prepare_transaction() marks pgio->pending true and drops
-pgio->lock before pmic_glink_send() runs.  If pmic_glink_gio_remove()
-runs in that window, it completes pgio->ack with -ENODEV while pg->ept
-is still active, and pmic_glink_send() only checks pg->ept:
+On arm64, pmic_gio_set_state() writes gio->online and then walks
+state_notifiers locklessly under rcu_read_lock() with no smp_mb().  A
+consumer calling devm_pmic_gio_register_notifier() (release-only unlock)
+and pmic_gio_is_online() (unordered READ_ONCE()) has no paired smp_mb().
 
-CPU0                                  CPU1
-pmic_glink_gio_read()
-  pmic_glink_gio_prepare_transaction()
-    pgio->pending =3D true
-    unlock(&pgio->lock)
-                                      pmic_glink_gio_remove()
-                                        pgio->removing =3D true
-                                        pgio->ack_error =3D -ENODEV
-                                        complete(&pgio->ack)
-  pmic_glink_send()  <-- sends aborted request while pg->ept is active
-  pmic_glink_gio_wait_ack()  <-- returns -ENODEV immediately
+CPU0 (transport)                   CPU1 (consumer)
+pmic_gio_set_state(...)
+  WRITE_ONCE(gio->online, true)
+                                   devm_pmic_gio_register_notifier()
+                                     atomic_notifier_chain_register()
+  /* no smp_mb() */                  /* unlock is release-only */
+  atomic_notifier_call_chain()     pmic_gio_is_online()
+    sees empty state_notifiers       READ_ONCE(gio->online) -> false
+                                       <-- transition missed
 
-The same window exists with pmic_glink_gio_pdr_notify() aborting with
--ENETRESET while pg->ept remains active or is re-probed before
-pmic_glink_send() runs.  Firmware then executes an aborted write whose
-caller saw an error and leaves an orphaned response in flight; because
-gio_read_resp and gio_write_resp carry no sequence or register
-identifier, that reply can later be matched by the next pending
-transaction of the same opcode.
+With store-load reordering on both sides, the notifier walk can miss the
+newly registered block while pmic_gio_is_online() reads stale
+gio->online.  The consumer is then permanently stuck thinking the
+transport is offline, or online while transfers fail with -ENOTCONN.
 
-[ ... ]
+pmic_gio_set_state() also lacks internal locking or a documented
+caller-locking contract.  Two concurrent callers can interleave between
+WRITE_ONCE(gio->online, online) and atomic_notifier_call_chain(),
+delivering out-of-order notifications that disagree with gio->online.
 
-> +static void pmic_glink_gio_destroy_wq(void *data)
-> +{
-> +	struct workqueue_struct *wq =3D data;
-> +
-> +	destroy_workqueue(wq);
-> +}
-
-[ ... ]
-
-> +	pgio->wq =3D alloc_ordered_workqueue("pmic_glink_gio", 0);
-> +	if (!pgio->wq)
-> +		return -ENOMEM;
-> +
-> +	ret =3D devm_add_action_or_reset(dev, pmic_glink_gio_destroy_wq, pgio->=
-wq);
-> +	if (ret)
-> +		return ret;
-
-[Severity: Low]
-Can this use devm_alloc_ordered_workqueue() instead of open-coding
-alloc_ordered_workqueue() with pmic_glink_gio_destroy_wq() and
-devm_add_action_or_reset()?
+Serializing state updates and coordinating them with notifier
+registration (or pairing smp_mb() barriers with serialized state
+transitions) would close both races.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217-gio-framew=
-ork-rtc-driver-2026-10-12-v5-0-28d08690b655@oss.qualcomm.com?part=3D2
+ork-rtc-driver-2026-10-12-v5-0-28d08690b655@oss.qualcomm.com?part=3D1
