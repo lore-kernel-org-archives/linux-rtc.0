@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797594586;
-	b=gBZPaHWxmhN/+50rA9DVQ8E28kjTNubQQuBE4CUiZV1zFvaBiKDDvAiyRXJAFetLPFQ3
-	 O+h3JNlqGxe+ZMwNkNo13S85UjlJd7xbjv4cXbIDroHyVoBLY9VdUb98T+hOlyPaRHx3G
-	 qvGmkmEnJKb1eYB+ZlyMYcYCDp9fx1VoCNMOEJzgYzUkr70N6GlgPC9QRjTumQO9uc+2w
-	 +NFsREK/UcHhugivCsYVGZB+RkyCQuoMDUgNWEwnU1PM+U4GkcqSLj57JWMVGFQUahu5U
-	 xgn8cMlviWGW3qj+elBAb1M+7nW4lgXhTW2w/jBMhE+rVBP6JRYf3RXgc0Z8seHlnmQ==
+	t=1797594872;
+	b=yB0q4/UO5XDLhmQe9i8erAqJmqOxdZvqPIt7yQQVcqgOFdmW5wJSqWWcg2gpuVr1J7bX
+	 kQrNkIa+HBsRrGRjTjLYXGsG5RxYY33IwzgLMpk1fjJRlzLU4GT2WnQ9N0oVyEav9wuSn
+	 101jY/YqYmb1cZODcWFbg2YMEy3CN79NP/UUVwqLeXxc4d36rAFx/JpbwF5Yh4X6Unk5z
+	 b866sOjXK3E5zCjTmrumCeBXpl98vKrXwwVWO5E2votgpie74T+a7oXEjT7hHS3A9UNL2
+	 S6Ajb0ucISj+I8CoRoNCr3dBrot0CbNcRpls2VNlu+aPN1ts8oRXT75OPM0OwQoMitw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797594586;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797594872;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=rPz+CmOep6XaMHFzQFO0wvkh04y8yNMSN3ojDcqPSGU=;
-	b=L+sMEAmE/qkf62YkZKKiAStBMnzmUFOXKry0RrfLvUdaZX9OYStrpPk2bBhBgqWxAAPb
-	 TmPRMAPR/TCH3XiTTm6VBJi+C1WIHGukd2YTn03Au6WMlAwNU0GOrjgIeGGXdHxOfBYmQ
-	 zlb2Kh7Ae14Lh9aCsE59DLR22afTkYXGgFAcV7Z7Ws9b5VKGoEKCaxH0uI6KH50CyTSxw
-	 DArg4OiM7mMPO1P5VfZGYydrdHQbTarB2tALVbAOBnF/K+bSluiTIn5dakFHwsxZ9Xu9K
-	 Y2oiMcZdlDCQquZd3fI3jQLZRi6124o7jyD3eqKfdvsZXkSUlzpWGOShstRZMvlfzPA==
+	bh=5xS09XNSULhvfolGzzunIMssuZxc6wXSNBxrUhBzOaQ=;
+	b=DK12Kt01CABGMitU3t5bkVeva42ZCAqUmyJCzJVnNVjqFimdSnwD6lt+F5MO/LuO/M5I
+	 lX62aXD2i0/wowt8/U4OM8ZSt7YPykCC5Dl5/e/HTYugZUcard1Bd94RSMiZSE6Aw3tjz
+	 82FyK/vp+u6dlSpsoEZr3NHyG3BSdeoz6IXfDO1pGu9v3mrNohUnWuGqIDQE8R+Ib8vdD
+	 47cG5eAdF7qUwiOCnYP+DksdUnLeRcbhHBdxziUOIHr+d9IMo1CYHHQXTOwSd4B0HcICb
+	 hW4zm0JPcXtlJFnKIGwcJNC/xDI0ygL9OrFeAUU7YSpL6JxFX+aDdv/ZiMXfFSinKuQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=epkapwS1;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nrAv9qIW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 441D5606A69B
-	for <linux-rtc@vger.kernel.org>; Fri, 18 Dec 2026 11:49:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28E01606A32D
+	for <linux-rtc@vger.kernel.org>; Fri, 18 Dec 2026 11:54:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=epkapwS1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C46971F000DA;
-	Fri, 18 Dec 2026 11:49:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nrAv9qIW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A042A1F000D9;
+	Fri, 18 Dec 2026 11:54:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797594585;
-	bh=rPz+CmOep6XaMHFzQFO0wvkh04y8yNMSN3ojDcqPSGU=;
+	s=k20260515; t=1797594871;
+	bh=5xS09XNSULhvfolGzzunIMssuZxc6wXSNBxrUhBzOaQ=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=epkapwS1d6Nct/TQ1RQVO1andCUW6RZuu7pNZ3hF5XraMeBcPmT4hhx8OdrerR+I0
-	 J24IB39ue8rS6bP7tbwGQqj/stLOhfB3/e/LOk79flRld3WubisViPoDphOTP9hqG9
-	 sAsyr0c3FF3GhrxpFP86r9Ul+x0CEZk8VwAIWBQvOnV9JhAUAh8lZHF0Vs/H0548Ze
-	 GPMhuqnd7QCIaqyN8ySCuusooS/GostteYfTe0K4GhQsMBz/kGk+ruxPnPEa0Wb9EN
-	 9fjkOaXhm6ZPriRE7++csYJOZNXtDUfexgAbr5MG1qcwCipI4q9/lutOqBqfyHRrnv
-	 jriaQxr1qTzCA==
-Message-ID: <sashiko-outbox-277508@kernel.org>
+	b=nrAv9qIWBvw5mDBc6MGDJUntjnleV0f2S4kC6wvNh5pwTtsvj9GUv4tYct4P6d2BX
+	 8HR5wchnXFJ5HfxVOfHTOZWmGwJXLbgQd40Y6elhYWzDdvFQdbGT4dZ1paCGnEZo0h
+	 ju3geQw24/b+YSkQGVpHFELLSiE09HSNsvcWCEprAGtDY2sAxcr2Lupupjjn3e4G9n
+	 feoZE4j8p79glBucVsJHCRnQXSdNLmZB8mWYHQnJcj/8Pk3vDGeg8nZs17AHfIRT7+
+	 AggpdygZs5lfoPqi3TlYKuzXiLlogmzKj2mpPRW67LRcDPCLfRtOvrvroetaeW+9aB
+	 bv5pRNnP0xSaQ==
+Message-ID: <sashiko-outbox-277520@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v6 1/4] soc: qcom: Add pmic-gio GIO framework driver
+Subject: Re: [PATCH v6 4/4] soc: qcom: pmic_glink_gio: Create RTC consumer
+ once the service is up
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Fenglin Wu" <fenglin.wu@oss.qualcomm.com>
 Cc: linux-rtc@vger.kernel.org, "Alexandre Belloni" <alexandre.belloni@bootlin.com>
-In-Reply-To: <20261218-gio-framework-rtc-driver-2026-10-12-v6-1-b1cb790c2d66@oss.qualcomm.com>
+In-Reply-To: <20261218-gio-framework-rtc-driver-2026-10-12-v6-4-b1cb790c2d66@oss.qualcomm.com>
 References: <20261218-gio-framework-rtc-driver-2026-10-12-v6-0-b1cb790c2d66@oss.qualcomm.com>
- <20261218-gio-framework-rtc-driver-2026-10-12-v6-1-b1cb790c2d66@oss.qualcomm.com>
+ <20261218-gio-framework-rtc-driver-2026-10-12-v6-4-b1cb790c2d66@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-rtc@vger.kernel.org
@@ -60,81 +61,90 @@ List-Unsubscribe: <mailto:linux-rtc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rtc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 11:49:45 +0000
+Date: Fri, 18 Dec 2026 11:54:31 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] soc: qcom: pmic_gio: mixed ERR_PTR/NULL returns and missing API
-  docs
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Low] soc: qcom: pmic_glink_gio: unused variable ret in
+  pmic_glink_gio_probe()
+- [Low] soc: qcom: pmic_glink_gio: non-freezable wq creates consumer
+  during suspend
 --
 
-commit d2165878863bf5e42198b1b66734e0228002004a
+commit 69bb9b8df6ec987d73fe56db85fd1a7490dad51a
 Author: Fenglin Wu <fenglin.wu@oss.qualcomm.com>
 
-soc: qcom: Add pmic-gio GIO framework driver
+soc: qcom: pmic_glink_gio: Create RTC consumer once the service is up
 
-This commit adds the Qualcomm PMIC GIO framework driver, providing a
-regmap abstraction over transport-supplied read and write operations,
-transport state notifications, a virtual irqchip for alert dispatch,
-and devm-managed helpers for transports and auxiliary consumers.
+This commit creates the "rtc" auxiliary consumer device from
+pmic_glink_gio_init_work() once the PDR service comes up, and adds
+consumer_lock to serialize consumer creation against
+pmic_glink_gio_remove().
 
-> diff --git a/include/linux/soc/qcom/pmic_gio.h b/include/linux/soc/qcom/p=
-mic_gio.h
-> new file mode 100644
-> index 0000000000000..4e6c74a3ba013
-> --- /dev/null
-> +++ b/include/linux/soc/qcom/pmic_gio.h
+> diff --git a/drivers/soc/qcom/pmic_glink_gio.c b/drivers/soc/qcom/pmic_gl=
+ink_gio.c
+> index 7cbdc1f5c8c4f..312f2242538a1 100644
+> --- a/drivers/soc/qcom/pmic_glink_gio.c
+> +++ b/drivers/soc/qcom/pmic_glink_gio.c
 
 [ ... ]
 
-> +#if IS_REACHABLE(CONFIG_QCOM_PMIC_GIO)
-> +struct pmic_gio_device *devm_pmic_gio_register(struct device *dev,
-> +					       const struct pmic_gio_device_ops *ops,
-> +					       void *drvdata);
-> +struct auxiliary_device *
-> +devm_pmic_gio_add_consumer(struct pmic_gio_device *gio, const char *name=
-);
-> +void pmic_gio_set_state(struct pmic_gio_device *gio, enum pmic_gio_state=
- state);
-> +bool pmic_gio_is_online(struct device *dev);
-> +int devm_pmic_gio_register_notifier(struct device *dev, struct notifier_=
-block *nb);
-> +int pmic_gio_irq_find(struct device *dev, u8 peripheral_id, u8 alert_id);
-> +void pmic_gio_handle_alert(struct pmic_gio_device *gio, u8 peripheral_id=
-, u8 alert_id,
-> +			   const void *payload);
-> +int pmic_gio_irq_get_payload(unsigned int irq, void *payload,
-> +			     size_t payload_size);
-> +#else
-> +static inline struct pmic_gio_device *devm_pmic_gio_register(struct devi=
-ce *dev,
-> +							     const struct pmic_gio_device_ops *ops,
-> +							     void *drvdata)
-> +{
-> +	return ERR_PTR(-EOPNOTSUPP);
-> +}
-> +
-> +static inline struct auxiliary_device *
-> +devm_pmic_gio_add_consumer(struct pmic_gio_device *gio, const char *name)
-> +{
-> +	return NULL;
-> +}
+> @@ -329,12 +333,61 @@ static void pmic_glink_gio_init_work(struct work_st=
+ruct *work)
+[ ... ]
+> +	guard(mutex)(&pgio->consumer_lock);
+> =20
+> -	if (pgio->removing || !pgio->service_up)
+> +	if (pgio->removing || pgio->rtc_aux)
+>  		return;
+> =20
+> -	pmic_gio_set_state(pgio->gio, PMIC_GIO_STATE_UP);
+> +	pgio->rtc_aux =3D devm_pmic_gio_add_consumer(pgio->gio, "rtc");
+> +	if (!pgio->rtc_aux)
+> +		dev_err(pgio->dev, "failed to add RTC consumer\n");
+>  }
 
 [Severity: Low]
-Should devm_pmic_gio_register() and devm_pmic_gio_add_consumer() use a
-consistent error-return convention, or at least document their contracts?
-devm_pmic_gio_register() returns ERR_PTR() on failure (both in pmic_gio.c
-and in its stub), while devm_pmic_gio_add_consumer() returns NULL.
+Can devm_pmic_gio_add_consumer() run during system suspend after
+dpm_prepare() has already prepared pgio->dev?
 
-Neither function has kernel-doc covering its return value, devm-managed
-lifetime, or the fact that devm_pmic_gio_register() retains the ops pointer
-without copying it.
+pmic_glink_gio_probe() allocates pgio->wq without WQ_FREEZABLE, so
+suspend_freeze_processes() does not drain or freeze init_work.  If suspend
+starts while init_work is still pending before pgio->rtc_aux is created,
+device_add() can run beneath a prepared parent:
 
-Similarly, pmic_gio_irq_get_payload() lacks kernel-doc even though it locks
-a sleeping mutex (data->alerts[hwirq].data_lock) and must be called from
-sleepable context, and returns -EMSGSIZE when payload_size is smaller than
-PMIC_GIO_ALERT_PAYLOAD_SIZE.
+CPU0                                CPU1 (kworker)
+suspend_freeze_processes()
+  (pgio->wq not frozen)
+dpm_prepare()
+  pgio->dev->power.is_prepared =3D true
+                                    pmic_glink_gio_init_work()
+                                      devm_pmic_gio_add_consumer()
+                                        device_add()
+                                          device_pm_add()  <-- warns
+
+device_pm_add() then logs "parent %s should not be sleeping" and adds the
+new child to dpm_list mid-suspend.  Passing WQ_FREEZABLE to
+devm_alloc_ordered_workqueue() avoids this by draining init_work before
+dpm_prepare() and deferring new work until thaw_processes().
+
+[ ... ]
+
+> @@ -470,6 +523,7 @@ static int pmic_glink_gio_probe(struct auxiliary_devi=
+ce *adev,
+>  		return -ENOMEM;
+> =20
+>  	pgio->dev =3D dev;
+> +	mutex_init(&pgio->consumer_lock);
+>  	spin_lock_init(&pgio->lock);
+>  	init_completion(&pgio->ack);
+>  	INIT_WORK(&pgio->init_work, pmic_glink_gio_init_work);
+
+[Severity: Low]
+Can the unused local variable ret in pmic_glink_gio_probe() be removed?
+It is never assigned or read, which triggers a -Wunused-variable warning
+and breaks builds with CONFIG_WERROR=3Dy.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-gio-framew=
-ork-rtc-driver-2026-10-12-v6-0-b1cb790c2d66@oss.qualcomm.com?part=3D1
+ork-rtc-driver-2026-10-12-v6-0-b1cb790c2d66@oss.qualcomm.com?part=3D4
