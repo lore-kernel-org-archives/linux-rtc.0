@@ -1,56 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797594872;
-	b=ZCHrVqVhgNBOfPWz/7En5Uks2e1VCXn0PMSaOd+Swbybx6OjtU1iyYPzphCY/D6IxG78
-	 y7B1ExUCXiKDeNdTuEuXJJjjWJFDXey5JYuDh0DjKZvKnrlu1nMNptV+uO7rXTOkXrhaJ
-	 I0Pmqm6/nFsb4OSiUNexwyo4VgPUkZh0R3atfj76XKKqjZ+y2hbwdCuh3qfD4LAYtbE2W
-	 g/1ZmsbbJWmZTnKGAXdknIIn/39gimnj3LWL019Tp//PnZWWHyq3fHHRYQBeOUJkkkaio
-	 nkLA2vXAy4c0c1mCPJpKe9kVKE+bS1y+8rAsssaa/8OWI3nLWKvJ25NtD6tFpkTEQ/w==
+	t=1797667853;
+	b=VlM4iUg0srogYgB+m5ndeR6jqCjnT3FCs0srTQC4mxxZlxrlKLf6LFr6I4N4mTHnfvGG
+	 sxGNpo36I5VoNO09cn7emM3WUV3uyHcz+WqxTsusIhGJr5aDJMFrfqCyEddQZ5M+nS9/F
+	 C7J2vOMUNI2zmhbbl6UPqSmZOGU2YCHTuwdZ6j2IQ9I1LVS6mebLrjWHGADiNQ4A4nypV
+	 N5lHPivVbH+JTR1J1LoxYOZs6KpQ3RNNZT8vGMrTkwVCxZltshnyRBNLfmCsCKJoSwhdK
+	 zbzkF6KHekK8PATK7D2Zgn7x65pxl2J5UcyLMBATUz07yRgsy0DbbYsc3dJZTBGWRZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797594872;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=hlNXOSO2WZUVgZtdYEKqJe6gGsqgW/rgXVqbOJBZHlc=;
-	b=fec8yjFCSHY0MKXLLSsT2HPXIbel/INJWRcRggz/TKv3qmI8CHOjR0JCz1Ii+hyozUv4
-	 dZ4MpcJ0Zs7BjVBD02ZCUztcerBFOljJ5QGdK14cMHHi5jE62a7o10BqXF6kFvRnJTXEE
-	 Nw9KFiWOtxkKuYLyMpjUU5G572k+QAoVAA6K2qFCDOZ/qPyphBxlDveGeiMQ5waUYwycP
-	 GclBtrvWQ4E0EEK8t5z5DJ08GO5lhhYNnEvY2f8K9Mq8+CsSdGGVDnyiFRnp5P7JFomx1
-	 6OMr6FnRmFw02cvHmfMLhHKtAUR4oBj1rEkywjXgkiivIui808j9/9wsKnYDltfx9JA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797667853;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=PAQy2yaLgaXFtmRQ1qT/o3iH4ST36i99lp1LnbmGh/o=;
+	b=JckHPae4d7UED4gAscTP9xiq4hzcnyz8rPQZ+prwCotvwjqMqb/o2hud0x34zbXIOG7Q
+	 +1xe2hkku85qHxwUZQbRvgK/6jH9rgA8/tGevTw4cAvYoqGsN6wBo9JOJvpbkD1I+RmUT
+	 e1On7RZONuZ/E/4b3FTE/w3DtjX6r1cmxBFVHdO0Dpj/SjVHr7D5+Ki5qKdfPjADG5ENv
+	 ZxIAn3wZgy0NOHspFA++BLTGmz/IAb0Fy/Ep+feKIVjh5gu1oMbGXP1/ivCPAhOoh5AJ2
+	 PFE6omXUMppeXocfzYb5PG85KIoFPUnfqolm60R8GQrxBBoDK75nkFWEtxyhnvqLsGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DBCUQjB+;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=xiaopeng.com;
+	spf=pass smtp.mailfrom=xiaopeng.com;
+	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b="XAZ/62R4";
+	arc=none smtp.remote-ip=115.124.28.49
+Received: from out28-49.mail.aliyun.com (out28-49.mail.aliyun.com [115.124.28.49])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 908D6606A32D
-	for <linux-rtc@vger.kernel.org>; Fri, 18 Dec 2026 11:54:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60D19606A32F;
+	Sat, 19 Dec 2026 08:10:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60D19606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DBCUQjB+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4DA8D1F000D9;
-	Fri, 18 Dec 2026 11:54:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797594872;
-	bh=hlNXOSO2WZUVgZtdYEKqJe6gGsqgW/rgXVqbOJBZHlc=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=DBCUQjB+kkiyhQ8YIpsEoeg1XSzFP+BA1W9u15cuS/MLHO6DQEu3lDkC9/aofpmi9
-	 gbbLGLJKepnHJ/UjH/izwkYVl7Tm8urbUmyJHU/2CIPtv/qCz5prIjPNYwq70RXXQ1
-	 20zFAB1tdOX6+Nvde1kNhnxi3PGT/J+aAleJUCrQ6QXJmz4EhDD4l+NwcDgNswb6ZA
-	 KJTKSXJcsSizKr/c0+Su1jymo1NkmHFG/OAo6ly0hHT51zZJ8hgJQoq1cKZGyDfVV0
-	 U6+FLurMylAPeRg7+zxYtrk9uPrCdkRRKxs5bWxjy+thoaoEjgXYTVVBFGclkm8xzU
-	 kFwx5p1tbp8jQ==
-Message-ID: <sashiko-outbox-277521@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v6 0/4] soc: qcom: Add Qualcomm PMIC GIO framework and
- RTC driver using it
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Fenglin Wu" <fenglin.wu@oss.qualcomm.com>
-Cc: linux-rtc@vger.kernel.org, "Alexandre Belloni" <alexandre.belloni@bootlin.com>
-In-Reply-To: <20261218-gio-framework-rtc-driver-2026-10-12-v6-0-b1cb790c2d66@oss.qualcomm.com>
-References: <20261218-gio-framework-rtc-driver-2026-10-12-v6-0-b1cb790c2d66@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=XAZ/62R4
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=xiaopeng.com; s=default;
+	t=1797667842; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=PAQy2yaLgaXFtmRQ1qT/o3iH4ST36i99lp1LnbmGh/o=;
+	b=XAZ/62R4MdRIYw9kkCnbscLcrLI9SfYXxq0iSt+FTdi8vPGgqLmghScbYBhAy95ETro7j38x3n5Qt1sj5otKkfcjKyCNd54bEJac9j1YCrElIdN/0UjvNuj3+k8zPQrM+QjE8txdq7Y2z550uFtiIc/xKiPBzz8VU4xUW2hNnjs=
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07460329|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_enroll_verification|0.00621734-0.000825365-0.992957;FP=17242236458204277910|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033045005058;MF=liuc63@xiaopeng.com;NM=1;PH=DS;RN=6;RT=6;SR=0;TI=SMTPD_---.kRZvYS1_1797667840;
+Received: from localhost(mailfrom:liuc63@xiaopeng.com fp:SMTPD_---.kRZvYS1_1797667840 cluster:ay29)
+          by smtp.aliyun-inc.com;
+          Sat, 19 Dec 2026 16:10:41 +0800
+From: Liu Chao <liuc63@xiaopeng.com>
+To: Alexandre Belloni <alexandre.belloni@bootlin.com>
+Cc: Biwen Li <biwen.li@nxp.com>,
+	Lin Qiaojie <linqj@xiaopeng.com>,
+	linux-rtc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] rtc: fsl-ftm-alarm: do not program an alarm that is already due
+Date: Sat, 19 Dec 2026 16:10:40 +0800
+Message-ID: <20261219081040.1241964-1-liuc63@xiaopeng.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: linux-rtc@vger.kernel.org
 List-Id: <linux-rtc.vger.kernel.org>
 List-Post: <mailto:linux-rtc@vger.kernel.org>
@@ -60,21 +62,56 @@ List-Unsubscribe: <mailto:linux-rtc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rtc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 11:54:31 +0000
+Content-Transfer-Encoding: 8bit
 
-Sashiko has finished reviewing this 4-patch series:
+ftm_rtc_set_alarm() converts the alarm time into a counter value and uses
+it minus one as the modulo of the FTM counter:
 
-- Patch 3: no issues found.
-- Patch 1 ("soc: qcom: Add pmic-gio GIO framework driver"): 1 potential
-  issue (1 Low)
-- Patch 2 ("soc: qcom: pmic_glink: Add GIO pmic_glink instance"): 1
-  potential issue (1 Medium)
-- Patch 4 ("soc: qcom: pmic_glink_gio: Create RTC consumer once..."): 2
-  potential issues (2 Low)
+    cycle = (alm_time - ktime_get_real_seconds()) * rtc->alarm_freq;
+    if (cycle > MAX_COUNT_VAL) {
+            pr_err("Out of alarm range {0~262} seconds.\n");
+            return -ERANGE;
+    }
+    ...
+    rtc_writel(rtc, FTM_MOD, cycle - 1);
 
-Detailed reviews have been sent as separate replies to patches 1, 2, and
-4.
+An alarm time that is not in the future is rejected before this function
+is called, but the alarm time can still be equal to the current second
+here: the check is done first, and the second can tick before the time is
+read again.  In that case cycle is zero, which passes the range check, and
+is written out as the modulo minus one, that is 0xffffffff: the counter
+then runs to its maximum, and the interrupt arrives about 262 seconds
+later instead of immediately.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-gio-framew=
-ork-rtc-driver-2026-10-12-v6-0-b1cb790c2d66@oss.qualcomm.com
+Return -ETIME when cycle is zero, as the core does for an alarm that has
+already expired, and keep it from being programmed.  Also say 1~262 in the
+range message, since zero is no longer accepted.
+
+Fixes: 7b0b551dbc1e ("rtc: fsl-ftm-alarm: add FTM alarm driver")
+Cc: stable@vger.kernel.org
+Signed-off-by: Liu Chao <liuc63@xiaopeng.com>
+Reviewed-by: Lin Qiaojie <linqj@xiaopeng.com>
+---
+ drivers/rtc/rtc-fsl-ftm-alarm.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/rtc/rtc-fsl-ftm-alarm.c b/drivers/rtc/rtc-fsl-ftm-alarm.c
+index dcb7ef663a78..afa79038d982 100644
+--- a/drivers/rtc/rtc-fsl-ftm-alarm.c
++++ b/drivers/rtc/rtc-fsl-ftm-alarm.c
+@@ -211,8 +211,11 @@ static int ftm_rtc_set_alarm(struct device *dev, struct rtc_wkalrm *alm)
+ 
+ 	ftm_clean_alarm(rtc);
+ 	cycle = (alm_time - ktime_get_real_seconds()) * rtc->alarm_freq;
++	if (!cycle)
++		return -ETIME;
++
+ 	if (cycle > MAX_COUNT_VAL) {
+-		pr_err("Out of alarm range {0~262} seconds.\n");
++		pr_err("Out of alarm range {1~262} seconds.\n");
+ 		return -ERANGE;
+ 	}
+ 
+-- 
+2.50.1
+
