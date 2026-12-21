@@ -1,59 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874304;
-	b=wfid/w45IDNV7ZR1DecuPyvxk1PMjaSWGH5LSwbvceGYDBE1/eA1v917EOjWZ0G6CDjV
-	 R9pQ+vjEmBCI/totne7bFVLk+0PceI+Yr6M3kFEWF0KAsyEV5oxw6IaIM5T8EiE2UPlDn
-	 rG2BiEvoRpwR90J8GRS8xBPqb3eG9nRhvRS5DeQiLdnrTvMzBSordYtPMH8pNztzRy7hJ
-	 xPHvWDq4K0FiW/pMDKoT+RXzYwmP7IQY0No6t39+dwdUD7WQHi0vk5dLAc/1kQkkl5PF+
-	 ZJKJtnYztV+VemFEpmJhHe5wCsutm4P3YxWOY2xEFa4Z+KeitMVyDcBk0OQlsZWcRvg==
+	t=1797874896;
+	b=IcP6WNKd3kh2Il2Jv4lHVD9+52s69RRk8lcFjf26mxhrM5lnGh9UdMkpKL7b4+g2S3Ch
+	 RI0/GKeNZ7AVNC5u8w7SekrzkyTXE6copiTvfWGUrx6FMvOsoXCoUVFZvtFL+ylrShYsk
+	 cpe0EMXH5JKX50c1PQBkNfKibtwb4pOfOzYgK98EC5QzhpS/nhAlg077dc7uqJXaamuyE
+	 Lrn78aBNJMY48ggOIa0924PZSBrvIOuufN4MRg42aZFKSTJDPBtA3WZFyUo+pYdPoKWZn
+	 rgrKl33eZjvyEaWps+QAkpuaOqPAzzXmDWKEBchDYQM3kSgtbf6Rji56cNx/AiraAxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874304;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874896;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=SYqxNcjmOJh10MAoGuXbXJd73d033yufV0vGR/vcjuE=;
-	b=oVSI4d4/hPxMYjlQWphyTilpfj+mzi6aJqhojNuppwlIKCS57knFvzXVFzAbXJqYEQUH
-	 IvZHwyG3klX0scofouHD7VUHBUqnuAcz3+RkIUoRaVg+zKmLnClAcVzZywPiBoDO7nwzr
-	 u3Q3P8d1jjF/wRg95vSmSKIppBPi70veIfj/0wLDxQyfvvoT6kZf7WY6zOV10VzkTKMpf
-	 NXW2ISMpo44+Nx/66GLIMGJAPinfZI2baIFQf5nTx098Uv9h9rLw4ToReTTdFQlH1SXgO
-	 w9lUMD6sO+qCFPCVOahpDu0b38vOYgX3DuNEGnO22yPNjlftYWTl0Uf3LltjVFKGAsg==
+	bh=6C4RXpHGbjlAt23r4NrI/Q37qBXKkrjg0f43sc/Amag=;
+	b=Ip2RQ925tjOscbLAjJe8cpwQ4HiL1TxatIdLK4SKtA9tuhF0PatzHu67OW088szFxbCX
+	 rnwuqHRF582DijHKx0jHZFWZVED7Ksv42feRDusN9lTsjRl71mspPHicERfbXqq1Wyz7T
+	 hs6t3ubKQe/z3VQ99S25heaDM6/JJewA5tD3HMm17tIgqUjAXi25pmEFGEOL5Cr4NDkLd
+	 u+5jRE1n9O3DXXBLWq5G/L26hu+h13GBXIEGhs22NyEWDCd4fIWDvpJQVAqgZqSeR4kaA
+	 tWHFlwJW8N92hsiCSa0lKi777iUPpVuVewWekHfLvfmnluxBlJJYHKYJV+5lRVcL8Lg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UfIxcfv4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ZwzG4zL/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5DF261051F4;
-	Mon, 21 Dec 2026 17:31:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 611C8615D01D;
+	Mon, 21 Dec 2026 17:41:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UfIxcfv4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7BF331F000DA;
-	Mon, 21 Dec 2026 17:31:42 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZwzG4zL/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2D7381F000DD;
+	Mon, 21 Dec 2026 17:41:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874303;
-	bh=SYqxNcjmOJh10MAoGuXbXJd73d033yufV0vGR/vcjuE=;
+	s=k20260515; t=1797874896;
+	bh=6C4RXpHGbjlAt23r4NrI/Q37qBXKkrjg0f43sc/Amag=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=UfIxcfv4ZFG5WrQDL0FOKZlu86BDIec2WHY2zNOxQdak46KMotFhW/dxlUgqyrS0+
-	 nEXqppSSOS9a757+gmlefh+rLsSpeaayNwAG+a1aseGL337JzFani4g/LGOFpi5sR3
-	 ogXtLSgh/fxBSCwKoOyPkXEOkrK5Dft7tAlARrPek27tD3eM7iBeSJLKC9mLJQL4sk
-	 PYkTa/OXqAFUsHILIkpwyaJx64qlgHI0Hp+Hxh10W9JgCrxqLurpWd9Ol8G1MdYqcT
-	 +tsjfUWcMgBBEL3DEN85U8C/hUrTVKeW5WraKKEKa9K2YW4u+FliuMPb1274quhuF0
-	 3n7qdkj6f02uw==
+	b=ZwzG4zL/AdFr1oAQz+4y1KnSt/Lrh7d7BbjIz+4qQ9T75Y4hDTS89yaUBgmVTJR9M
+	 EI5xgYRwmvgSUBwZUpAdCxK2pJnfapKfyFrs4Z+ElsyMLJWJTniy4N0RPyMaoL4wWx
+	 HB00nRKUWZMbuN3Zy71OPdWaSp394UshaeuTXdYNNVijfveFwd115eCLBidMpdLF2A
+	 Tt7VD+LAK7AtRHbN9bwBH+5xj/xYL+6I6F1fcN51+VgikjXhCuoBm/6o+xDZ5MJLVp
+	 A77ks767HxncPMJyKwZmqI8ay0cRTIq1zdfF7XrYGf13DVY7rVZkBOxPN4MoV9akO7
+	 BIM/bjRBjghew==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Wolfram Sang <wsa+renesas@sang-engineering.com>,
+Cc: Imre Kaloz <kaloz@kernel.org>,
+	Joshua Kinard <linux@kumba.dev>,
 	Alexandre Belloni <alexandre.belloni@bootlin.com>,
 	Sasha Levin <sashal@kernel.org>,
+	kumba@gentoo.org,
 	a.zummo@towertech.it,
-	shuah@kernel.org,
 	linux-rtc@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] selftest: rtc: rtctest: make missing UIEs really skip
-Date: Mon, 21 Dec 2026 11:58:25 -0500
-Message-ID: <20261221171316.1184659-590-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] rtc: ds1685: keep setting PAB until power is removed
+Date: Mon, 21 Dec 2026 12:03:59 -0500
+Message-ID: <20261221171316.1184659-924-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,291 +72,351 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Wolfram Sang <wsa+renesas@sang-engineering.com>
+From: Imre Kaloz <kaloz@kernel.org>
 
-[ Upstream commit 7980352c78f5aac7160941569826a260c6232589 ]
+[ Upstream commit 3b6cdc36553b1fe627f782a7f5efe5ffc806faa1 ]
 
-Use the proper framework call to mark a test as skipped. Currently, the
-test is considered good, only the printout mentions the skip.
+A kickstart or wake-up flag set while its interrupt is enabled (KF with
+KSE, WF with WIE) clears PAB, and the system stays powered. Clear the
+event flags together with setting PAB, and repeat the write until power
+is gone.
 
-Signed-off-by: Wolfram Sang <wsa+renesas@sang-engineering.com>
-Link: https://patch.msgid.link/20260916213108.9234-7-wsa+renesas@sang-engineering.com
+Signed-off-by: Imre Kaloz <kaloz@kernel.org>
+Acked-by: Joshua Kinard <linux@kumba.dev>
+Link: https://patch.msgid.link/20261013120208.11268-4-kaloz@kernel.org
 Signed-off-by: Alexandre Belloni <alexandre.belloni@bootlin.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-My recommendation is YES for v7.3.6. This is a selftest-only fix: when
-the RTC has no update interrupts, `uie_read` and `uie_select` now report
-SKIP instead of a false PASS. It applies cleanly to this tree on its
-own, and nothing in it runs in the kernel.
+**Backport `3b6cdc36553b1` to the checked-out Linux v7.3.6 tree
+(`1a0388846138e`).** Its DS1685 driver makes one power-off request and
+then spins forever. The RTC can cancel that request if an enabled
+kickstart or wake-up event arrives while power is still present. The
+patch gives the driver a way to recover. It applies cleanly, and the
+author reported testing the full series on an SGI Octane. [Local power-
+off handler](/home/sasha/linux-cve/drivers/rtc/rtc-ds1685.c:1427) ·
+[Chip data sheet, pp. 20–22](https://www.analog.com/media/en/technical-
+documentation/data-sheets/ds1685-ds1687.pdf#page=20) · [Hardware test re
+port](https://lore.kernel.org/all/20261013120208.11268-1-
+kaloz@kernel.org/)
 
-## Phase 1: Commit message
+### Phase 1 — Commit message
 
-**Step 1.1 (subject)**
-Record: [selftest: rtc: rtctest] [make … really skip, i.e. correct wrong
-behaviour] [tests that never run are counted as passed; they should be
-counted as skipped]
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `rtc: ds1685`. The action is “keep setting
+PAB.” The intent is to sustain the RTC’s power-off request until the
+supply shuts down. |
+| 1.2 Tags | `Signed-off-by: Imre Kaloz <kaloz@kernel.org>`; `Acked-by:
+Joshua Kinard <linux@kumba.dev>`; `Link:
+https://patch.msgid.link/20261013120208.11268-4-kaloz@kernel.org`;
+`Signed-off-by: Alexandre Belloni <alexandre.belloni@bootlin.com>`.
+These are the complete trailers. Hardware testing is documented in the
+cover letter. |
+| 1.3 Body | The author identifies two conditions that clear the Power-
+Active Bar bit, PAB: kickstart flag KF with enable KSE, or wake-up flag
+WF with enable WIE. The visible symptom is a machine that stays powered
+after shutdown. The message gives no affected release, crash trace, or
+failure rate. |
+| 1.4 Hidden fix | This is an explicit hardware correctness fix. The
+subject describes the retry, and the body identifies the failed
+operation it repairs. [Original submission](https://lore.kernel.org/all/
+20261013120208.11268-4-kaloz@kernel.org/) |
 
-**Step 1.2 (tags)**
-Record:
-- Signed-off-by: Wolfram Sang (author) and Alexandre Belloni (RTC
-  maintainer, who applied it).
-- Link: patch.msgid.link/20260916213108.9234-7.
-- No Fixes:, Reported-by:, Tested-by:, Reviewed-by: or Cc: stable tags
-  (no stable tag is expected for a candidate).
+### Phase 2 — Diff
 
-**Step 1.3 (body)**
-Record: when the `RTC_UIE_ON` ioctl fails with EINVAL, the test prints
-"skip" and returns, so kselftest records a PASS. The fix calls the
-harness `SKIP()` macro so the result is reported as a skip. No crash, no
-version information. The author's cover letter says patches 1 and 2
-"have been tested on HW".
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file, `drivers/rtc/rtc-ds1685.c`, **13 insertions
+and 7 deletions**. The single hunk changes `ds1685_rtc_poweroff()`. |
+| 2.2 Before and after | After the existing 20 ms delay, v7.3.6 writes
+PAB from a cached Control 4A value and enters an empty loop. The patch
+reads Control 4A afresh, clears RF/WF/KF and sets PAB in one write, then
+busy-waits 100 ms before retrying. The first attempt still occurs
+immediately after the original 20 ms delay. |
+| 2.3 Mechanism | This is a timing-dependent interaction with the RTC.
+PAB set releases the power-control output. An enabled kickstart or wake-
+up event can clear PAB and assert that output again. If that happens
+before power disappears, the old loop makes no further attempt. The new
+loop clears the pending flags and reissues the request. [Register
+definitions](/home/sasha/linux-cve/include/linux/rtc/ds1685.h:203) ·
+[Manufacturer’s register
+description](https://www.analog.com/media/en/technical-
+documentation/data-sheets/ds1685-ds1687.pdf#page=21) |
+| 2.4 Quality | The write preserves the other Control 4A bits as read.
+It leaves the wake-enable policy in Control 4B intact. The added busy-
+wait is valid in the atomic power-off path. The extra register traffic
+occurs only while a machine in its terminal shutdown handler still has
+power. |
 
-**Step 1.4 (hidden fix?)**
-Record: not hidden. This is an open fix for wrong test-result reporting:
-a false PASS.
+### Phase 3 — Git history
 
-## Phase 2: Diff analysis
+| Step | Record: |
+|---|---|
+| 3.1 Blame | `aaaf5fbf56f16` introduced the single PAB write with the
+driver. It first appeared in the v4.0 release cycle. `19105f424b803`
+later made the intended terminal spin explicit. Both the write and the
+spin are visible at local HEAD. |
+| 3.2 Fixes tag | The candidate has no `Fixes:` trailer. Blame, the
+original driver source, and release ancestry independently establish the
+origin of the single-write behavior. |
+| 3.3 File history | The two most recent local driver changes are
+`214cd9aea4b00`, which gates wake-up on an armed alarm, and
+`df6ddad435d71`, which replaces the initial sleep with `mdelay(20)`.
+Neither retries PAB. |
+| 3.4 Author | Imre Kaloz authored those two related changes and this
+candidate. `MAINTAINERS` lists Joshua Kinard for the DS1685 family and
+Alexandre Belloni for RTC. The former acknowledged the series and the
+latter signed the commit. [Driver maintainership](/home/sasha/linux-
+cve/MAINTAINERS:7174) · [RTC maintainership](/home/sasha/linux-
+cve/MAINTAINERS:22957) |
+| 3.5 Prerequisites | The candidate was submitted as v2 patch 3/3. The
+first two changes are present in this checkout. All register
+definitions, accessors and delay primitives used by patch 3 exist here.
+It can be taken on its own against this HEAD. |
 
-**Step 2.1 (inventory)**
-Record: one file, `tools/testing/selftests/rtc/rtctest.c`, +2/−4 lines.
-It changes the `uie_read` and `uie_select` test bodies. Single-file
-surgical change in test code only.
+### Phase 4 — Mailing-list and hardware evidence
 
-**Step 2.2 (before → after)**
-Record: in both hunks, before the change the code ran `TH_LOG("skip …");
-return;`. The harness `exit_code` stays at PASS, so the test is reported
-as `ok`. After the change it runs `SKIP(return, "update IRQs are not
-supported.")`. That sets `_metadata->exit_code = KSFT_SKIP`
-(`kselftest_harness.h:140`) and returns, so the test is reported as `ok
-… # SKIP`.
+| Step | Record: |
+|---|---|
+| 4.1 Submission and revisions | `b4 dig` matched the commit by patch ID
+to v2 3/3. It found v1 and v2. In v1, an automated reviewer flagged the
+sleeping retry in atomic context. V2 uses `mdelay(100)` and fixes the
+pre-existing 20 ms sleep in a separate patch. I found no objection to
+the revised retry. [V1 review](https://lore.kernel.org/all/sashiko-
+outbox-169477@kernel.org/) · [V2 changes](https://lore.kernel.org/all/20
+261013120208.11268-1-kaloz@kernel.org/) |
+| 4.2 Recipients and review | `b4 dig -w` identified Kaloz, Kinard,
+Belloni, `linux-rtc`, and `linux-kernel`. Kinard explicitly acknowledged
+v2. Belloni confirmed application to his maintainer tree. [Kinard’s ackn
+owledgment](https://lore.kernel.org/all/c5319ccd-162a-4fe5-ad9f-
+046f6aad0c1f@kumba.dev/) · [Belloni’s reply](https://lore.kernel.org/all
+/179328288495.935369.10348342357277030630.b4-ty@b4/) |
+| 4.3 Bug and testing | Kinard described an existing sporadic Octane
+power-off failure and said he could not test the patch himself. Kaloz
+reported testing the PAB fix on Octane in v1 and the entire series on
+Octane in v2. The O2 test covered patch 1 only. The thread gives no
+affected-user count. [Kinard’s observation](https://lore.kernel.org/all/
+35a6296a-332a-4e7e-a199-26b99602caed@kumba.dev/) · [V1 test scope](https
+://lore.kernel.org/all/20261013094930.574-1-kaloz@kernel.org/) · [V2
+test scope](https://lore.kernel.org/all/20261013120208.11268-1-
+kaloz@kernel.org/) |
+| 4.4 Series context | The three patches address distinct failures:
+stale alarms powering a machine back on, sleeping during terminal
+shutdown, and loss of the final PAB request. The last failure can still
+occur with both earlier fixes present. |
+| 4.5 Stable discussion | The stable archive returned the two companion
+patches. I found no separate stable nomination, rejection, or technical
+objection specific to the PAB retry in the results examined. [Alarm disc
+ussion](https://lore.kernel.org/stable/20261118150419.098377580@linuxfou
+ndation.org/) · [Delay discussion](https://lore.kernel.org/stable/202611
+18150419.127434224@linuxfoundation.org/) |
 
-**Step 2.3 (mechanism)**
-Record: logic/correctness fix, category (g). The test framework reports
-the wrong result.
+### Phase 5 — Code semantics and reachability
 
-**Step 2.4 (quality)**
-Record: obviously correct, and it is the same `SKIP()` pattern this file
-already uses for missing devices and alarms. The only behaviour change
-is PASS→SKIP on RTCs without update interrupts. There is no kernel
-runtime risk.
+| Step | Record: |
+|---|---|
+| 5.1 Modified function | `ds1685_rtc_poweroff()` is the only changed
+function. It is exported and declared `__noreturn`. |
+| 5.2 Callers | The SGI IP32/O2 `ip32_poweroff()` wrapper resolves and
+calls it. The wrapper serves machine halt/power-off, the power-button
+shutdown timeout, and the immediate button-shutdown path. The driver
+also calls it directly from `ds1685_rtc_extended_irq()` on kickstart
+when no platform preparation callback is installed. [IP32
+callers](/home/sasha/linux-cve/arch/mips/sgi-ip32/ip32-reset.c:47) ·
+[RTC interrupt path](/home/sasha/linux-cve/drivers/rtc/rtc-ds1685.c:580)
+|
+| 5.3 Callees | The handler obtains driver data, disables the RTC IRQ if
+configured, selects bank 1, and uses the existing RTC read/write
+callbacks. Those callbacks use byte MMIO, directly or via address/data
+registers. The retry adds a register read, a masked write and a busy
+delay. [Accessors](/home/sasha/linux-cve/drivers/rtc/rtc-ds1685.c:45) ·
+[Handler setup](/home/sasha/linux-cve/drivers/rtc/rtc-ds1685.c:1379) |
+| 5.4 Userspace reachability | On IP32, host `reboot(POWER_OFF)` reaches
+`kernel_power_off()`, MIPS `machine_power_off()`, the atomic power-off
+notifier, the legacy `pm_power_off` callback, `ip32_machine_halt()`, and
+finally the RTC handler. The syscall checks `CAP_SYS_BOOT`; child PID
+namespaces handle the command separately. [Reboot
+syscall](/home/sasha/linux-cve/kernel/reboot.c:740) · [MIPS power-
+off](/home/sasha/linux-cve/arch/mips/kernel/reset.c:115) · [IP32
+callback registration](/home/sasha/linux-cve/arch/mips/sgi-
+ip32/ip32-reset.c:145) |
+| 5.5 Similar patterns | The driver already clears these Control 4A
+flags in probe, remove, and interrupt handling. A source search found
+only one driver write setting PAB: the final write under review.
+[Existing flag clearing](/home/sasha/linux-cve/drivers/rtc/rtc-
+ds1685.c:1340) |
 
-## Phase 3: Git history
+### Phase 6 — Applicability to the local tree
 
-**Step 3.1 (blame)**
-Record: the `TH_LOG`+`return` lines came from d8da8665e8e34 ("selftests:
-rtc: rework rtctest", 2018, v4.18). They have been present for years and
-exist in this tree.
+| Step | Record: |
+|---|---|
+| 6.1 Bug present | `git describe HEAD` returned `v7.3.6`, and the
+Makefile independently reports `7.3.6`. Lines 1429–1435 contain the
+delay, single write and permanent spin. [Local
+source](/home/sasha/linux-cve/drivers/rtc/rtc-ds1685.c:1429) |
+| 6.2 Backport difficulty | **Clean apply.** `git apply --check
+--verbose` accepted the supplied-context hunk with a one-line offset and
+no edits. I applied it to a temporary copy of the HEAD source and
+compiled the patched driver object with the DS1685 subtype using the
+checkout’s x86-64 build configuration. |
+| 6.3 Equivalent fixes | The local alarm and delay fixes affect the code
+leading up to PAB. Source inspection and the file-history search confirm
+that neither reasserts PAB once hardware has cleared it. |
 
-**Step 3.2 (Fixes: tag)**
-Record: there is no Fixes: tag. Following blame instead, the cause is
-d8da8665e8e34, which is in this tree.
+### Phase 7 — Subsystem context
 
-**Step 3.3 (file history)**
-Record: this is patch 2/3 of the series "improve handling of skipped
-tests":
-- 1/3 ec55c6e9c5cfb reworded the SKIP messages. It is cosmetic and
-  **not** in this tree.
-- 3/3 bd55831c0bfc0 applies the same fix to the alarm tests. It was an
-  RFC and is independent of this patch.
-- 82e7babfb39fc, a separate flaky-test fix, is also upstream.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL** in reach: a specific RTC family
+acting as a platform power controller. On an affected system it controls
+whether shutdown physically completes. The IP32 defconfig enables this
+driver. [IP32 configuration](/home/sasha/linux-
+cve/arch/mips/configs/ip32_defconfig:86) |
+| 7.2 Activity | The latest 20 local `drivers/rtc` changes include
+alarm, IRQ and register-access fixes across several drivers, plus both
+DS1685 companions. Blame dates this particular single-write behavior to
+the driver’s introduction. |
 
-**Step 3.4 (author)**
-Record: Wolfram Sang is an established kernel maintainer (I2C, Renesas).
-He found these problems while checking RTC drivers. The RTC maintainer
-applied the series.
+### Phase 8 — Impact and risk
 
-**Step 3.5 (dependencies)**
-Record: none. The diff context includes 1/3's message text, but those
-lines are outside git's 3-line context window. `git apply --check`
-succeeds on v7.3.6 without 1/3 (offset −7 lines).
+| Step | Record: |
+|---|---|
+| 8.1 Population | Systems using the DS1685-family driver for power
+control. The O2 platform wiring is directly traceable in this checkout.
+The Octane hardware test is documented by the author. [O2 RTC
+device](/home/sasha/linux-cve/arch/mips/sgi-ip32/ip32-platform.c:111) ·
+[Octane test](https://lore.kernel.org/all/20261013120208.11268-1-
+kaloz@kernel.org/) |
+| 8.2 Trigger | An enabled kickstart or wake-up event asserts while
+shutdown is attempting to remove power. The timing is hardware-
+dependent. The maintainer called the symptom sporadic. The verified
+software route to host power-off requires `CAP_SYS_BOOT`; the physical
+power-button path is separate. |
+| 8.3 Severity | **HIGH for affected systems.** Shutdown reaches its
+final handler, the machine remains powered, and the kernel spins
+indefinitely. The failure established here is loss of power-off
+functionality. |
+| 8.4 Benefit versus risk | **High benefit on affected machines, low
+regression risk.** The retry can recover from a canceled request. Its
+cost is another register transaction every 100 ms while power persists
+at the end of shutdown. Ordinary timekeeping and alarm programming are
+outside the hunk. |
 
-## Phase 4: Mailing list
+### Phase 9 — Synthesis and stable rules
 
-**Step 4.1 (thread)**
-Record: `b4 dig` found the series at 20260916213108.9234-*. It is v1
-only, with no later revisions. Sashiko AI review of 2/3: "found no
-issues". On 2026-10-08 the author asked whether 1 and 2 were ready to
-go. Alexandre Belloni said he would take them (discussed at LPC) and
-applied all three on 2026-10-19. There were no NAKs and no objections to
-2/3. Only patch 3/3 was marked RFC as possibly needing discussion.
+**9.1 Record:** The evidence for backporting is the documented chip
+behavior, the exact single-write failure in v7.3.6, the maintainer’s
+report of a matching symptom, the author’s Octane tests, and the clean
+application. The limitations are narrow hardware scope, an unquantified
+failure rate, and no reported O2 test of patch 3 itself.
 
-**Step 4.2 (reviewers)**
-Record: the RTC maintainer handled and applied the series. There are no
-human Reviewed-by tags.
+**9.2 Record:** Assessment against the requested criteria and the [local
+stable rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:10).
 
-**Step 4.3 (bug report)**
-Record: there is no external report. The author found it himself on real
-hardware.
-
-**Step 4.4 (series)**
-Record: the three patches are independent. 2/3 stands alone.
-
-**Step 4.5 (stable discussion)**
-Record: none found in the thread.
-
-## Phase 5: Code semantics
-
-**Step 5.1 (functions)**
-Record: the test functions `uie_read` and `uie_select` in rtctest.
-
-**Step 5.2 (callers)**
-Record: the kselftest harness calls them (`TEST_GEN_PROGS = rtctest`).
-CI systems run them through `make kselftest`.
-
-**Step 5.3 (callees)**
-Record: the `RTC_UIE_ON` ioctl. In this tree, `rtc_update_irq_enable()`
-returns −EINVAL when the RTC lacks `RTC_FEATURE_UPDATE_INTERRUPT` or
-`RTC_FEATURE_ALARM` (`drivers/rtc/interface.c:638-644`). That is exactly
-the path the test treats as "unsupported".
-
-**Step 5.4 (reachability)**
-Record: the bad result appears on any system whose RTC lacks update or
-alarm interrupts. This is a common hardware setup.
-
-**Step 5.5 (similar patterns)**
-Record: the alarm tests had the same false-PASS pattern. Patch 3/3 fixed
-it separately.
-
-## Phase 6: This tree
-
-**Step 6.1 (code present?)**
-Record: the tree is v7.3.6. The exact `TH_LOG("skip update IRQs not
-supported."); return;` code is at lines 163–168 and 192–197.
-
-**Step 6.2 (backport difficulty)**
-Record: clean apply, verified with `git apply --check`.
-
-**Step 6.3 (already fixed?)**
-Record: no. The file's history here has no equivalent change.
-
-## Phase 7: Subsystem
-
-**Step 7.1**
-Record: RTC kselftests. PERIPHERAL. This is test infrastructure, not
-kernel code.
-
-**Step 7.2**
-Record: low activity. A handful of rtctest commits per year.
-
-## Phase 8: Impact and risk
-
-**Step 8.1 (who is affected)**
-Record: anyone running kselftests (LKFT, KernelCI, distribution QA) on
-stable kernels with an RTC that has no UIE support.
-
-**Step 8.2 (trigger)**
-Record: every run of rtctest on such hardware. Deterministic.
-
-**Step 8.3 (severity)**
-Record: tests that did no work are reported as passing, which hides
-missing coverage from stable CI. LOW–MEDIUM. No runtime kernel impact.
-
-**Step 8.4 (risk vs benefit)**
-Record: benefit low but real: correct test results on stable kernels.
-Risk essentially zero: 2 lines in userspace test code, using a pattern
-already in the same file. Favourable ratio.
-
-## Phase 9: Synthesis
-
-**Step 9.1 (evidence)**
-- For: real misreporting bug, 2018-era code present here, tested on
-  hardware by the author, applied by the maintainer, trivially correct,
-  applies cleanly, no kernel risk. Selftest fixes that correct pass/skip
-  results are regularly taken into stable so that stable CI results are
-  accurate.
-- Against: no crash, corruption or security impact. It only affects
-  test-result accuracy.
-- Unresolved: none that change the verdict.
-
-**Step 9.2 (stable rules)**
-
-| # | Criterion | Result |
+| Criterion | Result | Evidence |
 |---|---|---|
-| 1 | Obviously correct and tested | PASS (hardware-tested per the cover
-letter; trivial) |
-| 2 | Fixes a real bug | PASS (false PASS on hardware without UIE) |
-| 3 | Important issue | FAIL in the strict sense (test-reporting only),
-within the usual selftest-fix allowance |
-| 4 | Small and contained | PASS (+2/−4, one file) |
-| 5 | No new features or APIs | PASS |
-| 6 | Applies to this tree | PASS (verified) |
+| Obviously correct and tested | **PASS** | The register operation
+matches the data sheet. The author tested the revised series on Octane.
+|
+| Fixes a real user-visible bug | **PASS** | A canceled PAB request
+leaves the machine powered, with no recovery in the existing handler. |
+| Important issue | **PASS** | The machine can hang at final power-off.
+|
+| Small and contained | **PASS** | One hunk, one function, 13 lines
+added and 7 removed. |
+| No new feature or API | **PASS** | The change retries an existing
+operation through existing interfaces. |
+| Applies to this tree | **PASS** | Clean application to v7.3.6 and
+successful driver-object compilation. |
 
-**Step 9.3 (exception category)**
-Record: none formally. It is closest to the low-risk test/build-
-correctness fixes that stable accepts.
+**9.3 Record:** This qualifies as a hardware-specific power-control fix.
+The documented shutdown failure also satisfies the ordinary stable bug-
+fix rule.
 
-**Step 9.4 (decision)**
-Record: zero regression risk and a real correctness fix to the tree's
-own selftest results. Backport.
+**9.4 Record:** Take the commit unchanged for this checkout. It repairs
+a terminal shutdown failure, and the local tree contains its required
+context.
 
-## Summary
-- **What it fixes:** on RTCs without update-interrupt support,
-  `uie_read` and `uie_select` printed "skip" but were recorded as PASS.
-  Stable CI users therefore saw coverage that never ran.
-- **Stable rules:** obviously correct, small, no new feature, applies
-  cleanly. Severity is low, but the risk is nil because only selftest
-  userspace code changes.
-- **Dependencies:** none. The cosmetic 1/3 is not needed. 3/3 is an
-  independent sibling covering the alarm tests and is worth considering
-  on its own.
+### Verification
 
-## Verification
-- [Phase 1] Read the commit message: only SoB and Link tags. The cover
-  letter says patch 2 was tested on hardware.
-- [Phase 2] Diff: two hunks replace `TH_LOG`+`return` with `SKIP(return,
-  …)`. Confirmed in `kselftest_harness.h:133-143` that `SKIP` sets
-  `exit_code = KSFT_SKIP`.
-- [Phase 3] `git blame`: lines 163–168 come from d8da8665e8e34 (2018).
-- [Phase 3] `git log` upstream: series is ec55c6e9c5cfb (1/3),
-  7980352c78f5a (2/3), bd55831c0bfc0 (3/3). `git merge-base --is-
-  ancestor ec55c6e9c5cfb HEAD` returned 1, so 1/3 is absent from this
-  tree.
-- [Phase 4] `b4 dig -a`: v1 only. Saved the thread with `b4 dig -m` and
-  read it:
-  - Sashiko found no issues.
-  - Belloni said "I'll take the patches", then "Applied, thanks!" on
-    2026-10-19.
-  - No NAKs.
-- [Phase 5] `drivers/rtc/interface.c:638-644`: `rtc_update_irq_enable`
-  returns −EINVAL without the UIE or ALARM feature, so the skip path is
-  real.
-- [Phase 6] `git describe HEAD` = v7.3.6. The local file has the unfixed
-  code. `git apply --check` succeeds (offset −7).
-- UNVERIFIED: how many stable CI labs currently run rtctest on RTCs
-  without UIE. This doesn't drive the verdict.
+- **Phase 1:** Located the exact subject in path-limited upstream
+  history. `git show -s` confirmed the full commit ID, author, body and
+  four trailers.
+- **Phase 2:** `git show --numstat` and the parent diff confirmed the
+  file, line counts and single hunk. Read both handler versions, the
+  mask definitions, and the manufacturer’s Control 4A/4B descriptions.
+- **Phase 3:** Ran line-limited `git blame`, inspected `aaaf5fbf56f16`
+  and `19105f424b803`, and checked release ancestry. The introduction is
+  absent from v3.19 and present in v4.0-rc1. File-, function- and
+  author-scoped logs identified the companion commits. Both are
+  ancestors of local HEAD.
+- **Phase 4:** Ran `b4 dig -c`, `-a`, `-w` and `-m`, retrieved the v1
+  thread, and read both revisions’ cover letters, review feedback and
+  maintainer replies. Direct web access to lore failed; `b4` and its
+  archive client retrieved the messages and stable-list results. The
+  exact-subject stable search returned no match.
+- **Phase 5:** Semcode was unavailable. `git grep`, `rg` and direct
+  source reads verified both caller paths, IRQ registration, platform
+  callbacks, MMIO accessors, capability checking, namespace handling and
+  the existing flag-clearing patterns.
+- **Phase 6:** Checked the HEAD tag, SHA and Makefile; compared the
+  local driver with the candidate parent; ran clean-apply checks; and
+  compiled a patched temporary copy. `nm` confirmed the object contains
+  `ds1685_rtc_poweroff`. The checked-out driver still matches HEAD.
+- **Phase 7:** Read the relevant `MAINTAINERS`, Kconfig, IP32 defconfig
+  and platform entries, and inspected the last 20 local RTC commits.
+- **Phase 8:** Cross-checked the trigger against the chip data sheet,
+  the severity against the terminal loop and maintainer observation, and
+  the added work against the patch itself.
+- **Phase 9:** Read the checkout’s stable rules and verified that the
+  exact candidate is in upstream history. **Unverified:** failure
+  frequency, affected-user count, and runtime behavior of this exact
+  v7.3.6 build on physical hardware. The local build was an x86-64
+  compile check; the runtime evidence comes from the published Octane
+  tests.
 
 **YES**
 
- tools/testing/selftests/rtc/rtctest.c | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+ drivers/rtc/rtc-ds1685.c | 20 +++++++++++++-------
+ 1 file changed, 13 insertions(+), 7 deletions(-)
 
-diff --git a/tools/testing/selftests/rtc/rtctest.c b/tools/testing/selftests/rtc/rtctest.c
-index 8047d9879039c..edc97bbd6a1a7 100644
---- a/tools/testing/selftests/rtc/rtctest.c
-+++ b/tools/testing/selftests/rtc/rtctest.c
-@@ -163,8 +163,7 @@ TEST_F_TIMEOUT(rtc, uie_read, NUM_UIE + 2) {
- 	rc = ioctl(self->fd, RTC_UIE_ON, 0);
- 	if (rc == -1) {
- 		ASSERT_EQ(EINVAL, errno);
--		TH_LOG("skip update IRQs not supported.");
--		return;
-+		SKIP(return, "update IRQs are not supported.");
- 	}
+diff --git a/drivers/rtc/rtc-ds1685.c b/drivers/rtc/rtc-ds1685.c
+index 123ab9fc9c8d4..421936e3bd746 100644
+--- a/drivers/rtc/rtc-ds1685.c
++++ b/drivers/rtc/rtc-ds1685.c
+@@ -1424,15 +1424,21 @@ ds1685_rtc_poweroff(struct platform_device *pdev)
+ 			rtc->write(rtc, RTC_EXT_CTRL_4B, ctrl4b);
+ 		}
  
- 	for (i = 0; i < NUM_UIE; i++) {
-@@ -192,8 +191,7 @@ TEST_F(rtc, uie_select) {
- 	rc = ioctl(self->fd, RTC_UIE_ON, 0);
- 	if (rc == -1) {
- 		ASSERT_EQ(EINVAL, errno);
--		TH_LOG("skip update IRQs not supported.");
--		return;
-+		SKIP(return, "update IRQs are not supported.");
+-		/* Set PAB to 1 in Control 4A to power the system down. */
++		/*
++		 * Set PAB to 1 in Control 4A to power the system down.  PAB
++		 * is cleared again while KF and KSE, or WF and WIE, are set,
++		 * so keep clearing the flags and setting PAB until power is
++		 * gone.  We do not switch back to bank0.
++		 */
+ 		dev_warn(&pdev->dev, "Powerdown.\n");
+ 		mdelay(20);
+-		rtc->write(rtc, RTC_EXT_CTRL_4A,
+-			   (ctrl4a | RTC_CTRL_4A_PAB));
+-
+-		/* Spin ... we do not switch back to bank0. */
+-		while(1);
+-		unreachable();
++		while (1) {
++			ctrl4a = rtc->read(rtc, RTC_EXT_CTRL_4A);
++			rtc->write(rtc, RTC_EXT_CTRL_4A,
++				   (ctrl4a & ~RTC_CTRL_4A_RWK_MASK) |
++				   RTC_CTRL_4A_PAB);
++			mdelay(100);
++		}
  	}
- 
- 	for (i = 0; i < NUM_UIE; i++) {
+ }
+ EXPORT_SYMBOL_GPL(ds1685_rtc_poweroff);
 -- 
 2.53.0
 
