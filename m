@@ -1,59 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875019;
-	b=Pr2jnjRBvygKncafn0j2vP2Xz6DvPC/BBba09H4ppQXZ80vul7BD+q/OvK23joI9Jfd0
-	 uLdf3xuTIKiB4nwSAmmm3m+yIPZE08mF2Z9NO/KSVF9F6jFnZwFCBeqBewSmW79bhe6BS
-	 ELYj5r75Si820TsRMIkH8OrwVvJSi+vssRVLbgtDi17FvrpBRnkXHf1MZ+f2H4plmLnKl
-	 YiRlHn/cfDlj9Vf83Kpb2Y2aNslye7INRoTdqPruPHZaix6U2+640K0NxiXYVkAxU7sgW
-	 4fJjpuo7gPtv1mTptCm5fxVV8MB/1010JKvGJ3t+SvuIluzLYEUsY8UZeZfC2ZN1r1Q==
+	t=1797875408;
+	b=TPH4AyY7lshp4kCAFmlDAVq9jOiQ13jY6n7EIMNzxnt4SOgi96R97s0tzQoe0GEQMaWJ
+	 PVPoBQ+IQZS0Gh8HFca4QBQTSGi4MhGoW8aROgOMuezj15XITSXF6i9H1Gbe2tcxa9C3o
+	 shOVmVm431SXY8lyFltPOW7EKBCOh2dcxGgEz0/pXknU53M+rDLDFaXq6TPRNCmPBNMP2
+	 BFXhXlcYY8aovasieopjDqufDeHVUO/mDH7wHDe+H4/+ZMeB9WuvxvTazd5TDlTtjixAL
+	 NnXXXO1dEq5g+PWT4ZuazYyJIqzZsMZr0kpbVBc95qvNUtfnsYB2Qh0UKed7nK9MzRg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875019;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875408;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=eJ1Y2byClWdTe3eX+3DxVv2ujLmpYPoLc9Og0hmigzI=;
-	b=PC0pklx9exJXTXJTFyl+YUhGLklR8GS30FUpcVpYlTDsNNg6F+KPDThKF1GHmjBfcK8/
-	 FfTi02ZgoA4GFok6VPhRvnOj4GPn6XlPYajHm+dEAxOSkidSeAcBJ+HpVBLcX2O3QmgNC
-	 BQxdkg7w3Y5re1KhkxlTJiENTUyDKqFKhwSkAsZUsfAUqmmU3mLfIy8Fs+C7Hl0xQEJhA
-	 6pcW8S7cUDX1SKp5xkJiPLXsdiBgfSsORiWzKTO23MkaUm1j7BZDCKcRnEDyMBHqpEoU7
-	 R91mfzRyA0yhv21ELc5AR7T86r2+EHZ722j1Yq/iD3mB4W5UcgE6HHU6jJ/2gfWsxoA==
+	bh=36HoBbmbJQ54RwSwcaf/99tiO18ZsCoPmnk5fgGW6DY=;
+	b=agCrrKUEuvw0bKRrhHxGN6D1bUUvtGVYpQ1gJESUh/1K3aA2XXLMnd+Hm2Tm4jQW5V+v
+	 iLf9n/JjX0FQEnVjv/dSmZdvUu0aJ+TH2TZtzrO08DwlVvm5ukeiBvaxJYWUPVOfozH0L
+	 p5UdC4MLfX84kAksKSrdAnIJedGq76SKJbxBUCmnonNosZHt4Cz52mE/ZW54rWek9v/kc
+	 y2mUx0F0jokBd7i2DgQHQ4C8pkdF26yPavE8Be8IPvkL3g0SQCFhAx+SjrSaAQXpvGh3s
+	 VS1prqVhAXpn0CxIGKgbeL+YjKwtRESnu+E90a8tfzefYNjZBijBUHlZlqiYlKiiAww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gVA+wY+G;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IwGRGSI1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF5C060C7BAC;
-	Mon, 21 Dec 2026 17:43:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B39AD6075434;
+	Mon, 21 Dec 2026 17:50:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gVA+wY+G
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AD37E1F000DC;
-	Mon, 21 Dec 2026 17:43:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IwGRGSI1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A68DB1F000D9;
+	Mon, 21 Dec 2026 17:50:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875018;
-	bh=eJ1Y2byClWdTe3eX+3DxVv2ujLmpYPoLc9Og0hmigzI=;
+	s=k20260515; t=1797875408;
+	bh=36HoBbmbJQ54RwSwcaf/99tiO18ZsCoPmnk5fgGW6DY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gVA+wY+GPTBOBDZnH3YZDOGRsfip3JQO1muNl0XszAz5Se+gXpBk+xzEMQ71IZ5Sv
-	 G+b4N/0obzKe49NUEHvubTvqZV1kg4k55hf17khskC8es6ONqH6FcXR2GHgvj9W8Jk
-	 9FrGOtLXlbj/iAsfOzeuTtJQIdRGEXjzXskNzcJxCNQSlwJvFZmtS+EdugvoVMBfF7
-	 8RVt+Sy6qq0SfdmAazD6UYNFCZm8ieqvXizEQLxOTYpT3D6iudYo6BX4hNmTot3qCI
-	 yjpOESQfsSynJ6K9VPZzI+udi5N2Z8ZTTuUTVWS7mOqsk2VigTUcjohkEvfjBTt/x/
-	 GtEsAz0ncNkYw==
+	b=IwGRGSI1c52LZFIoXcuLF3hY7ep+sGvCATz2B8x4AZSm1qOHutly+L3mdBS0Rt3FQ
+	 eO2fU54Mf854muZRDaQdiUXyPQtNU0QUgLm/S4USgx3SwQt4IiVYuzKoh6ZQPWNsd/
+	 u2UWZ1NxFpORAAW2iWwIRwNuSrG4ohFVJnWoapyTQcQv27q2UmXDrrPs2lBm8p3xGO
+	 Y+9BbNpso3sqHSCYBFFX8XOcH2N+bTf3ff5TIo9ki7Qwwx9O1xFeG4Eg7lXSE8kI+I
+	 ReWE80pQFPN2baRK8rOnFecnipUFW0L664aB8YnUZEdSkL4E5+JW8VWqh8p38SGxJW
+	 MO8r8FiCHI/Uw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Wake Liu <wakel@google.com>,
+Cc: Alexander Sverdlin <alexander.sverdlin@siemens.com>,
 	Alexandre Belloni <alexandre.belloni@bootlin.com>,
 	Sasha Levin <sashal@kernel.org>,
 	a.zummo@towertech.it,
-	shuah@kernel.org,
 	linux-rtc@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] selftests: rtc: fix flaky date_read_loop test
-Date: Mon, 21 Dec 2026 12:05:10 -0500
-Message-ID: <20261221171316.1184659-995-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] rtc: pcf85063: preserve the alarm flag in clkout register updates
+Date: Mon, 21 Dec 2026 12:08:39 -0500
+Message-ID: <20261221171316.1184659-1204-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,279 +70,331 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Wake Liu <wakel@google.com>
+From: Alexander Sverdlin <alexander.sverdlin@siemens.com>
 
-[ Upstream commit 82e7babfb39fc5a4f58f2fe725876363810f35bb ]
+[ Upstream commit 09f5d9b8caafdfed36fb8115348e2cf1f1c31793 ]
 
-The test case rtc.date_read_loop in rtctest.c fails intermittently because
-it checks that the RTC time does not advance by more than 1 second per loop
-iteration. However, the loop sleeps for 11ms via nanosleep(), and if the
-test thread is descheduled by the OS scheduler (e.g., under heavy system
-load in a VM), more than 1 second can elapse between consecutive RTC reads.
-This causes the next RTC time read to be 2 or more seconds ahead of the
-previous read, triggering a test assertion failure.
+The clkout rate and enable/disable helpers update CTRL2 with
+regmap_update_bits() but leave the alarm flag (AF) out of the mask. AF is
+write-0-to-clear, so an AF that gets asserted between the read and the
+write of the read-modify-write is written back as 0 and the pending alarm
+interrupt is lost.
 
-To make the test more resilient against OS scheduling delays, measure the
-real elapsed time between iterations using a monotonic clock
-(clock_gettime(CLOCK_MONOTONIC)), and compute the actual number of seconds
-elapsed (delta_s) between consecutive RTC reads. Then dynamically adjust
-the assertion to:
-ASSERT_GE(prev_rtc_read + delta_s + 1, rtc_read);
+Add AF to the mask and write it back as 1 (write-1-to-preserve) so a
+concurrently asserted alarm flag survives a clkout reconfiguration.
 
-Signed-off-by: Wake Liu <wakel@google.com>
-Link: https://patch.msgid.link/20260929152212.2092062-1-wakel@google.com
+Signed-off-by: Alexander Sverdlin <alexander.sverdlin@siemens.com>
+Link: https://patch.msgid.link/20260828164445.3907839-4-alexander.sverdlin@siemens.com
 Signed-off-by: Alexandre Belloni <alexandre.belloni@bootlin.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-# Should this be backported to 7.3.y? `selftests: rtc: fix flaky
-date_read_loop test` (upstream 82e7babfb39fc)
+Backport `09f5d9b8caaf` to the checked-out **Linux v7.3.6** tree. Both
+clock-output helpers can erase a newly asserted alarm before the IRQ
+handler sees it. The patch applies cleanly, and a register-model test of
+the actual helper code showed alarm loss on rate changes, enable, and
+disable before the patch. All three paths preserved the alarm after the
+patch.
 
-**Recommendation: yes.** The patch only changes a selftest, so it can't
-cause a kernel regression. It stops false failures that Android VTS sees
-in up to 15–18% of runs, the RTC maintainer acked it, and it applies
-cleanly to this tree.
+## Phase 1 — Commit message
 
-The local tree is **v7.3.6**. Upstream commit 82e7babfb39fc is in
-`origin/master` and next-20261020 but not in this tree.
+- **1.1 Record:** Subsystem `rtc: pcf85063`. Action `preserve`. The
+  intent is to keep a pending hardware alarm intact while changing the
+  clock output.
+- **1.2 Record:** The complete trailers are `Signed-off-by: Alexander
+  Sverdlin <alexander.sverdlin@siemens.com>`, `Link:` to the original
+  submission, and `Signed-off-by: Alexandre Belloni
+  <alexandre.belloni@bootlin.com>`. There are no `Fixes`, `Reported-by`,
+  `Tested-by`, `Reviewed-by`, `Acked-by`, or `Cc` trailers. [Original su
+  bmission](https://patch.msgid.link/20260828164445.3907839-4-
+  alexander.sverdlin@siemens.com)
+- **1.3 Record:** The author describes a hardware alarm arriving between
+  regmap’s read and write of `CTRL2`. The read sampled the alarm flag,
+  AF, as zero. Writing that stale zero clears the newly asserted flag
+  and loses the pending interrupt. The message gives no affected
+  version, crash trace, or field report.
+- **1.4 Record:** This is an explicit correctness fix. Although the
+  series cover letter calls it preparatory, the two affected writes
+  already exist in v7.3.6 and can lose an alarm independently of the
+  series’ new feature. [Series cover
+  letter](https://lists.openwall.net/linux-kernel/2026/08/28/1627)
 
-## Phase 1: Commit message
+## Phase 2 — Diff and register semantics
 
-- **1.1 Subject.** Subsystem `selftests: rtc:`, verb "fix". It fixes a
-  test that fails intermittently on a false 1-second bound.
-- **1.2 Tags.**
-  - Author SoB: Wake Liu (Google).
-  - Maintainer SoB: Alexandre Belloni (RTC maintainer), with `Link:` to
-    `20260929152212.2092062-1-wakel@google.com`.
-  - There are no Fixes:, Reported-by: or Cc: stable tags.
-  - The posted RESEND carried `Acked-by: Alexandre Belloni`. The applied
-    commit doesn't show it, because Alexandre applied it himself and
-    only his SoB was added.
-- **1.3 Body.** `date_read_loop` asserts that the RTC moves forward by
-  at most 1 s per iteration. If the thread is descheduled for more than
-  1 s (for example a loaded VM), the RTC legitimately moves 2 s or more
-  and the assertion fails. The fix measures the real elapsed time with
-  CLOCK_MONOTONIC and allows `delta_s + 1`.
-  - Record: the symptom is a spurious kselftest failure. No kernel bug
-    is involved.
-- **1.4 Hidden fix?** No. It is an explicit test-correctness fix.
+| Step | Record |
+|---|---|
+| 2.1 | **Record:** One file, `drivers/rtc/rtc-pcf85063.c`, with four
+insertions and two deletions across two existing functions. |
+| 2.2 | **Record:** `pcf85063_clkout_set_rate()` adds AF to the update
+mask and to the value containing the rate index.
+`pcf85063_clkout_control()` makes the same change when switching the
+output on or off. Its initial state check and early returns are intact.
+Both hunks affect normal clock operations. |
+| 2.3 | **Record:** This is a race between software and hardware. Regmap
+constructs the write from a register snapshot. The chip clears AF on a
+write of zero and preserves its current state on a write of one.
+Including AF in **both** mask and value protects an alarm that arrives
+after the snapshot. Writing one also leaves an inactive alarm inactive.
+[Regmap implementation](/home/sasha/linux-
+cve/drivers/base/regmap/regmap.c:3252) · [NXP PCF85063A datasheet,
+§7.2.2](https://www.nxp.com/docs/en/data-sheet/PCF85063A.pdf#page=11) |
+| 2.4 | **Record:** The fix is surgical. AF is bit 6 and the clock
+selector occupies bits 2–0. One observable cost is that a same-rate
+callback can issue an extra register write when AF reads zero, because
+the computed write byte now differs from the snapshot. The
+enable/disable helper still returns early when the output is already in
+the requested state. |
 
-## Phase 2: Diff
+## Phase 3 — Git history
 
-- **2.1 Inventory.** One file, `tools/testing/selftests/rtc/rtctest.c`,
-  +9/−2, all inside `TEST_F_TIMEOUT(rtc, date_read_loop, …)`. Surgical.
-- **2.2 Flow change.** A monotonic timestamp is taken after each
-  `RTC_RD_TIME`. `delta_s` is the difference in whole seconds between
-  consecutive timestamps. The upper-bound assertion goes from `prev + 1`
-  to `prev + delta_s + 1`.
-- **2.3 Bug class.** A logic error in the test: the assertion assumes
-  the loop never stalls for more than 1 s.
-- **2.4 Fix quality.**
-  - CLOCK_MONOTONIC never goes backwards, so `delta_s >= 0`. The new
-    bound is therefore always at least as loose as the old one. It
-    cannot create a failure the old test didn't have.
-  - Sashiko raised two points during review:
-    - **Suspend:** CLOCK_MONOTONIC does not count time spent suspended.
-    - **Preemption window:** the thread can be preempted between the
-      ioctl and `clock_gettime`.
-  - Neither makes things worse than before. A suspend or preemption that
-    leaves a more-than-1 s gap failed the old test too. These cases are
-    only partly fixed.
-  - Record: obviously correct and only loosens the check. No kernel-side
-    risk.
+- **3.1 Record:** Blame attributes both faulty writes to `8c229ab6048b`,
+  which introduced common-clock support. Ancestry checks place it after
+  v5.6 and in v5.7-rc1, v5.7, and local `HEAD`. Hardware alarm support,
+  `05cb3a56ee8c`, already existed when those writes were introduced.
+- **3.2 Record:** There is no `Fixes:` target to follow. The
+  introduction point above comes from blame, the introducing diff, and
+  ancestry checks.
+- **3.3 Record:** Local commit `c2d12e85336f` corrected which register
+  the control helper initially reads. `186ae1869880` corrected maximum-
+  rate handling. Both clock-output writes still omit AF after those
+  changes.
+- **3.4 Record:** Sverdlin authored this patch and the adjacent clock-
+  provider and IRQ-handler changes. The local `MAINTAINERS` file names
+  Belloni, the committer and final signatory, as RTC maintainer. [RTC
+  maintainer entry](/home/sasha/linux-cve/MAINTAINERS:22957)
+- **3.5 Record:** Comparing local `HEAD` with the candidate’s parent
+  found differences in clock-provider registration and IRQ
+  acknowledgement. Neither changes the two helpers, the AF constant, or
+  the regmap operation needed here. The fix stands alone.
 
-## Phase 3: Git history
+## Phase 4 — Mailing-list investigation
 
-- **3.1 Blame.** Every line in the loop comes from 2aaa36e95ea58
-  ("selftests/rtc: continuously read RTC in a loop for 30s"). That
-  commit landed in the 2022-05 kselftest pull (v5.19 cycle) and is in
-  this tree.
-- **3.2 Fixes: target.** There is no Fixes: tag. The buggy assertion
-  comes from 2aaa36e95ea58, which is present here.
-- **3.3 File history.** The later local changes (0cd73ab4df45e,
-  2a027d6bb6600, 1ad999870a86d, e6fbd1759c9ec) don't touch this test.
-  Upstream after this commit there are three rtctest changes
-  (ec55c6e9c5cfb, 7980352c78f5a, bd55831c0bfc0), all about skip
-  handling. They aren't follow-ups to this fix, and it doesn't need
-  them. Standalone.
-- **3.4 Author.** Wake Liu is a regular kselftest contributor (futex
-  harness migration, timers, mm and net selftest fixes), apparently
-  doing Android VTS hygiene.
-- **3.5 Dependencies.** None. `<time.h>` is already included, and
-  `clock_gettime` is in libc.
+- **4.1 Record:** `b4 dig` matched the exact patch ID to **v3 3/4**. The
+  feature proposal had v1 and v2 revisions. The clkout fix first
+  appeared as a separate patch in v3, the latest revision found. The
+  retrieved thread contains no NAK or stable nomination for this patch.
+  [Original patch and changelog](https://lists.openwall.net/linux-
+  kernel/2026/08/28/1636)
+- **4.2 Record:** `b4 dig -w` identified Sverdlin, Belloni, `linux-rtc`,
+  and `linux-kernel` as original recipients. Belloni subsequently
+  confirmed upstream application. The thread supplies no independent
+  hardware test result for this fix. [Maintainer
+  reply](https://lists.openwall.net/linux-kernel/2026/10/29/1156)
+- **4.3 Record:** The commit link leads to the patch. A targeted archive
+  search found no separate missed-alarm report. The number of affected
+  users and the field frequency are unverified.
+- **4.4 Record:** Patch 1 addresses clock-provider teardown, patch 2
+  changes IRQ acknowledgement, and patch 4 adds hardware-backed 1 Hz
+  update interrupts. An automated review of patch 3 also flagged
+  `pcf85063_rtc_alarm_irq_enable()`. Sverdlin replied that he believed
+  clearing a pending flag on enable was intended. That discussion
+  concerns a separate operation. Clock reconfiguration has no alarm-
+  acknowledgement purpose. [Series discussion and author
+  reply](https://lore-kernel.gnuweeb.org/linux-
+  rtc/1c69cb2bd8cff32853428fedf3773d430c8287b5.camel%40siemens.com/T/)
+- **4.5 Record:** Targeted searches of the stable list and stable-
+  addressed mail found no matching nomination, objection, or technical
+  reason to exclude this fix.
 
-## Phase 4: Mailing list
+## Phase 5 — Call paths and user impact
 
-- **4.1 Thread.** `b4 dig` found v1 on 2026-04-30
-  (`20260430120313.4078185-1-wakel@google.com`). It was pinged on 06-15,
-  08-13 and 08-28, and resent on 09-29. The code never changed between
-  postings.
-  - Alexandre Belloni acked it on 2026-06-15 and applied it on
-    2026-10-19 (`b4-ty`).
-  - There were no NAKs. The only critique was Sashiko's two "Medium"
-    notes. Nobody acted on them, and as shown in 2.4 they aren't
-    regressions.
-- **4.2 Reviewers.** The RTC maintainer (Alexandre) and the kselftest
-  maintainer (Shuah) were addressed. The maintainer acked and applied
-  it.
-- **4.3 Bug report.** The RESEND cover note says: "We are still seeing
-  this test fail intermittently in Android VTS (about 15-18% of runs on
-  some devices)."
-- **4.4 Series.** Single patch.
-- **4.5 Stable list.** A lei search of lore/stable for `date_read_loop`
-  returned 0 matches. No prior stable discussion.
+| Step | Record |
+|---|---|
+| 5.1 | **Record:** The changed functions are
+`pcf85063_clkout_set_rate()` and `pcf85063_clkout_control()`. [Local
+helper definitions](/home/sasha/linux-cve/drivers/rtc/rtc-
+pcf85063.c:425) |
+| 5.2 | **Record:** The common clock framework invokes the first through
+`.set_rate`. The driver’s `.prepare` and `.unprepare` callbacks call the
+second. Clock consumers reach these through `clk_set_rate()`,
+`clk_prepare()`, and `clk_unprepare()`. The framework can also unprepare
+an unused, running clock during late initialization. [Driver
+callbacks](/home/sasha/linux-cve/drivers/rtc/rtc-pcf85063.c:467) ·
+[Clock core](/home/sasha/linux-cve/drivers/clk/clk.c:1515) |
+| 5.3 | **Record:** Both helpers call `regmap_update_bits()`. The
+control helper first calls `regmap_read()` to decide whether a
+transition is needed. The I²C and SPI regmap backends used here take the
+generic read/modify/write path. Its software lock cannot prevent the
+chip from asserting AF. |
+| 5.4 | **Record:** A process with RTC device access can arm an alarm
+through `RTC_WKALM_SET`, which reaches the driver’s `.set_alarm` through
+the RTC timer queue. The threaded hardware IRQ handler calls
+`rtc_update_irq()` only if it reads AF set. If the clock write clears AF
+first, the handler returns `IRQ_NONE` and the expected alarm
+notification can be missed. [RTC ioctl](/home/sasha/linux-
+cve/drivers/rtc/dev.c:379) · [Hardware IRQ handler](/home/sasha/linux-
+cve/drivers/rtc/rtc-pcf85063.c:228) |
+| 5.5 | **Record:** The final write in `pcf85063_rtc_set_alarm()`
+already uses the same AF-preservation convention. The IRQ handler
+deliberately clears AF after observing it. The separate alarm-enable
+callback updates only AIE, as the reviewer observed. [Local alarm
+operations](/home/sasha/linux-cve/drivers/rtc/rtc-pcf85063.c:203) |
 
-## Phase 5: Code semantics
+## Phase 6 — Applicability to this checkout
 
-- **5.1 Functions changed.** Only the `date_read_loop` test body.
-- **5.2 Callers.** Only the kselftest harness runs it. No kernel code is
-  involved.
-- **5.3 Callees.** `ioctl(RTC_RD_TIME)`, `clock_gettime`,
-  `nanosleep_with_retries`.
-- **5.4 Reachability.** It runs whenever someone runs `rtctest`: CI,
-  Android VTS, LKFT and KernelCI-style kselftest runs against stable
-  kernels.
-- **5.5 Similar patterns.** There is no other CLOCK_MONOTONIC or
-  `clock_gettime` use in `selftests/rtc`. No sibling instances.
+- **6.1 Record:** `git describe HEAD` returned **v7.3.6** at
+  `1a0388846138`, consistent with the Makefile. Both original masks are
+  present in the checkout. [Rate write](/home/sasha/linux-
+  cve/drivers/rtc/rtc-pcf85063.c:433) · [Enable/disable
+  write](/home/sasha/linux-cve/drivers/rtc/rtc-pcf85063.c:463)
+- **6.2 Record:** `git apply --check --verbose` accepted both hunks with
+  a one-line offset. I also applied the exact diff to a temporary copy
+  of the local driver and compiled the patched object with
+  `CONFIG_COMMON_CLK` enabled. No backport adjustment was necessary.
+- **6.3 Record:** File history, a targeted alarm/clkout history search,
+  and the current helper bodies show no equivalent local fix. The
+  checkout’s `.config` disables both the driver and common-clock
+  support. Exposure depends on the configuration built from this tree.
 
-## Phase 6: This tree
+## Phase 7 — Subsystem context
 
-- **6.1 Code present?** Yes. Lines 114–153 of `rtctest.c` match the
-  patch's pre-image exactly.
-- **6.2 Apply.** `git apply --check` of the upstream patch succeeds
-  cleanly.
-- **6.3 Related fixes.** None present.
+- **7.1 Record:** **PERIPHERAL** by reach. The change is confined to one
+  RTC driver and its optional clock-output provider.
+- **7.2 Record:** The latest 20 local `drivers/rtc/` commits show active
+  maintenance, including alarm, wakeup, IRQ, and register-access fixes.
+  Blame establishes that these particular writes date back to the
+  original clock-provider implementation.
 
-## Phase 7: Subsystem
+## Phase 8 — Impact and risk
 
-- **7.1** kselftest for RTC. Peripheral, and test-only.
-- **7.2** Low churn. The file is mature.
+- **8.1 Record:** Exposure requires an alarm-capable supported part, a
+  working alarm IRQ, and the driver’s clock provider. The driver enables
+  alarms after successful IRQ registration. It skips clock-provider
+  registration when firmware supplies a fixed `clock` child. The alarm-
+  capable configurations cover PCF85063A, PCA85073A, RV-8263, and
+  RV-8063. [Probe and device configurations](/home/sasha/linux-
+  cve/drivers/rtc/rtc-pcf85063.c:596)
+- **8.2 Record:** The trigger is a hardware alarm match during a clock-
+  output read/modify/write that writes the old zero back. A permitted
+  RTC client can arm the alarm. Direct unprivileged control of the
+  coincident clock operation and the frequency of that overlap on
+  deployed boards are unverified.
+- **8.3 Record:** **MEDIUM severity.** The verified consequence is loss
+  of a requested device event. The driver also supports using this IRQ
+  for wakeup, but I found no confirmed suspend-wakeup failure. The
+  missed alarm notification is sufficient user impact.
+- **8.4 Record:** **Meaningful benefit for affected systems, low
+  regression risk.** I tested the actual before-and-after helper bodies
+  with the local regmap update logic and a model of the documented
+  register semantics. Across 5,120 cases per version, the original code
+  lost AF in 896 rate, 16 enable, and 112 disable cases. The patched
+  code had zero mismatches. These counts describe the model coverage,
+  not field incidence. The alarm-less PCF85063TP documents bit 6 as
+  unimplemented. [PCF85063TP register
+  map](https://www.nxp.com/docs/en/data-sheet/PCF85063TP.pdf#page=5)
 
-## Phase 8: Impact and risk
+## Phase 9 — Synthesis
 
-- **8.1 Who is affected.** Anyone running rtc kselftests on 7.3.y,
-  including Android VTS and LKFT-type CI.
-- **8.2 Trigger.** A scheduling stall of more than 1 s during a 30 s
-  loop. That is common on loaded VMs and devices (15–18% of runs on some
-  devices).
-- **8.3 Severity.** Low for the kernel itself, since no runtime
-  behaviour changes. Medium for testing, because false failures hide
-  real regressions and waste triage time.
-- **8.4 Risk/benefit.** Kernel risk is zero (userspace test only). Test
-  risk is negligible: the bound only loosens, by at most `delta_s`. The
-  benefit is real CI noise reduction.
+**9.1 Record:** The case for backporting rests on a documented hardware
+rule, two demonstrably faulty local writes, an observable loss of alarm
+delivery, a clean application, and a passing build and register-model
+test. The counterweights are limited hardware exposure, a narrow timing
+window, and the possibility of an extra bus write. Physical-board
+testing, deployment frequency, and an actual failed system wakeup remain
+unverified.
 
-## Phase 9: Synthesis
+**9.2 Record:** Applying the requested criteria and the checked-out
+stable rules gives the following results. [Local stable kernel
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:8)
 
-**For:**
-- Fixes a false failure that is documented and widespread.
-- Acked and applied by the maintainer.
-- 11 lines, applies cleanly, and the code exists here unchanged since
-  2022.
-- No kernel risk.
-- Stable trees routinely take selftest fixes like this, since kselftests
-  are run against stable.
-
-**Against:**
-- It doesn't fix a kernel bug.
-- It only partly fixes the flakiness (the suspend and preemption-window
-  cases remain), but it is never worse than the current code.
-
-**Stable rules:**
-
-| # | Criterion | Result |
+| Criterion | Result | Evidence |
 |---|---|---|
-| 1 | Obviously correct and tested | PASS: the assertion can only
-loosen; it runs in Android VTS |
-| 2 | Fixes a real bug | PASS: a real test bug causing false failures |
-| 3 | Important issue | FAIL in the strict sense (no crash or
-corruption); test-infrastructure category |
-| 4 | Small and contained | PASS: +9/−2 in one test function |
-| 5 | No new features or APIs | PASS |
-| 6 | Applies to this tree | PASS: clean apply verified |
+| Obviously correct and tested | PASS | Vendor-defined write semantics,
+patched object build, and before/after register-model test. |
+| Fixes a real user-visible bug | PASS | Clearing AF suppresses the
+driver’s alarm-reporting path. |
+| Important issue | PASS | A requested alarm can be lost entirely. |
+| Small and contained | PASS | Four additions and two deletions in two
+helpers in one driver. |
+| No new feature or API | PASS | Only the mask and outgoing value of
+existing writes change. |
+| Applies to the local tree | PASS | Both hunks apply to v7.3.6 and the
+patched driver object compiles. |
 
-**Exception category:** effectively a test fix, comparable to a build or
-doc fix, with zero runtime risk.
+**9.3 Record:** No exception is needed. This qualifies as a functional
+hardware-driver fix.
+
+**9.4 Record:** The two clkout changes merit backporting on their own.
+The other patches in the submission are unnecessary for this fix.
 
 ## Verification
 
-- [Phase 1] Read the commit message and tags. Found the author SoB, the
-  maintainer SoB and `Link:`. No Fixes:, Reported-by: or Cc: stable.
-- [Phase 2] Diff: +9/−2 in one test function. I checked that `delta_s >=
-  0` makes the new assertion no stricter than the old one.
-- [Phase 3] `git blame`: the loop lines come from 2aaa36e95ea58. `git
-  describe --contains` places it in the 2022-05 kselftest pull, and it
-  is in this tree.
-- [Phase 3] `git log 82e7babfb39fc..origin/master --
-  tools/testing/selftests/rtc/`: three later skip-handling commits, none
-  of them a follow-up.
-- [Phase 3] `git merge-base --is-ancestor 82e7babfb39fc HEAD`: not in
-  the tree. It is in `origin/master` (next-20261020).
-- [Phase 4] `b4 dig -c 82e7babfb39fc` and a lei fetch of all 8 thread
-  messages: v1 on 04-30, pings, the Alexandre ack on 06-15, the RESEND
-  on 09-29, Sashiko's two notes, and "Applied" on 10-19. The Android VTS
-  failure rate (15–18%) comes from the author's RESEND note.
-- [Phase 4] lei search of lore/stable for `date_read_loop`: 0 matches.
-- [Phase 5] `git grep` for `clock_gettime`/`CLOCK_MONOTONIC` in
-  `selftests/rtc`: none in this tree.
-- [Phase 6] `git describe HEAD` gives v7.3.6. The local code matches the
-  pre-image, `git apply --check` succeeds, and `<time.h>` is already
-  included.
-- UNVERIFIED: I did not build or run the modified test on this tree.
+| Phase | Actions and results |
+|---|---|
+| 1 | Checked the repository root, `HEAD`, `git describe`, and Makefile.
+Found the upstream object by path-limited subject lookup and inspected
+its full message and trailers. The checkout-specific project directory
+had no memory index. |
+| 2 | Inspected the upstream diff and `--numstat`, local mask
+definitions, clock helpers, regmap wrapper, generic update
+implementation, and I²C/SPI backends. Cross-checked AF semantics in the
+vendor documentation. [NXP PCF85063A](https://www.nxp.com/docs/en/data-
+sheet/PCF85063A.pdf#page=11) · [NXP
+PCA85073A](https://www.nxp.com/docs/en/data-sheet/PCA85073A.pdf) ·
+[RV-8263 manual](https://www.microcrystal.com/fileadmin/Media/Products/R
+TC/App.Manual/RV-8263-C7_App-Manual.pdf) · [RV-8063 manual](https://www.
+microcrystal.com/fileadmin/Media/Products/RTC/App.Manual/RV-8063-C7_App-
+Manual.pdf) |
+| 3 | Ran bounded blame on both writes and the IRQ handler, inspected
+the introducing and related commits, checked release and `HEAD` ancestry
+with `merge-base --is-ancestor`, read the file and author histories, and
+compared the candidate parent with local `HEAD`. These establish v5.7 as
+the first release and show no missing prerequisite. |
+| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read the 11-message thread,
+earlier revision history, reviewer concern, author response, and
+maintainer reply. Direct lore web fetches were blocked. The b4 archive
+interface and mailing-list mirrors supplied the thread, and targeted
+archive searches found no separate field report or stable-specific
+discussion. |
+| 5 | No semcode tool was available. Traced the driver, clock core, RTC
+ioctl, timer queue, IRQ work, and device read queue in source. Corrected
+an initial filename lookup to `drivers/rtc/dev.c`. A supplemental scan
+of 25 matching device-tree source files found no same-file labelled
+clock consumer, so no particular deployed board is claimed. |
+| 6 | Checked driver history and current content, dry-applied the diff,
+applied it to a temporary copy, built the object with the clock code
+enabled, and confirmed the callback symbols with `nm`. The working-tree
+driver remained clean. |
+| 7–8 | Checked `MAINTAINERS`, subsystem history, Kconfig, `.config`,
+probe conditions, and device match tables. Compiled and exercised both
+versions of the helper code against the register model. Only the
+original version lost AF. No physical RTC test was performed. |
+| 9 | Compared scope, user impact, testing, and applicability against
+`Documentation/process/stable-kernel-rules.rst`. The decision relies on
+the local code and verified register behavior. |
 
 **YES**
 
- tools/testing/selftests/rtc/rtctest.c | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+ drivers/rtc/rtc-pcf85063.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/tools/testing/selftests/rtc/rtctest.c b/tools/testing/selftests/rtc/rtctest.c
-index edc97bbd6a1a7..3588dacf41ffd 100644
---- a/tools/testing/selftests/rtc/rtctest.c
-+++ b/tools/testing/selftests/rtc/rtctest.c
-@@ -116,6 +116,7 @@ TEST_F_TIMEOUT(rtc, date_read_loop, READ_LOOP_DURATION_SEC + 2) {
- 	long iter_count = 0;
- 	struct rtc_time rtc_tm;
- 	time_t start_rtc_read, prev_rtc_read;
-+	struct timespec prev_mono, cur_mono;
+diff --git a/drivers/rtc/rtc-pcf85063.c b/drivers/rtc/rtc-pcf85063.c
+index af900fe8ae15e..a3af86456ccfc 100644
+--- a/drivers/rtc/rtc-pcf85063.c
++++ b/drivers/rtc/rtc-pcf85063.c
+@@ -431,7 +431,8 @@ static int pcf85063_clkout_set_rate(struct clk_hw *hw, unsigned long rate,
+ 		if (clkout_rates[i] == rate)
+ 			return regmap_update_bits(pcf85063->regmap,
+ 				PCF85063_REG_CTRL2,
+-				PCF85063_REG_CLKO_F_MASK, i);
++				PCF85063_REG_CLKO_F_MASK | PCF85063_CTRL2_AF,
++				i | PCF85063_CTRL2_AF);
  
- 	if (self->fd == -1 && errno == ENOENT)
- 		SKIP(return, "Skipping test since %s does not exist", rtc_file);
-@@ -126,25 +127,31 @@ TEST_F_TIMEOUT(rtc, date_read_loop, READ_LOOP_DURATION_SEC + 2) {
+ 	return -EINVAL;
+ }
+@@ -460,7 +461,8 @@ static int pcf85063_clkout_control(struct clk_hw *hw, bool enable)
+ 	}
  
- 	rc = ioctl(self->fd, RTC_RD_TIME, &rtc_tm);
- 	ASSERT_NE(-1, rc);
-+	clock_gettime(CLOCK_MONOTONIC, &prev_mono);
- 	start_rtc_read = rtc_time_to_timestamp(&rtc_tm);
- 	prev_rtc_read = start_rtc_read;
+ 	return regmap_update_bits(pcf85063->regmap, PCF85063_REG_CTRL2,
+-					PCF85063_REG_CLKO_F_MASK, buf);
++				  PCF85063_REG_CLKO_F_MASK | PCF85063_CTRL2_AF,
++				  buf | PCF85063_CTRL2_AF);
+ }
  
- 	do  {
- 		time_t rtc_read;
-+		time_t delta_s = 0;
- 
- 		rc = ioctl(self->fd, RTC_RD_TIME, &rtc_tm);
- 		ASSERT_NE(-1, rc);
-+		clock_gettime(CLOCK_MONOTONIC, &cur_mono);
- 
- 		rtc_read = rtc_time_to_timestamp(&rtc_tm);
-+		delta_s = cur_mono.tv_sec - prev_mono.tv_sec;
-+
- 		/* Time should not go backwards */
- 		ASSERT_LE(prev_rtc_read, rtc_read);
--		/* Time should not increase more then 1s at a time */
--		ASSERT_GE(prev_rtc_read + 1, rtc_read);
-+		/* Time should not increase more then elapsed time + 1s */
-+		ASSERT_GE(prev_rtc_read + delta_s + 1, rtc_read);
- 
- 		/* Sleep 11ms to avoid killing / overheating the RTC */
- 		nanosleep_with_retries(READ_LOOP_SLEEP_MS * 1000000);
- 
- 		prev_rtc_read = rtc_read;
-+		prev_mono = cur_mono;
- 		iter_count++;
- 	} while (prev_rtc_read <= start_rtc_read + READ_LOOP_DURATION_SEC);
- 
+ static int pcf85063_clkout_prepare(struct clk_hw *hw)
 -- 
 2.53.0
 
