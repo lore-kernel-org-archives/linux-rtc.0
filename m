@@ -1,85 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=59.106.184.66
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797937394;
-	b=eO7zdNTtkFevtv6BCrKPX0EEDA98MDJTIdRX67u7xDAbO5/UbEJ/Yq3eeeu/FcBaO9vN
-	 waUYwjLfvFXhL2KzOe/h/rGEq1LRzfoo36Z3Lq2wtzA6vgdHjsBhJ9ZwJnLzxAwUBtl8V
-	 KM2MFAD9CNi0xmB5D3xPBX5GbCgbSLuFGhETzD/kPAz/5qu5m/JS3GHlmLNZ8cQ+QMtuR
-	 B0lqrh7/J3YvE0nLgtgWb57MlxWbOusI91LT5x6uqeuzl1GLemVk5w7P5WZ9Atlmarjj6
-	 VysK2AkC86HaBrqBpkKmga0moYfjmXFQLOVOChO+YefQaIwBqXq0xmzDj+oZXUKO2UA==
+	t=1797984603;
+	b=x9449T4CglwXkVY+FMGkR9tKHfBOypYnEyuOWXNMCHv8BNFXV/L9XTuIDiSygphwl8fC
+	 jEOzycEIguny6KFUD4Fj4JuZJpKNNYCJ/roQZO4sH7bx/x9tvCiaHxFjCb5L9DANOjl77
+	 zNFHbd6xv7KTPngc1V8U2oyKvfrqhltkSVc0TOZcGrzIZpEyPBmEu9OzCuvacJEpxvy82
+	 Hb6pUTgC6sbott41KYXX2fa+iXonXOBxQoJI2/ox4CJfQZ6vfQn31UjchvLre7PN4eTNX
+	 8j9CiWEzu9WFdWXDhiA3NXgQojoOQ9MQBijPjpMbClpQtF+Bt4Zcd/XER/Xmf9+1UTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797937394;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:To:
-	 Cc:In-Reply-To:References:Date:Message-Id:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=QUPjILivMUnKdPX/vmOdIG95Mb1k/U+agjqtkyw1pvA=;
-	b=sjCnnp/LvOpoXiRdrflsACaIphIViLfFYz0GU5ocdYB3ahQP8Yr1sDeLMhkdJZRd7H6r
-	 WWlYe9YA6lFzqgL28sEpmrY5RinI6/J6E8rWuf6zja5coKtfjuGnV3SBwo7Vl+uP3gssM
-	 KrvhxFjIRbYEMEwrwWlSS95PvCczj/LvTaAo4kcqGnWrPUzSMDD8tm7ms/wTASvWbTSnP
-	 rDXRIzU/aHDQ0RVhcZ6FoRCAIAxQT6BA18MWlv3c4FwUgaPMfyJKHF88eJe1GKPvmgRGy
-	 YRnHqA07EFPfJqIYMiNxdOphBTnFVp3ri+3AaJ2S+/Onb0t+F5vvQPbiC/DWXjJ5gYA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797984603;
+	h=DMARC-Filter:Received:DKIM-Signature:Content-Transfer-Encoding:
+	 X-Listid:MIME-Version:List-Unsubscribe-Post:List-Unsubscribe:
+	 X-Ip-Auth:From:To:Subject:Message-ID:Date:Content-Type;
+	bh=ilVgsSIKmIuZXfSIBqfJEcpZYLTEfd5NG23tWUquJRU=;
+	b=2yD2YfbBH1kWfwafCMhVfPAcV4/oGotHEoykPMG6fVBmdOcvQQyJAshdQjq/pWr95465
+	 ffQWdXR804XrTMP6d1ULmMlWgUEF1+ukDobE/UyrJ9We02i8T4/nJiaYOsL4efO06bTjP
+	 6aU4R6/nJMMNoR5k3ncvICRf2cUNo3k4/tV/g4h8apKPg45i6OngY87XSrbNyHtnZMcD5
+	 KDcI4t+wTRilVBmBy8ImFT7tzUmNcTJeuAe431wwkErNFvR6X6+rN6HhH2aa39CWgcW0N
+	 No9eUJwNicVqh/204MDqYQzsDyBMVMMEM4y3Wm+lLvmbcuiEI06BVnjjZqXk/T5cByg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=baylibre.com;
-	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=UAdMFmiT;
-	arc=none smtp.remote-ip=209.85.128.42
-Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=j-pet-hotel.jp;
+	spf=pass smtp.mailfrom=blh4s.7028.manager.combzmail.jp;
+	dkim=pass header.d=trust.mailmsg.net header.i=@trust.mailmsg.net header.a=rsa-sha256 header.s=tps-dkim header.b=Oqi5aFkg;
+	arc=none smtp.remote-ip=59.106.184.66
+Received: from blh4s.7028.manager.combzmail.jp (blh4s.7028.manager.combzmail.jp [59.106.184.66])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DF45606A31A
-	for <linux-rtc@vger.kernel.org>; Tue, 22 Dec 2026 11:03:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6DF45606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83140606A31A
+	for <linux-rtc@vger.kernel.org>; Wed, 23 Dec 2026 00:10:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 83140606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=j-pet-hotel.jp
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=blh4s.7028.manager.combzmail.jp
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=UAdMFmiT
-Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bdc862b885so7052275e9.2
-        for <linux-rtc@vger.kernel.org>; Tue, 22 Dec 2026 03:03:13 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1797937392; x=1798542192; darn=vger.kernel.org;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=QUPjILivMUnKdPX/vmOdIG95Mb1k/U+agjqtkyw1pvA=;
-        b=UAdMFmiTVz97lBxy3IQymBeuzvVNknFfQeRRAu0cztyJMkkTPr19bIfHLRB4uDQ2JX
-         GgmWLEeyNGSIS4JccFxso6AeLuP3Lf6IdJ8VMnjoGB7Vd9NvJAEamsrr95FI8ilu8NiU
-         yT84WVEDiD5bikJpi47/PhQDWNvdoXnVKQ3Q8ZpXS4SPvErLSUMsVxumsVDp0F5CbBlO
-         /NtkH2wOEZ4uvvWzd2ifdoJLOY0dHZl2rRhCZYjwVm9FuxQg3tdKQTjP26Jc4VRbYSVM
-         tup2Ia0G7WC3WGJ8O98GQUbadKZWUtixzzaaA9iI8vq4xqNW40sMVulsyhhF3CqDWbev
-         poDQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797937392; x=1798542192;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=QUPjILivMUnKdPX/vmOdIG95Mb1k/U+agjqtkyw1pvA=;
-        b=zra6vBfe/qFWLVuOsuzmihGOwIUT44BUWFIuP+ro8lZX+TTA3u6B8DsbE/8mpzL6li
-         XBSSfdTo/BXTTNLpEQB3Vv1Ay4tmNHVY4pAM6VLUuC5odB0rT+PHpsmSK7h/KDvXB1/o
-         sWGSs7KJtGTRFC6xLTTBb4Q6XhP149Qj8jT/r8bYD1PPw2m++WUn3lt1s44ehZixP1PF
-         uqwmchYKAOLvncoiEI/z99JiMX1UzhnF9EiRs4A03BF5bzqNJ6ASQrcIvGwlF4j05P89
-         ZNeCEs2CLKLr19ecvIwq2pkV27L7kXO8uyQ3u/UyvC2dPNmkLTDk/Syh7j+gFrhT7zzz
-         Xj+g==
-X-Forwarded-Encrypted: i=1; AL+hErF7s568e0skpQ5ZbC3AOYDjr4t3riv2KpXEfog7mo7sDfvO061CFYJ3jGk3wthd8kMrgwvqhTgUeCU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uELSHKQHmypvzK4Ex/vYY4BqNIBbqfW37HA3MqNFEtjo3KoLiYy
-	DLFeyIFs+jMXKU2MixefPDrxsIRhKNkb+n2StnSXQJqFroY8z0wJF9O3sygW5fH0pBo=
-X-Gm-Gg: AZFdTZd/cIT0DP5eUxRR+8C4LaGc3552gER3bO+X+l4bJ5gbqFVf/mSQilTu3wN+DYe
-	LvTWNO6aCXyi2EsmZeAJlB1lvY3xGuwwgAPzDGetpe7cd5x5TrBtgn0w+revZBum6I9Wr1uDgmE
-	i1BzRnOl7GRYb//Sxx0LM7Yy8NdpbaHLtzfdCC8VzO290LnRVpL0cr9WpV+jbZ45NEjtypO309N
-	WQpPQexvDXaHKikb+pRDmaevsXJKvwDA48LU7zioMRXJc+Vxv72GT6kzgBPmbJ2DDmlRC9r62Aq
-	hbPF2oX2O8I9PWLxHos2irZKLpYa3jmPwwP5GOSR9IBN1pYn7FKRUYZTK40K9Ds+X4OtDdLaiJ/
-	CdyZxz5GyXGcczyy3bdG8BcmOXdXMjga6/LcdQsOKj2tl6nmjnAPO8R4Ov16Y+maatbE10zNnbD
-	QpQmUkij1PnnzjmC49gSZ0UAoYXMKFBP/I+fgM1pjUIBubAjcMGm9QlyIRZsElil6eRdhxXJmhW
-	HgNWSTcgjp3jJlH/LySRAkPVZXGJv97zSfJOaGixq608xq47NtlMmQAv3YyqRVfXXR+eVnniknr
-	ZdyT/eaVjk5MPS4D4X56GQNfOBVBi0tgihK3EqOnaTTFNks=
-X-Received: by 2002:a05:600c:1989:b0:4bd:b2e4:98a1 with SMTP id 5b1f17b1804b1-4bdcf8aae73mr27633735e9.14.1797937389364;
-        Tue, 22 Dec 2026 03:03:09 -0800 (PST)
-Received: from [127.0.1.1] ([151.42.79.162])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda4aee05fsm217394625e9.4.2026.12.22.03.03.08
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 03:03:08 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=trust.mailmsg.net header.i=@trust.mailmsg.net header.a=rsa-sha256 header.s=tps-dkim header.b=Oqi5aFkg
+Received: by blh4s.7028.manager.combzmail.jp (ESMTPstandard, from userid 0)
+	id 4jvC6p4NdCz1W; Wed, 23 Dec 2026 00:09:54 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=trust.mailmsg.net;
+ h=Content-Type: Date: Message-ID: Subject: To: From: List-Unsubscribe:
+ List-Unsubscribe-Post: MIME-Version: Content-Transfer-Encoding: from:
+ sender: sender: reply-to: reply-to: subject: date: message-id: to: cc: cc:
+ bcc: bcc: mime-version: content-type: content-transfer-encoding:
+ content-id: content-id: content-description: content-description:
+ resent-date: resent-date: resent-from: resent-from: resent-sender:
+ resent-sender: resent-to: resent-to: resent-cc: resent-cc:
+ resent-message-id: resent-message-id: in-reply-to: in-reply-to:
+ references: references: list-id: list-id: list-help: list-help:
+ list-unsubscribe: list-unsubscribe-post: list-subscribe: list-subscribe:
+ list-post: list-post: list-owner: list-owner: list-archive: list-archive;
+ q=dns/txt; s=tps-dkim; t=1797984215; x=1798013015;
+ bh=ilVgsSIKmIuZXfSIBqfJEcpZYLTEfd5NG23tWUquJRU=;
+ b=Oqi5aFkgGHenDiWdexSLXQIeappcD0jeTL1gYxCTTAYGLn9br+Rm1w5aiFrwNG9ls0h8HUMuk
+ X0ZPEmJUqyLwjQJI3hpe83ntL04+AnMXNHRUL5N0oo7lw2jWTeizKhVEK89zNLVcctWqZoFYQIw
+ 4m0IZm8MwinEHWIjQSximk2MpP2niwOo5Fba1VWTyrALEl4/X7zA2A0WwctuBu2IdO+C6hxUnb5
+ qsut7oZ0SDKrDc04+kKKW2WcSxPA/KSUS2NG6WmEy2bIL3iTVyDQhNg10XxD0vlMORZs6PQi2bI
+ hTR1XKvGbMxHMFZBXdzAXWS/Tyf+MWnZCLDbFef86oIQ==
+Content-Transfer-Encoding: base64
+X-Listid: Publication-484fbba8ebd54221ac1d483a20520402
 X-Mailing-List: linux-rtc@vger.kernel.org
 List-Id: <linux-rtc.vger.kernel.org>
 List-Post: <mailto:linux-rtc@vger.kernel.org>
@@ -89,45 +65,74 @@ List-Unsubscribe: <mailto:linux-rtc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rtc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH] rtc: meson-vrtc: arm the wake-up alarm at power-off
-From: Valerio Setti <vsetti@baylibre.com>
-To: Jerome Brunet <jbrunet@baylibre.com>
-Cc: Alexandre Belloni <alexandre.belloni@bootlin.com>, 
- Neil Armstrong <neil.armstrong@linaro.org>, 
- Kevin Hilman <khilman@baylibre.com>, 
- Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
- linux-rtc@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-amlogic@lists.infradead.org
-In-Reply-To: <20261217-amlogic-shutdown-rtc-v1-1-da21eb89012b@baylibre.com>
-References: <20261217-amlogic-shutdown-rtc-v1-1-da21eb89012b@baylibre.com>
-Date: Tue, 22 Dec 2026 12:02:57 +0100
-Message-Id: <179793737771.1530479.1791821394081983382.b4-review@b4>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=635; i=vsetti@baylibre.com;
- h=from:subject:message-id; bh=HLkcaL8fl6EF1GX1mh+HVIhM+w3CChipYRyz4nYpvAM=;
- b=kA0DAAoW3kuTbdE6AQAByyZiAGsqWOmjkEgSUjlKn1PKzB2mWcXX/ijwKyep+85+/98Itt6wR
- Yh1BAAWCgAdFiEEBJfe+3B1JuEzYMlw3kuTbdE6AQAFAmsqWOkACgkQ3kuTbdE6AQAE8gEAzfIB
- bqf52ItnMixjzHfFviK4XvzzzvCZn3pZY6CwaxMBAJqYkmVoiHyslydON3tZo3dfSzrTkrjUpQE
- zhQZxjKQG
-X-Developer-Key: i=vsetti@baylibre.com; a=openpgp;
- fpr=0497DEFB707526E13360C970DE4B936DD13A0100
+List-Unsubscribe-Post: List-Unsubscribe=One-Click
+X-Ip-Auth:
+ a30u49679n8f19a57cb5c920c9a0c5a6435x81e26c9eee42i7ca188fl-1e4574e76534
+From: =?UTF-8?B?5pel5pys44Oa44OD44OI44Ob44OG44Or5Y2U5Lya?=
+ <info@j-pet-hotel.jp>
+To: linux-rtc@vger.kernel.org
+Subject: =?UTF-8?B?44Oa44OD44OI44Ob44OG44Or44Gu5paw6KaP44Kq?=
+ =?UTF-8?B?44O844OK44O85Yuf6ZuG?=
+Message-ID: <1culvRQUvf60117r5M0InO-1797984118927@j-pet-hotel.jp>
+Date: Wed, 23 Dec 2026 00:01:58 +0000
+Content-Type: text/plain; charset=utf-8
 
-> The firmware of Amlogic's system control processor wakes the system the
-> number of seconds in AO_DEBUG_REG2 after it goes down. The driver writes
-> it at suspend only, so an alarm set before a power-off, such as with
-> "rtcwake -m off", never powers the system back on.
-> 
-> Arm the alarm in the shutdown callback as well, at power-off only: on
-> reboot, the register would keep an alarm for the next power-off.
-> 
-> Signed-off-by: Jerome Brunet <jbrunet@baylibre.com>
->
-
-Tested on an OdroidC2 (GXBB) board and it works fine.
-
-Tested-by: Valerio Setti <vsetti@baylibre.com>
-
--- 
-Valerio Setti <vsetti@baylibre.com>
+44CACuOAgArjgIDlnLDln5/jgafmhJvniqzjgpLlronlv4PjgZfjgabpoJDjgZHjgonjgozjgosK
+44CA44Oa44OD44OI44Ob44OG44Or44O744OI44Oq44Of44Oz44Kw5LqL5qWt44KS5aeL44KB44G+
+44Gb44KT44GL44CCCuOAgArjgIAK44CA4pag44CA44OV44Op44Oz44OB44Oj44Kk44K644K344K5
+44OG44Og6Kqs5piO5Lya44CA4pagCuOAgArjgIDjgIDjgIDmhJvniqzlrrbjga7jgqrjg7zjg4rj
+g7zlpJrmlbDvvIEK44CA44CA44CA44Oa44OD44OI44Ob44OG44Or44O744OI44Oq44Of44Oz44Kw
+44K144Ot44OzIOKAnE9ORSBMVUtF4oCdCuOAgOOAgOOAgOKAu+e1jOmok+OChOizh+agvOOBjOeE
+oeOBj+OBpuOCguWni+OCgeOCieOCjOOBvuOBmQrjgIAK44CA4pag44CA6ZaL5YKs5pa55byPCuOA
+gOOAgOOAgOOCquODs+ODqeOCpOODs++8iOeUs+i+vOW+jOOBq+WPguWKoOaWueazleOCkuOBlOah
+iOWGhe+8iQrjgIAK44CA4pag44CA5pel56iLCuOAgOOAgOOAgDHmnIg55pel77yI5Zyf77yJMTI6
+MzAtMTM6MzAK44CA44CA44CAMeaciDEx5pel77yI5pyI77yJMTE6MDAtMTM6MDAK44CA44CA44CA
+MeaciDEx5pel77yI5pyI77yJMTM6MDAtMTQ6MDAKCuOAgOKWoOOAgOWumuWToQrjgIDjgIDjgIDl
+kITlm54g6ZmQ5a6aNeWQjQrjgIAK44CA4pag44CA44GU6KaW6IG044O76Kmz57Sw44Gv44GT44Gh
+44KJCuOAgOOAgOOAgGh0dHBzOi8vb25lbHVrZS1mYy13ZWJpbmFyLmpwL2xwLwrjgIAK44CACuOA
+gOOBiuS4luipseOBq+OBquOCiuOBvuOBmeOAggrjgIAK44CA44Oa44OD44OI44Ob44OG44Or44O7
+44OI44Oq44Of44Oz44Kw44K144Ot44Oz44GuCuOAgOODleODqeODgeODo+OCpOOCuuiqrOaYjuS8
+muOBruOBlOahiOWGheOBp+OBlOOBluOBhOOBvuOBmeOAggoK44CA44Oa44OD44OI44Ob44OG44Or
+44Go44OI44Oq44Of44Oz44Kw44K144O844OT44K544KS5o+Q5L6b44GZ44KLCuOAgE9ORSBMVUtF
+77yI44Ov44Oz44Or44O844Kv77yJCuOAgArjgIDjg6/jg7PjgaHjgoPjgpPjgYzlpb3jgY3jgZnj
+gY7jgovlibXmpa3ogIXjgYwK44CA44Oa44OD44OI44Ob44OG44Or44Gr6aCQ44GR44Gf44Go44GN
+44Gr5oSf44GY44GfCuOAgOS4jeWuieOChOaAneOBo+OBn+OBk+OBqOOCkuaWveioreOBpeOBj+OC
+iuOBq+a0u+OBi+OBl+OBpuOBhOOBvuOBmeOAggrjgIAK44CACuOAgOS+i+OBiOOBsOODr+ODs+OB
+oeOCg+OCk+OBjOaziuOBvuOCi+OBqOOBjeOBq+OAgeWwkeOBl+OBp+OCggrjgIDluoPjgY/jgIHl
+v4PlnLDjgojjgY/pgY7jgZTjgZfjgabmrLLjgZfjgYTjgajjgYTjgYbmgJ3jgYTjgYvjgokK44CA
+6YmE44Gu44Ky44O844K444Gn44Gv44Gq44GP44Kq44O844OA44O844Gn6IG35Lq644GV44KT44Gr
+CuOAgOOAjOOBiumDqOWxi+OAjeOCkuS9nOOBo+OBpuOBhOOBn+OBoOOBhOOBpuOBhOOBvuOBmeOA
+ggrjgIAK44CA44Gd44GG44GX44Gf5oSb54qs5a6255uu57ea44Gu44GN44KB57Sw44GL44GE44K1
+44O844OT44K544GM5pSv5oyB44GV44KMCuOAgOWIqeeUqOOBl+OBn+aWueOBr+mrmOOBhOeiuueO
+h+OBp+ODquODlOODvOODiOOBl+OBpuOBj+OCjOOBvuOBmeOAggrjgIAK44CACuOAgOaXpeacrOOB
+p+OBr+OBhOOBvuOChOOAjDjkuJbluK/jgasx5LiW5biv44CN44GM44Oa44OD44OI44KS6aO844GG
+44G+44Gn44GrCuOAgOWil+OBiOOBpuOBjeOBvuOBl+OBn+OBjOOAgeODmuODg+ODiOODm+ODhuOD
+q+OBr+OBvuOBoOOBvuOBoOW6l+iIl+aVsOOBjArjgIDotrPjgorjgabjgYTjgarjgYTjgZ/jgoHj
+gIHku4rlvozjgoLmiJDplbfjgYzmnJ/lvoXjgafjgY3jgb7jgZnjgIIK44CACuOAgArjgIDjgZPj
+gZPjgb7jgafjgZPjga7mlofnq6DjgpLoqq3jgb7jgozjgZ/jgajjgYTjgYbjgZPjgajjga/jgIEK
+44CA44GC44Gq44Gf44KC44Ov44Oz44Gh44KD44KT44GM5aSn5aW944GN44Gq44Gu44Gn44Gv44Gq
+44GE44Gn44GX44KH44GG44GL44CCCuOAgArjgIDjg6/jg7Pjg6vjg7zjgq/jga5GQ+OCquODvOOD
+iuODvOanmOOCguaEm+eKrOWutuOBjOWkmuOBj+OAgeS4reOBq+OBrwrjgIDjgZToh6rouqvjgYzl
+iKnnlKjogIXjgaDjgaPjgZ/jgIHjgajjgYTjgYbmlrnjgoLjgYTjgonjgaPjgZfjgoPjgYTjgb7j
+gZnjgIIK44CACuOAgOiqrOaYjuS8muOBq+OBpuips+OBl+OBhOODk+OCuOODjeOCueODouODh+OD
+q+OCkuOBiuS8neOBiOOBl+OBvuOBmeOBruOBp+OAgQrjgIDmlrDopo/kuovmpa3jgpLmjqLjgZfj
+gabjgYTjgovmhJvniqzlrrbjga7ntYzllrbogIXmp5jjga8K44CA44GT44Gu5qmf5Lya44Gr44Gc
+44Gy44GU5Y+C5Yqg44GP44Gg44GV44GE44CCCuOAgArjgIDlnLDln5/jga7jg5rjg4Pjg4jjg6nj
+gqTjg5XjgpLosYrjgYvjgavjgZfjgIHmhJvniqzjgYzlronlv4PjgZfjgaYK44CA6YGO44GU44Gb
+44KL56m66ZaT44KS5LiA57eS44Gr44Gk44GP44Gj44Gm44GE44GN44G+44GX44KH44GG44CCCuOA
+gArjgIAK44CA4pag44CA44OV44Op44Oz44OB44Oj44Kk44K644K344K544OG44Og6Kqs5piO5Lya
+44CA4pagCuOAgArjgIDjgIDjgIDmhJvniqzlrrbjga7jgqrjg7zjg4rjg7zlpJrmlbDvvIEK44CA
+44CA44CA44Oa44OD44OI44Ob44OG44Or44O744OI44Oq44Of44Oz44Kw44K144Ot44OzCuOAgOOA
+gOOAgOKAnE9ORSBMVUtF77yI44Ov44Oz44Or44O844Kv77yJ4oCdCuOAgArjgIDilqDjgIDjgZTo
+ppbogbTjga/jgZPjgaHjgokK44CA44CA44CAaHR0cHM6Ly9vbmVsdWtlLWZjLXdlYmluYXIuanAv
+bHAvCuOAgAoqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioq
+KioqKioqKioqKioqKioqKioqKioqKgrmnKzjg6Hjg7zjg6vjga7jgZTkuI3opoHjgarmlrnjgavj
+ga/lpKflpInjgZTov7fmg5HjgpLjgYrjgYvjgZHjgYTjgZ/jgZfjgb7jgZfjgZ/jgIIK44GK5omL
+5pWw44GK5o6b44GR44GX44G+44GZ44GM44CB44Oh44O844Or5LiN6KaB44Gu44GK5omL57aa44GN
+44GvCuS4i+iomFVSTOOCiOOCiuOBiumhmOOBhOOBhOOBn+OBl+OBvuOBmeOAggo844Oh44O844Or
+5YGc5q2i44OV44Kp44O844OgPgrjgIBodHRwczovL29uZWx1a2UtZmMtd2ViaW5hci5qcC9tYWls
+LwoqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioq
+KioqKioqKioqKioqKioqKgrml6XmnKzjg5rjg4Pjg4jjg5vjg4bjg6vljZTkvJrmoKrlvI/kvJrn
+pL4K5oSb55+l55yM5ZCN5Y+k5bGL5biC5Y2D56iu5Yy65YaF5bGxM+S4geebrjktMjMgM0YKVEVM
+OjA1Mi03ODQtODQxNgoqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioq
+KioqKioqKioqKioqKioqKioqKioqKioqKioqKgo=
