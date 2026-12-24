@@ -1,40 +1,40 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=59.106.184.66
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.16.62.121
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797984603;
-	b=x9449T4CglwXkVY+FMGkR9tKHfBOypYnEyuOWXNMCHv8BNFXV/L9XTuIDiSygphwl8fC
-	 jEOzycEIguny6KFUD4Fj4JuZJpKNNYCJ/roQZO4sH7bx/x9tvCiaHxFjCb5L9DANOjl77
-	 zNFHbd6xv7KTPngc1V8U2oyKvfrqhltkSVc0TOZcGrzIZpEyPBmEu9OzCuvacJEpxvy82
-	 Hb6pUTgC6sbott41KYXX2fa+iXonXOBxQoJI2/ox4CJfQZ6vfQn31UjchvLre7PN4eTNX
-	 8j9CiWEzu9WFdWXDhiA3NXgQojoOQ9MQBijPjpMbClpQtF+Bt4Zcd/XER/Xmf9+1UTA==
+	t=1798071096;
+	b=USu2sgCP9iYf5kwzRa9WdAzkKOJy6IHkeVpaW4MC2/9uBn34xlca1RgUtExPS7TgAMxH
+	 8tyPfd3CKwLEj6TPYbCR8c0vUzQGDU13GGxpUP/+bvO560zwHnFYeUfAUSvI+ieCX6rYt
+	 k5K+5x4rdKBb7hzfbtHYUcAwsI+dy4z6eGIniadJULDhvwiwdeNTdoqJA4vaDReBo/bly
+	 wqoKF7I9uX/94QWyUjKC6C3chXhzREf8ZSqgSLVkCGmKnJZy7Ql4ZnVxarSn7Gl6x4Gvu
+	 q6TrXVZ5c3VBrsqzwl4gABJfj4ZijWcif7iyTsqtROS0IYUUIGHwg3LJgV1rP+uDrCQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797984603;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798071096;
 	h=DMARC-Filter:Received:DKIM-Signature:Content-Transfer-Encoding:
 	 X-Listid:MIME-Version:List-Unsubscribe-Post:List-Unsubscribe:
 	 X-Ip-Auth:From:To:Subject:Message-ID:Date:Content-Type;
 	bh=ilVgsSIKmIuZXfSIBqfJEcpZYLTEfd5NG23tWUquJRU=;
-	b=2yD2YfbBH1kWfwafCMhVfPAcV4/oGotHEoykPMG6fVBmdOcvQQyJAshdQjq/pWr95465
-	 ffQWdXR804XrTMP6d1ULmMlWgUEF1+ukDobE/UyrJ9We02i8T4/nJiaYOsL4efO06bTjP
-	 6aU4R6/nJMMNoR5k3ncvICRf2cUNo3k4/tV/g4h8apKPg45i6OngY87XSrbNyHtnZMcD5
-	 KDcI4t+wTRilVBmBy8ImFT7tzUmNcTJeuAe431wwkErNFvR6X6+rN6HhH2aa39CWgcW0N
-	 No9eUJwNicVqh/204MDqYQzsDyBMVMMEM4y3Wm+lLvmbcuiEI06BVnjjZqXk/T5cByg==
+	b=0tQUDaAq0copZ4rZci4sLuOyHtZ1kB3W5gyffqO0oBGnzN2DQJ5YCKfBat0O6k6fGSne
+	 oerKcwAXvTIKfEjlCSZGKWyeWRxyNo+AlmzaoICb2OVkqVpuIrpinX4WF3wwZJ/kSExVo
+	 aaSuPHCvG8sy7Hs5HCoYMm4SGhd1LcFDaIxxdh15qLrQ2njzrNf/G+YWXsp4ZIoO4IgH8
+	 MQGBRmC0+dpqETHrWzxsWgOMD06ZApy7OmXoAi7lx74awC3+pN5q6rEIT8PiIbAqWGKW5
+	 Wm7ThjSTiUEtqhiibXJBPN9zYUJ3N/JQQVCCjNGHD/Vajxt8E5YBkHIQCpnJuUJZ7zw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=j-pet-hotel.jp;
-	spf=pass smtp.mailfrom=blh4s.7028.manager.combzmail.jp;
-	dkim=pass header.d=trust.mailmsg.net header.i=@trust.mailmsg.net header.a=rsa-sha256 header.s=tps-dkim header.b=Oqi5aFkg;
-	arc=none smtp.remote-ip=59.106.184.66
-Received: from blh4s.7028.manager.combzmail.jp (blh4s.7028.manager.combzmail.jp [59.106.184.66])
+	spf=pass smtp.mailfrom=blh4s.4306177.manager.combzmail.jp;
+	dkim=pass header.d=trust.mailmsg.net header.i=@trust.mailmsg.net header.a=rsa-sha256 header.s=tps-dkim header.b=GDwI9U9t;
+	arc=none smtp.remote-ip=160.16.62.121
+Received: from blh4s.4306177.manager.combzmail.jp (blh4s.4306177.manager.combzmail.jp [160.16.62.121])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83140606A31A
-	for <linux-rtc@vger.kernel.org>; Wed, 23 Dec 2026 00:10:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 83140606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74709606A31A
+	for <linux-rtc@vger.kernel.org>; Thu, 24 Dec 2026 00:11:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 74709606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=j-pet-hotel.jp
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=blh4s.7028.manager.combzmail.jp
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=blh4s.4306177.manager.combzmail.jp
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=trust.mailmsg.net header.i=@trust.mailmsg.net header.a=rsa-sha256 header.s=tps-dkim header.b=Oqi5aFkg
-Received: by blh4s.7028.manager.combzmail.jp (ESMTPstandard, from userid 0)
-	id 4jvC6p4NdCz1W; Wed, 23 Dec 2026 00:09:54 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=trust.mailmsg.net header.i=@trust.mailmsg.net header.a=rsa-sha256 header.s=tps-dkim header.b=GDwI9U9t
+Received: by blh4s.4306177.manager.combzmail.jp (ESMTPstandard, from userid 0)
+	id 4jvq685x4sz1P; Thu, 24 Dec 2026 00:11:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=trust.mailmsg.net;
  h=Content-Type: Date: Message-ID: Subject: To: From: List-Unsubscribe:
  List-Unsubscribe-Post: MIME-Version: Content-Transfer-Encoding: from:
@@ -47,15 +47,15 @@ DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=trust.mailmsg.net;
  references: references: list-id: list-id: list-help: list-help:
  list-unsubscribe: list-unsubscribe-post: list-subscribe: list-subscribe:
  list-post: list-post: list-owner: list-owner: list-archive: list-archive;
- q=dns/txt; s=tps-dkim; t=1797984215; x=1798013015;
+ q=dns/txt; s=tps-dkim; t=1798070567; x=1798099367;
  bh=ilVgsSIKmIuZXfSIBqfJEcpZYLTEfd5NG23tWUquJRU=;
- b=Oqi5aFkgGHenDiWdexSLXQIeappcD0jeTL1gYxCTTAYGLn9br+Rm1w5aiFrwNG9ls0h8HUMuk
- X0ZPEmJUqyLwjQJI3hpe83ntL04+AnMXNHRUL5N0oo7lw2jWTeizKhVEK89zNLVcctWqZoFYQIw
- 4m0IZm8MwinEHWIjQSximk2MpP2niwOo5Fba1VWTyrALEl4/X7zA2A0WwctuBu2IdO+C6hxUnb5
- qsut7oZ0SDKrDc04+kKKW2WcSxPA/KSUS2NG6WmEy2bIL3iTVyDQhNg10XxD0vlMORZs6PQi2bI
- hTR1XKvGbMxHMFZBXdzAXWS/Tyf+MWnZCLDbFef86oIQ==
+ b=GDwI9U9tiMXRUqY0eTwvgInT3g7g6VIW7bIMZwCcyEnAEpDM0xdoBWJsd7a3HSAybcqfN/AMQ
+ /rdAhSplFG0pIzk9EpHrJNSyIKTRXk1DMzRX518+zMW+lc+NDGTzvTGxbir8fJvULCm+0cKKp6R
+ dxHyT2SV26p4DjJEaKZc6fqN0Gq9WUVdiiGc/4HRLjdt2gpLv3F2n+wdXHA8Jo+piz89fm3uYDq
+ txn7sgl4k6DOKuc44kHrZUJQDw7PnGZUwX7+qIbwTNVzqTun+OCz5ujfgg7HP2Hma19/a6qxa0G
+ x1m64EuuhYq9Q6L4olfMS6BshOWOJg2B9b7bQ1RZtp/g==
 Content-Transfer-Encoding: base64
-X-Listid: Publication-484fbba8ebd54221ac1d483a20520402
+X-Listid: Publication-1b05ff281bfa4632aaf9c4ddf84a01f9
 X-Mailing-List: linux-rtc@vger.kernel.org
 List-Id: <linux-rtc.vger.kernel.org>
 List-Post: <mailto:linux-rtc@vger.kernel.org>
@@ -73,8 +73,8 @@ From: =?UTF-8?B?5pel5pys44Oa44OD44OI44Ob44OG44Or5Y2U5Lya?=
 To: linux-rtc@vger.kernel.org
 Subject: =?UTF-8?B?44Oa44OD44OI44Ob44OG44Or44Gu5paw6KaP44Kq?=
  =?UTF-8?B?44O844OK44O85Yuf6ZuG?=
-Message-ID: <1culvRQUvf60117r5M0InO-1797984118927@j-pet-hotel.jp>
-Date: Wed, 23 Dec 2026 00:01:58 +0000
+Message-ID: <1NB4yeHaWBcnTJYAZGMCrf-1798070545058@j-pet-hotel.jp>
+Date: Thu, 24 Dec 2026 00:02:24 +0000
 Content-Type: text/plain; charset=utf-8
 
 44CACuOAgArjgIDlnLDln5/jgafmhJvniqzjgpLlronlv4PjgZfjgabpoJDjgZHjgonjgozjgosK
