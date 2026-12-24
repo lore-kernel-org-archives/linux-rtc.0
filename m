@@ -1,61 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.16.62.121
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798071096;
-	b=USu2sgCP9iYf5kwzRa9WdAzkKOJy6IHkeVpaW4MC2/9uBn34xlca1RgUtExPS7TgAMxH
-	 8tyPfd3CKwLEj6TPYbCR8c0vUzQGDU13GGxpUP/+bvO560zwHnFYeUfAUSvI+ieCX6rYt
-	 k5K+5x4rdKBb7hzfbtHYUcAwsI+dy4z6eGIniadJULDhvwiwdeNTdoqJA4vaDReBo/bly
-	 wqoKF7I9uX/94QWyUjKC6C3chXhzREf8ZSqgSLVkCGmKnJZy7Ql4ZnVxarSn7Gl6x4Gvu
-	 q6TrXVZ5c3VBrsqzwl4gABJfj4ZijWcif7iyTsqtROS0IYUUIGHwg3LJgV1rP+uDrCQ==
+	t=1798099513;
+	b=l0cWpXiqqiJs2AOjGQRQj0kmWbmGo3tuwLVEAL+4yUcSg5zSG237HxoeOdLF3OphHZVZ
+	 8gQKTTNNRPIHi8o9OXj48LPwyHSveTuwVEtAbe+3qQk2LQ2YUFmUo3h7gbbtzYqW8JBss
+	 YaRVyrpvHSRDsmJsoqKJdJv1wSZhmruxDe31NSjSPvujO+M+g64xR5auMab3iY4uQVbcV
+	 e1QCWSEbDADBEP09+Ezh62sINcf2Q5RJ7/lmMGuhUOPGrDuGqgsPwbUNbIh3Vy4onslkx
+	 4ChD1UUviZsimrG9/Ww7vgmrpCYKR0YBA0pa8EXHySUkMiJX1bS+4BmHoz+PvuLtJVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798071096;
-	h=DMARC-Filter:Received:DKIM-Signature:Content-Transfer-Encoding:
-	 X-Listid:MIME-Version:List-Unsubscribe-Post:List-Unsubscribe:
-	 X-Ip-Auth:From:To:Subject:Message-ID:Date:Content-Type;
-	bh=ilVgsSIKmIuZXfSIBqfJEcpZYLTEfd5NG23tWUquJRU=;
-	b=0tQUDaAq0copZ4rZci4sLuOyHtZ1kB3W5gyffqO0oBGnzN2DQJ5YCKfBat0O6k6fGSne
-	 oerKcwAXvTIKfEjlCSZGKWyeWRxyNo+AlmzaoICb2OVkqVpuIrpinX4WF3wwZJ/kSExVo
-	 aaSuPHCvG8sy7Hs5HCoYMm4SGhd1LcFDaIxxdh15qLrQ2njzrNf/G+YWXsp4ZIoO4IgH8
-	 MQGBRmC0+dpqETHrWzxsWgOMD06ZApy7OmXoAi7lx74awC3+pN5q6rEIT8PiIbAqWGKW5
-	 Wm7ThjSTiUEtqhiibXJBPN9zYUJ3N/JQQVCCjNGHD/Vajxt8E5YBkHIQCpnJuUJZ7zw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798099513;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=zbrsSQrDQOtnLKxU4ZV0zA6lKbnTcZKiiuNMDEI9kpE=;
+	b=EoRPym1k2j4qAsAwzWoS0VjA1ftbhSI26w54M2+qKk1Ta5swK9R6ponp1V8eB8vVdV6P
+	 MkViL0bQVE8k8M4pK/GCDOJwk1RtuNl0C6NrnnVjokOX0WeoIR+rCu4kF3Ewygi6+5vgs
+	 w5h6flkB/TJokCbq5Xki4YdxXhS+uZQo5ehZMgWRaj3N2IZZ3aV07+6G3S/Jwvd3HBSX5
+	 D1FMZoAQVgJ2sJq/MX249wExQ0XpSQ4/PJc28B1r+LReunSIdo7oVKLjvodfcjbsEOnQj
+	 mrqyfoi1gUre8vSpO43qKZwj/FGYnqXNpw/9cYL8vJ3CJYSt/Yo5Dmo6yheRpYeqZ1Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=j-pet-hotel.jp;
-	spf=pass smtp.mailfrom=blh4s.4306177.manager.combzmail.jp;
-	dkim=pass header.d=trust.mailmsg.net header.i=@trust.mailmsg.net header.a=rsa-sha256 header.s=tps-dkim header.b=GDwI9U9t;
-	arc=none smtp.remote-ip=160.16.62.121
-Received: from blh4s.4306177.manager.combzmail.jp (blh4s.4306177.manager.combzmail.jp [160.16.62.121])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sZ5on3T3;
+	arc=none smtp.remote-ip=209.85.215.171
+Received: from mail-pg1-f171.google.com (mail-pg1-f171.google.com [209.85.215.171])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74709606A31A
-	for <linux-rtc@vger.kernel.org>; Thu, 24 Dec 2026 00:11:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 74709606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=j-pet-hotel.jp
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=blh4s.4306177.manager.combzmail.jp
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53F6B606A31A
+	for <linux-rtc@vger.kernel.org>; Thu, 24 Dec 2026 08:05:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53F6B606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=trust.mailmsg.net header.i=@trust.mailmsg.net header.a=rsa-sha256 header.s=tps-dkim header.b=GDwI9U9t
-Received: by blh4s.4306177.manager.combzmail.jp (ESMTPstandard, from userid 0)
-	id 4jvq685x4sz1P; Thu, 24 Dec 2026 00:11:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=trust.mailmsg.net;
- h=Content-Type: Date: Message-ID: Subject: To: From: List-Unsubscribe:
- List-Unsubscribe-Post: MIME-Version: Content-Transfer-Encoding: from:
- sender: sender: reply-to: reply-to: subject: date: message-id: to: cc: cc:
- bcc: bcc: mime-version: content-type: content-transfer-encoding:
- content-id: content-id: content-description: content-description:
- resent-date: resent-date: resent-from: resent-from: resent-sender:
- resent-sender: resent-to: resent-to: resent-cc: resent-cc:
- resent-message-id: resent-message-id: in-reply-to: in-reply-to:
- references: references: list-id: list-id: list-help: list-help:
- list-unsubscribe: list-unsubscribe-post: list-subscribe: list-subscribe:
- list-post: list-post: list-owner: list-owner: list-archive: list-archive;
- q=dns/txt; s=tps-dkim; t=1798070567; x=1798099367;
- bh=ilVgsSIKmIuZXfSIBqfJEcpZYLTEfd5NG23tWUquJRU=;
- b=GDwI9U9tiMXRUqY0eTwvgInT3g7g6VIW7bIMZwCcyEnAEpDM0xdoBWJsd7a3HSAybcqfN/AMQ
- /rdAhSplFG0pIzk9EpHrJNSyIKTRXk1DMzRX518+zMW+lc+NDGTzvTGxbir8fJvULCm+0cKKp6R
- dxHyT2SV26p4DjJEaKZc6fqN0Gq9WUVdiiGc/4HRLjdt2gpLv3F2n+wdXHA8Jo+piz89fm3uYDq
- txn7sgl4k6DOKuc44kHrZUJQDw7PnGZUwX7+qIbwTNVzqTun+OCz5ujfgg7HP2Hma19/a6qxa0G
- x1m64EuuhYq9Q6L4olfMS6BshOWOJg2B9b7bQ1RZtp/g==
-Content-Transfer-Encoding: base64
-X-Listid: Publication-1b05ff281bfa4632aaf9c4ddf84a01f9
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sZ5on3T3
+Received: by mail-pg1-f171.google.com with SMTP id 41be03b00d2f7-ce1d6df6071so1391736a12.3
+        for <linux-rtc@vger.kernel.org>; Thu, 24 Dec 2026 00:05:13 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798099513; x=1798704313; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=zbrsSQrDQOtnLKxU4ZV0zA6lKbnTcZKiiuNMDEI9kpE=;
+        b=sZ5on3T3CE97KOrhrPfELObdtvdYk+JeFrEjTa5np5P803wVTAFb7CxoqCqBwq5j0Q
+         VrRcHTq3JfMPRpHqsJk3me6W38EkCfonzjnX+kEKXgTxjNFaqrJjsfykILUaF18uSWFV
+         FUKnWtdecfGQOVhhRBEHXYhgM286HDVV9aukUKj5n99TcHMfrrGk134GLsCUC6P1/gqi
+         qFCxqfhZKl3IiRdUYkHIpDc17ZxcQQzN9+FhPBPBHpoR/tY+7uRblMj7Fmvqgkw7Pel7
+         T/FeLObTz5PzVN1+3ENN0VgYtXTROjiEhGoNRR5YJMlxS9BSfSpprRZUWUquUvxussrC
+         TD3w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798099513; x=1798704313;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=zbrsSQrDQOtnLKxU4ZV0zA6lKbnTcZKiiuNMDEI9kpE=;
+        b=bd738Pkh/cVka9pi1vPSfHFXFbC+cM1TBS+DOcyJw7PD+cAiN4+Nj4wBc2O6J75sBJ
+         0Wqc6x6levVEdEkVJi4+WXQEXDHye/2jsqmwMwb5ePK93JjC79EVaCe0xgoJjenbZl0j
+         R0lbkq2ekRzHDP3NMaGcpaZuNHJJ+4XpvW2CqC4iF+Wc8ca7SFw1nCeVlcFfiZDheQWJ
+         lL3T2AnVmt/k2S52lmaoJjlvmoOZlatc+QMq/TDPrPHZOqktByudMxe9SUJYO+OudtYv
+         G33KMF43NWCtdJw/L2011ZN2T4nCNIkPo8dqxeZgA3D/kRkwyyh8/0DAecT/p3yVBkoT
+         xTXA==
+X-Forwarded-Encrypted: i=1; AL+hErEeHZ792P4ScUWypMKizmPgAd22Ep4LRTnRyGBFS9aaxOQKVuTvKXos89OjoWluzvJmov95PTa4dbM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH1FMM0DV1vhaZm96a1bh32hVTtoFY4xjvTvnJQLGlWohxq6/aM
+	E78eMUoNS7JKRxNNlaNpV/fAptZyUv0lOHxi/ooCndKj+NLJWeQlFfHA
+X-Gm-Gg: AZFdTZcoEGijdZ/8X0Qp66AAMw5KChWARkIDYaB0k8d7eZUvVZczTShL5BqHUhD8vuc
+	HQfR+hfk7fyRThtwBiBw1uDYwJ/r1wmI9l5BlMXLFT23mwJbwc4VYSIpPK3t6tsRE9btifGUS27
+	s5Tg5YA8rILG5dBf/+nxWHEeG2PdfTdTzRtsv3J0WNPSbS73sRwQaryDBQ/3hDu8hdUA9VtRZ9t
+	WiLji2rqOeSBbfe3NDkwb0uEQRJOFh8pL3YPtK4AdlWCUssREjyu9vNm8v8ZvVrll5CLFtZdG6G
+	GTbGLNQ7Igxrb6v59n8LUVBLw4ALtTRiG2hyHBbzV9PJZDnSmU9eNRrF4nGRDvL3WtEs8Fprmw+
+	MGfemWK8FlyJdnIddjujH1Vc2e0A0k2G+9J60ogD+MLqW2Q+BcW1buLr/0OXLa/zw9YbPjuW7Em
+	kxBWJCZy2QahJ/9P8oe9K2Np9Yifr0A/8MUogmWj93P9XzBPEs85xRPDy/DP+5etOVthamNiv8O
+	NMfzxhWve5mecxQWabkPixkzcVKONhIkr2uLvLHs2FNmzRjjLU30AcCsd1kgdcpdXcyzUWrvCbO
+	OMFVolRx3l4HK56b4x18lJ8JeZz3/ziRQzKCDEbpqhMEi+JevA==
+X-Received: by 2002:a17:90a:e16:b0:3b9:b6cc:380f with SMTP id 98e67ed59e1d1-3bbbb7d3e3dmr4898038a91.41.1798099512603;
+        Thu, 24 Dec 2026 00:05:12 -0800 (PST)
+Received: from xa-004773.. ([187.54.48.131])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce41d361551sm13565361a12.30.2026.12.24.00.05.10
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 24 Dec 2026 00:05:12 -0800 (PST)
+From: Xingbang Liu <liu.airalert@gmail.com>
+To: cw00.choi@samsung.com,
+	krzk@kernel.org,
+	alexandre.belloni@bootlin.com
+Cc: linux-kernel@vger.kernel.org,
+	linux-rtc@vger.kernel.org,
+	Xingbang Liu <liu.airalert@gmail.com>
+Subject: [PATCH] rtc: max77686: Remove redundant zero error check
+Date: Thu, 24 Dec 2026 16:05:04 +0800
+Message-Id: <20261224080504.3533283-1-liu.airalert@gmail.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-rtc@vger.kernel.org
 List-Id: <linux-rtc.vger.kernel.org>
 List-Post: <mailto:linux-rtc@vger.kernel.org>
@@ -65,74 +97,32 @@ List-Unsubscribe: <mailto:linux-rtc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rtc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-List-Unsubscribe-Post: List-Unsubscribe=One-Click
-X-Ip-Auth:
- a30u49679n8f19a57cb5c920c9a0c5a6435x81e26c9eee42i7ca188fl-1e4574e76534
-From: =?UTF-8?B?5pel5pys44Oa44OD44OI44Ob44OG44Or5Y2U5Lya?=
- <info@j-pet-hotel.jp>
-To: linux-rtc@vger.kernel.org
-Subject: =?UTF-8?B?44Oa44OD44OI44Ob44OG44Or44Gu5paw6KaP44Kq?=
- =?UTF-8?B?44O844OK44O85Yuf6ZuG?=
-Message-ID: <1NB4yeHaWBcnTJYAZGMCrf-1798070545058@j-pet-hotel.jp>
-Date: Thu, 24 Dec 2026 00:02:24 +0000
-Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
 
-44CACuOAgArjgIDlnLDln5/jgafmhJvniqzjgpLlronlv4PjgZfjgabpoJDjgZHjgonjgozjgosK
-44CA44Oa44OD44OI44Ob44OG44Or44O744OI44Oq44Of44Oz44Kw5LqL5qWt44KS5aeL44KB44G+
-44Gb44KT44GL44CCCuOAgArjgIAK44CA4pag44CA44OV44Op44Oz44OB44Oj44Kk44K644K344K5
-44OG44Og6Kqs5piO5Lya44CA4pagCuOAgArjgIDjgIDjgIDmhJvniqzlrrbjga7jgqrjg7zjg4rj
-g7zlpJrmlbDvvIEK44CA44CA44CA44Oa44OD44OI44Ob44OG44Or44O744OI44Oq44Of44Oz44Kw
-44K144Ot44OzIOKAnE9ORSBMVUtF4oCdCuOAgOOAgOOAgOKAu+e1jOmok+OChOizh+agvOOBjOeE
-oeOBj+OBpuOCguWni+OCgeOCieOCjOOBvuOBmQrjgIAK44CA4pag44CA6ZaL5YKs5pa55byPCuOA
-gOOAgOOAgOOCquODs+ODqeOCpOODs++8iOeUs+i+vOW+jOOBq+WPguWKoOaWueazleOCkuOBlOah
-iOWGhe+8iQrjgIAK44CA4pag44CA5pel56iLCuOAgOOAgOOAgDHmnIg55pel77yI5Zyf77yJMTI6
-MzAtMTM6MzAK44CA44CA44CAMeaciDEx5pel77yI5pyI77yJMTE6MDAtMTM6MDAK44CA44CA44CA
-MeaciDEx5pel77yI5pyI77yJMTM6MDAtMTQ6MDAKCuOAgOKWoOOAgOWumuWToQrjgIDjgIDjgIDl
-kITlm54g6ZmQ5a6aNeWQjQrjgIAK44CA4pag44CA44GU6KaW6IG044O76Kmz57Sw44Gv44GT44Gh
-44KJCuOAgOOAgOOAgGh0dHBzOi8vb25lbHVrZS1mYy13ZWJpbmFyLmpwL2xwLwrjgIAK44CACuOA
-gOOBiuS4luipseOBq+OBquOCiuOBvuOBmeOAggrjgIAK44CA44Oa44OD44OI44Ob44OG44Or44O7
-44OI44Oq44Of44Oz44Kw44K144Ot44Oz44GuCuOAgOODleODqeODgeODo+OCpOOCuuiqrOaYjuS8
-muOBruOBlOahiOWGheOBp+OBlOOBluOBhOOBvuOBmeOAggoK44CA44Oa44OD44OI44Ob44OG44Or
-44Go44OI44Oq44Of44Oz44Kw44K144O844OT44K544KS5o+Q5L6b44GZ44KLCuOAgE9ORSBMVUtF
-77yI44Ov44Oz44Or44O844Kv77yJCuOAgArjgIDjg6/jg7PjgaHjgoPjgpPjgYzlpb3jgY3jgZnj
-gY7jgovlibXmpa3ogIXjgYwK44CA44Oa44OD44OI44Ob44OG44Or44Gr6aCQ44GR44Gf44Go44GN
-44Gr5oSf44GY44GfCuOAgOS4jeWuieOChOaAneOBo+OBn+OBk+OBqOOCkuaWveioreOBpeOBj+OC
-iuOBq+a0u+OBi+OBl+OBpuOBhOOBvuOBmeOAggrjgIAK44CACuOAgOS+i+OBiOOBsOODr+ODs+OB
-oeOCg+OCk+OBjOaziuOBvuOCi+OBqOOBjeOBq+OAgeWwkeOBl+OBp+OCggrjgIDluoPjgY/jgIHl
-v4PlnLDjgojjgY/pgY7jgZTjgZfjgabmrLLjgZfjgYTjgajjgYTjgYbmgJ3jgYTjgYvjgokK44CA
-6YmE44Gu44Ky44O844K444Gn44Gv44Gq44GP44Kq44O844OA44O844Gn6IG35Lq644GV44KT44Gr
-CuOAgOOAjOOBiumDqOWxi+OAjeOCkuS9nOOBo+OBpuOBhOOBn+OBoOOBhOOBpuOBhOOBvuOBmeOA
-ggrjgIAK44CA44Gd44GG44GX44Gf5oSb54qs5a6255uu57ea44Gu44GN44KB57Sw44GL44GE44K1
-44O844OT44K544GM5pSv5oyB44GV44KMCuOAgOWIqeeUqOOBl+OBn+aWueOBr+mrmOOBhOeiuueO
-h+OBp+ODquODlOODvOODiOOBl+OBpuOBj+OCjOOBvuOBmeOAggrjgIAK44CACuOAgOaXpeacrOOB
-p+OBr+OBhOOBvuOChOOAjDjkuJbluK/jgasx5LiW5biv44CN44GM44Oa44OD44OI44KS6aO844GG
-44G+44Gn44GrCuOAgOWil+OBiOOBpuOBjeOBvuOBl+OBn+OBjOOAgeODmuODg+ODiOODm+ODhuOD
-q+OBr+OBvuOBoOOBvuOBoOW6l+iIl+aVsOOBjArjgIDotrPjgorjgabjgYTjgarjgYTjgZ/jgoHj
-gIHku4rlvozjgoLmiJDplbfjgYzmnJ/lvoXjgafjgY3jgb7jgZnjgIIK44CACuOAgArjgIDjgZPj
-gZPjgb7jgafjgZPjga7mlofnq6DjgpLoqq3jgb7jgozjgZ/jgajjgYTjgYbjgZPjgajjga/jgIEK
-44CA44GC44Gq44Gf44KC44Ov44Oz44Gh44KD44KT44GM5aSn5aW944GN44Gq44Gu44Gn44Gv44Gq
-44GE44Gn44GX44KH44GG44GL44CCCuOAgArjgIDjg6/jg7Pjg6vjg7zjgq/jga5GQ+OCquODvOOD
-iuODvOanmOOCguaEm+eKrOWutuOBjOWkmuOBj+OAgeS4reOBq+OBrwrjgIDjgZToh6rouqvjgYzl
-iKnnlKjogIXjgaDjgaPjgZ/jgIHjgajjgYTjgYbmlrnjgoLjgYTjgonjgaPjgZfjgoPjgYTjgb7j
-gZnjgIIK44CACuOAgOiqrOaYjuS8muOBq+OBpuips+OBl+OBhOODk+OCuOODjeOCueODouODh+OD
-q+OCkuOBiuS8neOBiOOBl+OBvuOBmeOBruOBp+OAgQrjgIDmlrDopo/kuovmpa3jgpLmjqLjgZfj
-gabjgYTjgovmhJvniqzlrrbjga7ntYzllrbogIXmp5jjga8K44CA44GT44Gu5qmf5Lya44Gr44Gc
-44Gy44GU5Y+C5Yqg44GP44Gg44GV44GE44CCCuOAgArjgIDlnLDln5/jga7jg5rjg4Pjg4jjg6nj
-gqTjg5XjgpLosYrjgYvjgavjgZfjgIHmhJvniqzjgYzlronlv4PjgZfjgaYK44CA6YGO44GU44Gb
-44KL56m66ZaT44KS5LiA57eS44Gr44Gk44GP44Gj44Gm44GE44GN44G+44GX44KH44GG44CCCuOA
-gArjgIAK44CA4pag44CA44OV44Op44Oz44OB44Oj44Kk44K644K344K544OG44Og6Kqs5piO5Lya
-44CA4pagCuOAgArjgIDjgIDjgIDmhJvniqzlrrbjga7jgqrjg7zjg4rjg7zlpJrmlbDvvIEK44CA
-44CA44CA44Oa44OD44OI44Ob44OG44Or44O744OI44Oq44Of44Oz44Kw44K144Ot44OzCuOAgOOA
-gOOAgOKAnE9ORSBMVUtF77yI44Ov44Oz44Or44O844Kv77yJ4oCdCuOAgArjgIDilqDjgIDjgZTo
-ppbogbTjga/jgZPjgaHjgokK44CA44CA44CAaHR0cHM6Ly9vbmVsdWtlLWZjLXdlYmluYXIuanAv
-bHAvCuOAgAoqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioq
-KioqKioqKioqKioqKioqKioqKioqKgrmnKzjg6Hjg7zjg6vjga7jgZTkuI3opoHjgarmlrnjgavj
-ga/lpKflpInjgZTov7fmg5HjgpLjgYrjgYvjgZHjgYTjgZ/jgZfjgb7jgZfjgZ/jgIIK44GK5omL
-5pWw44GK5o6b44GR44GX44G+44GZ44GM44CB44Oh44O844Or5LiN6KaB44Gu44GK5omL57aa44GN
-44GvCuS4i+iomFVSTOOCiOOCiuOBiumhmOOBhOOBhOOBn+OBl+OBvuOBmeOAggo844Oh44O844Or
-5YGc5q2i44OV44Kp44O844OgPgrjgIBodHRwczovL29uZWx1a2UtZmMtd2ViaW5hci5qcC9tYWls
-LwoqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioq
-KioqKioqKioqKioqKioqKgrml6XmnKzjg5rjg4Pjg4jjg5vjg4bjg6vljZTkvJrmoKrlvI/kvJrn
-pL4K5oSb55+l55yM5ZCN5Y+k5bGL5biC5Y2D56iu5Yy65YaF5bGxM+S4geebrjktMjMgM0YKVEVM
-OjA1Mi03ODQtODQxNgoqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioq
-KioqKioqKioqKioqKioqKioqKioqKioqKioqKgo=
+When IS_ERR(info->rtc_dev) is true, PTR_ERR(info->rtc_dev)
+returns a negative error code. Therefore, the subsequent
+check for ret == 0 is unreachable.
+
+Remove the redundant check.
+
+Signed-off-by: Xingbang Liu <liu.airalert@gmail.com>
+---
+ drivers/rtc/rtc-max77686.c | 2 --
+ 1 file changed, 2 deletions(-)
+
+diff --git a/drivers/rtc/rtc-max77686.c b/drivers/rtc/rtc-max77686.c
+index fc7756c80240..178f74100277 100644
+--- a/drivers/rtc/rtc-max77686.c
++++ b/drivers/rtc/rtc-max77686.c
+@@ -782,8 +782,6 @@ static int max77686_rtc_probe(struct platform_device *pdev)
+ 	if (IS_ERR(info->rtc_dev)) {
+ 		ret = PTR_ERR(info->rtc_dev);
+ 		dev_err(&pdev->dev, "Failed to register RTC device: %d\n", ret);
+-		if (ret == 0)
+-			ret = -EINVAL;
+ 		goto err_rtc;
+ 	}
+ 
+-- 
+2.34.1
+
