@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798343765;
-	b=4pMDucmLHdKRWKtzy0qw1G+/uRrtUMGikpXXw1V5XZC48Pxt5nvlS0h8AXFwUX3FmrRI
-	 66nyLwKHHBLCWnDxH0L3MSuFTM6uWEuyOsBA7tYA+C964BKYOgzzbCfT72vmgfKDYKKCb
-	 YKST1DxF9p0Ex381xwGvmLHhK780FWO9BKoZIDJVZW+U8ionmasYZ0vjfsjEPDGc6kCBv
-	 8w+6Kr3O4kGzy3doalZ79DhXtCpMxF/uvbtTJaW62jLbKAw8EI8XGvdJQBwI+aYyDvrd6
-	 Yt4kj+t3xytEFwqEQ8TF7m4tm4kW+fP+Z79Mjw4kXtPKITBkNt0zYWfhSkgBBY/lOYg==
+	t=1798343767;
+	b=czQscl3rOrnqdjL7PQflWfYXmH9tE6RF+vIlGOu3xZuAY1FX9tMz5CcLyE+sfCU+qJal
+	 5R87ZEDNgn+YAVtzuAksJE62T69weYJZugjL4g2Cn1OTKy+FWxieKB4zMsNUyNaaUb6Ny
+	 Y+R7FfMzezskO38O1bJUG9DfEx08gh2fcjaa/Gb9QqSUPOWabHHq11nUEXylU2jaf9cBd
+	 M64Vy4060iV3bgXTGQpLj/CavD3W+SbPZiUpPCxXbeKdZygf2NYF/B07BwxCN7Ef1zhNp
+	 8+Y8tEjyYV6KbSpZh6XZrlks7PN8Dd4dcXnW1RAIGPZAgEDU3ta20MkmOG+dd+KC7xg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798343765;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798343767;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=f+eiIUrJcnNHtTQmQHNjo8rqfYrMUNq4vnLxHS9+v1s=;
-	b=c5YUJ4mUSD+TCkFapigMA4Aj7dnWOtcV0e743hIXjmAIhusUiA4NdEBe9A+yaVcnAUsI
-	 l7ptnLQCTBx2ShoWW5vD6Y7b4qbht1jGrl4DrYGZjLhKkfRbFPg+e1kK3RPBErmh0ASqs
-	 Goh8pq0IKo4NFbILoOI6GyLwhhGHaZG1r0tSLlga0Edh2iXQfZH85J+ZAOOgDQcm/ejvc
-	 fTVbcQV1/FGisA6knoHJCkthpgN3NOxq0jyOOrm/9CRoPplRJJDTmDoieF1NdN/RQfLhS
-	 5fxQenc34+jRlYTS5l9Mcya0JBo15JuwXsSlzguXfuGz32oRhbZgeVwoEUtARsB2Ccg==
+	bh=GRANltaB6jg/J8hK8W2xmJKeY/fjm/r8D77PXTkcowU=;
+	b=XetBT+vcAdC2/8m8xFKGxJwCL82EJa75eTQO2v+XKFgrkomxbjnxL+4xyy3lpOU+aw9Q
+	 YWkJSUkzjzARPbdwmNVKjVpGSHe+DwyMnXdl2p/+MiYeKxZvDZdT6J3UM43+fp1RNHOvc
+	 UPIY71xkxT5UbmV4HWX7CS9hG2Lq1XSZUCa6d6yHcM/QBfEWdsJcidBu3SKm7s1uPvDVm
+	 AcQivotu8XlNV60sYgBbNwgro9hk02wS1pFm5tMn2k/QDmVPgdAq7possVPNduKZVKdD/
+	 9sC6zqx0PKyLV+8mr09buMe+658Aqo9V5ais9bAS5eR/y7IoPwBIyjchpqt9BERlV+A==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZTtDxchE;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NOA6Nn9v;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71E4D60A260B;
-	Sun, 27 Dec 2026 03:56:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09A3360A2636;
+	Sun, 27 Dec 2026 03:56:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZTtDxchE
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NOA6Nn9v
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798343765;
-	b=gmc5iTEso7Ry2T/PWwVQJqGAlbE5nbsregm4+AxaV6tFqIrJnAXjRu9PGEWMJgjPkO2V
-	 VVf6D8gmrTxTRd/m+ccrYbn4fMNRjMFDjtgLs6IDHNHp4Tck9ETVsimJDQwINJZRpG9UB
-	 ZWTe1l4rfmYbEgMmpp6OGO7b+eysqvIAblF6Y6rKYhrQG+ZuX2xk/2M7s+vCBU7znnsKk
-	 ucap9sbZNENkuAbndwRsYXzM0KxE56KT4elZm3O2glEg+zuYEMU1nehtPT6XI3B/aZzCg
-	 yYuggWSZzxx9cuk2hhbuWZ/EGGJdf5mzDfUtU1WRH6aGGNjsJNtOwGyQc4WJeqt9huw==
+	t=1798343766;
+	b=VAELHn8pHwTIqFhHlxm9Bn8Q1NGKko0o11yfsPF1Ev253y4BpTXc2CSxBKyX4JNk4kuO
+	 Udx/+mnpxOHgcrB4zfvKhhR2q0YD/fxdz55NdEgveYpEUtIbzJwROpDn0bMaIWFBcpC9C
+	 N4mYJWf2otc2+EPNDftVEHiI+aVVMFyW5kQ/yTQyZmN7gZSIWlE6UloEvTBP8dA3OMR4R
+	 A/N7wSbLY5SQNXEfvVN2IOeKmI3+c3+DyZxvGES+YP9ca1WNIPTmCQJJM7ryId+Bvu0Q0
+	 PV+bbF/PaRtaWgVLWNXpkhPgncIWqKKAB9qFrdCKkOcWmg5xlMyyD33gyDvOj77uoNA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798343765;
+	c=relaxed/relaxed; t=1798343766;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=f+eiIUrJcnNHtTQmQHNjo8rqfYrMUNq4vnLxHS9+v1s=;
-	b=jQoblEZ7+JPRg/yZjZqDU7sp1YHxcZnzK52vqsGM5snSXlB1y5ezlql2g6t+wYJhXVn2
-	 Z4L8ErpIxqki1Lp3vZ+ZgY8cDHata4mFwqCrWwXOKRQNHbCIvlCZSv7NbqregBtAdDb3U
-	 vKilB/Z0OIRD4+7kdASD1AkUrmVIrODBRFoDcBkceho755oIwBR3RbsNnCMq593NDKMgW
-	 PGBgAPxCp3wF5c413JxYoQLy7YID6Cmj6IKbzU8vRDGKBcKDhWcJGq97m+xDqmvjXcDj0
-	 hxluxy6lQ7S2UaVtGMOI3+Qb3GBzXWb/TcPNTAxLXlpTTSm7qRA91pUgbx9WAJXLlpw==
+	bh=GRANltaB6jg/J8hK8W2xmJKeY/fjm/r8D77PXTkcowU=;
+	b=rxzt2YnHDdnIyIlQaU3dZdl/I/RpfPBnMussMCljYimGEejT26wRprnWG5TWLTJlV+Ng
+	 9DW3hQGHyzSkN8g9b3/d9kw5gFpsUq1QFYe9/snJRpe04GxNUuXeGvwXSI1TfwyXiG+mg
+	 Lb/4/EsvvieWvba/GszZAOD3fRkj+dR1Y64W0w7os34RrLap4TDXLVY3nJXw3oN9lBO4X
+	 30/7dVbZ4l70Lm7kTNsE+XAnTW/j/57WSdkW21exUM5/BMGeFN/62XdgvK0L38e9ThVvP
+	 hLgBpbpt0GYKIxkr1uTBLE++zZQ2uMnNOpvH7JsTU3ranjbeNq2p8Q/7tg16VjnxciA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id C6AD61F008B0;
-	Sun, 27 Dec 2026 03:56:01 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 7E7091F00ACA;
+	Sun, 27 Dec 2026 03:56:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798343765;
-	bh=f+eiIUrJcnNHtTQmQHNjo8rqfYrMUNq4vnLxHS9+v1s=;
+	s=k20260515; t=1798343766;
+	bh=GRANltaB6jg/J8hK8W2xmJKeY/fjm/r8D77PXTkcowU=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=ZTtDxchEeBrKdWr9pZ51D/X4AncxhDUiHlHh1GRs/I4GKWDo9k/SLkC98xeUpU7H5
-	 gRZ7evCxFu4ENGfMC1mHMdSzb8AjCYqkwocLqJLTjiD7odsDkSDw5VPTJJ4LWp56Gb
-	 bfuDtN4Qi709tg3IpYihFr6O3ai9j6VOoGRttWWLk2Ciw6ptc/zIhwEVN0qPQdfYr5
-	 xJnRhKNbfMHEByBcFb0PYXsqKOl/cBaB11fwl/65FBcqiUylCytuco51GBbyrWae93
-	 Z/ubIXVPRbnviv12RSt/l8WyqdLsui/7H7LEtocxDZTaMhYrpfSCCQ40Pn0VxJjFgr
-	 GI7ORFuDtgJuw==
+	b=NOA6Nn9v7hAhe8RRH1TcV20nOwOvgARMYrqnPRU/Q/JpHv8RjpDFmLmxJrL1xHoIt
+	 JL5vcQmkjoezcir5MrPOS7ulsYz5C0KM+PF/gwhgnUieL4p+0BU4lFkHZZKVYJNoYf
+	 sR2vZOljyZ2ubHDySxQXoaJpuWgoE8Xxn5pQlwppiApkvBQMQIO1HKWNH1HUwLUHA+
+	 e7b0dPAHWWW8/XWe3pgVTDQ8tDu5R+eJPOvkzJOWA9/juUd2xPeovGk5ZWCqY40poC
+	 PGRrHvDxRVjRgx88zTIQChHwP100RiBHSafy7AHDQAaiEX8ie185Bx5NeNYpsRGyG+
+	 BLMnUQg945LSg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 0379457F12;
+	by lkml.kernel.org (Postfix) with ESMTP id 45EB657F16;
 	Sun, 27 Dec 2026 03:56:00 +0000 (UTC)
 From: Dmitry Baryshkov via B4 Relay <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org>
-Date: Sun, 27 Dec 2026 05:55:09 +0200
-Subject: [PATCH RFC 05/48] driver core: platform: Add
- platform_get_match_data()
+Date: Sun, 27 Dec 2026 05:55:10 +0200
+Subject: [PATCH RFC 06/48] of: device: Do not report a modalias for nodes
+ without a compatible
 X-Mailing-List: linux-rtc@vger.kernel.org
 List-Id: <linux-rtc.vger.kernel.org>
 List-Post: <mailto:linux-rtc@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-rtc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261227-b4-spmi-pmic-flat-v1-5-b3488aad9392@oss.qualcomm.com>
+Message-Id: <20261227-b4-spmi-pmic-flat-v1-6-b3488aad9392@oss.qualcomm.com>
 References: <20261227-b4-spmi-pmic-flat-v1-0-b3488aad9392@oss.qualcomm.com>
 In-Reply-To: <20261227-b4-spmi-pmic-flat-v1-0-b3488aad9392@oss.qualcomm.com>
 To: Stephen Boyd <sboyd@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
@@ -122,16 +122,16 @@ Cc: linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
  linux-watchdog@vger.kernel.org, linux-usb@vger.kernel.org, 
  linux-sound@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2184;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2391;
  i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
- bh=3KG067nrTBsO6cwxnuAvdQvzlYftmw9cOKQjS3khD1s=;
- b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrMIwh8m9ZP7ZR4kKMonuuyaEYxpy76pADRRo3G
- R4jrbEowECJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCazCMIQAKCRCLPIo+Aiko
- 1dhqB/9px+EKyK5rXy4i/N5JUigM9rqcT5qYViPLtYIp/brCwLsDv3Bcu9m6y2ZFhoe/gZ9R7vz
- 5eGa18RY3mdbZxvhsSJS2eF4A6fxEtFyEFXvHXJ/FA9wkAaou0/d3dypHiJmrwZXO4Y6FC3fFTY
- YbUA21Q42+XSm3q5MgOw7oFS9yJ3i8QbVvs8pmxJvmYA/aX3z8qatYWCHIu6GU3CAVFJ6PO2sPy
- W9PmQe/WbXpZoDh55R7Rrv1GzCASGAcAje+nOMEU/SytINKW5obptI+KhcajTbUNbVPJcze+qIY
- 6HXzR6pOz1N6FzKDU/Htw3yGtNRXdxCWlZ09T2dbIVXiaS4V
+ bh=KxdwmPhs4QcSIs2fl+bIhYCznXnrT610v5VteUkd0y4=;
+ b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrMIwitpkiBKxBvVujNes6bD148ZJPhS1g304Nt
+ 5M00JPD6ZSJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCazCMIgAKCRCLPIo+Aiko
+ 1dY2B/9Q8M4/FZrD4qb6nsnD4woYGxNRkQliGBFRccPnMV/PpuhVzbtFR0AcWQ/uWvVs/5QiAtQ
+ pgNk1zVOWsMzOltRtD0vnoCWUupjjQgGOLNd3RvYr0XwsWXwmvZLJbwvQ7vCu7o8OrO2PVg6zoD
+ wQbo5EXz1WFqHa3NPvUwjVWXVJKFgeSe0XVOixA0VFofczTvkeKBcPxGjZ5+7fhaYRlbblkkAu3
+ taY36YCIErkOmEETjo5fZGpATTdtXHD2CTI9OYi7l8gMwmYaVJ0UhZzM4fMQW/ipKLw73+j9A8Z
+ KSh6VlvLJRDQ7KbUUS8dHl7UQ9URFDB0nT+FlX1zkzWuuKpA
 X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
  fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
 X-Endpoint-Received: by B4 Relay for
@@ -142,70 +142,63 @@ Content-Transfer-Encoding: 7bit
 
 From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
-A platform device can be matched either by the firmware node or by the
-platform device ID table. device_get_match_data() handles only the former
-case, so the drivers which support both have to look at the ID table entry
-on their own.
+Modules are not loaded automatically for platform devices which are
+created by the parent driver, but use a device tree subnode without a
+compatible for their configuration. For example, the Qualcomm SPMI PMIC
+driver is going to create the ADC, RTC, PWM and Type-C devices in this
+way. If their drivers are built as modules, udev never loads them and the
+devices stay unbound.
 
-Add a helper which checks both, similar to i2c_get_match_data() and
-spi_get_device_match_data().
+Such devices are matched by the platform device ID, so they need the
+"platform:<name>" modalias. However, platform_uevent() and modalias_show()
+report it only if the OF code returns -ENODEV, which it doesn't do for a
+device with its own of_node. Without a compatible the resulting modalias
+consists only of the node name and an empty type, "of:NadcT(null)", which
+no module can match.
+
+Return -ENODEV for the nodes which have neither compatible nor
+device_type, so that the bus code falls back to its own modalias.
 
 Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 ---
- drivers/base/platform.c         | 26 ++++++++++++++++++++++++++
- include/linux/platform_device.h |  2 ++
- 2 files changed, 28 insertions(+)
+ drivers/of/device.c | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/base/platform.c b/drivers/base/platform.c
-index 7e3d874c9208..766c77d661f0 100644
---- a/drivers/base/platform.c
-+++ b/drivers/base/platform.c
-@@ -1232,6 +1232,32 @@ platform_match_id(const struct platform_device_id *id, struct platform_device *p
- 	return NULL;
+diff --git a/drivers/of/device.c b/drivers/of/device.c
+index b3dc78f2fa3a..a2f5d19b0307 100644
+--- a/drivers/of/device.c
++++ b/drivers/of/device.c
+@@ -181,6 +181,12 @@ const void *of_device_get_match_data(const struct device *dev)
  }
+ EXPORT_SYMBOL(of_device_get_match_data);
  
-+/**
-+ * platform_get_match_data - get match data of a platform device
-+ * @pdev: platform device
-+ *
-+ * Get the data from the firmware match table of the driver and, if there is
-+ * none, from its platform device ID table.
-+ *
-+ * Return: match data or NULL if there is none.
-+ */
-+const void *platform_get_match_data(const struct platform_device *pdev)
++/* Nodes holding only the configuration of a device can't be used to match it */
++static bool of_node_has_modalias(const struct device_node *np)
 +{
-+	const struct platform_device_id *id;
-+	const void *data;
-+
-+	data = device_get_match_data(&pdev->dev);
-+	if (data)
-+		return data;
-+
-+	id = platform_get_device_id(pdev);
-+	if (!id)
-+		return NULL;
-+
-+	return (const void *)id->driver_data;
++	return of_property_present(np, "compatible") || of_node_get_device_type(np);
 +}
-+EXPORT_SYMBOL_GPL(platform_get_match_data);
 +
- #ifdef CONFIG_PM_SLEEP
+ /**
+  * of_device_modalias - Fill buffer with newline terminated modalias string
+  * @dev:	Calling device
+@@ -191,7 +197,7 @@ ssize_t of_device_modalias(struct device *dev, char *str, ssize_t len)
+ {
+ 	ssize_t sl;
  
- static int platform_legacy_suspend(struct device *dev, pm_message_t mesg)
-diff --git a/include/linux/platform_device.h b/include/linux/platform_device.h
-index 3bd0f1f0d870..60ffe95fe794 100644
---- a/include/linux/platform_device.h
-+++ b/include/linux/platform_device.h
-@@ -43,6 +43,8 @@ struct platform_device {
+-	if (!dev || !dev->of_node || dev_of_node_reused(dev))
++	if (!dev || !of_node_has_modalias(dev->of_node) || dev_of_node_reused(dev))
+ 		return -ENODEV;
  
- #define platform_get_device_id(pdev)	((pdev)->id_entry)
+ 	sl = of_modalias(dev->of_node, str, len - 2);
+@@ -253,7 +259,7 @@ int of_device_uevent_modalias(const struct device *dev, struct kobj_uevent_env *
+ {
+ 	int sl;
  
-+const void *platform_get_match_data(const struct platform_device *pdev);
-+
- #define dev_is_platform(dev) ((dev)->bus == &platform_bus_type)
- #define to_platform_device(x) container_of((x), struct platform_device, dev)
+-	if ((!dev) || (!dev->of_node) || dev_of_node_reused(dev))
++	if (!dev || !of_node_has_modalias(dev->of_node) || dev_of_node_reused(dev))
+ 		return -ENODEV;
  
+ 	/* Devicetree modalias is tricky, we add it in 2 steps */
 
 -- 
 2.47.3
