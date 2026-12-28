@@ -1,86 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798461350;
-	b=DR4uB8Okv6JYhANlh3ifVeQubU+A5tFrZRGzErBAiq9uoDdsM3l30s7o+JIKWWC5PjVK
-	 O62998lSzSlsAJvG6wP5mS+cfmsHnU99+q8c2mX6cW6jZFyX5a7Uk7daPkk+8eby9U+er
-	 TZaQbx94IdbWT3dJXvrmhua7oIyU6JO4+16tUC4NTPQk2W3soz/pFX67qs3huEyHga9Oe
-	 xTUzJNjnh7gA92cwhF+cHUZjcRKc+9Oyxz8E/XqPFDNJtDxfNHj//PPVbCe9rSZBc3xZl
-	 hHNqpvZn4TevXAjvwmnCAwR1kQ7sg8osipZD/ubue6OHMhF/JGotDzE+sIVwRw5+LvA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798461350;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=usWppesPUHSZxu6z1OTVfIjIhwaej7ic8+tU09LaJ9I=;
-	b=gTOTKEAr+JFFCOdNY9jwEHI9rjzWcjycait5D73fejZqsHDxVzdAoTtRR+EbdWhD4K8l
-	 Spgmo+lDitZ+MGCTBCY6tHV16JeMcnQ21Pc4oZIZ4kY3IVKDGVCRoWdMXti/8fEFqGCHS
-	 2AB7OiTZvENT334mcP2111mANozWvauroxF8OAyj8ghgu0/IyafHjNAw5M+rZfGFbJTJv
-	 ZDdXy2yobC/gmZGV7k2Mr5osdsVuj8wMSszFLVNWDfENshotFriD/WxgOrFsfmQpN7HeK
-	 n6RLts7faUCtdNIDsbkDN3IOJ6yCGeLd2QY9e98M11x2p0fNlOKxTCaeCQSwaw+Wuww==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VMpIObUB;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.229.33
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798479110;
+	b=lzSa+/l4shgWgPIjdmaQndKvNZwTZelzHELzFElnUg+e5WCYHY6X5UyRRANBlDmNan1/
+	 v9uCDGOhbdEDeAqsktkvQylxwmFwc1eN8f5fww48rHnb4jMr24gJGuZFbwlIL5FuEru2M
+	 qvzFGRr2DGv8eIJksWSrYvcoN3JvopUfaK23Nz+WpGtWNN1mX0IhCUYARoYTLc5Sbtlbc
+	 pgYfHK1Cgmrt/6plLRQFr6PkP4r9lLXeNqRVX4f1zl0ExEsjU5RmeOuUdItienH2au+Sr
+	 knltUUGnkp6hW42UD5l2TiNE1wyC9Y/V1CDgp0a6VaBrkoMpznb/kTosmOG778AK9Xw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798479110;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:Subject:Date:
+	 Message-Id:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-LD-Processed:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=dhJ3i4XaEwHOBnPB4g+BkT+5wpa4eNk/yIwnamdgG6g=;
+	b=r+zz1+6xeJrn4QlfcHbgnuO2BvJCzGTenMG/HF76eB4dqXrhUgv/PDENkaHPTv3ERi5q
+	 ec73QxKHw8HID7nm02kC2bHoIVKWRK+vx2K8lybOnM+COh4Iu2XAlA4h3F4s6LiLrBr/v
+	 DbNCs9Q8SG9wme/4fbROLMSf1fczwG542VPThWIDf5AB8ljNUehtLTBP2njXz+lb4tn2n
+	 jBzyfNU7oYDlYPsCRpw3GGNx9lEcjM4eSYVIBtLRjD7Odk7pokioKIgGZqNxqm53wXG90
+	 nO6+W3wwJk3iUO//EwELvJNrcAsMaxwoDD6xnDoCNKcoiBsSXTek9qdw5/5CLEwK9HQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=bp.renesas.com;
+	spf=pass smtp.mailfrom=bp.renesas.com;
+	dkim=pass header.d=bp.renesas.com header.i=@bp.renesas.com header.a=rsa-sha256 header.s=selector1 header.b="Rfsk/tBD";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.229.33
+Received: from TY3P286CU002.outbound.protection.outlook.com (mail-japaneastazon11010033.outbound.protection.outlook.com [52.101.229.33])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 183E2606A31F;
-	Mon, 28 Dec 2026 12:35:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFBA4606A31F;
+	Mon, 28 Dec 2026 17:31:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AFBA4606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bp.renesas.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bp.renesas.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VMpIObUB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5C1E71F000D9;
-	Mon, 28 Dec 2026 12:35:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798461349;
-	bh=usWppesPUHSZxu6z1OTVfIjIhwaej7ic8+tU09LaJ9I=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=VMpIObUB+OhoupofUd3i9PcxSzjiSwBKBg3eZT5+kb86pWBFJUEcG9DxF1jdhzVa1
-	 bRcjTzsBAvKtt1siOmw6TkdYb2yc0jFjA4CBxb1WeB6EJQQLVIS+TYYh8DfQ1Kc2AI
-	 tSMmVvMmJ/CsWL4M6DdScIYUVjvLR2kX15DVQDosAtQ912+Ev5Ss15lfaeni0Lfhnc
-	 y0lpjn2RE+J32qMR51HL3cXjy4qxH86DCmXuCanFd/n8QoZY9vovH3HK+lZ7stgyGi
-	 HIcgBhTwuxR7tBjKBMxAC1xlEyM0fMlBmtBHp6K6lo6ZXA/nG7M1LeDJqqQOMljLC8
-	 Dvpx+1L0zwybw==
-Date: Mon, 28 Dec 2026 12:35:25 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Dmitry Baryshkov via B4 Relay
- <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org>
-Cc: dmitry.baryshkov@oss.qualcomm.com, Stephen Boyd <sboyd@kernel.org>, Abel
- Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof
- Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Lee
- Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, Griffin
- Kroah-Hartman <griffin@kroah.com>, Bjorn Andersson <andersson@kernel.org>,
- Dmitry Baryshkov <lumag@kernel.org>, Greg Kroah-Hartman
- <gregkh@linuxfoundation.org>, "Rafael J. Wysocki" <rafael@kernel.org>,
- Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
- Saravana Kannan <saravanak@kernel.org>, Marek Szyprowski
- <m.szyprowski@samsung.com>, Konrad Dybcio <konradybcio@kernel.org>,
- Srinivas Kandagatla <srini@kernel.org>, Amit Kucheria <amitk@kernel.org>,
- Thara Gopinath <thara.gopinath@gmail.com>, Daniel Lezcano
- <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, Lukasz Luba
- <lukasz.luba@arm.com>, Bartosz Golaszewski <brgl@kernel.org>, Linus Walleij
- <linusw@kernel.org>, David Lechner <dlechner@baylibre.com>, Nuno
- =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
- Alexandre Belloni <alexandre.belloni@bootlin.com>, Sebastian Reichel
- <sre@kernel.org>, Dmitry Torokhov <dmitry.torokhov@gmail.com>, Wim Van
- Sebroeck <wim@linux-watchdog.org>, Guenter Roeck <linux@roeck-us.net>, Nam
- Tran <trannamatk@gmail.com>, Liam Girdwood <lgirdwood@gmail.com>, Mark
- Brown <broonie@kernel.org>, Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
- Heikki Krogerus <heikki.krogerus@linux.intel.com>, Jaroslav Kysela
- <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
- linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
- linux-leds@vger.kernel.org, linux-arm-msm@vger.kernel.org,
- mfd@lists.linux.dev, driver-core@lists.linux.dev, linux-pm@vger.kernel.org,
- linux-gpio@vger.kernel.org, linux-iio@vger.kernel.org,
- linux-rtc@vger.kernel.org, linux-input@vger.kernel.org,
- linux-watchdog@vger.kernel.org, linux-usb@vger.kernel.org,
- linux-sound@vger.kernel.org
-Subject: Re: [PATCH RFC 32/48] mfd: qcom-spmi-pmic: Describe PM8150B
- functions
-Message-ID: <20261228123525.546826e9@jic23-hlaptop>
-In-Reply-To: <20261227-b4-spmi-pmic-flat-v1-32-b3488aad9392@oss.qualcomm.com>
-References: <20261227-b4-spmi-pmic-flat-v1-0-b3488aad9392@oss.qualcomm.com>
-	<20261227-b4-spmi-pmic-flat-v1-32-b3488aad9392@oss.qualcomm.com>
-X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (1024-bit key, unprotected) header.d=bp.renesas.com header.i=@bp.renesas.com header.a=rsa-sha256 header.s=selector1 header.b=Rfsk/tBD
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=l7XB+I9pv6GSCIF7BYypaJ4xWcfEAEWPpnQSoAvkNLd1ppKx/b/cvAbmGBx/rt5N1KWAlMMNLOLsibEQ/pFTrIh/x6VR7kRnfEl7eY9NFeLt29Ejsl+UnNlflB9BUdA1JLtR7cnJqFuwi51rQ3QFhTjQi26YJjF1zIWOraVVxhTlHAfe0F/DHEB8ZSDqpp7NpxOKC+CswweHFQky+Odb5NgzoNQyRe/NtY9EMJs72J8t+fs7I0iJCt58Gsmh2HUYBqeSq2SUNRqTiVKvL8xzVSufWko2r0GEtc9H7RXSAdCIsQym6Zmjgc/ANCpZL6xOJHYPRppk5ZwWnSe+QmmQFA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=dhJ3i4XaEwHOBnPB4g+BkT+5wpa4eNk/yIwnamdgG6g=;
+ b=a0xHf9h/WLMwzF+ZqwU55GckqgCcrAfgRCxChcJDvhwQd3XDnjnfZZlvIVX+r5asiKolvOkQUJoZDxri4sLSjmdEuMohHoDpoEJwosvbgwO1KNn7+pouabtaQO2FJwBHUoNKnur+GqR0Vu9tL35cPfKK0IdEoMQ7EWOh87dG5gFoM7hY04E3r0HxILdV3Zaox6sqrS0vCim9CfxcNbPwZbQ2yd5nw3RjwsQMQyDf9eEwJUtO6QRXQ5Db/cy2ilSD+M/szjxidHBQAt4fJZ3hBAS41ypTCjHVPU5SJJe4ZvB7gTDwM/Rdm6iAM+CQx7n9Ta2hCGPDybKv9Zu4ZOcQWg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=bp.renesas.com; dmarc=pass action=none
+ header.from=bp.renesas.com; dkim=pass header.d=bp.renesas.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bp.renesas.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=dhJ3i4XaEwHOBnPB4g+BkT+5wpa4eNk/yIwnamdgG6g=;
+ b=Rfsk/tBD8xQdD2xqIfS29ORrFMVZ9lD0fVHidhSDJLi5djuNvlLLgUit1R7S/FSGtExvQ+PeQBdAV8FT2X0syuBK58SUX9aIKOZL6YTA8JByQAurv01zsi20ihKF0VvpYq6r9GGE9B8sYfiQm4i55zDyon+cdq0BIVssCv4SIMM=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=bp.renesas.com;
+Received: from OSOPR01MB295138.jpnprd01.prod.outlook.com
+ (2603:1096:604:521::15) by TYWPR01MB8541.jpnprd01.prod.outlook.com
+ (2603:1096:400:172::5) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.14; Mon, 28 Dec
+ 2026 17:31:47 +0000
+Received: from OSOPR01MB295138.jpnprd01.prod.outlook.com
+ ([fe80::4f0e:fd0e:ff2b:b180]) by OSOPR01MB295138.jpnprd01.prod.outlook.com
+ ([fe80::4f0e:fd0e:ff2b:b180%7]) with mapi id 15.21.0755.013; Mon, 28 Dec 2026
+ 17:31:47 +0000
+From: Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>
+Subject: [PATCH 0/3] rtc: isl1208: Fix alarm handling and rtctest failures
+Date: Mon, 28 Dec 2026 18:31:31 +0100
+Message-Id: <20261228-tm-ssgrlpcsrc-3234-rtc-selftest-v1-0-6fe48ae248db@bp.renesas.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAPOcMmsC/yXN0QqCYAyG4VuRHTfQGfnXrYQHuqYtzGRbEYj33
+ l8dPvDxfiu4mIrDqVjB5KWujzmj2hXA124eBfWSDVTSoSJKGHd0H21a2I2xpnqPFowu0xDigXn
+ Vp6Y5dolKyJXFZND37+Hc/u3P/iYc3yxs2wf99FGqgwAAAA==
+X-Change-ID: 20261228-tm-ssgrlpcsrc-3234-rtc-selftest-612b8779a820
+To: Alexandre Belloni <alexandre.belloni@bootlin.com>
+Cc: linux-rtc@vger.kernel.org, 
+ Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>, 
+ linux-renesas-soc@vger.kernel.org, biju.das.jz@bp.renesas.com, 
+ tomm.merciai@gmail.com
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798479104; l=1566;
+ i=tommaso.merciai.xr@bp.renesas.com; s=20251006; h=from:subject:message-id;
+ bh=strcA0hOvaqkUnVSHdGRpx6DiWTz0FnNQ4SddP9iAtU=;
+ b=CpVeoKlxms6+pi3kDJiFEk2bDLRfmw6HznEid53r6uSqmlaCdrsE9BlS87FtZv5Hnn9Oy+5Ds
+ 6vYtdpgfvIFA7hZEAnA+7GRebLl3rQxY5RNQIWbeQjDdj6kRHpFGMFq
+X-Developer-Key: i=tommaso.merciai.xr@bp.renesas.com; a=ed25519;
+ pk=J15CiW2gJfhl906eXCszPfqo+ddBW7v9wVMkAFyVDys=
+X-ClientProxiedBy: LO2P265CA0495.GBRP265.PROD.OUTLOOK.COM
+ (2603:10a6:600:13a::20) To OSOPR01MB295138.jpnprd01.prod.outlook.com
+ (2603:1096:604:521::15)
 X-Mailing-List: linux-rtc@vger.kernel.org
 List-Id: <linux-rtc.vger.kernel.org>
 List-Post: <mailto:linux-rtc@vger.kernel.org>
@@ -90,118 +108,124 @@ List-Unsubscribe: <mailto:linux-rtc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rtc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: OSOPR01MB295138:EE_|TYWPR01MB8541:EE_
+X-MS-Office365-Filtering-Correlation-Id: 3950c2e7-aee3-4230-3474-08df650872f2
+X-LD-Processed: 53d82571-da19-47e4-9cb4-625a166a4a2a,ExtAddr
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|52116014|376014|261223233116899003|366016|23010399003|1800799024|11063799006|56012099006|261009223027099003|3023799007|18002099003|261102123227099003|261021121427099003|261022105027099003|261026121527099003|261026140227099003|261028144727099003|261021123027099003|38350700014|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	LkYgkr7dER1l4JhYqk+tbpKy1XDvLIgxZDttznacwUeVhpDdUKsap1jy9S7Sd7SAkL+seDSjP5TRf7TGp/SBmZB56YmZsEk3+KDzpe7t66YLm7KLmbkokh7GM8uzexWrJNGctD1eIsaAqrGtJMojyV/KmaR3YGf5wZdrmC/3GmZrsTMb1wsdhqvdUezPAIrEEf+uQ5W3M9y2Jhbm9f4+f4ryrLN5AQ+oRe44VJFHPW+p4iuiGAmM2UGbqBj67v4JSu0SligD6tgK9xWLEXCTgDSI829v/b7xrGcVllVkjaAvWNGyLhA5ydFx4c1e/4kTyI6iUiup7cR+wOuhCQYL6CiO57CizJsBDpNl2FB2segon12Ky4zDte6hgzNM6X9Zqm364iIQ4mqYKbkWkLSFxgN5cDCC7tsotwUVD2ytiIkgZfDsbh3ogEH2j2iKJXSRu5jEuo+D8AW1nA3TVyg8UFVMBPjrTxIrpJzzhSze1GDfv6NzYcmEWvpm1Pe9GmK2eCmoRYCjRLAnbsXQWbkpP5MemWF/fQVdhgKN58m1TdFOhUHTQJSgauVVIgBJS4ATMrJUoWEa3vdfChUlubNLOH2xql6aA5HcOfFollUi9aHV/XUhqCVn3AZJjZsfB4fx36MvjNUqY0gr07J+fOhYErydCyxNg75MXnzwmzCBnKWY4vd1nheWPlw34kWwVfapimrvs1azp7A8Wg9eYvIxFXdxavfhhR96KRs0vV5tMN0=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:OSOPR01MB295138.jpnprd01.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(52116014)(376014)(261223233116899003)(366016)(23010399003)(1800799024)(11063799006)(56012099006)(261009223027099003)(3023799007)(18002099003)(261102123227099003)(261021121427099003)(261022105027099003)(261026121527099003)(261026140227099003)(261028144727099003)(261021123027099003)(38350700014)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?dnloQ2dKRyt2eTVEMHJUZUJuSE5CU1g5djIrc1Z1ZWdkTXNUMjYvZ1pFOXpz?=
+ =?utf-8?B?djhhWkd3NVBMUUJsNHNOSkNlQ0toWUdqNUJqZUFvTzZzMkt5VkRVYTF5QUhU?=
+ =?utf-8?B?N09PdFNXVFBoaVkyQm9ZMjloWDB1eWpacFhsMW1GbjJ3T2JTeHNVWms5WXJt?=
+ =?utf-8?B?Y1lBQzJ3aWpKVk9lTDNtRzJwcjBzSFcydlIzRTZoRXIxMHFsSlcyQXpRMi9M?=
+ =?utf-8?B?ZjNmQjV6emlqNlI2SGRlTmdCNVdUd2pmVWNrTitMVlZoTVZTVWhoaG42WnMx?=
+ =?utf-8?B?WmJZUW5TN3Nlc0NKY1BHTEU1d2dtY0N6SmNNbmFQVzhxTHkwRlFlK3dYTzIy?=
+ =?utf-8?B?NzhPUjN0VXdXWXNxYW1ldVZXcW5mM1Vvc2Zndm5NV2Vud0RwaXhlWTNqYzRM?=
+ =?utf-8?B?S2d6c0F5T1lGeWNzNGY2dzdacEUySytCWGR6VDNmTGlUZk12YzJqVmhldlBw?=
+ =?utf-8?B?UUV0WEs4b2FNbE5mNy9WNndyck1URlo2OSs5UElCbndOOU1kOXhFUWdmUC9K?=
+ =?utf-8?B?ZXN4MVF4SlNCdEdDWmhZVHE2NHlWajFJM0ZjbDM1TEVkYXlXL0pZTCtwK1J4?=
+ =?utf-8?B?UmE3bmg5LzE4bldRNDJMUldrWjM0V0UvblB4bndKTTJIUm1OTm11QXR5cng3?=
+ =?utf-8?B?ZjROem0zMk9rcUhUVDhLMnFqR1RZZlpwZVhUbGZxWEVqU1gxMTdxaDVqRHFS?=
+ =?utf-8?B?Sy96bEpyT1UyK3ZKSGFyR3FISkhpQk5iNEFKcTE5Y2J4NUlaZVRlWEpDYVVi?=
+ =?utf-8?B?V3UzWHpUSU5NTjJTL2JBNHJlb0hZNFRoUUhNanRPRGJNNHhYWXFod3hpR3Bs?=
+ =?utf-8?B?U2lNdnEreGUzYTF1djV3ZWRkenpDeVBvcXdzOWF5RVhIYVdra0EvTng4TUdM?=
+ =?utf-8?B?TWRaTFlZTEhyWGJEYmV1cDdjUWE0bUhnWUJrb0hGNnFyTWRaT2JwV2dnbkdO?=
+ =?utf-8?B?NHUxUUIxNWtkRDc1V1ZlcTFNamJpTTg3blJjM3JDNUZJOVZlMkkzKzN1dnBN?=
+ =?utf-8?B?WkVyaHhCelZrS2VacnVMT2JJWGJSV3gzU0YxQkd1OWRwU2ZiYWxydlFiaTZp?=
+ =?utf-8?B?VjNpb0Y3ckJURE1ia3Z1WXZUVVFiRGhMNm95TktuRStwcUU3M0xYYi9kS2Rv?=
+ =?utf-8?B?VjRmY2VvT05oTUU0NzFkeXJ6STM2MEdZSTU0YWY4VVUzZGdxQk1kTWlKU1pl?=
+ =?utf-8?B?dzRiSzFLYUdudnhlcnJCdWJ4WmJrSXh5YlBhQVNrdG1EZWFIdDN1d2hmdjFi?=
+ =?utf-8?B?QjhKZU42NndvZ21xVk1MRVNLNGdzVnBKR3JpakU0c3RNaUpSY2pIbHVuOTZY?=
+ =?utf-8?B?Mk1ROUtFc0hzRUdwS05ycE1kSk9ndmxmYWRGU1VPY1dWUkZvckFIdEpZaGN4?=
+ =?utf-8?B?b3VnSWpoVkx1enNyWnZUc1BXUGk4RWE2aktMenA5TjUyWTQ5QjNLcmtKb21z?=
+ =?utf-8?B?bXg5Y2I1b2VYQmMxc29rUE5BMFlzZitWeWdIRzlBMnlLdUxEd3IvQkNOOUlv?=
+ =?utf-8?B?UncrRXRMMGtuS3d4Z3Q5QWk1SXJwZFZ0RFZKbVlPOUlMRzVvY0I3M3g0L1Nq?=
+ =?utf-8?B?MERKbDM4NENOb3AvKzdtL0tkSXRIcXpzVVVaQVBlUEZleHBydml1elpLUHNq?=
+ =?utf-8?B?TDd0aDAweGp2RzRVMHo3RFRhc3RuZFMxUThCK202bzhRcUVpMXFwdSt0SGww?=
+ =?utf-8?B?eFNsWkJIWHNhMCs1V3g4VENLdEtmelQvWVJ5c2JHZXF1ZGx4SjJDRTY0ZXkx?=
+ =?utf-8?B?SWY1WmgzUStsL3JFZ3VZRVpGK0ZsSUM3TEF6K0RwaDA4NE15bjhvdUNaTDJs?=
+ =?utf-8?B?T0RBZ25ONVB2ZGowZVFldUgxeVNUWHY0SXk2d0wrcjZIY0h5UFFTU08zZFc1?=
+ =?utf-8?B?cW5HbVlxeXU1b0o5ckM0SmZKK2NUYm1RSHJ0SkZ5TUl4UjRicEQrQ1UwNlR4?=
+ =?utf-8?B?R0o3QWplNVIza2FmN2I4VE42Q1p2WllxT0Rxek1idHZyUnk2ZHlRZ3d4bE9v?=
+ =?utf-8?B?YTE1WTNHa3liNUF3ZU9XSG52QnFWaStkT2cwd1RET3pJYWN0T1loSURqd0hG?=
+ =?utf-8?B?cklCU1UxWnZPZlAvS28vOHNZUlp2dUs1cGR0aDBFU0VvUnZNaTQzT3RFVjN4?=
+ =?utf-8?B?YVBZOTJRcmxJMFUzMzI4cHBqRDBIZndTKy9PT2sxZERGOXVYeGhpa2xpV2FY?=
+ =?utf-8?B?SEY3eWtkN0xmbWc2TXRja3dFNTdVQVA0dlFFcDNURGI3NzYrcFd1bDZHQXpw?=
+ =?utf-8?B?L3FJUTNpNDJBRmcwRjZhV3R2bTBUYUUxSURLWUk2Zy84Y2cwbytMcjg0cURM?=
+ =?utf-8?B?QWdzT29RTUxxQTRNL3RaTW5pcTVIS0xLeVV5VTZxV1Nmc3ZmR1FmclhsMUtM?=
+ =?utf-8?Q?HG37F7yOZHNcDzJSkLyD+g0twpr8nTymG5sj5?=
+X-OriginatorOrg: bp.renesas.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 3950c2e7-aee3-4230-3474-08df650872f2
+X-MS-Exchange-CrossTenant-AuthSource: OSOPR01MB295138.jpnprd01.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 28 Dec 2026 17:31:47.3297
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 53d82571-da19-47e4-9cb4-625a166a4a2a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: j6/Rm/OlAn4qc0QuiTh+Dg1mhMFliuFjZMlTR17xTHmxNHU62OByk4zkUKuCTpP35pT+Bt761xivNTx3IQeLO5SJOfh26QnuTjHhiwSUdqQRcx55XZX6pfHQPkpi8cDO
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: TYWPR01MB8541
 
-On Sun, 27 Dec 2026 05:55:36 +0200
-Dmitry Baryshkov via B4 Relay <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org> wrote:
+Dear All,
 
-> From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-> 
-> The driver can only handle PM8150B if all its functions are described in
-> the device tree. List them in the driver to support the bindings which
-> use a single device node for the PMIC.
+While testing via selftest rtctest the rtc of RAA215300 PMIC found
+on RZ/G3E SMARC EVK board I was getting the following results:
 
-Hard to find a way to order these to keep the shared stuff together, but
-maybe it is worth adding a breadcrumb or two to say that you did things like
-PMIC_IRQS_TYPEC_PORT because they are needed in a later patch?  Perhaps
-even name that device.
+date -s "2026-12-02 12:00:00"
+hwclock -w
+rtctest /dev/rtc0
 
-> 
-> Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-> ---
->  drivers/mfd/qcom-spmi-pmic.c | 58 +++++++++++++++++++++++++++++++++++++++++++-
->  1 file changed, 57 insertions(+), 1 deletion(-)
-> 
-> diff --git a/drivers/mfd/qcom-spmi-pmic.c b/drivers/mfd/qcom-spmi-pmic.c
-> index 05c2d11645a2..1e3438bc30d2 100644
-> --- a/drivers/mfd/qcom-spmi-pmic.c
-> +++ b/drivers/mfd/qcom-spmi-pmic.c
-> @@ -97,6 +97,9 @@ static DEFINE_MUTEX(pmic_spmi_revid_lock);
->  #define PMIC_IRQ(_periph, _irq, _type)					\
->  	{ .periph = (_periph), .irq = (_irq), .type = (_type) }
->  
-> +#define PMIC_IRQ_NAMED(_name, _periph, _irq, _type)			\
-> +	{ .name = (_name), .periph = (_periph), .irq = (_irq), .type = (_type) }
-> +
->  #define PMIC_CELL_GPIO(_name)						\
->  	{								\
->  		.name = (_name),					\
-> @@ -160,6 +163,48 @@ static DEFINE_MUTEX(pmic_spmi_revid_lock);
->  		PMIC_IRQS(PMIC_IRQ(0x61, 1, (_type))),			\
->  	}
->  
-> +#define PMIC_CELL_LPG(_name)						\
-> +	{								\
-> +		.name = (_name),					\
-> +		.node = "pwm",						\
-> +		.usid = 1,						\
-> +	}
-> +
-> +#define PMIC_CELL_VBUS_PM8150B						\
-> +	{								\
-> +		.name = "pm8150b-vbus-reg",				\
-> +		.node = "regulator-usb-vbus",				\
-> +		.reg = { 0x1100 },					\
-> +	}
-> +
-> +#define PMIC_IRQS_TYPEC_PORT						\
-> +	PMIC_IRQ_NAMED("or-rid-detect-change", 0x15, 0, IRQ_TYPE_EDGE_RISING), \
-> +	PMIC_IRQ_NAMED("vpd-detect", 0x15, 1, IRQ_TYPE_EDGE_BOTH), \
-> +	PMIC_IRQ_NAMED("cc-state-change", 0x15, 2, IRQ_TYPE_EDGE_RISING), \
-> +	PMIC_IRQ_NAMED("vconn-oc", 0x15, 3, IRQ_TYPE_EDGE_BOTH), \
-> +	PMIC_IRQ_NAMED("vbus-change", 0x15, 4, IRQ_TYPE_EDGE_RISING), \
-> +	PMIC_IRQ_NAMED("attach-detach", 0x15, 5, IRQ_TYPE_EDGE_RISING), \
-> +	PMIC_IRQ_NAMED("legacy-cable-detect", 0x15, 6, IRQ_TYPE_EDGE_BOTH), \
-> +	PMIC_IRQ_NAMED("try-snk-src-detect", 0x15, 7, IRQ_TYPE_EDGE_RISING)
-> +
-> +#define PMIC_CELL_TYPEC_PM8150B						\
-> +	{								\
-> +		.name = "pm8150b-typec",				\
-> +		.node = "typec",					\
-> +		.reg = { 0x1500, 0x1700 },				\
-> +		PMIC_IRQS(						\
-> +			PMIC_IRQS_TYPEC_PORT,				\
-> +			PMIC_IRQ_NAMED("sig-tx", 0x17, 0, IRQ_TYPE_EDGE_RISING), \
-> +			PMIC_IRQ_NAMED("sig-rx", 0x17, 1, IRQ_TYPE_EDGE_RISING), \
-> +			PMIC_IRQ_NAMED("msg-tx", 0x17, 2, IRQ_TYPE_EDGE_RISING), \
-> +			PMIC_IRQ_NAMED("msg-rx", 0x17, 3, IRQ_TYPE_EDGE_RISING), \
-> +			PMIC_IRQ_NAMED("msg-tx-failed", 0x17, 4, IRQ_TYPE_EDGE_RISING), \
-> +			PMIC_IRQ_NAMED("msg-tx-discarded", 0x17, 5, IRQ_TYPE_EDGE_RISING), \
-> +			PMIC_IRQ_NAMED("msg-rx-discarded", 0x17, 6, IRQ_TYPE_EDGE_RISING), \
-> +			PMIC_IRQ_NAMED("fr-swap", 0x17, 7, IRQ_TYPE_EDGE_RISING), \
-> +		),							\
-> +	}
-> +
->  #define PMIC_CELL_SDAM(_name, _base)					\
->  	{								\
->  		.name = (_name),					\
-> @@ -179,6 +224,17 @@ static const struct pmic_spmi_cell pm8150_cells[] = {
->  	PMIC_CELL_RTC(IRQ_TYPE_NONE),
->  };
->  
-> +static const struct pmic_spmi_cell pm8150b_cells[] = {
-> +	PMIC_CELL_GPIO("pm8150b-gpio"),
-> +	PMIC_CELL_ADC5,
-> +	PMIC_CELL_TEMP_ALARM,
-> +	PMIC_CELL_ADC_TM5,
-> +	PMIC_CELL_SDAM("pm8150b-sdam", 0xb000),
-> +	PMIC_CELL_VBUS_PM8150B,
-> +	PMIC_CELL_TYPEC_PM8150B,
-> +	PMIC_CELL_LPG("pm8150b-lpg"),
-> +};
-> +
->  #define N_USIDS(n)							\
->  	(&(const struct pmic_spmi_data) { .num_usids = (n) })
->  
-> @@ -198,7 +254,7 @@ static const struct of_device_id pmic_spmi_id_table[] = {
->  	{ .compatible = "qcom,pm8028", .data = N_USIDS(2) },
->  	{ .compatible = "qcom,pm8110", .data = N_USIDS(2) },
->  	{ .compatible = "qcom,pm8150", .data = PMIC_CELLS(2, pm8150_cells) },
-> -	{ .compatible = "qcom,pm8150b", .data = N_USIDS(2) },
-> +	{ .compatible = "qcom,pm8150b", .data = PMIC_CELLS(2, pm8150b_cells) },
->  	{ .compatible = "qcom,pm8150c", .data = N_USIDS(2) },
->  	{ .compatible = "qcom,pm8150l", .data = N_USIDS(2) },
->  	{ .compatible = "qcom,pm8226", .data = N_USIDS(2) },
-> 
+  ok 1 rtc.date_read
+  ok 2 rtc.date_read_loop
+  not ok 3 rtc.uie_read
+  not ok 4 rtc.uie_select
+  not ok 5 rtc.alarm_alm_set
+  ok 6 rtc.alarm_wkalm_set
+  not ok 7 rtc.alarm_alm_set_minute
+  ok 8 rtc.alarm_wkalm_set_minute
+  FAILED: 4 / 8 tests passed.
+
+This series stops the advertise of RTC_FEATURE_ALARM when no irq is
+specified, also this implements .alarm_irq_enable and switch the alarm
+from periodic interrupt mode to single event mode.
+
+With this series applied, the same commands give:
+
+  ok 1 rtc.date_read
+  ok 2 rtc.date_read_loop
+  ok 3 rtc.uie_read
+  ok 4 rtc.uie_select
+  ok 5 rtc.alarm_alm_set
+  ok 6 rtc.alarm_wkalm_set
+  ok 7 rtc.alarm_alm_set_minute
+  ok 8 rtc.alarm_wkalm_set_minute
+  PASSED: 8 / 8 tests passed.
+
+Kind regards,
+Tommaso
+
+Signed-off-by: Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>
+---
+Tommaso Merciai (3):
+      rtc: isl1208: Do not advertise alarm feature if no interrupt specified
+      rtc: isl1208: Implement .alarm_irq_enable
+      rtc: isl1208: Use standard alarm mode
+
+ drivers/rtc/rtc-isl1208.c | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
+---
+base-commit: 1a608ab0108fe2b95aefcdba130dbb50fadb3b25
+change-id: 20261228-tm-ssgrlpcsrc-3234-rtc-selftest-612b8779a820
+
+Best regards,
+--  
+Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>
 
