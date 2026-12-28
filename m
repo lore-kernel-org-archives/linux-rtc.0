@@ -1,90 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.225.137
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798492725;
-	b=lThO2DdB6ADiGJYq2kToAy2gvN0znvnVTzjAsA16gLvdHa53rllagQtuYIbYSMoArmJe
-	 Kv9lsPsNtqoJyeumpBfFn9dvRP7k5DbaH+PRLx+Qh0BdeWs9HKOfpxovoVmu62BtjFCch
-	 wb4NAOrw2IasetoRhpSoYCla9PeA+5l1aRlxSBYwnAcLMkFCqaDzbYd7v5idoqAtUj2OY
-	 qIxozuIZBmu9kVl+0e9xu2JXf3h5HnSZaxmA5lslFMrYNCmVK+d/Yt6LpmJ2J5fKsbRU8
-	 dfhOEIpvCIxWyI+6vh69sAki0PoGlOM29DdLiSqdxo0rrOksVvY2URsVyHBSo20Ki/g==
+	t=1798493285;
+	b=sPag808Q/B6zqn08cgPxvgAW525lj/JTC7fFefEydqGfWOHLUD4DgzDSlH/ACWN6T1xN
+	 /7qq8s5lUdbnYxn8BtruGJqQgqvursEui3IKQQx3O+fAIVagQeE765yk0fwDAQlBWkDMV
+	 Wwgw8KZTNbvq2e92LJ0/YeYIL57eTtAbClIoR41RPirGuHrXjcWvR3iC39n6JbQHoM62y
+	 xdQ30tigOuSRX5IZCyGO370IFpnMV83pKq42GhCTnJUnHsapihessglnpjOqXWWt0sG2B
+	 FdgHJ+9nR7hwO5KKG+dfxuBntXZMriGmGyg2lshW1rZ4fAPYC/w9yQCSy7dsSOyZqjg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798492725;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=PG8CWquQ553qy7jldR8NVqmGnrYr09R1rgn3VekYQNQ=;
-	b=Cd1sl3N4vMVJ3I7dZCdEit/xpmhWji4BQOuanCWsU3KmdC9yQthoA05m0MCuVaa4UT1U
-	 +kirA/BrYOwsel63jwoD3dVlAqoyuGv9CwAUJ/n0PdbaGCxCprdrrLXknxyXLCWzkaVdI
-	 CEowUv19oXvc+JEl+6m8UpJknv5W0fh7vVY+GlDFuaXKa0LF4p9/pQBNbxw3XbWPImMVJ
-	 QV3NjT1rS6YH3W43Rb+n7IHRs09i9vVefwvlU1T+GFaPlRkYp0coBuWn084RwRnBkIFJm
-	 a3SC0Jjv6jwatewSmPOabnJPfP8epqcXzr0Rly7Rk0QHnmKizMJNTL0/0bcKlhPbRLA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798493285;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=8c3xUFbRrDNNP4OUiWoFAjwSJ/HtFEQ6tC10vLH9hRY=;
+	b=eC3mGzc3I53HevgIG1x61U5Yjf8MG6aWhNCZ54+qsI5MnufPhlINLiGlQAT7dccw84/I
+	 xbEYpMkf7Zj1/UDC5fhqmUZcccXrSo08dnh+aLqrDWfmw3zLVqdV8dvAIooxdoLuoF+XU
+	 Md15/MFnSZlS/O33vf6O5TQNyNvg9gnURgM2pSZvbg/DnM9OShdFJr9SfQhjRQIYe/j9R
+	 gDWvBrD77HYtG0jINAPC6lR+VIZRHhoSXvyBDNpt+euKfwegDpsGN1hyHJp7gtDHwZZ+i
+	 bzEYGqbv04Lat/+6wCvtBIq3WLLTWPYHLXYiTJcm7NQKdESes1HDkj3edpWdGGYz1vA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tL1T4q5E;
-	arc=none smtp.remote-ip=74.125.225.137
-Received: from mail-wm2-f9.google.com (mail-wm2-f9.google.com [74.125.225.137])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NMmztjuL;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4342B606A31F
-	for <linux-rtc@vger.kernel.org>; Mon, 28 Dec 2026 21:18:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4342B606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A5FC606A31F
+	for <linux-rtc@vger.kernel.org>; Mon, 28 Dec 2026 21:28:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tL1T4q5E
-Received: by mail-wm2-f9.google.com with SMTP id 5b1f17b1804b1-4bf2c07f124so10431605e9.0
-        for <linux-rtc@vger.kernel.org>; Mon, 28 Dec 2026 13:18:45 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798492724; x=1799097524; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=PG8CWquQ553qy7jldR8NVqmGnrYr09R1rgn3VekYQNQ=;
-        b=tL1T4q5EGXyphCBajAca9dAZm7QeyYmNRelqZwX+cF+GvFlEsftdJfitQMI6gpMjMK
-         YcgK2fYtlsDiMURx4Nyrw+HMYkP1sWBIJp1Yd/BjhtIm+up1V/BnzVt3qTgzUCOmpZyj
-         yKtzdFcpEqpihFZ8muhZVB+hbwy3SayVW0y4ny2uFEF5U4SxKyzVtvhH9KirYRW/xrxD
-         MM+MHjPyxzbcMaMPU3RVosqUr05wVY+WUSQ96EnMdW+x7tbbZ1NGCffQl7Okv7nSThK0
-         VOJ+dCbz1eUo4vXAGWo9xnuPwX33kFBT9KLJKZzU8XANztCTAxdPe/qIcOYCMoGUuEr5
-         7AuA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798492724; x=1799097524;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=PG8CWquQ553qy7jldR8NVqmGnrYr09R1rgn3VekYQNQ=;
-        b=WH88/jYlthAXZ7j+wgM4MuQB9elsRoNvgFqCaCWlu0qxn1pMwQwAHvJoYIdb51/z77
-         qlVKNzanQgINkIKCWucIYqs6gTCKnNpW3Kv8AKXLou+RLNlQSvyy4irh2YFsut6EIw2w
-         rDmETp51t1kCegb8Ed+xj7HaVdi6q8w/LJWUUNeZe6JbLT3CMWQFpg+LaLLDVygPRttl
-         lghg325bgsXj0fxH7H+faw5ESAZxImRQZq3V++l2YShPpMOZG9HQzw3V7vctJhUvi1+7
-         yFtZiP2Zsg+PwysVAXjMILZ9xpsBMuV74rvGKh0Aa7qyoVkHs1gEBFrjzfq5Wc4QFqGp
-         Gc1w==
-X-Gm-Message-State: AB4q+uEflwq/Dtf98FGyKkDAcrTtlRHdk5GudC7xB+1rzLkZbTX7cots
-	m7WOprPFQtY9oTt4L5J3Cp+NW/7egzotIFtDUF7McLx7QZp9ZftWbm+i
-X-Gm-Gg: AZFdTZccOkDouOMBaxrR5RN8zgZa4Fds7ZEt232GmS0iQLvjta15eZlyiFiqmKFJmfB
-	xc2L74stVSOmyIndg/O0IOjphYaLvv64to3MzL/MP8E35ApgAyZDJIdy25YA/XIgByhZU01mkt+
-	Mdmz/vLzwKAtyZUqKoQmaUBX+gZKBZhfRrWCuchEgAe08lRhxkm3fnz8d77YOBdGqBCrPcRANvE
-	qVhW2d8PgLqpcfW9p9FLpDh96ZxEPCGmuk6znK7lAdHyxnqc7Uakkzegzzh0IWhn0Jw0EeVutc4
-	A6unO+wfolKmNJrcKBVth2L4s1u/iVRSLAxfxdTygDaqlUF4amM6PtB4wys2gc6M/7aGDkA1bFG
-	36kkOItqiwF5MrQCA0bACarIHAyXSYUYdR7YpIcJ4cFXK7l1Q0LGIJdPfiXqsf6nxvEIc/eY60R
-	UMd31zZCjj/KXDsEqtMnGjpZdSm0k6KMMjx2L3H7lJZ86R7d+H7AcmRWhyxOq/E7mYbLePHC0EL
-	OB3ieXFC40jEQysKs3HFE4lyFV7ltIjlJD4I1UGAjEjVMntS+FqzYQOoWwBTeTeH9lXwo0s5c2u
-	XkieWaMHru/BhE82cFxT8mnhDSLca8x9H9NCXpKWN14okKysVkfhnyxUMVVC4gEVfIoABVJeJrF
-	c5EVAAgJ66hx5P7oqd26lFDoJ+ISnhtKV2GWkJL/0QVN63gzAFgXyCuk=
-X-Received: by 2002:a05:600c:6207:b0:4bc:23ab:9b84 with SMTP id 5b1f17b1804b1-4bdcf8c1d01mr333882925e9.16.1798492723455;
-        Mon, 28 Dec 2026 13:18:43 -0800 (PST)
-Received: from lenovo-5-pro ([188.25.171.11])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdc3a3fc58sm527650735e9.13.2026.12.28.13.18.41
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 13:18:41 -0800 (PST)
-From: Alexander Grec <alex092lap@gmail.com>
-To: alexandre.belloni@bootlin.com
-Cc: linux-rtc@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Alexander Grec <alex092lap@gmail.com>
-Subject: [PATCH] rtc: hym8563: report the alarm to the RTC core
-Date: Mon, 28 Dec 2026 23:18:38 +0200
-Message-ID: <20261228211838.468045-1-alex092lap@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NMmztjuL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4561C1F000D9;
+	Mon, 28 Dec 2026 21:28:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798493285;
+	bh=8c3xUFbRrDNNP4OUiWoFAjwSJ/HtFEQ6tC10vLH9hRY=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=NMmztjuLkxnqWZ0K8KgaGkeorlfZO4zlNlbfHFNDE4ujDa0e3a7sEFVo+1ZkL0g7H
+	 ldH4y5MU5Bl/yhuLo33JEG0Exqb7VS3nipNMBeyUvWscxqDnXbt90O8WAZ5yZCSzsy
+	 oBwgS/wrmUbt/OgOaz0FnAw3VPWJngkHQNufUE8huT8uVu8uWcRhLRpAC8JtZjj6NR
+	 QS1J+rKNO+IJfboOPMNna/AVBSzzu4B/060J1X8u6230ZtoEi9WC0raaDkoHlHKOwa
+	 yJp9i05n7e7LkNcLOl+d9IQUchfF9HRkn0y5XPcsiKowBH2jpNGh/eS78AffvTZYFx
+	 TUB6NaLEpKMdQ==
+Message-ID: <sashiko-outbox-290896@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] rtc: hym8563: report the alarm to the RTC core
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Alexander Grec" <alex092lap@gmail.com>
+Cc: linux-rtc@vger.kernel.org, "Alexandre Belloni" <alexandre.belloni@bootlin.com>
+In-Reply-To: <20261228211838.468045-1-alex092lap@gmail.com>
+References: <20261228211838.468045-1-alex092lap@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-rtc@vger.kernel.org
 List-Id: <linux-rtc.vger.kernel.org>
 List-Post: <mailto:linux-rtc@vger.kernel.org>
@@ -94,42 +59,49 @@ List-Unsubscribe: <mailto:linux-rtc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rtc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Mon, 28 Dec 2026 21:28:04 +0000
 
-The interrupt handler clears the alarm flag but never calls
-rtc_update_irq(). The alarm can wake the system, but the RTC core does not
-hear about it: a program that waits for the alarm on /dev/rtcN blocks
-forever, and other timers in the core's queue are not handled either.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] rtc: hym8563_irq() unconditionally clears AF and returns
+  IRQ_HANDLED
+--
 
-Report the alarm when the alarm flag is set.
+commit 4306387f2a6966eefbee59cb217e78d54317bd1f
+Author: Alexander Grec <alex092lap@gmail.com>
 
-Tested on an Orange Pi 4 Pro: poll() on the RTC device returned nothing at
-the alarm time before, and returns the alarm event now.
+rtc: hym8563: report the alarm to the RTC core
 
-Found and fixed with an AI coding assistant (Claude).
+This commit updates hym8563_irq() to call rtc_update_irq() when
+HYM8563_CTL2_AF is set in HYM8563_CTL2.
 
-Fixes: dcaf03849352 ("rtc: add hym8563 rtc-driver")
-Signed-off-by: Alexander Grec <alex092lap@gmail.com>
----
- drivers/rtc/rtc-hym8563.c | 3 +++
- 1 file changed, 3 insertions(+)
+> diff --git a/drivers/rtc/rtc-hym8563.c b/drivers/rtc/rtc-hym8563.c
+> index 62726eaf57c1b..485206f1d6f83 100644
+> --- a/drivers/rtc/rtc-hym8563.c
+> +++ b/drivers/rtc/rtc-hym8563.c
+> @@ -428,6 +428,9 @@ static irqreturn_t hym8563_irq(int irq, void *dev_id)
+>  		return IRQ_HANDLED;
+>  	}
+> =20
+> +	if (data & HYM8563_CTL2_AF)
+> +		rtc_update_irq(hym8563->rtc, 1, RTC_IRQF | RTC_AF);
+> +
+>  	data &=3D ~HYM8563_CTL2_AF;
+> =20
+>  	ret =3D i2c_smbus_write_byte_data(client, HYM8563_CTL2, data);
 
-diff --git a/drivers/rtc/rtc-hym8563.c b/drivers/rtc/rtc-hym8563.c
-index 62726eaf57c1..485206f1d6f8 100644
---- a/drivers/rtc/rtc-hym8563.c
-+++ b/drivers/rtc/rtc-hym8563.c
-@@ -428,6 +428,9 @@ static irqreturn_t hym8563_irq(int irq, void *dev_id)
- 		return IRQ_HANDLED;
- 	}
- 
-+	if (data & HYM8563_CTL2_AF)
-+		rtc_update_irq(hym8563->rtc, 1, RTC_IRQF | RTC_AF);
-+
- 	data &= ~HYM8563_CTL2_AF;
- 
- 	ret = i2c_smbus_write_byte_data(client, HYM8563_CTL2, data);
+[Severity: Medium]
+Can this silently lose an alarm when HYM8563_CTL2_AF is not set?
 
-base-commit: 1c7085b7b1c1af7a491a7c8275f02acb853e4045
--- 
-2.56.1
+On a spurious or non-alarm interrupt, hym8563_irq() skips rtc_update_irq()
+but still writes 0 to HYM8563_CTL2_AF.  Because HYM8563_CTL2_AF is
+write-0-to-clear, an alarm that latches between the I2C read and write is
+cleared without ever being reported to the RTC core.
 
+Falling through also performs an unnecessary I2C write and returns
+IRQ_HANDLED for an unhandled interrupt.  Returning IRQ_NONE early when
+!(data & HYM8563_CTL2_AF), as pcf8563_irq() does, avoids both issues.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261228211838.4680=
+45-1-alex092lap@gmail.com?part=3D1
