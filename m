@@ -1,57 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.225.64
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798479816;
-	b=waqQCZL0rfC17vVK/D3EooEIUnXoPdswSP8XEIc6I1TRy2tb7EyVpLZ1pAmLd7/5QPMq
-	 9/ECav5qBq5esByVzSmcvljdm/gvUZ10Q0UZINi1xRu8insmvUz7TBiPecTNOc/SR6dnX
-	 J74P9yYfFmq117VRUv1l1hZ25RDek5ITQJsk9GNQ5fmqFq9YkDUyiVn3gU4j88c6iS/yM
-	 Ox4aCKKgOJDpiRuEKDsVf2S0ZklKhVZRt1x4XKGKP2jcaqfGjN6pmkmqpDJq/x/dkz6zn
-	 nD/K2RPwNJsl523WNXgZn0A1v8QRgvvtiozvuT62IzBoDSK3SbcAgahJOkUbfSDu5WA==
+	t=1798492678;
+	b=I+CuQnPS6AXgiSlfaDFP16Cxuz37upbk8mNH5ScyX584xN/T/6UCu57MAWkXRzPO7fff
+	 rDJQipyLHB8dSG87dkq3uKPSaheRB+yvFGg1VD5ZGl2MupeKl42aZ/lxoT9IzMtQfQqq/
+	 W63iYkgu5l7OkAcBO58Wwnabyzp0kUVbnoxP9KOLFN00JSRSLzwstrD/j5rjOswXXvyij
+	 uLDJTW+6iR3RPtwqtgRiOdN7IzbNsSO7zrO0VUgClUczTxuSn6/A84C66PQgfLS8nzcq+
+	 3FZqgF1mGkIjkW1X1p09g2YQKqmEEzSaymGYNvIkiNOJxN9t7vuSgJQo4+t4Dah5cNQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798479816;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=48LKuaZ1oAfCAoiwEFYfPHAGZQ2kvOfx/HtZJPN0qyk=;
-	b=zHmUuUNZbjlEPJtQGVyydvohIlld+z8rrjcyZPs1Xgp8AOzG7jhOrzqmSG5pAGXT1MZ/
-	 Tw9ZKMQQa2Aqe3xmg96AYIydVolABfv3g2gMVCHjp5+ngdENQjS4JoWd+VU0O8spKJG/c
-	 6yVBofLGPLMm6VFF3qsjfynzBT6tXpbstVu/5RuWewuL4QEwPo28ecLkogBJtU/K2BUfL
-	 m/MWZSrzn1d63Zd5qj/MNmxZ/eklWESO2lI2NcYSqT+8ptbWbqz+42maLmx9FPxRQGDVy
-	 zIxUweP/TKnteCWwvo3BXXjDPaBt0fIjbUGhyJcrrIBX8+8HPKz4UfDcvQ7Twv6irWA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798492678;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=mUe2Rf5LnPWsLLvdKe5Fz83HryY4vxaoE6lPhoKX0gA=;
+	b=jGXbWFAwRq6+rn+sjZK4DAhEdJYAy2o6voFRusYeMs2u0irySHeUAMa75MBSstPohQNg
+	 z10o/f5LFCitJCSWpPeMVDHOAzkt48ptQljDQgxf1x1JoR5nRBwxIhue3xY7Sbwn7H0Kv
+	 LIwA6vMeQS6BoOSjbNKCRS7uBkOFUcwnrVAPA01vkzoGvmdOWwRxy/+NQFNYJ2d8RJ9/4
+	 /vKbR93XIQXLcy96fD971Hs6JvYb06UozjHaqCkapJKIbOsOwEA1G1NquiZeQVSJ9HoZU
+	 KiFChFWXd8mOVp4ySJPa1ASBPJr9LjD34oI9BthtlNfpue6eNPXijzBs791pcTzppTw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nY3a5s4U;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xciSLAfQ;
+	arc=none smtp.remote-ip=74.125.225.64
+Received: from mail-wr2-f0.google.com (mail-wr2-f0.google.com [74.125.225.64])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6776F606A335
-	for <linux-rtc@vger.kernel.org>; Mon, 28 Dec 2026 17:43:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B44DC606A69C
+	for <linux-rtc@vger.kernel.org>; Mon, 28 Dec 2026 21:17:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B44DC606A69C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nY3a5s4U
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C39481F000D9;
-	Mon, 28 Dec 2026 17:43:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798479816;
-	bh=48LKuaZ1oAfCAoiwEFYfPHAGZQ2kvOfx/HtZJPN0qyk=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=nY3a5s4U0/b5os+HM2LFeNaeD5/YyIlSnfEnaozA2YYLz+TCab0H3Znl3eu+iTktK
-	 vE5qs91Z5VmyjyVYLGVLcJ3E1bOBUEha8Skhr9CNHw/rzRo2/0XPaMJvVWkR6VnFyu
-	 yV4OhRqwAvk1jerPwjZCEJrfXV/FvJWyXhfFQ6vMmaIPUReLaK6w/jyslP+xY44zxQ
-	 8ZtDZcr7Tdp22E0cV8jGVGd/v+rkaDBhXQGCYpskNuye8td/SDLJFIjp6OQYrZ8qw8
-	 QEr7Fn6dif75lZj+EeNzfJFbs6OSxL17dtles3hWxIFzF9My5t40z7fbqnp0FmX/N8
-	 8NmyI1Ia3LCxQ==
-Message-ID: <sashiko-outbox-290687@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/3] rtc: isl1208: Implement .alarm_irq_enable
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Tommaso Merciai" <tommaso.merciai.xr@bp.renesas.com>
-Cc: linux-rtc@vger.kernel.org, wsa+renesas@sang-engineering.com, "Alexandre
- Belloni" <alexandre.belloni@bootlin.com>
-In-Reply-To: <20261228-tm-ssgrlpcsrc-3234-rtc-selftest-v1-2-6fe48ae248db@bp.renesas.com>
-References: <20261228-tm-ssgrlpcsrc-3234-rtc-selftest-v1-0-6fe48ae248db@bp.renesas.com>
- <20261228-tm-ssgrlpcsrc-3234-rtc-selftest-v1-2-6fe48ae248db@bp.renesas.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xciSLAfQ
+Received: by mail-wr2-f0.google.com with SMTP id ffacd0b85a97d-4f136c7ed55so2402707f8f.1
+        for <linux-rtc@vger.kernel.org>; Mon, 28 Dec 2026 13:17:57 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798492676; x=1799097476; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=mUe2Rf5LnPWsLLvdKe5Fz83HryY4vxaoE6lPhoKX0gA=;
+        b=xciSLAfQpkVProAqabVLM64ZXFJ3vDE4ooZlxza9x1rDkAFNIMEiMVAWQMlfk2jyPy
+         zUpHVe7UCIZq+0JQaAGBxoVAq/S3Bi5BZKBvoPhOO4cg9uTdLvVuq0QNJibr+WZQb1s+
+         TdzESLf1PGNOlfsaBcmDfy95dGehAVo9UWLSaiwLbt81Rm9DmCytcdiXlDzrkXL7VAxd
+         6cOTW/0KIch6TedGbz8lkQuzC2iOsCqxsos81Q3wONuS7RgntOt8i/OQXcmfB76AysZn
+         fJ+EwBs/gWbQJHUVXRLHy/S0D0V1jHZ0IRb4fDUBeZTktVrVcyqXctDWGb2neJFjToDr
+         jXkw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798492676; x=1799097476;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=mUe2Rf5LnPWsLLvdKe5Fz83HryY4vxaoE6lPhoKX0gA=;
+        b=uZe+DpTcpJfhSYke+4R4OMQJ4S9F21CoqwlIpcz+AVpNtD2GQgZV7K13s8C/gvgi8L
+         DYXL27x/UjQ8YlBgEfJehj26RpvFqWwC3zcZbo9UMOdseA5PXPHpQdN5fqtzZG/7Lu4T
+         BQVJeOfJ/hn+pDNvK4ACCR4QYNlEcUzQTJ5HkQiKcHTZyvP/kv5y5uGtnSVcAoJPV8OD
+         yzVbuSOtg6SBOoSWxVWVL3MG6Tlq8eXgqyaOqcby/Qfjhik6gTezU5NN9FC5a1MCWl2m
+         prjN810wbE/NePlcr9O3qpkYSN2lR46howfGc2CndRGM4VnKT4tyv3B6uC663yEVVPg0
+         tItw==
+X-Gm-Message-State: AB4q+uExzvPZ1y9v5pae9B52kH6Hvm+7efgFRT2VOZSKZe+pxS2q9H6a
+	ODcvSQbVFsVYTPDhsVNVCLiJnVjZRYvdgHCoyeru9B/HTeyk1W/EwUBvglCPkBiOPqg9Jg==
+X-Gm-Gg: AZFdTZcJ5acRf1JGiOHrMygZ4XPTKAn/7LYb+Xy28jf3+IBGffLHKIq/FMSv5vXJCYC
+	JTm5c8k5UxayWtbQRkbMBUcS1DS3vhTFLTRDdCHdJ62SmHNCesWnn4cYcUcHVzfIjYfkeGThko8
+	CRnkEF2Aezui6N9sD3Dyd9gpWOSsCLHIvFSN53eB0XHwc+4an49/lW0ulcPjfSiB1BIiMXfMT2t
+	UtoWGMYOOyo7cepUAzNFJ4c+vCrk24h0thnZF07VDfswOG8dP1NtrlNT/6my/0+6Ecekx5vxL/r
+	nHGMVRgjSIaIwAgVcZy6iP4WU8weDzOSX7Ebc2qFdkBcXTB4mvBGy0WfDeNUuo0ID3ObRfTZk2E
+	fHQUlyteheCzkhJoZIZuoKphUGeAPAt8k8NXMJi7rxDm7gyZlJVwMI1YAmcZiVCI7xAF1rg2LVS
+	0UDhfL7HD2nrvmIT8Ab0dg5FArxDpgdWJoSVRmenxZQU5BwUl6oCGbDI4nhoXvgG3s3KkPZOanG
+	2pIZXV1TzXzE7TStQZU9E6g/uW/s1XsCUmMP60VMIT/s6i6iJA4ymhwY5z1JhRyyvAM3P8Xigo8
+	j7pahctQWI3n3Qv7AXGtrLye67IOTqpYTMxyxH9R6fKrdOl0rSOKc40NdXrVVHhrOJeKbgKrJcG
+	adB50JOnDazUcf/A3L24zpvakxGIElEnT
+X-Received: by 2002:a05:6000:240b:b0:4a6:b87:d799 with SMTP id ffacd0b85a97d-4f005e12b04mr35370360f8f.17.1798492675853;
+        Mon, 28 Dec 2026 13:17:55 -0800 (PST)
+Received: from lenovo-5-pro ([188.25.171.11])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eff4c22bf5sm48644131f8f.54.2026.12.28.13.17.54
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 28 Dec 2026 13:17:54 -0800 (PST)
+From: Alexander Grec <alex092lap@gmail.com>
+To: liguangshuo@mail.sdu.edu.cn,
+	alexandre.belloni@bootlin.com
+Cc: linux-rtc@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] rtc: hym8563: Fix potential stale clock after device removal
+Date: Mon, 28 Dec 2026 23:17:53 +0200
+Message-ID: <20261228211753.467490-1-alex092lap@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261110-9f141e6bc8-rtc-hym8563@mail.sdu.edu.cn>
+References: <20261110-9f141e6bc8-rtc-hym8563@mail.sdu.edu.cn>
 X-Mailing-List: linux-rtc@vger.kernel.org
 List-Id: <linux-rtc.vger.kernel.org>
 List-Post: <mailto:linux-rtc@vger.kernel.org>
@@ -61,84 +98,23 @@ List-Unsubscribe: <mailto:linux-rtc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rtc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 28 Dec 2026 17:43:35 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] rtc: isl1208: alarm_irq_enable arms bogus HRA wildcard alarm
-  after rollover
-- [Low] rtc: isl1208: missing Fixes trailer for alarm_irq_enable fix
---
+Hi,
 
-commit 3cf98c23f1a1580d2964ffdab596c5e74e781a28
-Author: Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>
+I ran into the same bug on an Orange Pi 4 Pro and was about to send a fix when
+I found yours, so I tested it instead.
 
-> rtc: isl1208: Implement .alarm_irq_enable
->
-> Without .alarm_irq_enable, RTC_AIE_ON/RTC_AIE_OFF fail with -EINVAL and
-> the RTC core cannot disable the alarm.
->
-> Implement it using isl1208_rtc_toggle_alarm().
->
-> Signed-off-by: Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>
+I built the driver from next-20261218 as a module, renamed it and gave the
+clock its own name, so it wouldn't clash with the built-in driver, then loaded
+and unloaded it twice. Without your patch the clock stays behind after unload
+and the second load says:
 
-[Severity: Low]
-This fixes missing alarm IRQ control since alarm support was added.
-Should this include:
+  error -EEXIST: failed to register clk
 
-  Fixes: cf044f0ed526 ("drivers/rtc/rtc-isl1208.c: add alarm support")
+With it the clock is gone after each unload and the second load is clean.
 
-> diff --git a/drivers/rtc/rtc-isl1208.c b/drivers/rtc/rtc-isl1208.c
-> index c017c8c78d150..f928b664ba0e9 100644
-> --- a/drivers/rtc/rtc-isl1208.c
-> +++ b/drivers/rtc/rtc-isl1208.c
-> @@ -554,6 +554,12 @@ isl1208_rtc_set_alarm(struct device *dev, struct rtc=
-_wkalrm *alarm)
->  	return isl1208_i2c_set_alarm(to_i2c_client(dev), alarm);
->  }
-> =20
-> +static int
-> +isl1208_rtc_alarm_irq_enable(struct device *dev, unsigned int enabled)
-> +{
-> +	return isl1208_rtc_toggle_alarm(to_i2c_client(dev), enabled);
-> +}
+Tested-by: Alexander Grec <alex092lap@gmail.com> # Orange Pi 4 Pro
 
-[Severity: Medium]
-Can enabling ALME here arm a bogus hour-only wildcard alarm after a
-second rollover?
-
-During RTC_UIE_ON, rtc_update_irq_enable() schedules an alarm one second
-ahead via rtc_timer_enqueue() -> __rtc_set_alarm().  If the second rolls
-over before isl1208_i2c_read_time() runs, isl1208_i2c_set_alarm() clears
-enable to 0 but still sets ISL1208_REG_HR_MIL (0x80) in ISL1208_REG_HRA:
-
-drivers/rtc/rtc-isl1208.c:isl1208_i2c_set_alarm() {
-    ...
-	if (!alarm->enabled || rtc_tm_sub(alarm_tm, &rtc_tm) <=3D 0)
-		enable =3D 0x00;
-	else
-		enable =3D 0x80;
-
-	/* Program the alarm and enable it for each setting */
-	regs[ISL1208_REG_SCA - offs] =3D bin2bcd(alarm_tm->tm_sec) | enable;
-	regs[ISL1208_REG_MNA - offs] =3D bin2bcd(alarm_tm->tm_min) | enable;
-	regs[ISL1208_REG_HRA - offs] =3D bin2bcd(alarm_tm->tm_hour) |
-		ISL1208_REG_HR_MIL | enable;
-    ...
-}
-
-In ISL1208_REG_HRA, bit 7 is the hour match-enable bit (EHRA), not a
-12/24-hour mode bit.  When __rtc_set_alarm() sees the rollover and
-returns -ETIME, rtc_timer_enqueue() queues rtc->irqwork and returns 0,
-so rtc_update_irq_enable() calls ops->alarm_irq_enable(1) under ops_lock.
-
-With ALME set, EHRA matching the current hour, and the other fields
-wildcarded, the alarm matches immediately, latching ISL1208_REG_SR_ALM
-and firing a spurious interrupt before irqwork runs.
-
-Dropping ISL1208_REG_HR_MIL from ISL1208_REG_HRA and returning -ETIME
-when the target time has passed avoids this.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261228-tm-ssgrlpc=
-src-3234-rtc-selftest-v1-0-6fe48ae248db@bp.renesas.com?part=3D2
+Thanks,
+Alexander
