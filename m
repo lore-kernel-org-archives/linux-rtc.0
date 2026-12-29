@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798561200;
-	b=40Oz0uFaIsUSS5guHtUoC1R7N1snPHOl9tkrresgBt7/MhiAp8VMvzyJn56RQKDzWcOn
-	 xnXr9k3MK1iJn5qRsuVIaqWxxMIpL0JJW8q2YRtbMrSCo4d7lS0QPbb0y6D2NTdRwi0G3
-	 WpuLsGxJt5cRVXw8VsgJb/5IFNHzeBpMtcfDlidA8Noc3EEE1z66Pa2N3VTjOpVCIuSly
-	 2QS5ZiQDvZCAIsu3jdZKxBPiVT5UJqJAUF0HnbytPq3PNcQqii68D95hDSwMpISXqRsVa
-	 WwroEPbi5SyVD1ZtP5HCDiTa9B3+08sE2j/BCdBYOf5cgbPdaDfbm1K8qAbDfU0542A==
+	t=1798561195;
+	b=twGTE3i0fryl60MXaWdP/BqDVswqdllXlBdNq57NSzGS63UZhUiXzSMwAsmR5Ae2Lt71
+	 ceAQGVGIpokViXPWBQYPKhMBy2LE5QSnRNCNdeO11BnY/JqFyShpK9/czBx47kPY00e1l
+	 OKfP3GaOENgZIgN7UkfyFG75aZwjt4kaNE6S1HFloj4UnUn8VyFkqNhLnKPC2Q6GA4Z5d
+	 UdjoioQy8LF0MVYA+hi5XNmfOTWXyzOnQM9IW9to6KKAXv+l3Ro7wrAjfCO4mx2Twr5bT
+	 wwpFb2LTOBDPiCoItn65olBZwOZKs8nuOlKb6HVOq/NT0qJy8z6jUBLICdV+x2NGHaA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798561200;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798561195;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Ip83utf3mf+0/TIBT1Q0yFw5G5VhDPP09F9G3dmK9rI=;
-	b=dHqbo3zcfmx/ebjQqJ3n/Mxr3RemWPOagg5sjYlwr8sVu9xPNA5vZuZehs/KT/LZitzc
-	 2otk+NDLaFTsdxBwIMTEnZM7MGbZGEYNgqi/eWsC5CpkYk40n9CQHUeTdbMHEUk8UWOpU
-	 gEtIST7tikGAKZ2cJm9GkQifYG2PK4mi7aDErnapYBaFAh05NAxIsjiufkUVe46cUVEdP
-	 sdHQ7bfFWaVm+5QuC5nupnVCODOLXfVvuObGuiBYBcl+p7Q4fKy8D6nriL/1PObk5YyZg
-	 5hEKd55F5+9te4EzZaOBTl1/+CEDhetfix/EJt0R9pLd5d2FyIqBxgwiveiXpflXPzg==
+	bh=8yuBWdFY+N4CxqvBVg/+Yc+TsaWa4bNKTkAUkKCEvLU=;
+	b=BPPe8wZvDtB7Pt4upesn10dUZCEgI/e2e/ES0VYB/qZ82cnE1RzALdamnr9EqukAAKum
+	 oyNLbNnwRAh300EHRKKJO/LkYIJ+Kz2kgdizjbJlGcyGz3Pjpnqy/Baa2LCNU1rmEWtWH
+	 6ksBQN14mixwvxMbQKWdvijvntL451VlAR2MhSpt7xvpQQUrdGgh1oJYl9QnJa9DsHez7
+	 1e3ZTQkH6ESjxr2n3wbi1ea3kxoexywXt9Inpq8MbZwApHSErLt4zmH/FLFWZjDpDM9lg
+	 LxpT3uZYnpLadn4A/60WYJ0+ktLKVEzQ9ej/6LI604HySM7rOkxOS3HuRXHzEDR051w==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OuLLFt9Q;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N6AIJ+kU;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 350D3606B233;
-	Tue, 29 Dec 2026 16:19:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 593916076A68;
+	Tue, 29 Dec 2026 16:19:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OuLLFt9Q
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N6AIJ+kU
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798561199;
-	b=S0Y9HUDM4+ETvSgh2EkfwoGcRBpIukv7G/mPRDMeYZQ4F2sZjRC2ZO1jZbQLcZJLgsO8
-	 d/MUZ4ULLM+cmVc7ku6CsYA4MSGWGBIWf7Dq3SIb1zYnJIm33ITTlX3CGH4CKXEDa0p3w
-	 AmyuKOo+rk020XOCAXmGyynkFXVQPNCNXPjMyGkq6cgEGzRD/B3yQ2KJ1dc7h76J+idly
-	 L4pCillJQTHE0slUQfHdcyIOI8ugsOzBN/aEn1WC0b/Tmuz5uuemAiB3OAvs2P0XXbnqr
-	 cVS2R+oVHDwxZAtCL2w4Vd4bZrGRj9I/A7rID+XErL3Buad8ne6AjLWzuJjwCImNd+A==
+	t=1798561195;
+	b=Z91YGWYtCgGrywrVw0S/JXhT4dqZUhlzmWkncvxtq9BxIVMLzpPe0D/BV9FLdek6fSOU
+	 S7Ar4g+6D9YoJcSY1KTmd0mjUjnYsgLx9sOPk+PdbRYyennv+b0ziTaoNc05LdfzQoui9
+	 u2AZtxLjLIuOUNSrhRr3qKx3knbaODLaKiypU0q+A7ralqcQBjTmZ+3nVsisXphsZHN/I
+	 NBieM6r65zQrr06C26sa38LwMaMEMni0C8x5uYBg78GljtJnamco87zmgzMigi3wZCXYs
+	 TcbrHS2eu03WriGZ+vawymvAn3eTDperLJQN7un8Qqci8+QNLDJpr6jAozbjepD+cew==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798561199;
+	c=relaxed/relaxed; t=1798561195;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Ip83utf3mf+0/TIBT1Q0yFw5G5VhDPP09F9G3dmK9rI=;
-	b=HVlc3UJQSbLW4pPcwRG4U+zfTlzTN6gM+0dv/rqy/eBt/c5JAaBd/JNSk0f+k4nbVQpN
-	 /oh3c4EB5TSMApbtCaoinzdqsUGT9Glf2aJiHJtosuBj0KFQGhNfFngK5U+SbFKRquujk
-	 PAM/f7ayxjKiGHIqu60upGnyz9vtWVF+nIQVRvAsisYoL1/uPULaPIYibHwUdbTIjaGgz
-	 sCCfw22ZaD1rN4GwDULdJwTsVx8wslfBTN1rVKBHMbsFMdwh2obHjwd+zPv/20K6ruYKX
-	 u3eJgn8cn2M7w3IKiiO8qXO32kt91YSRSDEEfkFBq2R1VtVGIgVSYAboRwLQ9C7XV4Q==
+	bh=8yuBWdFY+N4CxqvBVg/+Yc+TsaWa4bNKTkAUkKCEvLU=;
+	b=PV3RFwt9His1xL0vQDfS7F8PG1dl7FtGEND85fMfYpz5zCJBkXqQLxfb9HHWRjPPacg7
+	 4TLipYhturx4ZwnrSnIuZyzZjTehVTfQjvHgkZSO/ZLCZTvJxVe3joEFEF6L7A9lWVarr
+	 g3HD95wTb+qCq6YzqPsueBDivxHA5utCXysd+sfKZBwWe7ypU6dHZlCPLq3QflpKB+8Qr
+	 hGVDc6Gn/xqKvvoqxbOayyWxNd7p7GYj3wGByDxXx5ddX4VJD5I3NH5HC40ZyTjd32xF7
+	 mC1mYdaL6tz3UxDbiYof52pR5ki/LXe9QZiumugsSl4dlxEi6Pgnbs65l5QGpsnRp/g==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 33B361F000E7;
-	Tue, 29 Dec 2026 16:19:54 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 6B4101F0181C;
+	Tue, 29 Dec 2026 16:19:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798561199;
-	bh=Ip83utf3mf+0/TIBT1Q0yFw5G5VhDPP09F9G3dmK9rI=;
+	s=k20260515; t=1798561195;
+	bh=8yuBWdFY+N4CxqvBVg/+Yc+TsaWa4bNKTkAUkKCEvLU=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=OuLLFt9Qv21PIL/f1R9ytNRbpw0uNJxHAWE777j0xxASr4X2MOpK6PujK7MA68xbk
-	 p5x1UKYQ8y9g/Brn7EwNZLkFLJht4CUBjzpqVCMLzj56dR0S7p36tp/E80dsevD1lJ
-	 TsLs11GJUItHB8tRCdbrMbVkQ/tA57zOVx9O6UZCLBb7eKmBWAv0/lFgoEAwqDGJs3
-	 nJUO6cRPCKiBQecxK7cGp2IjvFmANsD5iBw+Cj4kcAVR73/VPeq588zbOS9k4RrCFx
-	 hjGqDoWPJULgQy//De0s+UbMHwp+BC1BGnNIiwSgdt3dlMEsjgw8Q0QHEXA8nL/eNQ
-	 46KxipZ92/HMw==
+	b=N6AIJ+kU681+sYVs1yYUXxIFPbjjHIPcx75YGwrrXUKsNilhC5asVjTJVpWbw9gCu
+	 qgPEEtsswvp0x96lHhOO3kehpfnJCGEOFuxOsogdhyumvW9is7cTG8GOVvUoidgGeS
+	 /RKHNsfwxwwnYnZmy+iN6B88Ok9dX0D6MCk1q/D/z8aNlbZi3HTyGhS6znXWxOIg97
+	 iF2x9/7TA8HdAC/ktiajC97mTX/6ORKOGCT0ODvN9yWLnf54thRyQOMdl1GFnANe6c
+	 45iWAamx3WDkMj7h4ZUwRKXJrbQbrr7Bi5Mms1Kv38kBMk96n7ok/F/tMxbndu5nGA
+	 Tk/9bSXGp0/gw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id BA03E5881B;
+	by lkml.kernel.org (Postfix) with ESMTP id 3446958813;
 	Tue, 29 Dec 2026 16:19:26 +0000 (UTC)
 From: Dmitry Baryshkov via B4 Relay <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org>
-Date: Tue, 29 Dec 2026 18:17:48 +0200
-Subject: [PATCH RFC v2 52/55] arm64: dts: qcom: qrb4210-rb2: Describe PMICs
- in the board file
+Date: Tue, 29 Dec 2026 18:17:46 +0200
+Subject: [PATCH RFC v2 50/55] arm64: dts: qcom: sc8180x-primus: Describe
+ PMICs in the board file
 X-Mailing-List: linux-rtc@vger.kernel.org
 List-Id: <linux-rtc.vger.kernel.org>
 List-Post: <mailto:linux-rtc@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-rtc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261229-b4-spmi-pmic-flat-v2-52-93df25316059@oss.qualcomm.com>
+Message-Id: <20261229-b4-spmi-pmic-flat-v2-50-93df25316059@oss.qualcomm.com>
 References: <20261229-b4-spmi-pmic-flat-v2-0-93df25316059@oss.qualcomm.com>
 In-Reply-To: <20261229-b4-spmi-pmic-flat-v2-0-93df25316059@oss.qualcomm.com>
 To: Stephen Boyd <sboyd@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
@@ -122,16 +122,16 @@ Cc: linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
  linux-watchdog@vger.kernel.org, linux-usb@vger.kernel.org, 
  linux-sound@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=8164;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=8836;
  i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
- bh=XM4vagdBebjEw1eBUUdUFSw9xB4J1X13adCVy1xv8/8=;
- b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrM912w1EUztGebV/4QquAGg226nHEYjkSKvVdd
- Vq+6GUj/0iJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCazPddgAKCRCLPIo+Aiko
- 1aSxB/9s6WKEkam7VxbBAjTslJP4Ex44XeTKr0dJBb4aCmKgfVupd4Qz6fgey4/rEtfrPXF7aZS
- AuuNAvEAvtKh7vhw+6o2eauzrZaTfeErZ2Nc0c3ZswYET637EqzBnWVNl5sjNskJYxhA3CJXhLz
- IYOffegfxvZ0jhRToMQo1sd9j/rmBgXnW9gkBv4+cCXqfokRA2PtieQm8iXXWsJQPEhjHNmZ3pa
- VQrUbrolmHNRonFD5GHUzyDBw3CZdGu7gDQ4MEs1ZmcI11eeTVuWXW5Shh03GQYrFd3LrefU7Ny
- pw/YApWaEqPjiZmCzlz0jv+6h5sSWGr0V9uX03RN/Ep8ifXc
+ bh=KGODEv1POLnHpVW7YzJt0PPm+dddlSh8qmRQ3VA/7II=;
+ b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrM91xeCr9Onx8aiqFrcCesdPxyIHExlbN4u7Ky
+ 2Gn1Qnsq72JATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCazPdcQAKCRCLPIo+Aiko
+ 1W7PCACEQ+BDRjcQepm8LeiVG1SR4ZIczu4TGsr6qFur7oEinrpWOReX1EU/tXNTu7663ad1WyB
+ 5n+xJOIQWWBcETQ440Io4xnrAIdvTwlnjxO/8KKpMXeEWB5n8tI3arJGZehODGsipQwetKhgRQ1
+ DgFkDa6TLDr6F+Fvor9pKtGst8cA/NhM/kH8Scrli2/zGvXtncY7UynokNcUXn3RuIDbbPl/eiO
+ dtz7KsTeZ702ZlRozak2Wwz397Nj6MOEa4n5ax80RQKvYFZpz9b5nUf0HkbeYsAkvu0uFE+jSxE
+ +7Xesbzx1zcIshLeT2OeVqRUSUV/kqtWYiuQLnBhGnfxF4p+
 X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
  fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
 X-Endpoint-Received: by B4 Relay for
@@ -142,61 +142,95 @@ Content-Transfer-Encoding: 7bit
 
 From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
-Description of the PMICs is split between the board file and two PMIC DTSI
-files, with the latter describing the internals of the PMICs and the former
-overriding parts of them. It is hard to see which functions of the PMIC are
-used by the board.
+SC8180X has two PMC8180 PMICs, which need two copies of the same nodes
+in the DTSI file, with a different user ID in the interrupts. On top of
+that, two user IDs of the same PMIC are described as different PMICs:
+PM8150 and PMC8180, PM8150C and PMC8180C.
 
-Switch to the new bindings, which leave only the board-specific data in the
-device tree, and describe the PMICs in the board file. Thermal zones and
-the ADC channels come from the PMIC DTSI files without changes. The SDAM of
-PMI632 is used only by the LPG, which is not enabled on this board, so do
-not describe it.
+Describe the PMICs in the board file. Use the new bindings for both
+PMC8180 and for PMC8180C, using PM8150 and PM8150C as fallbacks. The
+second PMC8180 is only used for its GPIOs, so disable its RTC. SMB2351
+and PMK8002 keep using the existing bindings. The PMIC at the user ID 6
+is PMK8002 (subtype 0x21), while the DTSI file has PM8150C there.
+
+The DTSI file is left as is, it is now used only by Lenovo Flex 5G.
 
 Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 ---
- arch/arm64/boot/dts/qcom/qrb4210-rb2.dts | 324 +++++++++++++++++++++++++------
- 1 file changed, 260 insertions(+), 64 deletions(-)
+ arch/arm64/boot/dts/qcom/sc8180x-primus.dts | 295 ++++++++++++++++++++++++----
+ 1 file changed, 260 insertions(+), 35 deletions(-)
 
-diff --git a/arch/arm64/boot/dts/qcom/qrb4210-rb2.dts b/arch/arm64/boot/dts/qcom/qrb4210-rb2.dts
-index 9b05f6d843cf..b5a36b8c5756 100644
---- a/arch/arm64/boot/dts/qcom/qrb4210-rb2.dts
-+++ b/arch/arm64/boot/dts/qcom/qrb4210-rb2.dts
-@@ -6,13 +6,14 @@
- /dts-v1/;
+diff --git a/arch/arm64/boot/dts/qcom/sc8180x-primus.dts b/arch/arm64/boot/dts/qcom/sc8180x-primus.dts
+index 2311c5fb44e4..b0f59ddce92b 100644
+--- a/arch/arm64/boot/dts/qcom/sc8180x-primus.dts
++++ b/arch/arm64/boot/dts/qcom/sc8180x-primus.dts
+@@ -8,11 +8,13 @@
  
+ #include <dt-bindings/firmware/qcom,scm.h>
  #include <dt-bindings/gpio/gpio.h>
 +#include <dt-bindings/iio/qcom,spmi-vadc.h>
-+#include <dt-bindings/input/input.h>
- #include <dt-bindings/leds/common.h>
- #include <dt-bindings/sound/qcom,q6afe.h>
- #include <dt-bindings/sound/qcom,q6asm.h>
+ #include <dt-bindings/input/gpio-keys.h>
+ #include <dt-bindings/input/input.h>
++#include <dt-bindings/interrupt-controller/irq.h>
+ #include <dt-bindings/regulator/qcom,rpmh-regulator.h>
 +#include <dt-bindings/spmi/spmi.h>
- #include <dt-bindings/usb/pd.h>
- #include "sm4250.dtsi"
--#include "pm6125.dtsi"
--#include "pmi632.dtsi"
+ #include "sc8180x.dtsi"
+-#include "sc8180x-pmics.dtsi"
  
- / {
- 	model = "Qualcomm Technologies, Inc. QRB4210 RB2";
-@@ -45,7 +46,7 @@ gpio-keys {
- 		key-volume-up {
- 			label = "Volume Up";
- 			linux,code = <KEY_VOLUMEUP>;
--			gpios = <&pm6125_gpios 5 GPIO_ACTIVE_LOW>;
-+			gpios = <&pm6125 5 GPIO_ACTIVE_LOW>;
- 			debounce-interval = <15>;
- 			linux,can-disable;
- 			wakeup-source;
-@@ -193,6 +194,60 @@ vph_pwr: regulator-vph-pwr {
- 		regulator-boot-on;
+ /delete-node/ &gpu_mem;
+ 
+@@ -28,7 +30,7 @@ aliases {
+ 	backlight: backlight {
+ 		compatible = "pwm-backlight";
+ 		pwms = <&pmc8180c_lpg 4 1000000>;
+-		enable-gpios = <&pmc8180c_gpios 8 GPIO_ACTIVE_HIGH>;
++		enable-gpios = <&pmc8180c 8 GPIO_ACTIVE_HIGH>;
+ 		power-supply = <&vled_bl_pw>;
+ 
+ 		pinctrl-0 = <&bl_pwm_default>;
+@@ -175,7 +177,7 @@ vled_bl_pw: regulator-vled-bl-pw {
+ 		regulator-min-microvolt = <3300000>;
+ 		regulator-max-microvolt = <3300000>;
+ 
+-		gpio = <&pmc8180_2_gpios 1 GPIO_ACTIVE_HIGH>;
++		gpio = <&pmc8180_2 1 GPIO_ACTIVE_HIGH>;
+ 		enable-active-high;
+ 
+ 		pinctrl-0 = <&bl_pwr_en>;
+@@ -217,7 +219,7 @@ vreg_nvme_3p3: regulator-nvme-3p3 {
+ 		regulator-min-microvolt = <3300000>;
+ 		regulator-max-microvolt = <3300000>;
+ 
+-		gpio = <&pmc8180c_gpios 11 0>;
++		gpio = <&pmc8180c 11 0>;
+ 		enable-active-high;
+ 
+ 		regulator-always-on;
+@@ -265,7 +267,7 @@ vreg_usb2_host_en: regulator-usb2-host-en {
+ 		regulator-min-microvolt = <5000000>;
+ 		regulator-max-microvolt = <5000000>;
+ 
+-		gpio = <&pmc8180_1_gpios 9 GPIO_ACTIVE_HIGH>;
++		gpio = <&pmc8180_1 9 GPIO_ACTIVE_HIGH>;
+ 		enable-active-high;
+ 
+ 		regulator-always-on;
+@@ -278,12 +280,66 @@ vreg_usb3_host_en: regulator-usb3-host-en {
+ 		regulator-min-microvolt = <5000000>;
+ 		regulator-max-microvolt = <5000000>;
+ 
+-		gpio = <&pmc8180_2_gpios 9 GPIO_ACTIVE_HIGH>;
++		gpio = <&pmc8180_2 9 GPIO_ACTIVE_HIGH>;
+ 		enable-active-high;
+ 
+ 		regulator-always-on;
  	};
  
 +	thermal-zones {
-+		pm6125-thermal {
++		pmc8180-thermal {
 +			polling-delay-passive = <100>;
 +
-+			thermal-sensors = <&pm6125>;
++			thermal-sensors = <&pmc8180_1>;
 +
 +			trips {
 +				trip0 {
@@ -219,10 +253,10 @@ index 9b05f6d843cf..b5a36b8c5756 100644
 +			};
 +		};
 +
-+		pmi632-thermal {
++		pmc8180c-thermal {
 +			polling-delay-passive = <100>;
 +
-+			thermal-sensors = <&pmi632>;
++			thermal-sensors = <&pmc8180c>;
 +
 +			trips {
 +				trip0 {
@@ -238,7 +272,7 @@ index 9b05f6d843cf..b5a36b8c5756 100644
 +				};
 +
 +				trip2 {
-+					temperature = <125000>;
++					temperature = <145000>;
 +					hysteresis = <0>;
 +					type = "critical";
 +				};
@@ -246,151 +280,62 @@ index 9b05f6d843cf..b5a36b8c5756 100644
 +		};
 +	};
 +
- 	wcn3988-pmu {
- 		compatible = "qcom,wcn3988-pmu";
+ 	usbprim-sbu-mux {
+ 		compatible = "pericom,pi3usb102", "gpio-sbu-mux";
  
-@@ -300,67 +355,6 @@ &mdss_dsi0_phy {
+@@ -610,14 +666,6 @@ &pcie1_port0 {
+ 	wake-gpios = <&tlmm 177 GPIO_ACTIVE_LOW>;
+ };
+ 
+-&pmc8180_pwrkey {
+-	status = "okay";
+-};
+-
+-&pmc8180c_lpg {
+-	status = "okay";
+-};
+-
+ &qupv3_id_0 {
+ 	status = "okay";
+ };
+@@ -644,6 +692,204 @@ &remoteproc_mpss {
  	status = "okay";
  };
  
--&pm6125_gpios {
--	kypd_vol_up_n: kypd-vol-up-n-state {
--		pins = "gpio5";
--		function = "normal";
--		power-source = <0>;
--		bias-pull-up;
--		input-enable;
--	};
--};
--
--&pmi632_typec {
--	status = "okay";
--
--	connector {
--		compatible = "usb-c-connector";
--
--		power-role = "dual";
--		data-role = "dual";
--		self-powered;
--
--		typec-power-opmode = "default";
--		pd-disable;
--
--		vbus-supply = <&pmi632_vbus>;
--
--		ports {
--			#address-cells = <1>;
--			#size-cells = <0>;
--
--			port@0 {
--				reg = <0>;
--				pmi632_hs_in: endpoint {
--					remote-endpoint = <&usb_dwc3_hs>;
--				};
--			};
--
--			port@1 {
--				reg = <1>;
--				pmi632_ss_in: endpoint {
--					remote-endpoint = <&usb_qmpphy_out>;
--				};
--			};
--		};
--	};
--};
--
--&pmi632_vbus {
--	regulator-min-microamp = <500000>;
--	regulator-max-microamp = <1000000>;
--	status = "okay";
--};
--
--&pon_pwrkey {
--	status = "okay";
--};
--
--&pon_resin {
--	linux,code = <KEY_VOLUMEDOWN>;
--	status = "okay";
--};
--
- /* SECONDARY I2S uses 1 I2S SD Line for audio on LT9611UXC HDMI Bridge */
- &q6afedai {
- 	dai@20 {
-@@ -599,6 +593,208 @@ &sleep_clk {
- 	clock-frequency = <32764>;
- };
- 
 +&spmi_bus {
-+	pm6125: pmic@0 {
-+		compatible = "qcom,pm6125", "qcom,spmi-pmic";
++	pmc8180_1: pmic@0 {
++		compatible = "qcom,pmc8180", "qcom,pm8150", "qcom,spmi-pmic";
 +		reg = <0x0 SPMI_USID>, <0x1 SPMI_USID>;
 +
 +		gpio-controller;
 +		#gpio-cells = <2>;
-+		gpio-ranges = <&pm6125 0 0 9>;
++		gpio-ranges = <&pmc8180_1 0 0 10>;
 +
 +		interrupt-controller;
 +		#interrupt-cells = <2>;
 +
 +		#thermal-sensor-cells = <0>;
-+		io-channels = <&pm6125_adc ADC5_DIE_TEMP>;
++		io-channels = <&pmc8180_1_adc ADC5_DIE_TEMP>;
 +		io-channel-names = "thermal";
 +
-+		mode-bootloader = <0x2>;
-+		mode-recovery = <0x1>;
-+
-+		pm6125_adc: adc {
++		pmc8180_1_adc: adc {
 +			#address-cells = <1>;
 +			#size-cells = <0>;
 +			#io-channel-cells = <1>;
 +
 +			channel@0 {
 +				reg = <ADC5_REF_GND>;
-+				qcom,pre-scaling = <1 1>;
 +				label = "ref_gnd";
 +			};
 +
 +			channel@1 {
 +				reg = <ADC5_1P25VREF>;
-+				qcom,pre-scaling = <1 1>;
 +				label = "vref_1p25";
 +			};
 +
 +			channel@6 {
 +				reg = <ADC5_DIE_TEMP>;
-+				qcom,pre-scaling = <1 1>;
 +				label = "die_temp";
-+			};
-+
-+			channel@4c {
-+				reg = <ADC5_XO_THERM_100K_PU>;
-+				qcom,pre-scaling = <1 1>;
-+				qcom,hw-settle-time = <200>;
-+				qcom,ratiometric;
-+				label = "xo_therm";
-+			};
-+
-+			channel@83 {
-+				reg = <ADC5_VPH_PWR>;
-+				qcom,pre-scaling = <1 3>;
-+				label = "vph_pwr";
-+			};
-+
-+			channel@85 {
-+				reg = <ADC5_VCOIN>;
-+				qcom,pre-scaling = <1 3>;
-+				label = "vcoin";
-+			};
-+		};
-+
-+		pinctrl {
-+			kypd_vol_up_n: kypd-vol-up-n-state {
-+				pins = "gpio5";
-+				function = "normal";
-+				power-source = <0>;
-+				bias-pull-up;
-+				input-enable;
 +			};
 +		};
 +
@@ -399,31 +344,21 @@ index 9b05f6d843cf..b5a36b8c5756 100644
 +			bias-pull-up;
 +			linux,code = <KEY_POWER>;
 +		};
-+
-+		resin {
-+			debounce = <15625>;
-+			bias-pull-up;
-+			linux,code = <KEY_VOLUMEDOWN>;
-+		};
 +	};
 +
-+	pmi632: pmic@2 {
-+		compatible = "qcom,pmi632", "qcom,spmi-pmic";
-+		reg = <0x2 SPMI_USID>, <0x3 SPMI_USID>;
++	pmic@2 {
++		compatible = "qcom,smb2351", "qcom,spmi-pmic";
++		reg = <0x2 SPMI_USID>;
++		#address-cells = <1>;
++		#size-cells = <0>;
 +
-+		gpio-controller;
-+		#gpio-cells = <2>;
-+		gpio-ranges = <&pmi632 0 0 8>;
-+
-+		interrupt-controller;
-+		#interrupt-cells = <2>;
-+
-+		#thermal-sensor-cells = <0>;
-+
-+		adc {
++		adc@3100 {
++			compatible = "qcom,spmi-adc-rev2";
++			reg = <0x3100>;
 +			#address-cells = <1>;
 +			#size-cells = <0>;
 +			#io-channel-cells = <1>;
++			interrupts = <0x2 0x31 0x0 IRQ_TYPE_EDGE_RISING>;
 +
 +			channel@0 {
 +				reg = <ADC5_REF_GND>;
@@ -437,95 +372,165 @@ index 9b05f6d843cf..b5a36b8c5756 100644
 +				label = "vref_1p25";
 +			};
 +
++			channel@85 {
++				reg = <0x85>;
++				qcom,pre-scaling = <1 1>;
++				label = "vcoin2";
++			};
++		};
++	};
++
++	pmc8180c: pmic@4 {
++		compatible = "qcom,pmc8180c", "qcom,pm8150c", "qcom,spmi-pmic";
++		reg = <0x4 SPMI_USID>, <0x5 SPMI_USID>;
++
++		gpio-controller;
++		#gpio-cells = <2>;
++		gpio-ranges = <&pmc8180c 0 0 12>;
++
++		interrupt-controller;
++		#interrupt-cells = <2>;
++
++		#thermal-sensor-cells = <0>;
++		io-channels = <&pmc8180c_adc ADC5_DIE_TEMP>;
++		io-channel-names = "thermal";
++
++		pmc8180c_adc: adc {
++			#address-cells = <1>;
++			#size-cells = <0>;
++			#io-channel-cells = <1>;
++
++			channel@0 {
++				reg = <ADC5_REF_GND>;
++				label = "ref_gnd";
++			};
++
++			channel@1 {
++				reg = <ADC5_1P25VREF>;
++				label = "vref_1p25";
++			};
++
 +			channel@6 {
 +				reg = <ADC5_DIE_TEMP>;
-+				qcom,pre-scaling = <1 1>;
 +				label = "die_temp";
 +			};
-+
-+			channel@7 {
-+				reg = <ADC5_USB_IN_I>;
-+				qcom,pre-scaling = <1 1>;
-+				label = "usb_in_i_uv";
-+			};
-+
-+			channel@8 {
-+				reg = <ADC5_USB_IN_V_16>;
-+				qcom,pre-scaling = <1 16>;
-+				label = "usb_in_v_div_16";
-+			};
-+
-+			channel@9 {
-+				reg = <ADC5_CHG_TEMP>;
-+				qcom,pre-scaling = <1 1>;
-+				label = "chg_temp";
-+			};
-+
-+			channel@4b {
-+				reg = <ADC5_BAT_ID_100K_PU>;
-+				qcom,hw-settle-time = <200>;
-+				qcom,pre-scaling = <1 1>;
-+				qcom,ratiometric;
-+				label = "bat_id";
-+			};
-+
-+			channel@83 {
-+				reg = <ADC5_VPH_PWR>;
-+				qcom,pre-scaling = <1 3>;
-+				label = "vph_pwr";
-+			};
-+
-+			channel@84 {
-+				reg = <ADC5_VBAT_SNS>;
-+				qcom,pre-scaling = <1 3>;
-+				label = "vbat_sns";
-+			};
 +		};
 +
-+		pmi632_vbus: regulator-usb-vbus {
-+			regulator-min-microamp = <500000>;
-+			regulator-max-microamp = <1000000>;
-+		};
-+
-+		typec {
-+			connector {
-+				compatible = "usb-c-connector";
-+
-+				power-role = "dual";
-+				data-role = "dual";
-+				self-powered;
-+
-+				typec-power-opmode = "default";
-+				pd-disable;
-+
-+				vbus-supply = <&pmi632_vbus>;
-+
-+				ports {
-+					#address-cells = <1>;
-+					#size-cells = <0>;
-+
-+					port@0 {
-+						reg = <0>;
-+						pmi632_hs_in: endpoint {
-+							remote-endpoint = <&usb_dwc3_hs>;
-+						};
-+					};
-+
-+					port@1 {
-+						reg = <1>;
-+						pmi632_ss_in: endpoint {
-+							remote-endpoint = <&usb_qmpphy_out>;
-+						};
-+					};
++		pinctrl {
++			bl_pwm_default: bl-pwm-default-state {
++				en-pins {
++					pins = "gpio8";
++					function = "normal";
 +				};
++
++				pwm-pins {
++					pins = "gpio10";
++					function = "func1";
++				};
++			};
++		};
++
++		pmc8180c_lpg: pwm {
++			#pwm-cells = <2>;
++		};
++	};
++
++	pmic@6 {
++		compatible = "qcom,pmk8002", "qcom,spmi-pmic";
++		reg = <0x6 SPMI_USID>;
++		#address-cells = <1>;
++		#size-cells = <0>;
++	};
++
++	pmc8180_2: pmic@8 {
++		compatible = "qcom,pmc8180", "qcom,pm8150", "qcom,spmi-pmic";
++		reg = <0x8 SPMI_USID>, <0x9 SPMI_USID>;
++
++		gpio-controller;
++		#gpio-cells = <2>;
++		gpio-ranges = <&pmc8180_2 0 0 10>;
++
++		interrupt-controller;
++		#interrupt-cells = <2>;
++
++		pinctrl {
++			bl_pwr_en: bl-pwr-en-state {
++				pins = "gpio1";
++				function = "normal";
++			};
++		};
++
++		rtc {
++			status = "disabled";
++		};
++	};
++
++	pmic@a {
++		compatible = "qcom,smb2351", "qcom,spmi-pmic";
++		reg = <0xa SPMI_USID>;
++		#address-cells = <1>;
++		#size-cells = <0>;
++
++		adc@3100 {
++			compatible = "qcom,spmi-adc-rev2";
++			reg = <0x3100>;
++			#address-cells = <1>;
++			#size-cells = <0>;
++			#io-channel-cells = <1>;
++			interrupts = <0xa 0x31 0x0 IRQ_TYPE_EDGE_RISING>;
++
++			channel@0 {
++				reg = <ADC5_REF_GND>;
++				qcom,pre-scaling = <1 1>;
++				label = "ref_gnd";
++			};
++
++			channel@1 {
++				reg = <ADC5_1P25VREF>;
++				qcom,pre-scaling = <1 1>;
++				label = "vref_1p25";
++			};
++
++			channel@85 {
++				reg = <0x85>;
++				qcom,pre-scaling = <1 1>;
++				label = "vcoin";
 +			};
 +		};
 +	};
 +};
 +
+ &uart12 {
+ 	compatible = "qcom,geni-debug-uart";
+ 	status = "okay";
+@@ -806,27 +1052,6 @@ &wifi {
+ };
+ 
+ /* PINCTRL */
+-&pmc8180_2_gpios {
+-	bl_pwr_en: bl-pwr-en-state {
+-		pins = "gpio1";
+-		function = "normal";
+-	};
+-};
+-
+-&pmc8180c_gpios {
+-	bl_pwm_default: bl-pwm-default-state {
+-		en-pins {
+-			pins = "gpio8";
+-			function = "normal";
+-		};
+-
+-		pwm-pins {
+-			pins = "gpio10";
+-			function = "func1";
+-		};
+-	};
+-};
+-
  &tlmm {
- 	gpio-reserved-ranges = <43 2>, <49 1>, <54 1>,
- 			       <56 3>, <61 2>, <64 1>,
+ 	gpio-reserved-ranges = <0 4>, <47 4>, <126 4>;
+ 
 
 -- 
 2.47.3
