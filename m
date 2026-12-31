@@ -1,65 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.120.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798738026;
-	b=BlMv8SZwz3PtqAVRSM0jsHTOrCHpOyn+fqVKtXIh3ydENk0kbphm5NWiAgo2gbezAeDX
-	 ewF3gM4DqWXLdTV8xNhBTuBA0ZjCAnn6/t5+/xEDEGaWZxqHXhNpCI2T13jNiWWexS1PW
-	 G6Z7JlDaS4Tx6fzOpKCTt5MiGhyKKn3zR0W0jPp25bQKkw8NwDFwgv0UFDJ5n4cyI7AL6
-	 jacY/zZBvTNKdHW0D5zV+3U2iHHXorI08RSHIY9oA1PqanOPgN96JX8Jflxu8MNKTxpJm
-	 PNqvUPdKOJ4eKsXYfgashV4NJVkd2s4zFqX0ZflM3KDJ+oXwV2XFVPQe6que1tHALVQ==
+	t=1798746625;
+	b=Vo2X9ePq/j5q47bvFQnumAj2E3676pJZHpgoNVzzikLH1wSAzSUuJ1LgEOKVATn4j6xw
+	 MDopr/4YTUSpZ+cWF0vWi8Rrie93FcX7MDp4Cz/NIC/TUSvyNbEsX/u34wa1/3+kAQ7r+
+	 UBWGC/6L94/j1yZg9l1NpaBnUZOPLi8vrfSrBM1ipjKN40uCl0+uyolozTSh4JOx2FbyA
+	 UtkW6L1SP+Vxd/ocf+crcQBdIKS43vfQ7+PL2BOOdowHS7uk9vTtpWZSO5XXTSkHtoiYq
+	 Ljc3VjA1eXqRFViMxpv8wj11tcmN/ZyVHVmtlJfrpnySmlteuC/LoTwTVcPkJb/48ow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798738026;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Last-TLS-Session-Version;
-	bh=tllluvijBF8G/Wu1Eow2EijovA2R6tf4hlW9xGnFKTU=;
-	b=UIrrPJiUa6x+D/A+UiCr5lPNhvMvwm/8JwmKPaqrmyotb24FOBImwVS/XWLPNaW1pSuX
-	 RXTAQvzf7+h8FiJwaBHspeO4qI+M+0Hr/Ar8C5pf3WeZLY3SOte6XuWmgUoqyWrHaU0du
-	 M2twr+aftViLJhYTsMqBBZ6Py+kEhEbElt7C0BLSzDAu1EH3CN74pKHqyhIIvBKpGyEEs
-	 b+zWBXPTGQAQKjNnFPenTrZ7EX+MruLhUmZ2GLF+Z16veKLlTc5/D3ekWuyLUGr6qyBRe
-	 ++RyFpi2k0QbAbH9J4pFR2C0LwgHrAUpXLtN7bEdzjC3sdoSgj2UQGw08NT5hrvy8+A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798746625;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-Id:In-Reply-To:References:X-Mailer:Mime-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Spam_score:X-Spam_bar;
+	bh=TWe4CGrvbaRzfYXnunh+yj9Qs3xPiaPz0NyP/lH5Nic=;
+	b=O54cMyFzG6Qu3yufB61JawT7CCSfab8HP6R8FWgST+x9Aa5JQgESTnv4Rl6NeMMua8CH
+	 ++wIss05w++W8hIYQvcEUagJCg35b/IWkIZadgh56TmTuSpfgIPJmXfDeq0S4snVFXNB6
+	 /BQnPiZ6nl2hJRaI5QXPasKxppIbvJX5+ief6hEbYskMDllQyLpTQYPidedAF6UumQ7Uv
+	 SWq4mWLNURqOIjoCd8SaEbSvRxhE8bCLbvweXNkjQrWoA8CumCfdgkF4qsZwPRWdnduei
+	 YjsYvEUk7zr48lumTWLijoPBKN71V0rJ+wmaUqkFKtrt/g5XPtxIhe30FVtG3lKZipw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=JJvEp1Wo;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	dmarc=pass header.from=hugovil.com;
+	spf=pass smtp.mailfrom=hugovil.com;
+	dkim=pass header.d=hugovil.com header.i=@hugovil.com header.a=rsa-sha256 header.s=default header.b=LqiKD4WM;
+	arc=none smtp.remote-ip=162.243.120.170
+Received: from mail.hugovil.com (mail.hugovil.com [162.243.120.170])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 693A6606A31F
-	for <linux-rtc@vger.kernel.org>; Thu, 31 Dec 2026 17:27:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 693A6606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BBC5606A31F;
+	Thu, 31 Dec 2026 19:50:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0BBC5606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=hugovil.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hugovil.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=JJvEp1Wo
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id E6A8C4E403A0;
-	Thu, 31 Dec 2026 17:26:57 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id A5CD4608A6;
-	Thu, 31 Dec 2026 17:26:57 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 5C6B211550051;
-	Thu, 31 Dec 2026 18:26:48 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1798738013; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 in-reply-to:references; bh=tllluvijBF8G/Wu1Eow2EijovA2R6tf4hlW9xGnFKTU=;
-	b=JJvEp1WoNL7Glb4YOiz+yuzKwfQwbrILWugAHeu2tJwxuDbnBuU8DiwPhtfryDqXxLM8uk
-	Z60g+osTOVnD3gfiMVdmBX2BAA76gXT7CkZZLX6XffJxFVjFpSegeRy3vKGTGBKy7nbKeW
-	fDG6YmGntGTV3kueIw28WcVC3QXIGx5G6BQoCs/iipJ7OsUt3uMiUThAnW9+vF597/2Ups
-	LqeTh9RwykaWtrwXJJTRS7707Brr5BilD5HugzRjPHJrmEpnLZWHIGWcpM5svrordZDtkt
-	pHm9c4sDKZJ0ll5h2yOzLsp5kQe+Oy5agxteRrqM3TPl+5MSbQHA347r48d9NQ==
-Date: Thu, 31 Dec 2026 18:26:47 +0100
-From: Alexandre Belloni <alexandre.belloni@bootlin.com>
-To: Kanishka Purohit <git@1nfr4.red>
+	dkim=pass (1024-bit key, unprotected) header.d=hugovil.com header.i=@hugovil.com header.a=rsa-sha256 header.s=default header.b=LqiKD4WM
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=hugovil.com
+	; s=default; h=Content-Transfer-Encoding:Mime-Version:Message-Id:Subject:Cc:
+	To:From:Date:subject:date:message-id:reply-to;
+	bh=TWe4CGrvbaRzfYXnunh+yj9Qs3xPiaPz0NyP/lH5Nic=; b=LqiKD4WM8z2RNo6d3Dlgi9jvFN
+	ow/3YuSqbO1z+0VPyALjsKiBjUmlKL7vfktZwZsf7JxNoxL9I1lqWO79QGK8cNWfEq10E1iFnM3Il
+	Pypvi40o3jEheqHvcLmaPwdmgftncALFJZ7kBac4N0XBZJFOVHZlaCKa8MM39sRLDvfs=;
+Received: from modemcable061.19-161-184.mc.videotron.ca ([184.161.19.61] helo=debian-acer)
+	by mail.hugovil.com with esmtpa (Exim 4.98.2)
+	(envelope-from <hugo@hugovil.com>)
+	id 1xjLV2-000000004Xq-0rD0;
+	Thu, 31 Dec 2026 14:07:44 -0500
+Date: Thu, 31 Dec 2026 14:07:43 -0500
+From: Hugo Villeneuve <hugo@hugovil.com>
+To: Alexandre Belloni <alexandre.belloni@bootlin.com>
 Cc: linux-rtc@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-rockchip@lists.infradead.org,
-	Heiko Stuebner <heiko@sntech.de>,
-	Elaine Zhang <zhangqing@rock-chips.com>
-Subject: Re: [PATCH] rtc: rk808: Only correct for Nov 31 bug on affected
- variants
-Message-ID: <202612311726473eb9e4c3@mail.local>
-References: <20261231104856.2345078-1-git@1nfr4.red>
+ bruno.thomsen@gmail.com, giampiero@sferalabs.cc, p.rosenberger@kunbus.com,
+ antonio@amsobr.com, Hugo Villeneuve <hvilleneuve@dimonoff.com>
+Subject: Re: [PATCH 0/4] rtc: pcf2127: add support for battery low voltage
+ detection
+Message-Id: <20261231140743.f7924e68c84b712b9206a7f6@hugovil.com>
+In-Reply-To: <179850444180.2685085.13963098161459381260.b4-ty@b4>
+References: <20260311200237.3531981-1-hugo@hugovil.com>
+	<179850444180.2685085.13963098161459381260.b4-ty@b4>
+X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-rtc@vger.kernel.org
 List-Id: <linux-rtc.vger.kernel.org>
 List-Post: <mailto:linux-rtc@vger.kernel.org>
@@ -68,124 +65,43 @@ List-Subscribe: <mailto:linux-rtc+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-rtc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rtc+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261231104856.2345078-1-git@1nfr4.red>
-X-Last-TLS-Session-Version: TLSv1.3
+Mime-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Spam_score: -2.0
+X-Spam_bar: --
 
-On 31/12/2026 16:18:56+0530, Kanishka Purohit wrote:
-> From: Elaine Zhang <zhangqing@rock-chips.com>
-> 
-> The Rockchip RTCs in the RK808 and RK818 have a hardware bug where November
-> has 31 days. This driver previously erronously applied the fix for those
-> to all Rockchip RTCs. Per a commit in the vendor tree, this bug has been
-> fixed in other variants.
-> 
-> Gate the compensation of the bug behind a per-device `nov31_bug` flag,
-> enabled only for the RK808 and RK818 variants. Also explicitly handle
-> all variants during probe, returning -ENODEV for unrecognised variants.
-> 
-> Fixes: dc79054a64b3 ("rtc: rk808: Add RK809 and RK817 support.")
-> Link: https://github.com/rockchip-linux/kernel/commit/c44e5e04a470d8aae3d24cf29e83afd02cd42aba
-> Signed-off-by: Elaine Zhang <zhangqing@rock-chips.com>
-> [Kanishka: use bool instead of flag, handle variants explicitly]
-> Signed-off-by: Kanishka Purohit <git@1nfr4.red>
-> ---
->  drivers/rtc/rtc-rk808.c | 36 +++++++++++++++++++++++++++++-------
->  1 file changed, 29 insertions(+), 7 deletions(-)
-> 
-> diff --git a/drivers/rtc/rtc-rk808.c b/drivers/rtc/rtc-rk808.c
-> index 718f19b59..37cc3133d 100644
-> --- a/drivers/rtc/rtc-rk808.c
-> +++ b/drivers/rtc/rtc-rk808.c
-> @@ -54,10 +54,11 @@ struct rk808_rtc {
->  	struct rtc_device *rtc;
->  	struct rk_rtc_compat_reg *creg;
->  	int irq;
-> +	bool nov31_bug;
->  };
->  
->  /*
-> - * The Rockchip calendar used by the RK808 counts November with 31 days. We use
-> + * The calendar used by the RK808/RK818 counts November with 31 days. We use
->   * these translation functions to convert its dates to/from the Gregorian
->   * calendar used by the rest of the world. We arbitrarily define Jan 1st, 2016
->   * as the day when both calendars were in sync, and treat all other dates
-> @@ -136,7 +137,10 @@ static int rk808_rtc_readtime(struct device *dev, struct rtc_time *tm)
->  	tm->tm_mon = (bcd2bin(rtc_data[4] & MONTHS_REG_MSK)) - 1;
->  	tm->tm_year = (bcd2bin(rtc_data[5] & YEARS_REG_MSK)) + 100;
->  	tm->tm_wday = bcd2bin(rtc_data[6] & WEEKS_REG_MSK);
-> -	rockchip_to_gregorian(tm);
-> +
-> +	if (rk808_rtc->nov31_bug)
-> +		rockchip_to_gregorian(tm);
-> +
->  	dev_dbg(dev, "RTC date/time %ptRd(%d) %ptRt\n", tm, tm->tm_wday, tm);
->  
->  	return ret;
-> @@ -150,7 +154,10 @@ static int rk808_rtc_set_time(struct device *dev, struct rtc_time *tm)
->  	int ret;
->  
->  	dev_dbg(dev, "set RTC date/time %ptRd(%d) %ptRt\n", tm, tm->tm_wday, tm);
-> -	gregorian_to_rockchip(tm);
-> +
-> +	if (rk808_rtc->nov31_bug)
-> +		gregorian_to_rockchip(tm);
-> +
->  	rtc_data[0] = bin2bcd(tm->tm_sec);
->  	rtc_data[1] = bin2bcd(tm->tm_min);
->  	rtc_data[2] = bin2bcd(tm->tm_hour);
-> @@ -206,7 +213,9 @@ static int rk808_rtc_readalarm(struct device *dev, struct rtc_wkalrm *alrm)
->  	alrm->time.tm_mday = bcd2bin(alrm_data[3] & DAYS_REG_MSK);
->  	alrm->time.tm_mon = (bcd2bin(alrm_data[4] & MONTHS_REG_MSK)) - 1;
->  	alrm->time.tm_year = (bcd2bin(alrm_data[5] & YEARS_REG_MSK)) + 100;
-> -	rockchip_to_gregorian(&alrm->time);
-> +
-> +	if (rk808_rtc->nov31_bug)
-> +		rockchip_to_gregorian(&alrm->time);
->  
->  	ret = regmap_read(rk808_rtc->regmap, rk808_rtc->creg->int_reg, &int_reg);
->  	if (ret) {
-> @@ -257,7 +266,9 @@ static int rk808_rtc_setalarm(struct device *dev, struct rtc_wkalrm *alrm)
->  	dev_dbg(dev, "alrm set RTC date/time %ptRd(%d) %ptRt\n",
->  		&alrm->time, alrm->time.tm_wday, &alrm->time);
->  
-> -	gregorian_to_rockchip(&alrm->time);
-> +	if (rk808_rtc->nov31_bug)
-> +		gregorian_to_rockchip(&alrm->time);
-> +
->  	alrm_data[0] = bin2bcd(alrm->time.tm_sec);
->  	alrm_data[1] = bin2bcd(alrm->time.tm_min);
->  	alrm_data[2] = bin2bcd(alrm->time.tm_hour);
-> @@ -386,13 +397,24 @@ static int rk808_rtc_probe(struct platform_device *pdev)
->  		return -ENOMEM;
->  
->  	switch (rk808->variant) {
-> +	case RK805_ID:
-> +	case RK816_ID:
-> +		rk808_rtc->creg = &rk808_creg;
-> +		rk808_rtc->nov31_bug = false;
-> +		break;
-> +	case RK808_ID:
-> +	case RK818_ID:
-> +		rk808_rtc->creg = &rk808_creg;
-> +		rk808_rtc->nov31_bug = true;
-> +		break;
->  	case RK809_ID:
->  	case RK817_ID:
->  		rk808_rtc->creg = &rk817_creg;
-> +		rk808_rtc->nov31_bug = false;
->  		break;
->  	default:
-> -		rk808_rtc->creg = &rk808_creg;
-> -		break;
-> +		dev_err(&pdev->dev, "Unsupported RK8xx ID %lx\n", rk808->variant);
+On Tue, 29 Dec 2026 01:35:37 +0100
+Alexandre Belloni <alexandre.belloni@bootlin.com> wrote:
 
-This message should be dropped, the code will never be reached.
+> On Wed, 11 Mar 2026 16:02:26 -0400, Hugo Villeneuve wrote:
+> > From: Hugo Villeneuve <hvilleneuve@dimonoff.com>
+> > 
+> > Hello,
+> > this patch series adds support for battery low voltage detection configuration
+> > for RTC devicesm, with specifc changes targeted at the pcf2127/2131 devices.
+> > 
+> > The origin of this patch goes back to the initial commit to add support for the
+> > PCF2131 device. On the PCF2131, the battery low voltage detection is disabled by
+> > default at the hardware level, contrary to the PCF2127 where it is enabled by
+> > default. Because of that, a lot of people are stuck with a PCF2131 RTC device
+> > using a battery backup, but unable to use it!
+> > 
+> > [...]
+> 
+> Applied, thanks!
+> 
+> [1/4] rtc: pcf2127: remove redundant break statement in switch-case
+>       https://git.kernel.org/abelloni/c/c6b661ce3327
+> [2/4] rtc: pcf2127: add pcf2127_pwrmng_get/set
+>       https://git.kernel.org/abelloni/c/6ecd6f0f5550
+> [3/4] rtc: add battery low voltage detection feature
+>       https://git.kernel.org/abelloni/c/e3e4ce2c49a3
+> [4/4] rtc: pcf2127: support battery low voltage detection function
+>       https://git.kernel.org/abelloni/c/d06168a93339
+> 
+> Best regards,
 
+Thank you!
 
--- 
-Alexandre Belloni, co-owner and COO, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
+Hugo.
