@@ -1,62 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.120.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798746625;
-	b=Vo2X9ePq/j5q47bvFQnumAj2E3676pJZHpgoNVzzikLH1wSAzSUuJ1LgEOKVATn4j6xw
-	 MDopr/4YTUSpZ+cWF0vWi8Rrie93FcX7MDp4Cz/NIC/TUSvyNbEsX/u34wa1/3+kAQ7r+
-	 UBWGC/6L94/j1yZg9l1NpaBnUZOPLi8vrfSrBM1ipjKN40uCl0+uyolozTSh4JOx2FbyA
-	 UtkW6L1SP+Vxd/ocf+crcQBdIKS43vfQ7+PL2BOOdowHS7uk9vTtpWZSO5XXTSkHtoiYq
-	 Ljc3VjA1eXqRFViMxpv8wj11tcmN/ZyVHVmtlJfrpnySmlteuC/LoTwTVcPkJb/48ow==
+	t=1798789944;
+	b=FgSHmPXMHeBGu6dBVH1qnuRll/MHfDQP67t63sfCi4t1LBy7k1ZB57ulIttNv68lhEkH
+	 kvMXCyhh6Ueq1mZieqpcjj4+cwFnfRk/SAchIiZXwicRZAXxgRroYoYF/uhcloEM8CO6U
+	 7qmBjK983A9hL3PpGD0vcaS91O3TiC+n+0tbgWbTmkTdzt+Rp7ZDz1uTcFyYbLZ1w1nMF
+	 uP8iriNBayYX7BLWwBC7SOndoh4VXAFwsXKgYEQl1eq06LJfu++bLf7+nPcJ0iBmJXfZF
+	 5Tgo95/FYFBpIKlNwR2g/r+BN4N3xCzfRZq8gV3cI0hZmlbE01psHrOwBMlU4ir8Ifw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798746625;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-Id:In-Reply-To:References:X-Mailer:Mime-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Spam_score:X-Spam_bar;
-	bh=TWe4CGrvbaRzfYXnunh+yj9Qs3xPiaPz0NyP/lH5Nic=;
-	b=O54cMyFzG6Qu3yufB61JawT7CCSfab8HP6R8FWgST+x9Aa5JQgESTnv4Rl6NeMMua8CH
-	 ++wIss05w++W8hIYQvcEUagJCg35b/IWkIZadgh56TmTuSpfgIPJmXfDeq0S4snVFXNB6
-	 /BQnPiZ6nl2hJRaI5QXPasKxppIbvJX5+ief6hEbYskMDllQyLpTQYPidedAF6UumQ7Uv
-	 SWq4mWLNURqOIjoCd8SaEbSvRxhE8bCLbvweXNkjQrWoA8CumCfdgkF4qsZwPRWdnduei
-	 YjsYvEUk7zr48lumTWLijoPBKN71V0rJ+wmaUqkFKtrt/g5XPtxIhe30FVtG3lKZipw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798789944;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=d0ehPvuoS7T7Vo84OiYchil7OCg6FXLzxoDON4uXaLU=;
+	b=GdFwNia+Pbw/90dpMCIlR5fMPbtEcCrDK/AhglVrCdnP/9iBubK72k5Z3vnGpgEJKme6
+	 eT/sPXuyYfuP1bo96gvVRC6i8dNXv87NukNgXzYfZ4qHv/Gv6VIQ8zdcqAl4pB7i4/VXz
+	 Qpr/j3QasTdbMPxm4V+CK9YSGqv310t0JojhbioEHrHWhGfhlwKsd8c1/s/W5Gj7bxLtI
+	 mxY/aXxZdQjvRZoMWfxI7NS3jqR6cbuVJuZRRhWntm2Dhb32womQZ7s8EULolRrtwwmJu
+	 MzHHpoDnnyCPW1TyIJI8U4yqp5dXkNCwiEIZkKgvMozgK/DTrFE6iFbVRjNLjEYJ87Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=hugovil.com;
-	spf=pass smtp.mailfrom=hugovil.com;
-	dkim=pass header.d=hugovil.com header.i=@hugovil.com header.a=rsa-sha256 header.s=default header.b=LqiKD4WM;
-	arc=none smtp.remote-ip=162.243.120.170
-Received: from mail.hugovil.com (mail.hugovil.com [162.243.120.170])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jtXgcDdM;
+	arc=none smtp.remote-ip=209.85.167.48
+Received: from mail-lf1-f48.google.com (mail-lf1-f48.google.com [209.85.167.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BBC5606A31F;
-	Thu, 31 Dec 2026 19:50:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0BBC5606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=hugovil.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hugovil.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFB04606A31F
+	for <linux-rtc@vger.kernel.org>; Fri,  1 Jan 2027 07:52:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BFB04606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=hugovil.com header.i=@hugovil.com header.a=rsa-sha256 header.s=default header.b=LqiKD4WM
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=hugovil.com
-	; s=default; h=Content-Transfer-Encoding:Mime-Version:Message-Id:Subject:Cc:
-	To:From:Date:subject:date:message-id:reply-to;
-	bh=TWe4CGrvbaRzfYXnunh+yj9Qs3xPiaPz0NyP/lH5Nic=; b=LqiKD4WM8z2RNo6d3Dlgi9jvFN
-	ow/3YuSqbO1z+0VPyALjsKiBjUmlKL7vfktZwZsf7JxNoxL9I1lqWO79QGK8cNWfEq10E1iFnM3Il
-	Pypvi40o3jEheqHvcLmaPwdmgftncALFJZ7kBac4N0XBZJFOVHZlaCKa8MM39sRLDvfs=;
-Received: from modemcable061.19-161-184.mc.videotron.ca ([184.161.19.61] helo=debian-acer)
-	by mail.hugovil.com with esmtpa (Exim 4.98.2)
-	(envelope-from <hugo@hugovil.com>)
-	id 1xjLV2-000000004Xq-0rD0;
-	Thu, 31 Dec 2026 14:07:44 -0500
-Date: Thu, 31 Dec 2026 14:07:43 -0500
-From: Hugo Villeneuve <hugo@hugovil.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jtXgcDdM
+Received: by mail-lf1-f48.google.com with SMTP id 2adb3069b0e04-5c56afafd76so7505123e87.0
+        for <linux-rtc@vger.kernel.org>; Thu, 31 Dec 2026 23:52:23 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798789942; x=1799394742; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=d0ehPvuoS7T7Vo84OiYchil7OCg6FXLzxoDON4uXaLU=;
+        b=jtXgcDdMg9utBIdQ8jFbktkipjhxnt/lBBAjPwzb9iD8cu5kMmNEPLn4+KvIXarYbX
+         wfUqPrXgwTJgFMpbMVFQ5id9xEs+T/ltm6cErUw8jAhFcxdMEltoWDQew+VbQEzwQwqY
+         M6XO8Td/CnB7yLSSBA19fWY5m1Mu83NO1Fj/b+mxb7Oln+tkGLcbbsh3An8/ZVWa/LSk
+         QeR+MTOgAjOMLnmYnHrdsCfR+AKW1n0iHqH4M569Sq1yv+UyURgcy1GyMX0L8V6fHim6
+         f/7/ENKiWTWT0RwuRFU3YIHN0gaLgMb076IiRBsZohTTBABAGtUOmLH3PFK0v7YYJ5X2
+         yf3A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798789942; x=1799394742;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=d0ehPvuoS7T7Vo84OiYchil7OCg6FXLzxoDON4uXaLU=;
+        b=2ug+H+qgEu9L8a1VoNoLTkrGINlhYWpuzaEGyy7IDYmQSs/cVONuMEvHirEuzIlfYG
+         ysRMzgFFoRy5AYIQjfL9ruFMu5QfhRu5mfiaBMwG8gqzISjrXt178CMtGLEzbFDRfTS1
+         wVLaGnbv3UPbliZty8/BnvkU7VP+dM7ZKub/piYTCW26uCacbmIzyCS8NE8pomvbbZx+
+         8eq02qXcPxW/BOjKHr8Vzw4HdtQEigXY5PkUGWyVCKt1qWtA/n7f3Dbt7OGMDcWp7lKE
+         ZZvKXTgfbgcVsILaok/DFnRgf9ZC99XoMEqdD1ZPuTuvyulfWj4IyUAq4GMtK0mLV6NT
+         b+JA==
+X-Gm-Message-State: AB4q+uEuemPGDRortgy0BgQGV21KtgAhU7ojwwG7Q/3EI4YncJ4Ps1fS
+	lwNGanMY2Gfq1k6zOcCwmQCes2CHO6u3/7cCDhPrX2X8y3QWFeVxTcLv0Mw0XhWHnPyc+A==
+X-Gm-Gg: AZFdTZfzBa1aWMiLDdx5CUhtVnocRmcjDncWUQ7dFcu1iBZBaZCN4xPgkRX+60BcLGP
+	3Xf0XSziQ0/TSuammn7b6ePkcylab+PnfcFT5xIUxGCiAnt2iImsJmZ6o/ndbIhQ0Q6rBHiZSN8
+	//i2XAJ6i7cIwxqUw97B8uSdf2iaslY6T5DoXR5tlp9q3NOcssb//oXETy543BWwYvcIu08/T3H
+	gEPQiIprFhs4xBB7X1k+D1H/DM4SfejM5XFMOm6s4+XPn5nPv5IS/LsxxvZIZlUZ48NGHONDGxb
+	MT+VucGifLxsUI5j4A59CRk5u3b8/fGp7R9mrJ0xBywBvW144LdsoCZ/Iw82rmWH4ATilsYmDe7
+	4dyfH3sJh/Kgpxj7wh4/zpduCr8rb+Be2uieJpDHmz4LusW78obXRB4fYA7CtJI7v8Rb7oL0JDN
+	FuGBJhW6JVMSeo0MSeXHyATyfgw9+xkkME7zmZO1ZwQBJRQfQH/VWwvcMNL0nDiEw4/XiGGbFu4
+	v57wpEOJUgOup4xsPE0/Fm1Lxu3G8sNJBzDB+KKSumqTgBrCle1Xm1necpCcwI1pmZDqVRRsJbU
+	jM+0ZxDXqItvQNw0WnFx8LgFnE/Pbfl/i21vT6I7h664lf/Ahso=
+X-Received: by 2002:a05:6512:3f14:b0:5c5:84cc:47c with SMTP id 2adb3069b0e04-5c59ec1f9c7mr6326843e87.20.1798789941601;
+        Thu, 31 Dec 2026 23:52:21 -0800 (PST)
+Received: from [127.0.1.1] ([5.195.0.145])
+        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3c7ea2cdb19sm43817291fa.23.2026.12.31.23.52.19
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 31 Dec 2026 23:52:21 -0800 (PST)
+From: Jiawen Liu <liu1298662399@gmail.com>
 To: Alexandre Belloni <alexandre.belloni@bootlin.com>
-Cc: linux-rtc@vger.kernel.org, linux-kernel@vger.kernel.org,
- bruno.thomsen@gmail.com, giampiero@sferalabs.cc, p.rosenberger@kunbus.com,
- antonio@amsobr.com, Hugo Villeneuve <hvilleneuve@dimonoff.com>
-Subject: Re: [PATCH 0/4] rtc: pcf2127: add support for battery low voltage
- detection
-Message-Id: <20261231140743.f7924e68c84b712b9206a7f6@hugovil.com>
-In-Reply-To: <179850444180.2685085.13963098161459381260.b4-ty@b4>
-References: <20260311200237.3531981-1-hugo@hugovil.com>
-	<179850444180.2685085.13963098161459381260.b4-ty@b4>
-X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+Cc: linux-rtc@vger.kernel.org
+Subject: [PATCH 0/5] rtc: recover running state after failed time writes
+Date: Fri,  1 Jan 2027 11:45:50 +0400
+Message-Id: <20270101074555.7-1-liu1298662399@gmail.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-rtc@vger.kernel.org
 List-Id: <linux-rtc.vger.kernel.org>
 List-Post: <mailto:linux-rtc@vger.kernel.org>
@@ -65,43 +90,17 @@ List-Subscribe: <mailto:linux-rtc+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-rtc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rtc+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Spam_score: -2.0
-X-Spam_bar: --
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-On Tue, 29 Dec 2026 01:35:37 +0100
-Alexandre Belloni <alexandre.belloni@bootlin.com> wrote:
+These five drivers stop the RTC before writing the calendar. If the write
+fails, a clock that was running can remain stopped. Each patch attempts
+to restart it only if it was running before the call. A partial write
+can still leave mixed calendar values, and recovery itself can fail.
 
-> On Wed, 11 Mar 2026 16:02:26 -0400, Hugo Villeneuve wrote:
-> > From: Hugo Villeneuve <hvilleneuve@dimonoff.com>
-> > 
-> > Hello,
-> > this patch series adds support for battery low voltage detection configuration
-> > for RTC devicesm, with specifc changes targeted at the pcf2127/2131 devices.
-> > 
-> > The origin of this patch goes back to the initial commit to add support for the
-> > PCF2131 device. On the PCF2131, the battery low voltage detection is disabled by
-> > default at the hardware level, contrary to the PCF2127 where it is enabled by
-> > default. Because of that, a lot of people are stuck with a PCF2131 RTC device
-> > using a battery backup, but unable to use it!
-> > 
-> > [...]
-> 
-> Applied, thanks!
-> 
-> [1/4] rtc: pcf2127: remove redundant break statement in switch-case
->       https://git.kernel.org/abelloni/c/c6b661ce3327
-> [2/4] rtc: pcf2127: add pcf2127_pwrmng_get/set
->       https://git.kernel.org/abelloni/c/6ecd6f0f5550
-> [3/4] rtc: add battery low voltage detection feature
->       https://git.kernel.org/abelloni/c/e3e4ce2c49a3
-> [4/4] rtc: pcf2127: support battery low voltage detection function
->       https://git.kernel.org/abelloni/c/d06168a93339
-> 
-> Best regards,
+AI helped review and draft the changes. QEMU/KUnit injected control and
+partial-write failures; no physical RTC was tested.
+---
+base-commit: ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
 
-Thank you!
 
-Hugo.
