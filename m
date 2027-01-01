@@ -1,61 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798832347;
-	b=yjxAoubWrzWL1inb0KBIfVV2VVO+WMuTyz5JUGWFJidqtrX7HHLDL2Dycw6QzIX4Emyw
-	 chqwpVUBR3LwjwfWVnKiKTZwnB4yf3rW+9vjBOZ11sglwnT5BpLQ225ts1oLu37yU7ZdM
-	 OMr72w1/fZGxEBOkAPtsMA4DFXEX2fPBTFBsVmO0mgbHWcp/BtPOQCEoYoOXn13xn3FC3
-	 Ryj3eJ5Nv0KrqE85ZjucsXq0KiMng6BvRXCmjM4TQBryZnTCJkuo1FZg//IinXl08UO8n
-	 YMMgLAS4QPRsGh55lp4yLt401WDQ0F/+EOC2vQfZfBvjHH7hXmMu8hToxTp3CJdKClg==
+	t=1798844562;
+	b=O5SbJahy07MA2H/8pS2KeZWUHTabFsFZIPk9pEuqRJHS0g6GsDcltbOYLbXS1K3VSASV
+	 ly23vy0mwm+bFLU2IDbTqScfTF3NrgzzJQnTzxpg8HV01L2pRAEXB7qf4libFbTs4iaf3
+	 UkCdiePxoKcgEXIQIIrqHqyUrK38pcf8CRW58blJPRVElmsWX8jFrlXe68RqkIvTvbPW+
+	 UQfZbME5eA+7VrdJn3EPFO638SRHj2HMy/6ZQCi9xPFY+Rq16CGyBTF4T8IFUCXxeMssP
+	 WEwwQ/Dx2RI2WUQYgLq93eYT6jdAsAfzZeEAgUtGkMYxteb+gjvOy+48ArzejN5UFCg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798832347;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798844562;
 	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Date:From:To:
 	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:In-Reply-To:X-Last-TLS-Session-Version;
-	bh=1NTgmrWrcSLwpahF2W1CDza7Aln9wxp9qL8r5mVY0o0=;
-	b=rks5zpKQ5FfGaw7rOigxNpqeVLZ0OHZNXfVd5CaMfL6Ow/ZLPPStiPqWgOqrSX86nV0K
-	 IixbqUg8gkUESF/01JbE2qU2bvwLhZ4LP4UwKJdz46m6Z31XywI8EHm4vtyjnO5WwSbY1
-	 wVHJmCktdrL1678bX0OkmgKJ+p5w/gC8GFNZyhzmqi0MD+zgXledyy86jdXhF0fo9eTtV
-	 0Ty4hKPyDn5HXufdK45QHth88tvMOowIQnOJzAVPPbCY1y8baiP6X/NR2JhixKw0X/nQL
-	 LGH1Q08L4dLDGG4O/tEslcetUPpcOjIkpK0DrTYlULnG2Sr0WQWrUkKGOVWEiEFqPdg==
+	bh=ZL7gNZSuoo3bebUdoGeCSOhXgwc799Vsmt9DXONxB28=;
+	b=XVmfatb21mKaJ5gD85AX//IByXerwvLLf+CFbSA0SLd0Q+jurYdlwx/TV4YMNY0d+h9R
+	 607vpHXuK4oKL5KTVOspLsOcig7Kp1MKfqw+fBA6rge6mBTI0E432k+XmaJLxUWkytS+b
+	 neCpCVfQufY6gvc6Jolv4WOuolCoCgaT1/3qff/gIR48FxopyjFFC8XA4IH621X66B6Pt
+	 Y/aw3LhQW7THS2FgiKLOFgxsp3mSalu81j4RK1uMshbz7X5BaJrLkUdw5P7vQNtQdvECd
+	 NV/4ROs2bgYzTGjJcWKefdSeLWc36RsDFU2sPM9XSN7IYmSaQge0cjPNRcelMk24SGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bootlin.com;
 	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b="DZF54/e7";
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=JrKyPowc;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3EC6606A31F
-	for <linux-rtc@vger.kernel.org>; Fri,  1 Jan 2027 19:39:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3EC6606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DA37606A31F;
+	Fri,  1 Jan 2027 23:02:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5DA37606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=DZF54/e7
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=JrKyPowc
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 4E039C63443
-	for <linux-rtc@vger.kernel.org>; Fri,  1 Jan 2027 19:38:57 +0000 (UTC)
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 42C4B4E40582;
+	Fri,  1 Jan 2027 23:02:35 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 2CA29608D0;
-	Fri,  1 Jan 2027 19:38:58 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 47D0B11550051;
-	Fri, 01 Jan 2027 20:38:56 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id EFAAE608D0;
+	Fri,  1 Jan 2027 23:02:34 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 8A83B1155006C;
+	Sat, 02 Jan 2027 00:02:33 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1798832337; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 in-reply-to:references; bh=1NTgmrWrcSLwpahF2W1CDza7Aln9wxp9qL8r5mVY0o0=;
-	b=DZF54/e7w6/soB00timx+tpmjHJZmT7xfdzjskyecr+UJAUbHyjsuKSSC6bIpB+NEctQAu
-	RDf5v4SKD+YVNB5OvMgT4kVdD5SxwEBljuMKHK+TW8QRWt+yeSilsrUS+6sCCQ6F272Kgt
-	2F8Mi6whkzLDZVcwzAeL7UOrXwhMIqL+2yRT/MO1gKWm7uVs87dwxohzk97PnSQfGdZ/xG
-	zN//mP7kSV33GI8BKkfpMpwWKr/kuv62H3cz1wSzR95BPF9vvHXCY1ZakwMsSVAjKaoefB
-	d6uyWn6+pT9QlOSNSq81sssXOW1AuvKmxjkC1r437ZhDrfa7cgz0+c/UVSXvCg==
-Date: Fri, 1 Jan 2027 20:38:56 +0100
+	t=1798844554; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 in-reply-to:references; bh=ZL7gNZSuoo3bebUdoGeCSOhXgwc799Vsmt9DXONxB28=;
+	b=JrKyPowcCxShGLpw8Xr6RyZwvKQi0W2Z9KGO4L3Rkcb8AmJJlfVF2brZQDPvhUHdgazuzO
+	oFGU6n7DxUKq8FeGyL1okfWa+QkZ00+ZeiVUrfJJ6DJzxX2fNjmhOrMJtkqW9kVXMPqNlc
+	WRAa7YUBflLPPXBX6R3ZlIvhxQ9eCohTecn9pvjjaj8uOqzB8mDzI19FCc9hjbpkVOKSxK
+	vBXgsG4w4PnohRF4sbpiK5BT4WcTH+dSTOlNmeGjUpkOEXIqnpR8HXGMAxPN9wexnAhjXu
+	X0/CpZQkhzoPhuo2hdbeR53jwsZkLQDL5+w2tlZlIlR7TbRtIZqG7RWsf5pJlQ==
+Date: Sat, 2 Jan 2027 00:02:32 +0100
 From: Alexandre Belloni <alexandre.belloni@bootlin.com>
-To: Jiawen Liu <liu1298662399@gmail.com>
-Cc: linux-rtc@vger.kernel.org
-Subject: Re: [PATCH 0/5] rtc: recover running state after failed time writes
-Message-ID: <2027010119385614850bd9@mail.local>
-References: <20270101074555.7-1-liu1298662399@gmail.com>
+To: Akshat Rawat <akshatrawat095@gmail.com>
+Cc: linux-rtc@vger.kernel.org, linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH] rtc: as3722: check return value of platform_get_irq()
+Message-ID: <179884453900.3048436.8970176176124681823.b4-ty@b4>
+References: <20261107160839.422-1-akshatrawat095@gmail.com>
 X-Mailing-List: linux-rtc@vger.kernel.org
 List-Id: <linux-rtc.vger.kernel.org>
 List-Post: <mailto:linux-rtc@vger.kernel.org>
@@ -67,19 +68,27 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20270101074555.7-1-liu1298662399@gmail.com>
+In-Reply-To: <20261107160839.422-1-akshatrawat095@gmail.com>
 X-Last-TLS-Session-Version: TLSv1.3
 
-On 01/01/2027 11:45:50+0400, Jiawen Liu wrote:
-> These five drivers stop the RTC before writing the calendar. If the write
-> fails, a clock that was running can remain stopped. Each patch attempts
-> to restart it only if it was running before the call. A partial write
-> can still leave mixed calendar values, and recovery itself can fail.
+On Sat, 07 Nov 2026 16:08:39 +0000, Akshat Rawat wrote:
+> In as3722_rtc_probe(), the return value of platform_get_irq() is
+> assigned to as3722_rtc->alarm_irq without error checking.
 > 
+> If platform_get_irq() fails (such as returning -EPROBE_DEFER when the
+> parent interrupt controller is not yet ready), the driver logs an
+> invalid IRQ number in dev_info() and calls devm_request_threaded_irq()
+> with a negative value. This causes devm_request_threaded_irq() to fail
+> with -EINVAL and abort probe permanently, breaking deferred probing.
+> 
+> [...]
 
-If the write failed, the time may be incorrect and the counter should
-stay stopped to indicate this so any read should fail, what makes you
-think this should be otherwise?
+Applied, thanks!
+
+[1/1] rtc: as3722: check return value of platform_get_irq()
+      https://git.kernel.org/abelloni/c/b154e4b5dd1a
+
+Best regards,
 
 -- 
 Alexandre Belloni, co-owner and COO, Bootlin
