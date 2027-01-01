@@ -1,89 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798790066;
-	b=mcuChGB3YKZLgqUjFXWXWCaMeryYXcwT2zcruLBpPOT95FNzNMm63yTCVjy4a1YKI7GD
-	 Hu7isArstxB2Fv6RGIjx/ufe1h+v9T6WODeSpLypo2swL/w/5l6JF8R1dYaJchIXRBqBC
-	 RbUOs0uzfRwesolNzEnqd8SVDaz9wKEaa9nHarZUSOXNKoUMeAbEbF3lE32j3uqHEwhAD
-	 Pb+Y8Fntkl/o676aucnz9SeHfSEmETcEG7QbBPSYHqqE0kOam9Fvt2ayH7dQTqrnHQ9hX
-	 tynmOyDZrzlGtf/hilzHy6uPwP7WtlLYcwqMLX5TAI9lDLbPeOrpmurAcePN4rf8Szg==
+	t=1798790079;
+	b=wGm3oSM/jMK4gM0K0O4yyQOTArAEfT5By+8ytAB9NvB4BKU1zP0Hi4q/Xga2afqq7MRQ
+	 lQRDlH8AfAU+1SXqqe3ETBZEKhLN+lL9Pl+8qEhkPgfZjSJGXikPe8iuKTLTCf/MWS2Ht
+	 XZKuprluz28qBSlyNeBQpPlKxf5XyVR8CK6jWKQbahyR7Jih5OEtM0ldrcrbztWQQMTbf
+	 yKIhdQAuFBO7NY0NMXAdufu/g/MT2yqq6YNecq62nU+bGZILNoWb87dsBMkJeyezVLHZP
+	 svhrbwQeOFRyDLsqJOWVY1zbMqaWr7USTCKN4QRFgcIfRKJPll9ELeKxNvVTJFXROfA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798790066;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798790079;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=wEJySNDv7uQaOjufjoKr0nam4XIZYDeisa4UQuQ9rAE=;
-	b=F1Jirm8B+naP7gtIZM9LYVHlKp7yGrwUQxbudb7vUuaeytIuWiZKIIubOjMFGwb1J2QC
-	 aRkOhFGniK2HRb9quIZYXhEFvW+oS5+maA0QX/0QmTYr8zizCIwijgWbJWv5r61kZx/yt
-	 f0Sh8vcCvaC45mnw/N+v0iCpV/ha6KAacebT0Ov8+FMoqQDNsptMEYIud4MauMdnqAqYk
-	 zP7EVvknhL67cG7TfiYCvzlX37LAWI8QbDRy8mLSUJ5TPTLBl+4JszAeNlhDIawr9ue71
-	 J8iWh5A1cQhs7qsw7zvzDEXH2sT8aA924mvntwRfqnU/T4bBdAnXjhOzeyXXnFey1/Q==
+	bh=junE98WvWOrj74z79nAdnw8ALeMhDLhSTGmPT85gVdY=;
+	b=i1s3Ixuw5+xwe9pt8Jv2bZqlfIQIQRxDGWRzmgi+IOd62VSRYe7gT+CncbHSA8zuZRWg
+	 +JjX8xn6ZzxQBW6oCsJ0SMZ4ff8lULXqkSrEyMfo8mEd5NTIiKjIrjky39ptCaOxqB7Pu
+	 FENDkSsOIMLDBpfwnMSlwmmyZ5QfaNTI/dtFf3/ASld9C+W8/jU5Q5otOLdidZumGdn8n
+	 yg61RaQtkt6Y5Ks1B/mag6vZ1lQq7bZv9nSQxxtzUXcfpA6s3rlFkNVZssihYqNNjpmVk
+	 Sz/SbOSqeU5+QJY0a1wcGlkD8eQ6KlvYell0/G+P2ec8PqUsHTEE37g8hINscTWn5XQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Q18bu/hF";
-	arc=none smtp.remote-ip=209.85.208.182
-Received: from mail-lj1-f182.google.com (mail-lj1-f182.google.com [209.85.208.182])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RbGxMEab;
+	arc=none smtp.remote-ip=209.85.208.172
+Received: from mail-lj1-f172.google.com (mail-lj1-f172.google.com [209.85.208.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F30B606A31F
-	for <linux-rtc@vger.kernel.org>; Fri,  1 Jan 2027 07:54:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F30B606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 001B0606A31F
+	for <linux-rtc@vger.kernel.org>; Fri,  1 Jan 2027 07:54:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 001B0606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Q18bu/hF
-Received: by mail-lj1-f182.google.com with SMTP id 38308e7fff4ca-3cf68dd5a2eso8120771fa.1
-        for <linux-rtc@vger.kernel.org>; Thu, 31 Dec 2026 23:54:26 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RbGxMEab
+Received: by mail-lj1-f172.google.com with SMTP id 38308e7fff4ca-3c31b235ab3so72140561fa.0
+        for <linux-rtc@vger.kernel.org>; Thu, 31 Dec 2026 23:54:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798790065; x=1799394865; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798790077; x=1799394877; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=wEJySNDv7uQaOjufjoKr0nam4XIZYDeisa4UQuQ9rAE=;
-        b=Q18bu/hFrb3L8ImL/yjVdPsR39IZC5pumETKqRfRKv5GSc9qb6vBQZnww+j4EuKnUM
-         sL+skRY1ax9ABLLhRW46e6XmTte8V1LtJe4wElKP4Ecol69wk4ktt8E9t3TTkoeEejIT
-         t3AATMKeUGj/PLyqN5y4vhuvH6UdfiH0RFtqfuxYbhX/IUFAtlkmOoU3waZOybuOvbBJ
-         IXVOdFCqOYgKMSRFqhQtbg80iOatrP0GGG5fkCOZE+1FozGsJlZF1y+kv03KwY0Kexwi
-         mylyg96f7SFbuH7UlahH3OD69r5i3BPRY8BvZE9QNT8jMuTJCc3G7/e2QK6QmSs23reo
-         z9ew==
+        bh=junE98WvWOrj74z79nAdnw8ALeMhDLhSTGmPT85gVdY=;
+        b=RbGxMEabbGjzA7uk/y2D5f527vv3DaweEvndbSbQd41fKr17SUplN6UcrPxuqrIiLV
+         5R0ZMI2zejrkcve2x4N5Fjla1iX2tD1aQJPaHj6Rr51Y0dKqBMYEo2vaUZiaSq9cd+3y
+         URGz11/dHYK9j2bCwLajobjAP3K13CxpTHzHwfx1FnhML8kLBTIMK7sCsWVwenRl8W0d
+         XRfZhR5xHJ4JXBKDapqC9m7Y1nX6NpkQGiDHoUd32kcGv26uF5cCnX4n7sL0IisDi9HI
+         6SY79cicIpR2bjYTak6CPionT8Sb9iyV5M+76DAGjcdKK1KPmV4Kx/MRVOhzFJ+GME9M
+         MuzA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798790065; x=1799394865;
+        d=1e100.net; s=20260707; t=1798790077; x=1799394877;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=wEJySNDv7uQaOjufjoKr0nam4XIZYDeisa4UQuQ9rAE=;
-        b=mKzpKjbFMuE7NbK+U/oEz55ea2Bly37LSTr8SvQcqUNICA3XabAtgDDkVRcTP+Edn3
-         u2MoC/ljU9mDdMsZenmqQ3LpCfm08Vaza+xhkKCWX1+m41vj97wQECuCWhb18ozma9m9
-         kGa3Vv3kTnYIEjbDWAquNQXDQQYlXk0fYlPbZT9LC78xRFmlABagpyS6RSTRlGsQIInx
-         HWVsHNqZ+JP+794e15jPyal56r32rTdpArdbGsCXoD1uFnvyU+5g7WIVDsDNPzcVG8xN
-         fHJ8Gy1cQvvY7oAHYrnmza+NIdS80NRnu+OqiOQC2oWqdv2rIt4hqsQUmpbrujo/7gD5
-         mBdA==
-X-Gm-Message-State: AB4q+uGkWAHWq4VOw33B2sV4l7R3U6q4luwG7F6Qjk+iORU9zHv2rj0M
-	UETDrjtIoYjCiM3kIn8+YMh0rmn7xxo8HA3sNyay7d/R96QE2LSLGuh/hbRFpZKV2TX6cQ==
-X-Gm-Gg: AZFdTZdJirTK5X8nQxeLRQL0Ksu6+weWg+DauYQMV2ssekdSpKXo0FJHYrxtDyerXJC
-	iNvoGlribBdPkGmnPQUZdIXhmvZXkJgY1UdNg9y6UYbvaCz0282OzeRjp22oQLDQOOKBh2JsiVi
-	iE9I9lGJIh2qKUwYp77r1g61kb7SGZ1pSHKKRoDpumk5aJOxjbh6r09VEeYkJuJ5pmgzYzXVc7/
-	dIB/7buBwqoghm94BFDOqksi7xibl2iAYbGX455n7hSeRvzw92xhcCrXdr/semXsjKSFBj73LbN
-	EqCjxRlc2GUPs/cmVOLy4uxkzTb6c9gPnqWXnZGnIhHQQdAGjZprlLaVONXEGU8WAqpohh0GwMM
-	95iBFj8z6bFReJoci/p1tJaUKugiK24eJ2SpI0N33qhJvEML5Z5aUb2Cb2QKYdug2wZdfeDG4Re
-	J4Wu1t8fxrzwx29P4Baut/2/cfTMxMBzJZ04z4UxWEfB/l/b45zEUtcxmTdq/M/+ZXQpkGl7T35
-	cttBtueaCq48KMBg5O52XnU5kWgKwyW+sDk5kCfv87cxZgbYD/G0eFqECmz+NQ42VUBmGXFcfBN
-	ZRfxeifquyUtISbYS7TvYFbHx19T9aaquQ1mGZoLkJPVQ1zLYSk=
-X-Received: by 2002:a05:6512:12cc:b0:5c5:976:a185 with SMTP id 2adb3069b0e04-5c5a4013b27mr7600934e87.62.1798790064484;
-        Thu, 31 Dec 2026 23:54:24 -0800 (PST)
+        bh=junE98WvWOrj74z79nAdnw8ALeMhDLhSTGmPT85gVdY=;
+        b=vAVxAQKy5Z3jZyBHwOlinQdOWWZJs/DybHyiptNgt4K4dRtP7vD7T8SUTqn/l/ao3/
+         YwczZd/UksgMTzzmVR9vbQabugh8uGhoAkht6AQhOtHXZDi/qi4Fv1f72iytM3OQc1Vm
+         d7fvU4EwiATdLXL9oaCJBZajmPw2Ta4Qrw319BJtUDz8CMPC26oiICbI6Ljx/jQPKYwb
+         2R8IWNS/adlhfHxsU7KRn61a7AACDCWGr50DkMOi4Y+MgP1Yh+/TlbCOIJxioEWmHt4r
+         WeeNk2cLsIdkunEhM8wIp06MFuoF3jq5C3rVjSx0ZmVVGgsuuEsNm5SfKM4JTBEBphyv
+         WXow==
+X-Gm-Message-State: AB4q+uH1V6GUtp4EEo0uLu1qdu53Lb1HrV64IIKA7orVckWpYJHJDFUQ
+	1F48bER7ijlh4ylz1Br9xa5i+KrQQUEDzfyYTARO7b+XzhVuPKs7tddLKmsvefKNWt5ksg==
+X-Gm-Gg: AZFdTZfsEQ9AL+sSb7Q/zsXzVoPozc9eZqpVJZhvr2gCEtAHhapcVltmNmHO9Q3twKg
+	ak10pPry9vSGOx/k5ot/BNzuZt4h5RPUpOy+KZPUo9BJOPNNcFljKVlXS3EsodyCeFANl3jdYPN
+	HKtgypym3nzYyAxykz0xiYm6QJNDqWsbLaeOpU8TxZiy+5Q9l/8JMPEWt2w20d3bUH5fGZY4qg5
+	qxxHMcXH6H24ItMLYGyrDJbOFnbp4OXkr1ROv+9Cfn+wXQrg1C+8IzZBN8hqyNLEDASrywPiJ+s
+	YiOqrCGFILIoKxgGdMBtBGr2WvonvWfCK2f9k3K8tpev6e1Zl7wPWHFiFbTsFlbkXxXPsN97Nqj
+	AW9wewHm4N5BvIYd1HAWTSSo93Ay8vhq1t+KZ6LmgRypdCcHDwIr0RHxgL/0FZLp9JrReyQ2MrP
+	qA5N6nERxgcKL3dTjQWDw9bwGkC2a+Vl9Uuh/dPkk4grHfET86qxvEfENcmBUs0RruGN04BoQRi
+	b2k6b9TLb360hrShXxteb7HGZrPlL3Jv4QS21g2S0jg9j0zApSG5buv3qej1CJ+oToyJwOLYJoc
+	JKgonPJQe4NG48NEisJ7TOWILb18vFVd9w++sNeFYZBiyfbN7wg=
+X-Received: by 2002:a05:651c:a146:b0:3b0:249c:6f3f with SMTP id 38308e7fff4ca-3c1ef45d7damr60999061fa.6.1798790076906;
+        Thu, 31 Dec 2026 23:54:36 -0800 (PST)
 Received: from [127.0.1.1] ([5.195.0.145])
-        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3c7ea2cdb19sm43817291fa.23.2026.12.31.23.54.22
+        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3c7ea2cdb19sm43817291fa.23.2026.12.31.23.54.34
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 23:54:23 -0800 (PST)
+        Thu, 31 Dec 2026 23:54:36 -0800 (PST)
 From: Jiawen Liu <liu1298662399@gmail.com>
 To: Alexandre Belloni <alexandre.belloni@bootlin.com>
 Cc: linux-rtc@vger.kernel.org,
 	Biwen Li <biwen.li@nxp.com>
-Subject: [PATCH 1/2] rtc: pcf85363: limit set-time write to calendar registers
-Date: Fri,  1 Jan 2027 11:45:54 +0400
-Message-Id: <20270101074555.66-2-liu1298662399@gmail.com>
+Subject: [PATCH 2/2] rtc: pcf85363: restore STOP state on set-time errors
+Date: Fri,  1 Jan 2027 11:45:55 +0400
+Message-Id: <20270101074555.66-3-liu1298662399@gmail.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20270101074555.66-1-liu1298662399@gmail.com>
 References: <20270101074555.66-1-liu1298662399@gmail.com>
@@ -98,36 +98,68 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-pcf85363_rtc_set_time() reserves nine calendar bytes but initializes
-only eight. Its bulk write starts at 0x00, so the uninitialized ninth
-byte reaches Second_alarm1 at 0x08 and can change the alarm.
+PCF85363/PCF85263 set_time() sends STOP/CPR and calendar data in
+separate I2C transfers. If either transfer fails after STOP takes
+effect, a previously running RTC can remain stopped.
 
-Size the buffer for two control bytes and eight calendar bytes, limiting
-the second write to registers 0x00 through 0x07.
+Read the previous STOP bit and clear it on those errors only if it was
+previously clear. Leave an initially stopped clock stopped after a
+failed calendar write, and preserve the transfer error if recovery
+fails.
 
-AI helped review and draft the changes. QEMU/KUnit checked transfer
-length and Alarm 1 preservation on a synthetic bus; no physical RTC was
+AI helped review and draft the changes. QEMU/KUnit modeled partial
+writes on a synthetic register bus; no physical RTC or TS input was
 tested.
 
-Fixes: 188306ac9536 ("rtc: pcf85363: set time accurately")
+Fixes: 7ef66122bdb3 ("rtc: pcf85363/pcf85263: fix regmap error in set_time")
 Signed-off-by: Jiawen Liu <liu1298662399@gmail.com>
 ---
- drivers/rtc/rtc-pcf85363.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/rtc/rtc-pcf85363.c | 19 ++++++++++++++++---
+ 1 file changed, 16 insertions(+), 3 deletions(-)
 
 diff --git a/drivers/rtc/rtc-pcf85363.c b/drivers/rtc/rtc-pcf85363.c
-index 54f7ffca239e..0029deaa5669 100644
+index 0029deaa5669..a1d143e43ad7 100644
 --- a/drivers/rtc/rtc-pcf85363.c
 +++ b/drivers/rtc/rtc-pcf85363.c
-@@ -178,7 +178,7 @@ static int pcf85363_rtc_read_time(struct device *dev, struct rtc_time *tm)
- static int pcf85363_rtc_set_time(struct device *dev, struct rtc_time *tm)
- {
+@@ -180,7 +180,12 @@ static int pcf85363_rtc_set_time(struct device *dev, struct rtc_time *tm)
  	struct pcf85363 *pcf85363 = dev_get_drvdata(dev);
--	unsigned char tmp[11];
-+	unsigned char tmp[2 + DT_YEARS + 1];
+ 	unsigned char tmp[2 + DT_YEARS + 1];
  	unsigned char *buf = &tmp[2];
- 	int ret;
+-	int ret;
++	unsigned int stop;
++	int ret, restore_ret;
++
++	ret = regmap_read(pcf85363->regmap, CTRL_STOP_EN, &stop);
++	if (ret)
++		return ret;
  
+ 	tmp[0] = STOP_EN_STOP;
+ 	tmp[1] = RESET_CPR;
+@@ -197,14 +202,22 @@ static int pcf85363_rtc_set_time(struct device *dev, struct rtc_time *tm)
+ 	ret = regmap_bulk_write(pcf85363->regmap, CTRL_STOP_EN,
+ 				tmp, 2);
+ 	if (ret)
+-		return ret;
++		goto restore;
+ 
+ 	ret = regmap_bulk_write(pcf85363->regmap, DT_100THS,
+ 				buf, sizeof(tmp) - 2);
+ 	if (ret)
+-		return ret;
++		goto restore;
+ 
+ 	return regmap_write(pcf85363->regmap, CTRL_STOP_EN, 0);
++
++restore:
++	if (!(stop & STOP_EN_STOP)) {
++		restore_ret = regmap_write(pcf85363->regmap, CTRL_STOP_EN, 0);
++		if (restore_ret)
++			dev_err(dev, "failed to restart RTC: %d\n", restore_ret);
++	}
++	return ret;
+ }
+ 
+ static int pcf85363_rtc_read_alarm(struct device *dev, struct rtc_wkalrm *alrm)
 -- 
 2.34.1
 
