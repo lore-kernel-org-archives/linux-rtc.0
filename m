@@ -1,87 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798790375;
-	b=K79LOV0Pm9pxROvhEwrLM6o7hrB4pakqhSh+jkgbQHrqat5YLxVevbGeYOMuw6QkJkXo
-	 FquZFO468U8mXP0D0KVviQn9MiainDffuvolb292cTyzwqMxN1JL2YtM85scknU49cmgI
-	 M8K8N69WvMRWgdNXd7t5qnpLC95cW2PAdXxK6b+9oivLHoQorVmSELscgAjblqTC9Mu5a
-	 tJFpB/QPTz23phRWvZuGe4sQxgwejjueDoGG5GJKcrbPquOF9oOmsYHYsDqZoTdk36Z5v
-	 /OrIFGjDF7Ee15OvdfFPC+mbtiyD9ibl3jH4CJsTmRULkl05l+wC1gcWUcN/4dgONuA==
+	t=1798790480;
+	b=YNq7PQOV1YItMnzRITRkj0fNvx6qmr897BpQhDdKA4OOVQGFX3CSkCZ22CTGPjQeSxC1
+	 tfW8wi7/NtcjWMyUhEYKQ9Z6s+Uc006rZ04fI56eo7aD334IpZBvbKCtIzqBTSAXtkBxs
+	 EVcyOOl0oeOYgmGbgvrtvI265YQtNRJqpvENy3ybwFGPUlwhZ51D+7QfnYM+9Xfx7u506
+	 R9bAMMmatXWJt1TPZP1bxiA2J3Ki40EOBf3bYr7WAYhNAqygd5VKQLmO4W7l1/Jm0gME+
+	 BRkCt4REygWN8QEHtuxOnzh9VKRtj/U5LMQRRzeTTxIGCul4EnmG9lUaxsqXARLRX9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798790375;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798790480;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=j66XlO1PQ7dcgeBjlJ029tX3BUAoZoYrUccB++LU1Pk=;
-	b=L3jHFL++vjHYKT5m1MtZDfKoLYz8mgTYhoV95PL6OXac/eJfn3ryDu4liRcd+9B7/fHs
-	 pyuXzMoHEVfXHICZ74X5OhP0qGbQ7iC9FOAg+sT1kcrK19iKOtvxsbSgSJ2qtxADfbs8E
-	 V3vZ4rmQxc3eskfmiYjFy2T3lXKOFYow4Y8oVrX6MDgwNJzfBLbAycv6nF3fGyxxEDiNA
-	 /kOsNKSaFw6K/RtfJS3OpQpUBuQrFRS9vBY2+5lHAKELp8SMNXKMKtXZbotN8u7U6ysHo
-	 RTopJrrf2sdqGPj0TMBBHJatuTp1T5LoSBlq2GzFupL8BfCx95+PSuxTw8B9Lhum9kA==
+	bh=HYkTu6zHjg/AA5zY50YWcZudcbqR+LCJEVq6ltW/Z0k=;
+	b=hUsovcw9RkmWtq22efYO2Rs6UUiQFwRGZOV4OMM1aV25lPpbNoCBtk9+k8JlX9jBv9Ec
+	 p6iJLBLpFY403GWPR/Rm3ZSGi1sseyNtBpb/bIBZ0nuqVKWfsjgezKPaabwOZNJD8UsjJ
+	 JPPcCj0YplhPFUQ5PqXHdmDkySwlGRGXwfWBWjnAsKGEiNjvim//EhtADkQvOz+0oB6ce
+	 zOtE9ZJsX6QVouht3o+4m5bObMV2xIPfvesbLMjxP5/K/k6Cbf3vF3A/0mudy05MZsFsA
+	 QgkA3KXCdWt4sPvcOP8SYMmNq0pb6UAu7sSuQim2smn1ZHkwUJaSibCJkCK4suBQbeg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IlNnCyjL;
-	arc=none smtp.remote-ip=209.85.208.179
-Received: from mail-lj1-f179.google.com (mail-lj1-f179.google.com [209.85.208.179])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QtJmxdpe;
+	arc=none smtp.remote-ip=209.85.208.177
+Received: from mail-lj1-f177.google.com (mail-lj1-f177.google.com [209.85.208.177])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBA35606A31F
-	for <linux-rtc@vger.kernel.org>; Fri,  1 Jan 2027 07:59:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DBA35606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 016DE606A31F
+	for <linux-rtc@vger.kernel.org>; Fri,  1 Jan 2027 08:01:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 016DE606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IlNnCyjL
-Received: by mail-lj1-f179.google.com with SMTP id 38308e7fff4ca-3c3a4fd233bso68457871fa.3
-        for <linux-rtc@vger.kernel.org>; Thu, 31 Dec 2026 23:59:34 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QtJmxdpe
+Received: by mail-lj1-f177.google.com with SMTP id 38308e7fff4ca-3c50f9a4c51so41372361fa.0
+        for <linux-rtc@vger.kernel.org>; Fri, 01 Jan 2027 00:01:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798790373; x=1799395173; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798790478; x=1799395278; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=j66XlO1PQ7dcgeBjlJ029tX3BUAoZoYrUccB++LU1Pk=;
-        b=IlNnCyjLEe+R/YzNsj4fOdS0rgvkH7g6Wk9YvBs3+YkEHgR+4su4uwRscY0Thb68x/
-         diRIWdMHC1eJ8BdN8EbvSYzZJkPb4VGTydAinwcoOdtNny8mTG039sRaK2Yb5zcTK2pL
-         ZFUNHnFPIlvnwCugbMK+hbVxvnwR3uP4PDRJ/SzPGOzX2Z8Cale3gd0GeX1a5f5ob8KU
-         dNu58GI+XJjC3S0EZyD92hKW86CzxXPLg/ur5zk/SG+SGNMVIrTnPOVIt6ox6Xw6arnj
-         ViqTJAgJl/T/O4zLktifP6iCGiP1kEiOw+6OMn9Gs8CN3xVcabqRk4MPA6P5g0Gw77xA
-         hKDw==
+        bh=HYkTu6zHjg/AA5zY50YWcZudcbqR+LCJEVq6ltW/Z0k=;
+        b=QtJmxdpe3fTz0D0nE2FIZCSbk+Qri/PmiYBNNWJ8niG99L1fP+Ch0zdzEPouNAYVkp
+         vli/sfAQMc5vjW6QRfyjn2F782ZAVoUh/jhdXlLVHJdwjyFtYdBnrn+Vzp/eJZrogZ4t
+         QryRcngM9dsYLeXXSH+8fwoXpxJAypXp1G6QTJ61sxmyTZZx+VU3lk1s5Ko/5lyF61Yl
+         5mr8CY5XCgZuYDa3juVzBuzLiFlViHIVqsdX6Tzig9hpCWJDkV38zns64brYjzk1kfXy
+         TzlvWqBc17n5X2oeM0vWaAN4ytITXfdzigntkPTnIkeopsob7Z2Q7oeGon5zCQHtw6be
+         h4Ug==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798790373; x=1799395173;
+        d=1e100.net; s=20260707; t=1798790478; x=1799395278;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=j66XlO1PQ7dcgeBjlJ029tX3BUAoZoYrUccB++LU1Pk=;
-        b=Szy9FjpSSXOsT7e4W6aHi61QU7U6m9nNhgAVBBtxBTnB3VWNu+oYCo1EOy5cOTYYbR
-         HzQ6+6TAVY0WF9PZdUbyff8xdbARCf2jwzW0wqr8vL79gptIcIZiYT0YEvVgeb8MRHBG
-         4b48cRQlcPfSJM1+cdtSBDGkMPvYpD8RhLqHEmVGO2FU2A6Ja/QnH+z+L/HvJJ/xFkk1
-         tzpx8+2oXh6SvzjYAHMyGaSwssGbmV4BCG3LX1XQTX61BLVhGWe2nU3tiiSYdOdAaXNC
-         71ohBXemK/kxCY2tPEFoCTFXVDfLVWX8fEbe+qAJ3lhdxXX1qAA4/9Yyyc+ilAuDv0Ur
-         HeeQ==
-X-Gm-Message-State: AB4q+uHAlxLzMzfFmlOEORNAAXkgzKAI4F3g4FIs5BdgFwr7OFx2YXsK
-	oupuwklCcd/eIx9sRO9ed3jW3m5KqmyUWDN82Y0dfI2DQa/H5B/O/yv0
-X-Gm-Gg: AZFdTZen5NmHAGSGWK+piV0BFRgHu+ZDJvzBniql/+P9Zf7Q4yHcdvzidgj7fn5OMPX
-	+M3F0hDd7/+84GrnpCSCImZmPLPQD/hDkxV7Ewg+GIHlbHq5+qhCfMi7zKxHvQ9r03xfVrP4hjD
-	iO59AH6mUByJfWJn0fTWFdT9VP2OPyZbXZNZKTjgl5S6k7RfRcKtREzHaGr3X5dkrYE4curqVfY
-	k813+cGg828BHN+EjPFuCylSv662lL2g1WO1G3U882EdWc0j//kLgedIiNyozzM7g7q585qhaK3
-	ROa9VDZZ6BcixtL3rO/uaUrS37M4+lHp6pV3cSUqTgmjmgpN6nmIoRnxrP4GaeZTbtCNJqQvMws
-	E2kcwDN6BGe7DZK62s32rmwuGA2f0WoRU/Z/QTgdUv8KPdiYcc73NpaobROtIFpr0rGkFRdpNDe
-	2I6O99O4kBj+AnMNHjy5MZVpsCY71RuKdBgKcJtDDS25suvquhWf25dUweU9903Ra/b/OgMR/AM
-	uJFFKVEwwTxT+T6ilmJc9WdHd0RlVlnf5/2yOOfuIPDIgqvRHhsg9pPObAO84jPJNcfF8XUyGWe
-	MGSOlg0e8DwQUxqbjiP689FHM1M4h8Ty9gdPO3bSn8c5XQtpbfBVcrHKzxkPvutB9KjHj8m6
-X-Received: by 2002:a05:651c:198f:b0:3c3:3f91:c38b with SMTP id 38308e7fff4ca-3c33f91c6f7mr59581841fa.6.1798790372861;
-        Thu, 31 Dec 2026 23:59:32 -0800 (PST)
+        bh=HYkTu6zHjg/AA5zY50YWcZudcbqR+LCJEVq6ltW/Z0k=;
+        b=myxYw67sNW8xYUV2TUCzjm9hbwCLHkJefCtCrf5sBQALp/8KuNdY9zCpkl1gcFs7X0
+         z3R2y0MbhuRWZJtPgMrpuQi0AOa8A6g6vjFT6n8qjPzm4COjdYO044LNxatZ/HjBmSMY
+         dfJrtaM5zSBB+GlB88vFZRH89C1J44dmJXSlEK/4rdlXmVqg8dE+LGvpajZRcvb2+A1l
+         TNTLiGeyM9hsGyZryALa0zv9rsm2+BWxmoDpBRkOqniMT3aRdBdDlGmTx2SKp78qkCZc
+         ddxnedHW/AEec87dZDWVSb8MQxhSlL2vVmw7y8bajUV1ErNW7Kj1m0hjNUYhANg+WVsF
+         E7Zg==
+X-Gm-Message-State: AB4q+uHzOHyXMRppIbi3uOChd9YFvQ2naaya03g0RAEFSRI0KAa2NgBk
+	iJJDWUgEOEPuZh4ExLLqtkdPDJqs9DSzoizr20dDo0VthPIu4z+/u1zc
+X-Gm-Gg: AZFdTZf6yckH4GVxTXbzzslFihDVRpUkB4XelqXEFicNBADL9CQDBBgEEwQjNfL0hQd
+	Mpc+lMrFVuVERB5Q6dphCMamty8jngLM/b1MGfytoN7Ag6IuvMPmG8E+dgKJCUxLR6u5LsKa4Ne
+	pktexEbqb28ilo/kaDwDxmK84pokHkQ2kdLU1vs/7vUAAKU276gMtKLNn37L6IOVqtM0uFbhJXC
+	Yhd7b6l0+o0JWlXY0UHhCUBSQc2W/Ne1y0RhmSGL0mrIdnr1CBXRgjeUa9px6G3ohzhz6DqifWe
+	/8zrF4OSOXg+k6w/oLQdJJdc75GaDl7ZfM6ZywwKvr2Wzlubgfrzk8/xhdKJWIzcF69Pfjy/sSQ
+	/3hCx2mHOKxGqkeZVSv/WTxyvYt0MepGOHu4PG3XDAQUssENFNejTs+8pquBHbwWiCVagx68DOd
+	eQw4OjkUHoIGPqb7lYnFPjyGjvSByNClmTQ3pWSEjE+aQlNnVG1cdSoENx26hPJHZJLSrIgtQ+F
+	MW0/DrCvwNNjTrkCbwJz25YYIB1UczZpUR7fLyybM8XKNB79s0qmyC2JF7BBWY7riSDSHAORwzk
+	41pQ+bKFkxPHW3TB7eItAAE4tACiyS4lgZ1Gy8I+iuqAnTGHVNQrnb3+YCUWWIUaA8kDDkYG
+X-Received: by 2002:a05:651c:a336:b0:3c0:d19e:a12c with SMTP id 38308e7fff4ca-3c25367e765mr70402561fa.5.1798790478076;
+        Fri, 01 Jan 2027 00:01:18 -0800 (PST)
 Received: from [127.0.1.1] ([5.195.0.145])
-        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3c7ea2cdb19sm43817291fa.23.2026.12.31.23.59.31
+        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3c7ea2cdb19sm43817291fa.23.2027.01.01.00.01.16
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 23:59:32 -0800 (PST)
+        Fri, 01 Jan 2027 00:01:17 -0800 (PST)
 From: Jiawen Liu <liu1298662399@gmail.com>
 To: Alexandre Belloni <alexandre.belloni@bootlin.com>
 Cc: linux-rtc@vger.kernel.org,
-	Giulio Benetti <giulio.benetti@micronovasrl.com>
-Subject: [PATCH] rtc: ds1307: report M41Txx frequency test I2C errors
-Date: Fri,  1 Jan 2027 11:45:56 +0400
-Message-Id: <20270101074556.310-1-liu1298662399@gmail.com>
+	Dianlong Li <long17.cool@163.com>
+Subject: [PATCH] rtc: sd3078: check write-unlock errors before setting time
+Date: Fri,  1 Jan 2027 11:45:57 +0400
+Message-Id: <20270101074557.450-1-liu1298662399@gmail.com>
 X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-rtc@vger.kernel.org
 List-Id: <linux-rtc.vger.kernel.org>
@@ -94,50 +94,100 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The M41Txx frequency_test sysfs callbacks ignore I2C errors: show uses
-an uninitialized control value after a failed read, and store reports
-success after a failed update. Return both errors. The store-side check
-existed in the 2018 v3 proposal but was lost before merge.
+SD3078 time registers remain protected until all three WRTC bits are
+set. Probe ignores errors from its unlock writes, so a later set_time()
+can report success without changing the clock.
 
-AI helped review and draft the changes. QEMU/KUnit mocked regmap
-failures in the callbacks; no M41Txx device was tested.
+Unlock during set_time() and stop before writing the calendar if an
+unlock step fails. Probe can still register the RTC for reads, and a
+later set_time() can retry.
 
-Fixes: b41c23e152f2 ("rtc: ds1307: add frequency_test_enable  attribute on m41txx")
-Link: https://lkml.rescloud.iu.edu/hypermail/linux/kernel/1805.1/01969.html
+AI helped review and draft the changes. A targeted QEMU/KUnit test used
+a synthetic I2C adapter; no SD3078 hardware was tested.
+
+Fixes: 1d67a232105b ("rtc: sd3078: new driver.")
 Signed-off-by: Jiawen Liu <liu1298662399@gmail.com>
 ---
- drivers/rtc/rtc-ds1307.c | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+ drivers/rtc/rtc-sd3078.c | 36 ++++++++++++++++++++----------------
+ 1 file changed, 20 insertions(+), 16 deletions(-)
 
-diff --git a/drivers/rtc/rtc-ds1307.c b/drivers/rtc/rtc-ds1307.c
-index 8ab28cc..3923d78 100644
---- a/drivers/rtc/rtc-ds1307.c
-+++ b/drivers/rtc/rtc-ds1307.c
-@@ -1224,8 +1224,11 @@ static ssize_t frequency_test_store(struct device *dev,
- 		return ret;
- 	}
+diff --git a/drivers/rtc/rtc-sd3078.c b/drivers/rtc/rtc-sd3078.c
+index 2c61f0e204a4..09193194ef18 100644
+--- a/drivers/rtc/rtc-sd3078.c
++++ b/drivers/rtc/rtc-sd3078.c
+@@ -32,7 +32,7 @@
+ /*
+  * The sd3078 has write protection
+  * and we can choose whether or not to use it.
+- * Write protection is turned off by default.
++ * Write protection is left off after setting the time by default.
+  */
+ #define WRITE_PROTECT_EN	0
  
--	regmap_update_bits(ds1307->regmap, M41TXX_REG_CONTROL, M41TXX_BIT_FT,
--			   freq_test_en ? M41TXX_BIT_FT : 0);
-+	ret = regmap_update_bits(ds1307->regmap, M41TXX_REG_CONTROL,
-+				 M41TXX_BIT_FT,
-+				 freq_test_en ? M41TXX_BIT_FT : 0);
-+	if (ret)
-+		return ret;
- 
- 	return count;
- }
-@@ -1236,8 +1239,11 @@ static ssize_t frequency_test_show(struct device *dev,
+@@ -44,11 +44,22 @@
+  * 2. set WRITE2 bit
+  * 3. set WRITE3 bit
+  */
+-static void sd3078_enable_reg_write(struct regmap *regmap)
++static int sd3078_enable_reg_write(struct regmap *regmap)
  {
- 	struct ds1307 *ds1307 = dev_get_drvdata(dev->parent);
- 	unsigned int ctrl_reg;
+-	regmap_update_bits(regmap, SD3078_REG_CTRL2, KEY_WRITE1, KEY_WRITE1);
+-	regmap_update_bits(regmap, SD3078_REG_CTRL1, KEY_WRITE2, KEY_WRITE2);
+-	regmap_update_bits(regmap, SD3078_REG_CTRL1, KEY_WRITE3, KEY_WRITE3);
 +	int ret;
++
++	ret = regmap_update_bits(regmap, SD3078_REG_CTRL2,
++				 KEY_WRITE1, KEY_WRITE1);
++	if (ret)
++		return ret;
++
++	ret = regmap_update_bits(regmap, SD3078_REG_CTRL1,
++				 KEY_WRITE2, KEY_WRITE2);
++	if (ret)
++		return ret;
++
++	return regmap_update_bits(regmap, SD3078_REG_CTRL1,
++				  KEY_WRITE3, KEY_WRITE3);
+ }
  
--	regmap_read(ds1307->regmap, M41TXX_REG_CONTROL, &ctrl_reg);
-+	ret = regmap_read(ds1307->regmap, M41TXX_REG_CONTROL, &ctrl_reg);
+ #if WRITE_PROTECT_EN
+@@ -122,9 +133,9 @@ static int sd3078_rtc_set_time(struct device *dev, struct rtc_time *tm)
+ 	rtc_data[SD3078_REG_MO] = bin2bcd(tm->tm_mon) + 1;
+ 	rtc_data[SD3078_REG_YR] = bin2bcd(tm->tm_year - 100);
+ 
+-#if WRITE_PROTECT_EN
+-	sd3078_enable_reg_write(regmap);
+-#endif
++	ret = sd3078_enable_reg_write(regmap);
 +	if (ret)
 +		return ret;
  
- 	return sysfs_emit(buf, (ctrl_reg & M41TXX_BIT_FT) ? "on\n" : "off\n");
+ 	ret = regmap_bulk_write(regmap, SD3078_REG_SC, rtc_data,
+ 				NUM_TIME_REGS);
+@@ -153,7 +164,6 @@ static const struct regmap_config regmap_config = {
+ 
+ static int sd3078_probe(struct i2c_client *client)
+ {
+-	int ret;
+ 	struct regmap *regmap;
+ 	struct rtc_device *rtc;
+ 
+@@ -176,13 +186,7 @@ static int sd3078_probe(struct i2c_client *client)
+ 	rtc->range_min = RTC_TIMESTAMP_BEGIN_2000;
+ 	rtc->range_max = RTC_TIMESTAMP_END_2099;
+ 
+-	ret = devm_rtc_register_device(rtc);
+-	if (ret)
+-		return ret;
+-
+-	sd3078_enable_reg_write(regmap);
+-
+-	return 0;
++	return devm_rtc_register_device(rtc);
  }
+ 
+ static const struct i2c_device_id sd3078_id[] = {
+-- 
+2.34.1
+
 
