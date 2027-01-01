@@ -1,65 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798845730;
-	b=BRt9qPmfdhHaA8Vttb/v+2T/tCvlVIZcDOpQa9gm2uGK2v7HpOX0pIdOUIOoVpgiq6oj
-	 qv6sPNToT6sGEEp/XxkL2JqtJMjv3T0CkuhmWbx+/neRUNolMh+Bl5E+HtrkwVCj45Nb/
-	 g6AHYvd04U8eOOyuYwm97VNbyjbsgzFZxlt3+xb/lF/EzxDJPenr6iglVVVkt2ovXGclu
-	 b+kWm7vDrxCKLSRQxCQSgTLtxibzbQZ8ROzN/DHPdhc27dUIyNPVP4EZGcAZz1oMzYmax
-	 OA7CaPwvTTdxMHIo/LvhBq0xDqYUz1Nuir7tTYkcoFYGiPf/b0DYLZkrzk2Ld2ObY5A==
+	t=1798845742;
+	b=jEtN4vMkKRQtR9jEZOy+5O11lZp1TwBAmL+0QOMlIWH6lYneVHehw2+ahnTS+cp9MhWP
+	 ruk4OFXeGDgZJ6TQXH58UrSK5HpU/scTyxTtxV1HK/wNeHYPV4Vf3WqcPTLMX3QnhfELP
+	 sRyFhDe3An7VjpjQtewH7Sy9kIkVQfjqY6HD4tRe4SVj4hIhU49jebeyI0AZpzWy1vnxr
+	 Honux3oFF1UWBRUL16gl7FoyeWpxiSuxEDQwWKbBj5GrosGWEGtPSGR56wfAV2ZH4q1fg
+	 4Gr85pL83+vVHKuV5nCUL4JGO9JI+LRh8meU5fQUYf9E1k0+47iCHg+7PY+nuWIQAYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798845730;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798845742;
 	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Date:From:To:
 	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:In-Reply-To:X-Last-TLS-Session-Version;
-	bh=xcjktRd26M6ou/ILqHUKsGkbGPCNs/A3bCHMuXGOKq0=;
-	b=T6FGIc3fD5ytmvTnSZ9rcSXg+S2HP7fek2hvjCh9fWalytUNPWifLXg0uVuHn+r6XdtZ
-	 /45Uav7EYK7PeV8gjfyatliWP8uuA0+hLUtCBhVicjbNuCOLmG7Vv7ZyD4blopf5v78fg
-	 EEV1Uz98Jjt8Gio2WFp8SV40nrS4DXZO5jDE2MwarHwVTjj2aL1l8PrJD3AynTvTZ7Xoz
-	 a2zJI8LbR9w4oSwul/qAbeMJCFviCTi/wYfAfze6qSYlwX1pG1fHyHG6LxwF6Uirv4qKS
-	 bdy0LZqOl1Ra+Wn9G/zWyTNxmMfq2H2/7Y3Wi2Aw3GYNbZi/VTrFnni2VGTiLUDCFUQ==
+	bh=H6SodgQ2/azfNjFe7yX2eyghF2DeybNH+Ac/1kpLXWY=;
+	b=Eo6Ec2LGCQqZ99bwipuVxib3BvpgjlMRHBzzunuX7o2z5ntTVYjYVbMn/EZ2VVyg4ro9
+	 Ek6zKQtMj8ms0RZ/q9bATP3k06EJtj+7XvdbLE+4aZ1bDxLUMZGuMdPtJiZBVV3gplgoG
+	 Agu/PLf72qIV+V+n+O0ktdO9RTsQFTzaVfiWYhIuyJ0n+LHDt16XrD5HU5vUOBNwrRueW
+	 y+UOBXq67soWKaWzYXiiimm+/tbsLuTt/OA65shnL9O2J3GgWZjtL7/5Dze6qwcrmfDhV
+	 LpBStAu37lyQXmM7k7ZHapqWn8CAgfEYK7XEZA/HdBneUfYi4qMC/kvDJjR8iA48QqA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bootlin.com;
 	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=q6cDgEmv;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=zVzjN4vx;
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94F81606A31F;
-	Fri,  1 Jan 2027 23:22:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94F81606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED81B606A31F;
+	Fri,  1 Jan 2027 23:22:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED81B606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=q6cDgEmv
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=zVzjN4vx
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id 0B9844E405A2;
-	Fri,  1 Jan 2027 23:22:08 +0000 (UTC)
+	by smtpout-02.galae.net (Postfix) with ESMTPS id 530621A03D6;
+	Fri,  1 Jan 2027 23:22:20 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id D2B9F608D0;
-	Fri,  1 Jan 2027 23:22:07 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id CFF8511550051;
-	Sat, 02 Jan 2027 00:22:05 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 0A29C608D0;
+	Fri,  1 Jan 2027 23:22:20 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 9D1F21155006C;
+	Sat, 02 Jan 2027 00:22:14 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1798845727; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 in-reply-to:references; bh=xcjktRd26M6ou/ILqHUKsGkbGPCNs/A3bCHMuXGOKq0=;
-	b=q6cDgEmvNAV1PBCo0NsaEtwDpo6YZfPLHNX2OUyEHF3QeeoGWlRpGIFxaWUJKQnKIuVuIW
-	vfw1+LPpC5/5mfPJNo1ag02+Sqved8ZoNYNRxxOPJj4mlMLMRBYgIZNVzkp/7EiyGyTIo3
-	Y31d4MrlaJJboI6L09wIR3++9/92NuHcLv4fo759V8QazWRkfULGmd6dsIiMocnwir1edH
-	9b0jyGmrQZjlTKu63NM7zwEeGJDqk6rR3XIOAeUojy0QzmQQeO9qwNVSmloJZW2rUAEG5H
-	E9nxoIKZkJV39/d8/7ARMEL9bpH8LYO7Vmp7SL+9LTUkQWHdZDl7tz+gDCMQYg==
-Date: Sat, 2 Jan 2027 00:22:04 +0100
+	t=1798845739; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 in-reply-to:references; bh=H6SodgQ2/azfNjFe7yX2eyghF2DeybNH+Ac/1kpLXWY=;
+	b=zVzjN4vxD1eUAPupqj7eoDvQk5A+QtY4bOgYujhKML0RPUI5Rqwxkljw3eZ0jfMiRQn2za
+	VsiWJb2BAkq8TOAN6wAvon+XeOXF4qf46VTxWBjr4FD2/K7GXOd4P5ZxAQ6THu8L56MO0Y
+	HfO/gRygzjA4ayLEdbW2wmFDXK6tcchmLgb7Q70Bf18YjuCBC9DI4vGM8QCUgPrc6aNBUB
+	R/C2C5+Lxy8xW88U7lqenY+kBv+SHfMWISdRb74d4C1tJs3J5gNehGrsX4I9urk+x2Imqg
+	Ys5vH5kh9rVt5L7PidLx1DvlVzrjGYc5Q/MNR2tfxQh1s6IUCHuwtMJcfZZZpg==
+Date: Sat, 2 Jan 2027 00:22:14 +0100
 From: Alexandre Belloni <alexandre.belloni@bootlin.com>
-To: Aryan Sinha <sinha.aryan03@gmail.com>
-Cc: Florian Fainelli <florian.fainelli@broadcom.com>,
-	bcm-kernel-feedback-list@broadcom.com, linux-rtc@vger.kernel.org,
-	linux-rpi-kernel@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] rtc: raspberrypi: do not mark the file comment as
- kernel-doc
-Message-ID: <179884571390.3054512.11073617430534093320.b4-ty@b4>
-References: <20261104145844.32361-1-sinha.aryan03@gmail.com>
+To: CL Wang <cl634@andestech.com>, linux-rtc@vger.kernel.org,
+	Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Cc: linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH v2 0/2] rtc: atcrtc100: fix probe ordering and alarm work
+ teardown
+Message-ID: <179884571393.3054512.331729814844053875.b4-ty@b4>
+References: <20261211102909.714942-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: linux-rtc@vger.kernel.org
 List-Id: <linux-rtc.vger.kernel.org>
 List-Post: <mailto:linux-rtc@vger.kernel.org>
@@ -71,17 +69,25 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261104145844.32361-1-sinha.aryan03@gmail.com>
+In-Reply-To: <20261211102909.714942-1-yuanfuxie@stu.pku.edu.cn>
 X-Last-TLS-Session-Version: TLSv1.3
 
-On Wed, 04 Nov 2026 20:28:30 +0530, Aryan Sinha wrote:
-> The file header opens with /** but is not kernel-doc, so kernel-doc tries
-> to attach it to the RTC_TIME define below and warns about it. Instead use a plain comment.
+On Fri, 11 Dec 2026 18:29:06 +0800, Yuanfu Xie wrote:
+> This series fixes two issues in the atcrtc100 RTC driver's probe and
+> teardown paths:
+> 
+> 1/2 initializes the RTC device, the alarm work and rtc_dev->ops before
+> the alarm interrupt is requested, so a pending alarm interrupt cannot
+> schedule uninitialized work or race with the ops assignment.
+> 
+> [...]
 
 Applied, thanks!
 
-[1/1] rtc: raspberrypi: do not mark the file comment as kernel-doc
-      https://git.kernel.org/abelloni/c/3d673f345fa4
+[1/2] rtc: atcrtc100: initialize the alarm work and ops before requesting the IRQ
+      https://git.kernel.org/abelloni/c/51bd1653f1b7
+[2/2] rtc: atcrtc100: cancel the alarm work on teardown
+      https://git.kernel.org/abelloni/c/008b7c1804f5
 
 Best regards,
 
