@@ -1,87 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798790351;
-	b=XNNkumqcNGERNKc678VOviz13uXsdOxEeMLWuH1qwSVfwwLs4HgfzLLOuSI0Gr9R9Qgd
-	 8zEv6A+1vfZp39VBjpszCirw4IRJx7ab/evPa+XiEnbiSY5hXiTIRtD4g0cdXR0TSCb9I
-	 Olu1xoaggKBXbCh3uOJLNQVCPK4tMHZX8fKeqTq2SGX47LiKgyyE0CJHvk6+tm4JaN7gT
-	 +8liGjxweR6+NfCdNkeJYY5tVTZzlsWMIOUB1umip20ZhUDjeDiCPZXPPjBtOuFtOyRUo
-	 cojhMtuUd52j5Lk2LMmvPo/OO4lfu2PRvDUKzAXfkF2Avpjh4ooBLDw9jelRimGqROA==
+	t=1798790375;
+	b=K79LOV0Pm9pxROvhEwrLM6o7hrB4pakqhSh+jkgbQHrqat5YLxVevbGeYOMuw6QkJkXo
+	 FquZFO468U8mXP0D0KVviQn9MiainDffuvolb292cTyzwqMxN1JL2YtM85scknU49cmgI
+	 M8K8N69WvMRWgdNXd7t5qnpLC95cW2PAdXxK6b+9oivLHoQorVmSELscgAjblqTC9Mu5a
+	 tJFpB/QPTz23phRWvZuGe4sQxgwejjueDoGG5GJKcrbPquOF9oOmsYHYsDqZoTdk36Z5v
+	 /OrIFGjDF7Ee15OvdfFPC+mbtiyD9ibl3jH4CJsTmRULkl05l+wC1gcWUcN/4dgONuA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798790351;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798790375;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=C+MZRlKK339QCn/XPFxH+wY92eKlBWy4vM6g4a5toGg=;
-	b=pXIKN4iaR2+8aHFUrserc0y7jGLVbWIxgXPgRl9iPAUnFIrk+o+TtIMZA1jOTCVErXCG
-	 SrODMInxY3dEi/UBJ7SrRhFtz1xylNM/LHXJjxTlikHNKPzlGQ7u7SunbW/MwIN+IU2/f
-	 HtIiOEHwzOtHM+ID+qf/mVIwaXxRGClfSahTCwbrzOAGfsXmhhMmyRcfMqlOH8TwR/1HL
-	 mg6u1QNChNbc4KIf85YpUj34hbjA8cIErjbmG6Dr50DOySydnNuTRvTdoPe86hFkIHUnz
-	 BJ+6S5jiJFiu/5Y/zRnIwWFD03w2EwTiV+t4Szv0CIcdHXuXvQsMgezfJ7W4VK5VL8A==
+	bh=j66XlO1PQ7dcgeBjlJ029tX3BUAoZoYrUccB++LU1Pk=;
+	b=L3jHFL++vjHYKT5m1MtZDfKoLYz8mgTYhoV95PL6OXac/eJfn3ryDu4liRcd+9B7/fHs
+	 pyuXzMoHEVfXHICZ74X5OhP0qGbQ7iC9FOAg+sT1kcrK19iKOtvxsbSgSJ2qtxADfbs8E
+	 V3vZ4rmQxc3eskfmiYjFy2T3lXKOFYow4Y8oVrX6MDgwNJzfBLbAycv6nF3fGyxxEDiNA
+	 /kOsNKSaFw6K/RtfJS3OpQpUBuQrFRS9vBY2+5lHAKELp8SMNXKMKtXZbotN8u7U6ysHo
+	 RTopJrrf2sdqGPj0TMBBHJatuTp1T5LoSBlq2GzFupL8BfCx95+PSuxTw8B9Lhum9kA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ar7SUkx9;
-	arc=none smtp.remote-ip=209.85.208.170
-Received: from mail-lj1-f170.google.com (mail-lj1-f170.google.com [209.85.208.170])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IlNnCyjL;
+	arc=none smtp.remote-ip=209.85.208.179
+Received: from mail-lj1-f179.google.com (mail-lj1-f179.google.com [209.85.208.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 441FA606A31F
-	for <linux-rtc@vger.kernel.org>; Fri,  1 Jan 2027 07:59:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 441FA606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBA35606A31F
+	for <linux-rtc@vger.kernel.org>; Fri,  1 Jan 2027 07:59:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DBA35606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ar7SUkx9
-Received: by mail-lj1-f170.google.com with SMTP id 38308e7fff4ca-3c4a50a7f89so60812681fa.2
-        for <linux-rtc@vger.kernel.org>; Thu, 31 Dec 2026 23:59:11 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IlNnCyjL
+Received: by mail-lj1-f179.google.com with SMTP id 38308e7fff4ca-3c3a4fd233bso68457871fa.3
+        for <linux-rtc@vger.kernel.org>; Thu, 31 Dec 2026 23:59:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798790349; x=1799395149; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798790373; x=1799395173; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=C+MZRlKK339QCn/XPFxH+wY92eKlBWy4vM6g4a5toGg=;
-        b=ar7SUkx913coTMx3tmwEjgrmupYGMYojVi9g3D0HMilJ/w7fJirejcnqVk4kktFw6Y
-         drA5kE0rlJ5xny2vDUYQRQ+xyMD/9WeumwO2Ru2ZoP9RANr7//ybm2qynA6kC49tN2nO
-         YHBWKWzbHK7u0RNZ3Sjg/hbDEh8/OB/uynlctOX6WZEUCWquZ4jEtr3uK34FZR1uvtBk
-         +X0KDuO5R0GZ92e0zCn4sn4q0xQ43fQd3eAS6yHQ/t6zrzxEnPwBv2N2zP2+5q15h7SI
-         SMIiE5cmrE2gxDTDbvuaw+3qqH32XBIZ9zhS7nd5A6JbFJStKVhZ+kAN56kQQzpd5Ask
-         nSxw==
+        bh=j66XlO1PQ7dcgeBjlJ029tX3BUAoZoYrUccB++LU1Pk=;
+        b=IlNnCyjLEe+R/YzNsj4fOdS0rgvkH7g6Wk9YvBs3+YkEHgR+4su4uwRscY0Thb68x/
+         diRIWdMHC1eJ8BdN8EbvSYzZJkPb4VGTydAinwcoOdtNny8mTG039sRaK2Yb5zcTK2pL
+         ZFUNHnFPIlvnwCugbMK+hbVxvnwR3uP4PDRJ/SzPGOzX2Z8Cale3gd0GeX1a5f5ob8KU
+         dNu58GI+XJjC3S0EZyD92hKW86CzxXPLg/ur5zk/SG+SGNMVIrTnPOVIt6ox6Xw6arnj
+         ViqTJAgJl/T/O4zLktifP6iCGiP1kEiOw+6OMn9Gs8CN3xVcabqRk4MPA6P5g0Gw77xA
+         hKDw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798790349; x=1799395149;
+        d=1e100.net; s=20260707; t=1798790373; x=1799395173;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=C+MZRlKK339QCn/XPFxH+wY92eKlBWy4vM6g4a5toGg=;
-        b=bXwUqb2hXY0GpjZ7N/n8XGcZoBeCRGYLQpijMai8KZVdFY1xzYgppTGtWTLPRpbRTK
-         OMEos+RTHsx2zUwADI9fL6dDpXV1F8jfhh+087PeCE9yslQ8vFPiYS1jwImB2ycy9lyK
-         gKmUBhYwnPY1/7XTnt+0kpAF1X2X44cK4R1yzqTt/YpHJt7Ah3FOFzb5kfu71SQn7Lhs
-         FIqd7tvdkbDIicXgUxyDnALZkAKfwIgOIDf0nvxnLDVHSN0YJqbTKGQDoYJ8CTtgyRIW
-         Mm0oghSnyE62zelFSrxpBkgqKLMd/EPKYf3hi93CFmbjcaeNnlVxVP3mVceA6ytaJ7Hb
-         l13g==
-X-Gm-Message-State: AB4q+uFacKQ2t9aX5VTNPEKg1lrqyQkKYlGKB7yBKInPNsdzoC5cgPp0
-	06VVPVylFzIP0QtNnDqer6aiDQolZqtdU6qlCh5zQA25DKN4j6TbnKmd
-X-Gm-Gg: AZFdTZeY1L/J63lFsCVWd05XRlPOYkIpWMOPDcwrTFpyuaojtansDhKqCWSf8n5dDhL
-	NBzrjMMGJLygAJailKrOdPqe+DR1OEB3pFMlKi1g1IIix3e+Ir5P41qi1NwRFTvj3A+i6jrpRax
-	fI6N2bgMAeYlovj772qjubRhpHSNhTvU8flhpf3UaLIQ7Dg/1wOKzvHoxSoMhnPvdCKf/kQP0OV
-	4qn6RujscmPvglKrIKZS2jM7k4dCJUDwG2vLauwJQNMFytvGZRxMqPEIZx216L/9TVqIvsilSv+
-	J9lL0oHcL9P8ox65+R2oWc2qq1ktB4y9w8QY1qMx+kz40kHo0ULyRQPvtzq5ZDjjPZIIuHO6N8e
-	FuTZYjZ9jKSau3rpEhX5T4frf+uZKDcdJiA0Ph0VveXSiy4H/F96G60xKWCZUnHJ4m82SQAMwkz
-	gO9SnNe9O9yhSZdXE7OmkZjVpD4V4Hj2+KCyiP46wl2rON549ExNq1Ms/O79PvfQrZZmL+vYYYU
-	slCviSGCOpZ1jSgbGu1uqQ1AvSr0n1G1+6DRQOg9gLlrlGa5mArhyD5jM456jrtONKI6lgs7KZC
-	bnJn/45bFd6YG1pR6tFdb5zg/af6E9Y2FKeqpgDFBANJR26cL4I=
-X-Received: by 2002:a05:6512:2381:b0:5c5:cee9:34bf with SMTP id 2adb3069b0e04-5c5cee937a9mr5105994e87.44.1798790349351;
-        Thu, 31 Dec 2026 23:59:09 -0800 (PST)
+        bh=j66XlO1PQ7dcgeBjlJ029tX3BUAoZoYrUccB++LU1Pk=;
+        b=Szy9FjpSSXOsT7e4W6aHi61QU7U6m9nNhgAVBBtxBTnB3VWNu+oYCo1EOy5cOTYYbR
+         HzQ6+6TAVY0WF9PZdUbyff8xdbARCf2jwzW0wqr8vL79gptIcIZiYT0YEvVgeb8MRHBG
+         4b48cRQlcPfSJM1+cdtSBDGkMPvYpD8RhLqHEmVGO2FU2A6Ja/QnH+z+L/HvJJ/xFkk1
+         tzpx8+2oXh6SvzjYAHMyGaSwssGbmV4BCG3LX1XQTX61BLVhGWe2nU3tiiSYdOdAaXNC
+         71ohBXemK/kxCY2tPEFoCTFXVDfLVWX8fEbe+qAJ3lhdxXX1qAA4/9Yyyc+ilAuDv0Ur
+         HeeQ==
+X-Gm-Message-State: AB4q+uHAlxLzMzfFmlOEORNAAXkgzKAI4F3g4FIs5BdgFwr7OFx2YXsK
+	oupuwklCcd/eIx9sRO9ed3jW3m5KqmyUWDN82Y0dfI2DQa/H5B/O/yv0
+X-Gm-Gg: AZFdTZen5NmHAGSGWK+piV0BFRgHu+ZDJvzBniql/+P9Zf7Q4yHcdvzidgj7fn5OMPX
+	+M3F0hDd7/+84GrnpCSCImZmPLPQD/hDkxV7Ewg+GIHlbHq5+qhCfMi7zKxHvQ9r03xfVrP4hjD
+	iO59AH6mUByJfWJn0fTWFdT9VP2OPyZbXZNZKTjgl5S6k7RfRcKtREzHaGr3X5dkrYE4curqVfY
+	k813+cGg828BHN+EjPFuCylSv662lL2g1WO1G3U882EdWc0j//kLgedIiNyozzM7g7q585qhaK3
+	ROa9VDZZ6BcixtL3rO/uaUrS37M4+lHp6pV3cSUqTgmjmgpN6nmIoRnxrP4GaeZTbtCNJqQvMws
+	E2kcwDN6BGe7DZK62s32rmwuGA2f0WoRU/Z/QTgdUv8KPdiYcc73NpaobROtIFpr0rGkFRdpNDe
+	2I6O99O4kBj+AnMNHjy5MZVpsCY71RuKdBgKcJtDDS25suvquhWf25dUweU9903Ra/b/OgMR/AM
+	uJFFKVEwwTxT+T6ilmJc9WdHd0RlVlnf5/2yOOfuIPDIgqvRHhsg9pPObAO84jPJNcfF8XUyGWe
+	MGSOlg0e8DwQUxqbjiP689FHM1M4h8Ty9gdPO3bSn8c5XQtpbfBVcrHKzxkPvutB9KjHj8m6
+X-Received: by 2002:a05:651c:198f:b0:3c3:3f91:c38b with SMTP id 38308e7fff4ca-3c33f91c6f7mr59581841fa.6.1798790372861;
+        Thu, 31 Dec 2026 23:59:32 -0800 (PST)
 Received: from [127.0.1.1] ([5.195.0.145])
-        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3c7ea2cdb19sm43817291fa.23.2026.12.31.23.59.08
+        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3c7ea2cdb19sm43817291fa.23.2026.12.31.23.59.31
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 23:59:08 -0800 (PST)
+        Thu, 31 Dec 2026 23:59:32 -0800 (PST)
 From: Jiawen Liu <liu1298662399@gmail.com>
 To: Alexandre Belloni <alexandre.belloni@bootlin.com>
 Cc: linux-rtc@vger.kernel.org,
-	Support Opensource <support.opensource@diasemi.com>
-Subject: [PATCH] rtc: da9063: fail probe if the alarm IRQ cannot be requested
+	Giulio Benetti <giulio.benetti@micronovasrl.com>
+Subject: [PATCH] rtc: ds1307: report M41Txx frequency test I2C errors
 Date: Fri,  1 Jan 2027 11:45:56 +0400
-Message-Id: <20270101074556.282-1-liu1298662399@gmail.com>
+Message-Id: <20270101074556.310-1-liu1298662399@gmail.com>
 X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-rtc@vger.kernel.org
 List-Id: <linux-rtc.vger.kernel.org>
@@ -94,39 +94,50 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-When DA9063 exposes an ALARM IRQ but its request fails, probe still
-registers the RTC and enables wakeup without an alarm handler. The 2019
-range conversion dropped the earlier error return.
+The M41Txx frequency_test sysfs callbacks ignore I2C errors: show uses
+an uninitialized control value after a failed read, and store reports
+success after a failed update. Return both errors. The store-side check
+existed in the 2018 v3 proposal but was lost before merge.
 
-Return the IRQ request error before wakeup setup. A platform without an
-ALARM IRQ can still register an RTC without alarm support.
+AI helped review and draft the changes. QEMU/KUnit mocked regmap
+failures in the callbacks; no M41Txx device was tested.
 
-AI helped review and draft the changes. A targeted QEMU/KUnit test
-injected a failing IRQ request into the probe callback; no DA9063
-hardware was tested.
-
-Fixes: 5ff404d1496e ("rtc: da9063: set range")
+Fixes: b41c23e152f2 ("rtc: ds1307: add frequency_test_enable  attribute on m41txx")
+Link: https://lkml.rescloud.iu.edu/hypermail/linux/kernel/1805.1/01969.html
 Signed-off-by: Jiawen Liu <liu1298662399@gmail.com>
 ---
- drivers/rtc/rtc-da9063.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ drivers/rtc/rtc-ds1307.c | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/rtc/rtc-da9063.c b/drivers/rtc/rtc-da9063.c
-index b56b9d9..76abdc0 100644
---- a/drivers/rtc/rtc-da9063.c
-+++ b/drivers/rtc/rtc-da9063.c
-@@ -461,10 +461,12 @@ static int da9063_rtc_probe(struct platform_device *pdev)
- 						da9063_alarm_event,
- 						IRQF_TRIGGER_LOW | IRQF_ONESHOT,
- 						"ALARM", rtc);
--		if (ret)
-+		if (ret) {
- 			dev_err(&pdev->dev,
- 				"Failed to request ALARM IRQ %d: %d\n",
- 				irq_alarm, ret);
-+			return ret;
-+		}
+diff --git a/drivers/rtc/rtc-ds1307.c b/drivers/rtc/rtc-ds1307.c
+index 8ab28cc..3923d78 100644
+--- a/drivers/rtc/rtc-ds1307.c
++++ b/drivers/rtc/rtc-ds1307.c
+@@ -1224,8 +1224,11 @@ static ssize_t frequency_test_store(struct device *dev,
+ 		return ret;
+ 	}
  
- 		ret = dev_pm_set_wake_irq(&pdev->dev, irq_alarm);
- 		if (ret)
+-	regmap_update_bits(ds1307->regmap, M41TXX_REG_CONTROL, M41TXX_BIT_FT,
+-			   freq_test_en ? M41TXX_BIT_FT : 0);
++	ret = regmap_update_bits(ds1307->regmap, M41TXX_REG_CONTROL,
++				 M41TXX_BIT_FT,
++				 freq_test_en ? M41TXX_BIT_FT : 0);
++	if (ret)
++		return ret;
+ 
+ 	return count;
+ }
+@@ -1236,8 +1239,11 @@ static ssize_t frequency_test_show(struct device *dev,
+ {
+ 	struct ds1307 *ds1307 = dev_get_drvdata(dev->parent);
+ 	unsigned int ctrl_reg;
++	int ret;
+ 
+-	regmap_read(ds1307->regmap, M41TXX_REG_CONTROL, &ctrl_reg);
++	ret = regmap_read(ds1307->regmap, M41TXX_REG_CONTROL, &ctrl_reg);
++	if (ret)
++		return ret;
+ 
+ 	return sysfs_emit(buf, (ctrl_reg & M41TXX_BIT_FT) ? "on\n" : "off\n");
+ }
 
