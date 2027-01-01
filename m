@@ -1,87 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798790565;
-	b=lLTz0v+A57bQ+bOXDx05KyJWimllSvz3i/trNQG06xm9BHWSn9VFYqeGLhQIVTp7S2qJ
-	 AsXTlGiZPv3fUDTaW9ugyeayNId85TdUyzWm3X1O7CyCwTkYfLfj1083B/Xk5uebXsNeW
-	 xaHiBt1xZEG/vnLjurGLGAhieACzVcBlNvysE8SnRNvTNuaYfT26Exp9GBG5gB9U2MK5l
-	 iLvfpBOZ4fVC17IhEi55TzPcgU8iF/1nF04cjcWikNy4Z6rQ7TOrDUXtOYEF1/qilz9x/
-	 lQ9Srjc0JejXkxwE9GSuKTjUqlPq0dL7r0+L45+GbXPhUS/pk3IQlvHoIO3poXxsaFw==
+	t=1798792564;
+	b=CygOpVuQquGI6fpbLKAx4emb33LS1OzoemO3GKVgu5QZayuKw+pQYNo+nFTqNfEKvvJE
+	 dl3wdqwKWPDFsZf8XPnZmULPE57YTB3cPZRNI+c1vghIoB2dx1sMj2UUanlbqbPqeHdXJ
+	 MsSPcU1dl0I/KUq1uYF+fghVjJ9Y9I8iHgfASzJVNpFDS6jZyOcezIYqu8dG6QQi9gDS1
+	 4k1xlre7FVyLAItrE2xQPR7+GEo9sovAHGWLqjQ3oGap4QFEZbexFuKKlq9h7CvPGa5vU
+	 PBeJVv0qIdX+z6rxoeH9UHHMbK5EksLCPtw4GOkC40zQbK6modexDIVodOw93fYlT0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798790565;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=ZulbAHkSvwWliK5uHJ7WHpbdI+p8PmyCOSJ/k737LUI=;
-	b=Ah6d3UgByPq8DWcodhQYUHD8kS2rtHgXLSxJ3w1PLQR/Hes5ziw0/XE0vVTntEeOfzSC
-	 pXIH5aicn6tDXgtmmqewLWaXApTb8PXZO4zWAhuhWNUbyiI8weOpSWeECnO2wtiLz4x2Y
-	 cin+ZkBhZY6gXYP+OT8uizFL31+d0KFnzZT2McNWiJihLHuSezGGferg5ji/6dKjdV+ep
-	 7J2TXDxHdjroWKZIi4oD1aqmPWXLdHiytiz+ss4YBtcpW2Sc55P8gCmJQAV5Fhjaes4u7
-	 Qdzp1fB718jsbOPhC60ya54hoCwpKW9b9F82wSFCI6UCE/Jr5mzxOx7PJ24LqpWZBFQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798792564;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=IRZkl2SIims0n8hPGB1yJpCpcCXVImdUcTcDw+brjsI=;
+	b=KjU4FQT7y7yaALvAmi8hIklmYRpqQ4StsO2af2kAERrJRUOPm97tMFAMrqKc+82jkdxs
+	 hPv2DbiG3A337cxAQVQ5ac65lLU6iqryVOtbZ5Dd/R3u+ONPso/IzgKhmapDVJ+QfTaly
+	 5H1PK/dhL/UG/ih9hVBjMHYQi/6z1xijIZkSyyNllORJiPy/Z6IauFxmdm+X7AI2MFk/N
+	 E+wDPqZ1q1ZzkQYR0BRX6TkAFHK9pL1GJkHtrLpOWVhsFNYhLBs93r0d6cEMoG2Zzg4c5
+	 tQ2gquPp+wGo0k/Ed9rVUlixzWeYSDyYPFIWtvTJISbrbcfMuooX4/yS8az3EN85ojQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="QC8/yzEn";
-	arc=none smtp.remote-ip=209.85.208.173
-Received: from mail-lj1-f173.google.com (mail-lj1-f173.google.com [209.85.208.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qph9MXFT;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E75B7606A31F
-	for <linux-rtc@vger.kernel.org>; Fri,  1 Jan 2027 08:02:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E75B7606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F19F606A31F
+	for <linux-rtc@vger.kernel.org>; Fri,  1 Jan 2027 08:36:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QC8/yzEn
-Received: by mail-lj1-f173.google.com with SMTP id 38308e7fff4ca-3cf7885586aso881661fa.2
-        for <linux-rtc@vger.kernel.org>; Fri, 01 Jan 2027 00:02:44 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798790563; x=1799395363; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ZulbAHkSvwWliK5uHJ7WHpbdI+p8PmyCOSJ/k737LUI=;
-        b=QC8/yzEn3OofUM1XPLWZbQcfqNrW5xcBKU18kkUtI6833f9dyB13tmbOSPkoHFvb7i
-         fNOBMRN+ouPtyikz+FU4fv4iB81bg9UspSFe/hunbfVEuGm7B8vn938+AhmT5q4Ts3Mi
-         P2MmykpfE+r+sBh8a4BB72GjAR6FOjHa4Utc/5qL4rOfdtBanGfEosLTzvH9QvuzeRKg
-         KBxyKAY4G6Ed3B6O56Fbv4ytpitydewLBfx4XqisYso74cIK1lbcbW/V30HWhCZTuvWi
-         F24HD5XNaX6TPr9+6IObLIiM9ehbPoO8zlbNSEjmONJS0c33l8RFBUbdfuIF9clFamnl
-         vMWw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798790563; x=1799395363;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ZulbAHkSvwWliK5uHJ7WHpbdI+p8PmyCOSJ/k737LUI=;
-        b=ZqWbxkGOdEQyYRxUaVs/f+ngL1SU7xpuQGcEoPN2DSRGvsMR9OjifyYoVPRDsqbtD8
-         NlsaIBqgZHWfh+ktAbGUevnnI5av01gWiPX3iuJ67j3TPVFV1hkuVCS7kqSP8L49G57y
-         u5Q1dhdVjrjqfEeo+TwFItwq9EiQ5nY3QS3vzLZrFIUdcsQUyqc3s25Es/Cze9BbYMR5
-         uNWbcBBxvVgUOztgY4LfJXSUgQvQOz5U0xS9tQBELDe5j0H5LwBZiomB06WXbF+HoDcu
-         xthgc1bGQ3zgkUpeJktPcCJzfmIcnG7ZYqVxuVZqEfwG948dopRY3GH4uvesCGRDnRho
-         WmpQ==
-X-Gm-Message-State: AB4q+uHsV/wS7NpqpQr6UD+6FqL1MC+0ZLodmjDv2X8M7X5N+5evqZwn
-	T/dPMTZSUkF5hA9hSWgjQuKNBMy9phBWmIzrcyvVHOJf6uiv8uEUpkPBSzZ2YC6arXR2RA==
-X-Gm-Gg: AZFdTZdr+JV+bZd0AIjIlRU/cxttgmmoGbzxzNcgd0rbN8Hi4PYxg3eoRNasA3PXCn7
-	hiw6GcXHkUFcoybltM5FaFE99uedjZDaqK8GPrYSa8bSuoo8ytOAhDe0vHxnrNeTZOjxVR7BF9u
-	ML5vnMQ3XWRmIKWgHrw7ReLyGTuSsnxuwzDesB4p9hk/VnfAsLQ1xHoWmcUnojHo6qtx0bdBlUg
-	gRqst9R0cDPQOBaSroDJZxPYpgx3RVjORDapinj6TUhPqkO+d8v4uipEUetFYSRv/RDn1dm6S6N
-	p8r7eTeHdOBQVZWLN3Grr+oQpEaK/BXqt3EprzfE7E9UtFZ2z3uv1iumrYw1VUuqzqw4RcO6xYE
-	fCV2SVl6C3nQD+OCssRgcw9XBsyPWouFHz/tt+aeJ6qNJMhYxz4Qy6RC+uHIQAZ7D3cCNDdIbrp
-	GNG1gQQEa8JakTbsiQ1rP8TQrORNgb2LvI1vw8Ld0CKq6fBTHDZwYabfZG+l1adjp8M+pdeg5oW
-	PjdWgwDX5sYh/awp00O4p4Vbb5XRbXlfnIDmQT8yaOPB4kISvNd4ViU9WuB2YX4/yceEahaH4yM
-	zvLmS82fc6O/58lufreBHwLCU57kE+3f3vpqMSCRLgT2tGVXpKE99+5Bmio1fvnUGrH4QYgt
-X-Received: by 2002:a05:6512:124d:b0:5c3:bbf6:48bb with SMTP id 2adb3069b0e04-5c5a3cfd9bamr6804229e87.11.1798790562975;
-        Fri, 01 Jan 2027 00:02:42 -0800 (PST)
-Received: from [127.0.1.1] ([5.195.0.145])
-        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3c7ea2cdb19sm43817291fa.23.2027.01.01.00.02.41
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 01 Jan 2027 00:02:42 -0800 (PST)
-From: Jiawen Liu <liu1298662399@gmail.com>
-To: Alexandre Belloni <alexandre.belloni@bootlin.com>
-Cc: linux-rtc@vger.kernel.org
-Subject: [PATCH] rtc: preserve set-time errors when restoring update interrupts
-Date: Fri,  1 Jan 2027 11:45:58 +0400
-Message-Id: <20270101074558.548-1-liu1298662399@gmail.com>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qph9MXFT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 91BE61F000C4;
+	Fri,  1 Jan 2027 08:36:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798792563;
+	bh=IRZkl2SIims0n8hPGB1yJpCpcCXVImdUcTcDw+brjsI=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Qph9MXFTCGDjxisqK+JJkztg9HDe4RLaYbRfTyvcBZ5djYzgqL0I1htP79b7HMyK7
+	 lPO4MKgy2kwS6l+9OTgnnf/AX/MtSYX+gMsMb30ZE5Te1sDy3ZdltMBXCDDRWs6HWX
+	 EEsNiPM4Y2hypy7sb2/bHyDbrtUXTfHtWas1Tp4I7UMrWuA5n4ukL3yIfwnhcRi3wB
+	 KzY0/l/GfIuUBDJcDiZI0pSJCupvotM8q6LZvplz5/sjWh+drbz7TkZ+l2VdRGUa2c
+	 vZjf75bKWxvPSdNsbNzIedb5bLhrTVgaDeSi7PPqkF3uxNkZzSqRe4awuEe+D3b0t1
+	 obiPi3DrkizBg==
+Message-ID: <sashiko-outbox-294584@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 4/5] rtc: tps65910: restore prior running state after
+ failed time write
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Jiawen Liu" <liu1298662399@gmail.com>
+Cc: linux-rtc@vger.kernel.org, "Alexandre Belloni" <alexandre.belloni@bootlin.com>
+In-Reply-To: <20270101074555.7-5-liu1298662399@gmail.com>
+References: <20270101074555.7-1-liu1298662399@gmail.com>
+ <20270101074555.7-5-liu1298662399@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-rtc@vger.kernel.org
 List-Id: <linux-rtc.vger.kernel.org>
 List-Post: <mailto:linux-rtc@vger.kernel.org>
@@ -91,53 +61,68 @@ List-Unsubscribe: <mailto:linux-rtc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rtc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Fri, 01 Jan 2027 08:36:03 +0000
 
-rtc_set_time() disables UIE around the driver's set_time() callback. If
-the callback fails but UIE re-enable succeeds, the latter overwrites the
-error and RTC_SET_TIME reports success. RK808 provides one in-tree path
-with UIE and a fallible I2C set_time().
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] rtc: tps65910: tps65910_rtc_set_time() restarts RTC with torn
+  calendar
+--
 
-Preserve the set-time error. If setting time succeeded, still report a
-UIE restoration failure.
+commit ea06348d6321f5d894a07139efbcc472b8c0a8bf
+Author: Jiawen Liu <liu1298662399@gmail.com>
 
-AI helped review and draft the changes. QEMU/KUnit used fake RTC
-operations to exercise the core function; neither the userspace ioctl
-nor hardware was tested.
+rtc: tps65910: restore prior running state after failed time write
 
-Fixes: 7e7c005b4b1f ("rtc: disable uie before setting time and enable after")
-Signed-off-by: Jiawen Liu <liu1298662399@gmail.com>
----
- drivers/rtc/interface.c | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+This commit records TPS65910_RTC_CTRL_STOP_RTC before stopping the RTC in
+tps65910_rtc_set_time() and, when regmap_bulk_write() fails, restarts the
+counter if it was previously running while preserving the write error.
 
-diff --git a/drivers/rtc/interface.c b/drivers/rtc/interface.c
-index 96626f8068f9..3353cf6cc088 100644
---- a/drivers/rtc/interface.c
-+++ b/drivers/rtc/interface.c
-@@ -125,7 +125,7 @@ EXPORT_SYMBOL_GPL(rtc_read_time);
- 
- int rtc_set_time(struct rtc_device *rtc, struct rtc_time *tm)
- {
--	int err, uie;
-+	int err, uie, uie_err;
- 
- 	err = rtc_valid_tm(tm);
- 	if (err != 0)
-@@ -165,9 +165,9 @@ int rtc_set_time(struct rtc_device *rtc, struct rtc_time *tm)
- 	schedule_work(&rtc->irqwork);
- 
- 	if (uie) {
--		err = rtc_update_irq_enable(rtc, 1);
--		if (err)
--			return err;
-+		uie_err = rtc_update_irq_enable(rtc, 1);
-+		if (!err)
-+			err = uie_err;
- 	}
- 
- 	trace_rtc_set_time(rtc_tm_to_time64(tm), err);
--- 
-2.34.1
+> diff --git a/drivers/rtc/rtc-tps65910.c b/drivers/rtc/rtc-tps65910.c
+> index 8b2f04dbaa45e..534c2925dc7e8 100644
+> --- a/drivers/rtc/rtc-tps65910.c
+> +++ b/drivers/rtc/rtc-tps65910.c
 
+[ ... ]
 
+> @@ -118,11 +123,12 @@ static int tps65910_rtc_set_time(struct device *dev=
+, struct rtc_time *tm)
+>  	}
+> =20
+>  	/* update all the time registers in one shot */
+> -	ret =3D regmap_bulk_write(tps->regmap, TPS65910_SECONDS, rtc_data,
+> -		NUM_TIME_REGS);
+> -	if (ret < 0) {
+> -		dev_err(dev, "rtc_set_time error %d\n", ret);
+> -		return ret;
+> +	write_ret =3D regmap_bulk_write(tps->regmap, TPS65910_SECONDS, rtc_data,
+> +				      NUM_TIME_REGS);
+> +	if (write_ret < 0) {
+> +		dev_err(dev, "rtc_set_time error %d\n", write_ret);
+> +		if (!was_running)
+> +			return write_ret;
+>  	}
+> =20
+>  	/* Start back RTC */
+
+[Severity: Medium]
+Can falling through to restart the RTC after a failed regmap_bulk_write()
+resume timekeeping on a torn calendar?
+
+regmap_bulk_write() is not atomic across the six calendar registers: on
+SMBus byte-data adapters it issues individual register writes, so a
+mid-sequence error leaves lower fields updated while upper fields keep the
+old values.
+
+Because tps65910_rtc_probe() starts the RTC, was_running is 1 in normal
+operation.  Setting TPS65910_RTC_CTRL_STOP_RTC back to 1 restarts the
+counter on corrupted registers and erases the stopped state, so later
+tps65910_rtc_read_time() calls silently return an advancing torn time.
+
+Leaving TPS65910_RTC_CTRL_STOP_RTC cleared on write failure and having
+tps65910_rtc_read_time() check it and return -EINVAL when stopped (as in
+rtc-tps6594.c and rtc-rx8111.c) would avoid restarting a torn calendar.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20270101074555.7-1-=
+liu1298662399@gmail.com?part=3D4
