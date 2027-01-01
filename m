@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798792737;
-	b=w/0n9aXlM5wEKrO7gVHstj/XTR4oFpPGu6YSnrkrcY/qqwN7dbxQlMb4Ofm9zQTj0xFp
-	 M+pAAWUHJkNxrEuIkqyUGurYBwoevfrjQPBEDsSNZOinq6gL3IHA+i9WVelyR2FdNCrKr
-	 iGIB1QmhERUuyuXFR+sdTb5nfJvvz7Nf3AbnR5bTrzg8IpTIv5fkaCluCtBM6+rZq6jWr
-	 CKv/qL0OEFthj101AIVvNtklDVAhxceZOYyLTo7WrVQnl59j8Q1n/q35lq6c/RDQcx9Yr
-	 xtpeYuJr7yMovkPh7zwePzT+OmFrNzDdC44X1UUMzth2cKlXsttB++ObGgRu36FyPmA==
+	t=1798793832;
+	b=Dj9ceq+gmX5cRSm/ME0+bdVr7s60HYwuAcFiH9paGdq07zr5odEabIbxmpP78vy1QOKr
+	 7Vw9BBObfx03S9Z4oZQw1vd2Bx9l3D/ENI8BEQPNamZUcCCDahVD3RtFG1lSDZyTo8R48
+	 qMWDdcUu8x+oIIL1KkWCfkRTJ6KYLqpIxixiR4gy02zf3guXRAZBCHOGgWO8EGFkXhpjK
+	 DRRQ5RACsGw2jaarrH8DcM5F0VtmfwjanE0W5AiKrKY76uXELyEaxVT04zrLUcwAJsVfR
+	 S0dKxko3PASnnrKxX0Q22zvfqur7N8eWR0ivhh214L8EMG/U/GDyOFNCYiMXoUIDYXg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798792737;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798793832;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=a0cdKMlvzgNnTkm9KVkdt366JI5/6N+hXxKIeS/jfII=;
-	b=Z0g4rSQ0Wwi+hnwLUqIMQv7Duo3LfzBkI/23XYiQ+8z12AsvxZq8rtajYjG15l4t5xMY
-	 vzifZYtymPWT3Yv3Y83Akk7i9Ddu1mWHCsf1vS/epnwmgI2sNAlQpLpWvZrJHMTlhIH+2
-	 YW0PKCVHHCwKYfkY8wuYdzxbwVeGmtGS+zQxAFy81OUHXk+UVUMgx0QaInc2PC7GIWaxE
-	 k3c7rmwKXkB0RmIPsRKnusyksgyrxxOx9IJmGeVhCC07jUckwcEBSDTPa2XN0WE1MCfoC
-	 cRTwPLJ7UIwSO8Z2J5iwqttCh4A3IHXQUId3bJamWai67r0hbAPSXijfGJnLin0t0aw==
+	bh=O2OZDAt+lMKpM6k5Zu/ThjfRcxLH9Y2keVR5qKNXe/4=;
+	b=WxigThFw9OQs4rQmhLBWT60EfrVVeTNhfmTCMlGMmlJCpui8UatQ8QsqIkyKalGJPv+H
+	 SEksfUOMxyDp/33p02j5XAolCMzI7nD3Nw9SlprI1SN9JkKv9BzGpg8eNkI/oqfWZA2E7
+	 z6/ytcHeH/lce/Nmf71ccOJi/CY799aZvYSXMPq/t32G9jm6a52QWRw3SuyuZd1s/o67n
+	 HDTX0BNAx6FYMSA4LREwgm2wV1w5kNxJg2BULgtKmJSpZq2fPac4L+UivLFdZVlLT7Ecc
+	 SaSLFVDP0kTpxKXynpCk1GrHSjuwq9SFv4jbXXUj7cP8LUHVjMFz0h0JYZBNZ646CnA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KPRkVGMV;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RjAUGQCm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8CF5606A31F
-	for <linux-rtc@vger.kernel.org>; Fri,  1 Jan 2027 08:38:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84692606A31F
+	for <linux-rtc@vger.kernel.org>; Fri,  1 Jan 2027 08:57:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KPRkVGMV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 55A3B1F000C4;
-	Fri,  1 Jan 2027 08:38:57 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RjAUGQCm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DF2181F000C4;
+	Fri,  1 Jan 2027 08:57:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798792737;
-	bh=a0cdKMlvzgNnTkm9KVkdt366JI5/6N+hXxKIeS/jfII=;
+	s=k20260515; t=1798793832;
+	bh=O2OZDAt+lMKpM6k5Zu/ThjfRcxLH9Y2keVR5qKNXe/4=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=KPRkVGMVM++M9US5zPz0bb1/F71xk+U/WzZnl+uM+RSb/dEx+e3AZH2QgXsHwx5wF
-	 iy44+121rwxZmweyowc31gLKFtMVM0hpmsiTzYsOKIon9aSyR030CdGHMOnsJqTZ9s
-	 4V3cNLtwuoGwTR5QtLkvCxB30vK4JIrGl5gg8+60tiqE3tnpTx1w8Eys4crMiAXhQ6
-	 HOF7gsbCL7ezFrgJphqR4B5kVJQOcVxxL3S1hSirvMKDiM8Wf1gIoD9LQo4jG/S/Jm
-	 FTbz6Mb97jGlfdqdbHhGbLRg4BO7Qt6E2CtgVs0mbETO1NiBE1x9+uwbxjbnm+nY33
-	 oUoz7Kc3lOd/Q==
-Message-ID: <sashiko-outbox-294591@kernel.org>
+	b=RjAUGQCmP8ZxcC4aLpivCs38PF08AlUA84+dk07mq/XJ8pioBraiHzg/pkvy+sR+x
+	 Udx6TI/338a8zveBnsdcGnCHRZ8VAIVeuttEducD4Mwt4RhFwP0n2VgaPglrvD/MqG
+	 OdJLWMtjdAofqzqIrV6LofpJwXWYQFkQWjDwVY1MmarBwqEL7v75VqM4012Jc40Tc6
+	 R87wu3cHTy1u4qi1/eRAr132rurv4ocCcL8Uv8IaGdw6n0ZkLIqDJJAXGJ1USJYO4U
+	 CyxpmDAMxfrRogGgHovp7JGaHv7FjVf7mCs2/w0Pp2teCxGvYzmpD1owXmNZ8yuuCA
+	 7b2omHMzBiHig==
+Message-ID: <sashiko-outbox-294603@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 0/5] rtc: recover running state after failed time writes
+Subject: Re: [PATCH 0/2] rtc: pcf85363: bound calendar writes and recover
+ STOP on errors
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Jiawen Liu" <liu1298662399@gmail.com>
 Cc: linux-rtc@vger.kernel.org, "Alexandre Belloni" <alexandre.belloni@bootlin.com>
-In-Reply-To: <20270101074555.7-1-liu1298662399@gmail.com>
-References: <20270101074555.7-1-liu1298662399@gmail.com>
+In-Reply-To: <20270101074555.66-1-liu1298662399@gmail.com>
+References: <20270101074555.66-1-liu1298662399@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-rtc@vger.kernel.org
@@ -59,23 +60,10 @@ List-Unsubscribe: <mailto:linux-rtc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rtc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 01 Jan 2027 08:38:57 +0000
+Date: Fri, 01 Jan 2027 08:57:11 +0000
 
-Sashiko has finished reviewing this 5-patch series:
-
-- Patch 3: no issues found.
-- Patch 1 ("rtc: pcf2123: restore prior running state after fail..."): 1
-  potential issue (1 Medium)
-- Patch 2 ("rtc: rk808: restore prior running state after failed..."): 1
-  potential issue (1 Medium)
-- Patch 4 ("rtc: tps65910: restore prior running state after fai..."): 1
-  potential issue (1 Medium)
-- Patch 5 ("rtc: twl: restore prior running state after failed t..."): 1
-  potential issue (1 Medium)
-
-Detailed reviews have been sent as separate replies to patches 1, 2, 4,
-and 5.
+Sashiko has reviewed this 2-patch series and found no issues.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20270101074555.7-1-=
-liu1298662399@gmail.com
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20270101074555.66-1=
+-liu1298662399@gmail.com
