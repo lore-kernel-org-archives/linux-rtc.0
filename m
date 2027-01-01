@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798793832;
-	b=Dj9ceq+gmX5cRSm/ME0+bdVr7s60HYwuAcFiH9paGdq07zr5odEabIbxmpP78vy1QOKr
-	 7Vw9BBObfx03S9Z4oZQw1vd2Bx9l3D/ENI8BEQPNamZUcCCDahVD3RtFG1lSDZyTo8R48
-	 qMWDdcUu8x+oIIL1KkWCfkRTJ6KYLqpIxixiR4gy02zf3guXRAZBCHOGgWO8EGFkXhpjK
-	 DRRQ5RACsGw2jaarrH8DcM5F0VtmfwjanE0W5AiKrKY76uXELyEaxVT04zrLUcwAJsVfR
-	 S0dKxko3PASnnrKxX0Q22zvfqur7N8eWR0ivhh214L8EMG/U/GDyOFNCYiMXoUIDYXg==
+	t=1798793865;
+	b=rti6+51Ou7medPwF98L/kWvsRAOjOK+5I3ci5/aYqpbRYFLgZE5SM9PtYUQIcXrCmVjn
+	 HUZyxEdwv09vMKlqXtXlsxZp3r5Ns/Xw3ffea60ZBYi3EKouQtZXMCMy5NjtHFzwMqFrl
+	 uS00u8vuSDwUypA6SDxk6tkIbUBch400FpCr5W3jYRt+8MyMq73e5XOAHDx8glwLoMb/J
+	 RD8Wg2nXtfjpratVDmRx6oVrtDegsRQmX7k1TisD/fkA7NxjDBwKjQCFXNfoErSdiNyee
+	 rVN37g726KQMO9drSyHWRW3Dy6PXJu7KvyU7Y4Ui0RcGZ8f4zjeVOOSVo+7bLT6EX5g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798793832;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798793865;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=O2OZDAt+lMKpM6k5Zu/ThjfRcxLH9Y2keVR5qKNXe/4=;
-	b=WxigThFw9OQs4rQmhLBWT60EfrVVeTNhfmTCMlGMmlJCpui8UatQ8QsqIkyKalGJPv+H
-	 SEksfUOMxyDp/33p02j5XAolCMzI7nD3Nw9SlprI1SN9JkKv9BzGpg8eNkI/oqfWZA2E7
-	 z6/ytcHeH/lce/Nmf71ccOJi/CY799aZvYSXMPq/t32G9jm6a52QWRw3SuyuZd1s/o67n
-	 HDTX0BNAx6FYMSA4LREwgm2wV1w5kNxJg2BULgtKmJSpZq2fPac4L+UivLFdZVlLT7Ecc
-	 SaSLFVDP0kTpxKXynpCk1GrHSjuwq9SFv4jbXXUj7cP8LUHVjMFz0h0JYZBNZ646CnA==
+	bh=kW7JVLTqmFAfsi+ntlcxXMRjeaVin42YZKbw/So/JTQ=;
+	b=Jd0+ggIeV8X8cnDWeY7oO5jxgeOXONw8Z2Jv5fLwp0TXgsDo9BaomOuxz1fjLhR9LMtm
+	 Smtem0Igll2qDd9UhYzsRLKMivexSCc2nEP+cKoaE9RqFcL32rSnhQid0DtZXYcLfdkZQ
+	 OMmbqXPKyGMFqwGHI7xok7rydSHU2C9LU/iBw8V/m79NmObksLEor7reZhV+EVly1fIkD
+	 gxjCYq65V58M7TE6HI7plvLkiVVaKJ7H2NPrM4H/tjFzyc2OREDLROeGxNVG5xjXfxdt6
+	 euvb3y8azdBMwu99Il3RuzP552iT2r8YJelTreB7/8rv24hBd2j62dgUvI9z3p99NKA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RjAUGQCm;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k2fDfKQj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84692606A31F
-	for <linux-rtc@vger.kernel.org>; Fri,  1 Jan 2027 08:57:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 300F1606A31F
+	for <linux-rtc@vger.kernel.org>; Fri,  1 Jan 2027 08:57:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RjAUGQCm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DF2181F000C4;
-	Fri,  1 Jan 2027 08:57:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k2fDfKQj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D2E391F000C4;
+	Fri,  1 Jan 2027 08:57:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798793832;
-	bh=O2OZDAt+lMKpM6k5Zu/ThjfRcxLH9Y2keVR5qKNXe/4=;
+	s=k20260515; t=1798793865;
+	bh=kW7JVLTqmFAfsi+ntlcxXMRjeaVin42YZKbw/So/JTQ=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=RjAUGQCmP8ZxcC4aLpivCs38PF08AlUA84+dk07mq/XJ8pioBraiHzg/pkvy+sR+x
-	 Udx6TI/338a8zveBnsdcGnCHRZ8VAIVeuttEducD4Mwt4RhFwP0n2VgaPglrvD/MqG
-	 OdJLWMtjdAofqzqIrV6LofpJwXWYQFkQWjDwVY1MmarBwqEL7v75VqM4012Jc40Tc6
-	 R87wu3cHTy1u4qi1/eRAr132rurv4ocCcL8Uv8IaGdw6n0ZkLIqDJJAXGJ1USJYO4U
-	 CyxpmDAMxfrRogGgHovp7JGaHv7FjVf7mCs2/w0Pp2teCxGvYzmpD1owXmNZ8yuuCA
-	 7b2omHMzBiHig==
-Message-ID: <sashiko-outbox-294603@kernel.org>
+	b=k2fDfKQjGWuCes6wJk4Bq9A9AIuW1drQJdlMPLzi+W9bguKL5aV9Snj/7xhcebWBs
+	 ya70aDx2oTZ0cuP5RCj5mVsUBY5IUcnj0tyP8VIP17NiPX6lnLLDdx4oI/ID/e0HOn
+	 d96yNqj5i16CMfSDmdmvZvxbIGHH6rnUXzkp65qos7xAMKKNfmvmN19EtuusgaLWZG
+	 IbJrIVVsnWREmeH1eh6lS7bIsMjkbvYeADqdMT3DP5cPhtVaCn6dWi/fM257V6Cdd+
+	 1yekSv2hbZYY6xqGJoZhxQBMrqOX2T3wH3TFJKnYRfrm7eHOjsGdfx8m9YzMX3eAX8
+	 z9Xm+ditPtyqw==
+Message-ID: <sashiko-outbox-294604@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 0/2] rtc: pcf85363: bound calendar writes and recover
- STOP on errors
+Subject: Re: [PATCH] rtc: da9063: fail probe if the alarm IRQ cannot be
+ requested
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Jiawen Liu" <liu1298662399@gmail.com>
 Cc: linux-rtc@vger.kernel.org, "Alexandre Belloni" <alexandre.belloni@bootlin.com>
-In-Reply-To: <20270101074555.66-1-liu1298662399@gmail.com>
-References: <20270101074555.66-1-liu1298662399@gmail.com>
+In-Reply-To: <20270101074556.282-1-liu1298662399@gmail.com>
+References: <20270101074556.282-1-liu1298662399@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-rtc@vger.kernel.org
@@ -60,10 +60,24 @@ List-Unsubscribe: <mailto:linux-rtc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rtc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 01 Jan 2027 08:57:11 +0000
+Date: Fri, 01 Jan 2027 08:57:44 +0000
 
-Sashiko has reviewed this 2-patch series and found no issues.
+> When DA9063 exposes an ALARM IRQ but its request fails, probe still
+> registers the RTC and enables wakeup without an alarm handler. The 2019
+> range conversion dropped the earlier error return.
+>=20
+> Return the IRQ request error before wakeup setup. A platform without an
+> ALARM IRQ can still register an RTC without alarm support.
+>=20
+> AI helped review and draft the changes. A targeted QEMU/KUnit test
+> injected a failing IRQ request into the probe callback; no DA9063
+> hardware was tested.
+>=20
+> Fixes: 5ff404d1496e ("rtc: da9063: set range")
+> Signed-off-by: Jiawen Liu <liu1298662399@gmail.com>
+
+Sashiko has reviewed this patch and found no issues.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20270101074555.66-1=
--liu1298662399@gmail.com
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20270101074556.282-=
+1-liu1298662399@gmail.com?part=3D1
