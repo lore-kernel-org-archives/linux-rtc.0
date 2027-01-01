@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798794013;
-	b=UdZLy9amNY7d27DJjWurp0nDVze1KIu4M9SU0qZf7iUhWfVDEJvBmRdm89POoQO0tnrC
-	 hAXpcJsSNoJ+gtpvdeLcKjhFebw0RDSvzeVZfZGZyxuWtEWGdzGkenPzKI2aseeC4uW9A
-	 7CP09XwVRziVi1lvUHpWiWnZG/UZ5e/PClQpHIO+JJyORi+gRYFFI2CO6dPA16d9ChY88
-	 1MHiOwHz27lUi5TnyyXTAPn3dU+79IGX7URyLKi3CtPpvnLi7Qa8F0R0J+yH6Y2Vr77aA
-	 ECS40Zsuy8LDR+c2FC3mAW7rX4RMYdYa/2CmLFH/MPVSS8lztCXozFfTTlNx/+HrhXA==
+	t=1798794425;
+	b=NPPlWDCU3jeyLoTimGfDN1gA3HE8PbfNGigibe/bbT5WkY0HwE1LOl70O6gxJDE3GPH4
+	 h6RUcNirKu2Tli+qpFXTrXOfezxb2dw6Wadj1ciAyh8x/eeL/TJMo1r0e0yWH8j8wqIy4
+	 M0uRtNjpPb6L2Q0WrH6txTj9FtKtT9kJLvmbCsMR/Nr/Qr+v559WIS+SiR/6yh6d8CPWy
+	 o0P/dD5umaYcDEmfVE3aJjkDzWT+r3d//hqMHUXtazqEu5g4tWJb+FRA9/eFPNq9GvzNK
+	 OjrcYLZb1TWaqne43ioi472ji/YJ5TF2N/OZBo+PCEORFERoprGpU3JwQ8WhTcegUXg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798794013;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798794425;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=c9kHW59NQBKFl/v4DSsQwVH6IUZgrt9jqf0madIIDYk=;
-	b=eUqopOb0k0fwXU2CXnKTwKd/ugWF1wkgG1BbEwOPgvsLCvlWLDKyyvx026QCyi0oMub+
-	 +UBG7XxIDu09L1nkMeq53qmZHB9cll2wkn+lEEorn9xFPm80/sao6Ck8aHS/V37NpS0gh
-	 ox92YoLw8t6iW02mOkSj2KFIpEOQ92iTpr7F7ouSvSmkqwdUBjKhUY37xPczm/JFGRLRd
-	 nWKltPsgaFLWbKclc9ot6mh7V8+nAkoEoVpwVRxx0eBz1kvI/gvieoc7luoquhG9DOf6x
-	 rwrmSDfzLc/LS3vyo0gSUmOMp0hPbyLpsiROKq3hxJUCSEEgPLM/BoPgsiNVVBnt4vw==
+	bh=M4pWh+j4zgUx1iLj4gOe3WsrTS+BkoWt2B7n+dFEeU0=;
+	b=WG622DeEb+3nNGmlyUMD8ygRpaxQSFDNsHIKEMJwn8t507jg4SbPk5TSXGPnKE6uIl+e
+	 IIkF0tkp8pqZeA21geMhNVq36OV4ocjiMQYuQnyCPJ5fX50ON/7pyln0OfUVad5LdUe1L
+	 ivIro6K6V0meZmteIxIpZ/4I6KNS1qzYAsY/2cRnhA/v241a946fuRUc4fTNAn4BmjRbh
+	 hBV5t1ffwD2MPJR6OKV3dVlJEDT1/RTHyCu29p1xtfGmS2ebBYg4GEfHZMSKDpgj6jLLT
+	 YygI7lOQUtJytmm80X4yjivf5NHoh+MPc3SgeUyti5DhUICSQxb7TGHReRsXnWnrgsg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hm9YfYDP;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IhmYtjuS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20EC9606A684
-	for <linux-rtc@vger.kernel.org>; Fri,  1 Jan 2027 09:00:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EACEE606A31F
+	for <linux-rtc@vger.kernel.org>; Fri,  1 Jan 2027 09:07:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hm9YfYDP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 983AD1F000CA;
-	Fri,  1 Jan 2027 09:00:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IhmYtjuS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4E7361F000C4;
+	Fri,  1 Jan 2027 09:07:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798794012;
-	bh=c9kHW59NQBKFl/v4DSsQwVH6IUZgrt9jqf0madIIDYk=;
+	s=k20260515; t=1798794424;
+	bh=M4pWh+j4zgUx1iLj4gOe3WsrTS+BkoWt2B7n+dFEeU0=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=hm9YfYDPl4YUe2TE3tCs/SZxTdnLG4sa2lNmslEjS/GVbnn6pljdTrQUQYxrS1qBC
-	 ZOmpBA8ZdlmDwZcBivzlDNN1lyOscTfxH8Kh7QMNrLDhXuG4mcSVQ7wNoW+YFfIQss
-	 vsWkIIfjtHccSQMp/rWyvwNRSUpuZUbRy6YsF/Gaj2/8hMQONzVCbs7KU7EUQkmHNr
-	 QZgYjhZ8JIL11ZDRtP4Ku5jsO7tyLBoeie7KaQTZcEKuXifRhdSk1XlIW9Th91wvvV
-	 lRPnZ25MpTEUR5x3yvswuNDGKbARjlg5Qj3JJmi+wkmJuW4wokYDvLAY5afFNAs6os
-	 l1+p+41jYF9UQ==
-Message-ID: <sashiko-outbox-294605@kernel.org>
+	b=IhmYtjuSKJ6HBAkxOOQJTl1D+tINlcLhMiNuC+FtjOpy82NfaGZcMkIBOsOsHoUBA
+	 82PFj00DDNaSptsJEUgndy+bzihdSiOOuRm6HDhTsVHzqSeQlcC4a+TWD103pn1Shg
+	 A8JoUD6F2jngCb3LWANzdBzoAR3U21rgxM2QuwJaqj0kNgPlQ/2KOYgEtYE8vRsfqe
+	 NUx7zS4S3hTT6sVsuD4CN2bziOxc65J04L2D6v0dAqkT3+y7tCpS8XL2FaiQmcpjfl
+	 Gz1vHtJiwgkqHTyWKgUIYrToMR0o9Vj6SIqA5atvj4CgYK8BoieGelq+CmPmkxlD4n
+	 El4otan9Xj84g==
+Message-ID: <sashiko-outbox-294607@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] rtc: tps6594: restore a running RTC after failed time
- write
+Subject: Re: [PATCH] rtc: ds1307: report M41Txx frequency test I2C errors
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Jiawen Liu" <liu1298662399@gmail.com>
 Cc: linux-rtc@vger.kernel.org, "Alexandre Belloni" <alexandre.belloni@bootlin.com>
-In-Reply-To: <20270101074556.212-1-liu1298662399@gmail.com>
-References: <20270101074556.212-1-liu1298662399@gmail.com>
+In-Reply-To: <20270101074556.310-1-liu1298662399@gmail.com>
+References: <20270101074556.310-1-liu1298662399@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-rtc@vger.kernel.org
@@ -60,65 +59,24 @@ List-Unsubscribe: <mailto:linux-rtc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rtc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 01 Jan 2027 09:00:12 +0000
+Date: Fri, 01 Jan 2027 09:07:03 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] rtc: tps6594_rtc_set_time() restarts clock on torn calendar
-  write error
---
+> The M41Txx frequency_test sysfs callbacks ignore I2C errors: show uses
+> an uninitialized control value after a failed read, and store reports
+> success after a failed update. Return both errors. The store-side check
+> existed in the 2018 v3 proposal but was lost before merge.
+>=20
+> AI helped review and draft the changes. QEMU/KUnit mocked regmap
+> failures in the callbacks; no M41Txx device was tested.
+>=20
+> Fixes: b41c23e152f2 ("rtc: ds1307: add frequency_test_enable  attribute o=
+n m41txx")
+> Link: https://lkml.rescloud.iu.edu/hypermail/linux/kernel/1805.1/01969.ht=
+ml
+> Signed-off-by: Jiawen Liu <liu1298662399@gmail.com>
 
-commit 0da8ad6daa49a21fc89098d6dab2d478e52efff2
-Author: Jiawen Liu <liu1298662399@gmail.com>
-
-rtc: tps6594: restore a running RTC after failed time write
-
-This commit checks TPS6594_BIT_STOP_RTC before stopping the RTC in
-tps6594_rtc_set_time() and restarts the counter if regmap_bulk_write() fails
-on a previously running RTC.
-
-> diff --git a/drivers/rtc/rtc-tps6594.c b/drivers/rtc/rtc-tps6594.c
-> index f89fc3e59be04..cb1e2b4bd665a 100644
-> --- a/drivers/rtc/rtc-tps6594.c
-> +++ b/drivers/rtc/rtc-tps6594.c
-
-[ ... ]
-
-> @@ -138,12 +144,17 @@ static int tps6594_rtc_set_time(struct device *dev,=
- struct rtc_time *tm)
->  	// Update all the time registers in one shot.
->  	ret =3D regmap_bulk_write(tps->regmap, TPS6594_REG_RTC_SECONDS, rtc_dat=
-a,
->  				NUM_TIME_REGS);
-> -	if (ret < 0)
-> +	if (ret < 0 && !was_running)
->  		return ret;
-> =20
-> -	// Start back RTC.
-> -	return regmap_set_bits(tps->regmap, TPS6594_REG_RTC_CTRL_1,
-> -			       TPS6594_BIT_STOP_RTC);
-> +	/* A failed write must not leave a previously running RTC stopped. */
-> +	restart_ret =3D regmap_set_bits(tps->regmap, TPS6594_REG_RTC_CTRL_1,
-> +				      TPS6594_BIT_STOP_RTC);
-
-[Severity: Medium]
-Can restarting the RTC here expose a torn timestamp as valid time after a
-partial regmap_bulk_write()?
-
-regmap_bulk_write() is not atomic on TPS6594: SPI uses single-register
-writes (.use_single_write in tps6594_spi_regmap_config) and I2C with CRC
-loops per byte in tps6594_i2c_write().  A mid-transfer error leaves the
-lower calendar registers overwritten while the upper ones keep old values.
-
-Because tps6594_rtc_read_time() relies on TPS6594_BIT_RUN as its only
-validity check, setting TPS6594_BIT_STOP_RTC back to 1 makes later reads
-succeed with a corrupted hybrid date that still passes rtc_valid_tm(),
-instead of failing closed with -EINVAL until a full set_time() succeeds.
-
-Leaving the RTC stopped on bulk-write failure (as rx8111_set_time() does),
-or saving and restoring the prior calendar registers before restarting,
-would avoid publishing torn time.
+Sashiko has reviewed this patch and found no issues.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20270101074556.212-=
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20270101074556.310-=
 1-liu1298662399@gmail.com?part=3D1
