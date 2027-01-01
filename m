@@ -1,86 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798790291;
-	b=QdeVi8QRPKxxliVvDeJqvqTRnPwFPTEiiCMN0DftmfI4EsckQIYB8A/xpU0+Meccj5bh
-	 PjWHOWc/Z5I+6PJqg6HWCEBM6bJVz/ysgyNZvCcJ6JXfzvCkkzefoGFXLqAxnVnGyOI8+
-	 uvyf8qTRKp0+MrE+c8l2dREcxckVRsFsZboY8w6u9dujmAY3tlZlcFt27TOUEXvNg8u0Z
-	 kMwQxZOEAtNEWM9Y8novoLEgn/4sWOL0HLLqpsU1Q2WbJ9MJ3iww5+KuLijqunUE/oA1A
-	 Cxx3Inv3TIZ2rBoZsDrXHfq2SBJO3VUvZ8SHaQ+Ffix5s2j0r6WkPuZv/+TVxjqKVbA==
+	t=1798790351;
+	b=XNNkumqcNGERNKc678VOviz13uXsdOxEeMLWuH1qwSVfwwLs4HgfzLLOuSI0Gr9R9Qgd
+	 8zEv6A+1vfZp39VBjpszCirw4IRJx7ab/evPa+XiEnbiSY5hXiTIRtD4g0cdXR0TSCb9I
+	 Olu1xoaggKBXbCh3uOJLNQVCPK4tMHZX8fKeqTq2SGX47LiKgyyE0CJHvk6+tm4JaN7gT
+	 +8liGjxweR6+NfCdNkeJYY5tVTZzlsWMIOUB1umip20ZhUDjeDiCPZXPPjBtOuFtOyRUo
+	 cojhMtuUd52j5Lk2LMmvPo/OO4lfu2PRvDUKzAXfkF2Avpjh4ooBLDw9jelRimGqROA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798790291;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798790351;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=AiC985VEVLfej20hE2qLQzX5cNvoMG4UuiJa7tNpcQk=;
-	b=fUYsBgsSs0mkd1WKvq221jNE/HfOe142faZLv+4yEf4A/aCjRlT7lrFv5KK8nx/vOCqE
-	 QRBQoJwdNEeU3s94wWo6c+pjP1Lapqnmvrex1vZZ9m3fbItupxNXNBygJp19hqHguMVKa
-	 E8CkzL9pr5c+hqVg23O15yVk+h+Sqvt4SQ9WaqP/QjPqu12i7IX6eLdQ1IOrYPhdy+spy
-	 c7PKQqt9qBF7HajlVOpU8f1qNprWaPuUuf067ykkhAKDjUUWcI92Z3Rm+36FwE1eSTGtO
-	 AN0Qko76Gw8KAZbb8+KzdCyGxRDL/1IAR93lqoMJONHB4U5zFmCpusiBODaAEJnT+JA==
+	bh=C+MZRlKK339QCn/XPFxH+wY92eKlBWy4vM6g4a5toGg=;
+	b=pXIKN4iaR2+8aHFUrserc0y7jGLVbWIxgXPgRl9iPAUnFIrk+o+TtIMZA1jOTCVErXCG
+	 SrODMInxY3dEi/UBJ7SrRhFtz1xylNM/LHXJjxTlikHNKPzlGQ7u7SunbW/MwIN+IU2/f
+	 HtIiOEHwzOtHM+ID+qf/mVIwaXxRGClfSahTCwbrzOAGfsXmhhMmyRcfMqlOH8TwR/1HL
+	 mg6u1QNChNbc4KIf85YpUj34hbjA8cIErjbmG6Dr50DOySydnNuTRvTdoPe86hFkIHUnz
+	 BJ+6S5jiJFiu/5Y/zRnIwWFD03w2EwTiV+t4Szv0CIcdHXuXvQsMgezfJ7W4VK5VL8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Od3+tvvf;
-	arc=none smtp.remote-ip=209.85.208.173
-Received: from mail-lj1-f173.google.com (mail-lj1-f173.google.com [209.85.208.173])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ar7SUkx9;
+	arc=none smtp.remote-ip=209.85.208.170
+Received: from mail-lj1-f170.google.com (mail-lj1-f170.google.com [209.85.208.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 827EC606A31F
-	for <linux-rtc@vger.kernel.org>; Fri,  1 Jan 2027 07:58:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 827EC606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 441FA606A31F
+	for <linux-rtc@vger.kernel.org>; Fri,  1 Jan 2027 07:59:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 441FA606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Od3+tvvf
-Received: by mail-lj1-f173.google.com with SMTP id 38308e7fff4ca-3c3a4fd24eeso63322201fa.0
-        for <linux-rtc@vger.kernel.org>; Thu, 31 Dec 2026 23:58:11 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ar7SUkx9
+Received: by mail-lj1-f170.google.com with SMTP id 38308e7fff4ca-3c4a50a7f89so60812681fa.2
+        for <linux-rtc@vger.kernel.org>; Thu, 31 Dec 2026 23:59:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798790290; x=1799395090; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798790349; x=1799395149; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=AiC985VEVLfej20hE2qLQzX5cNvoMG4UuiJa7tNpcQk=;
-        b=Od3+tvvfi8xJzpvQvfmXBmYl+NvOC7VRCzgDr0GWd5CSqyijS4Vfi68dOfiPNTM+Oj
-         SrGGk2Bj+pA1EWBsNCaqJ0oY766rrXjppgIowelht6vcgBIb6SkKdWT6xmzLyMjR1G+b
-         KYbprH2n8Mv9x7KYZOhiiyxlFLWjMIKwX3s8X/Hi369pdB3p+CqrtlN07dmZiOL2psGt
-         lya4hy7UXIkdp6qBP2cxDec39Orp2j4A5HPRRAJ4tICvmWDYm1MwryzdkDUFVUnNsepg
-         0CuMtpZH2yfjmpu0slFCkQDeyuZoaqTsauYeyd188+hPGuTmTnxcZEGJzW7huprXZJkt
-         9KXA==
+        bh=C+MZRlKK339QCn/XPFxH+wY92eKlBWy4vM6g4a5toGg=;
+        b=ar7SUkx913coTMx3tmwEjgrmupYGMYojVi9g3D0HMilJ/w7fJirejcnqVk4kktFw6Y
+         drA5kE0rlJ5xny2vDUYQRQ+xyMD/9WeumwO2Ru2ZoP9RANr7//ybm2qynA6kC49tN2nO
+         YHBWKWzbHK7u0RNZ3Sjg/hbDEh8/OB/uynlctOX6WZEUCWquZ4jEtr3uK34FZR1uvtBk
+         +X0KDuO5R0GZ92e0zCn4sn4q0xQ43fQd3eAS6yHQ/t6zrzxEnPwBv2N2zP2+5q15h7SI
+         SMIiE5cmrE2gxDTDbvuaw+3qqH32XBIZ9zhS7nd5A6JbFJStKVhZ+kAN56kQQzpd5Ask
+         nSxw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798790290; x=1799395090;
+        d=1e100.net; s=20260707; t=1798790349; x=1799395149;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=AiC985VEVLfej20hE2qLQzX5cNvoMG4UuiJa7tNpcQk=;
-        b=ChlJYuwVbmvqtGws64Gi3uTh9bkwj+TnX53xICXQWd5jz2c7QjtSfTdJ/d7+S/en9q
-         f9aH1q9BG7EKlNd3qfMqdNzKrFxvOuY41g9t2+WqneqZoBqj7DuxKnerkRnd3a5Tvmus
-         nz54iqtKKRYOzManvN9Ux9j5pwlHqtdYNafrrMuK2FnoxIlM+nQaMWz86TavQlL4Qsc3
-         yI2CH8CwEB9HemFxBd2JJK7EtDkyNv2/w0bnVqIBJJTc+MSNDFmienD0aJlwNQyez0Kv
-         Ho/ZazqU5CGFurMKLiYuYo4ShLGY6i3gRSgojpmuqj+/T/11TinNCNhI56opUXd/BNJ7
-         74VQ==
-X-Gm-Message-State: AB4q+uF9UxgXt+vZFJ6zoNdVAfIIOXdPW0OiXADfARz5QHscgCLAPPRt
-	hzlrUEpVkycFYtMNDGdS5YbBGKIFzSZbD+Fn/Dp8ZFM5ePmPQvU3+Tp9INXbKq+5KYW9Gw==
-X-Gm-Gg: AZFdTZc6rSKZclkgMRKliL7Gbrx8G75ZStX8/Oau3ALCcIhnMUXNXmqASczDXmvcr6k
-	zGZe7v60vJD9JdDeOJ1Uy9Ydk2oATqpz9CIyb3akI8aFeXOdXfAORzTZnhzIS3hdSOomLjZ/Sy8
-	B2wRzzwop/mlGqKMV0LYbhFZgwWID9G1z678RneJfmIoSBBJ4HK1fhV/dPjulsHmg2oNtDYKmkd
-	q0rW4mc082Ux/9LwF75KhFyBdcVQ147bVBbZpNuh+lzLLDMcJvkdiht+nI9AkSCKcLm0+4mTklx
-	EggU8mLZwO/Jp80IBx0SdInPvD/ZtbYztINkoKMXWXfd1XFIdYv8XDUrevq6F+/U7NiMSXW2Vha
-	lr+8uwud8o2X1LJsPxQIQHArsutruwEm28irpF7T09aD9Xn1awPTrR5bRKUXZVX4WqWVY7WH/kY
-	d4gSehsVVcbg1e2l9W0BEK/Co8n1Sc5CaM1cc+mFhL0NcmSD26th4f7jL2lkqQt93wHCUjUOhYE
-	jkn86crB+p1n7HpEDqIJmGx1b54XucQ67bvCDK3Q6j9a6jyVFAO+TMHEC/6UCs7YvQFQotVmIb4
-	EJ57SDJkA4OrMS5M5Gf1QwXt3Kg1VCARjFf787pFSz9KAKOOIK0=
-X-Received: by 2002:a05:651c:1543:b0:3c2:5657:9b6c with SMTP id 38308e7fff4ca-3c256579c0amr69726971fa.4.1798790289552;
-        Thu, 31 Dec 2026 23:58:09 -0800 (PST)
+        bh=C+MZRlKK339QCn/XPFxH+wY92eKlBWy4vM6g4a5toGg=;
+        b=bXwUqb2hXY0GpjZ7N/n8XGcZoBeCRGYLQpijMai8KZVdFY1xzYgppTGtWTLPRpbRTK
+         OMEos+RTHsx2zUwADI9fL6dDpXV1F8jfhh+087PeCE9yslQ8vFPiYS1jwImB2ycy9lyK
+         gKmUBhYwnPY1/7XTnt+0kpAF1X2X44cK4R1yzqTt/YpHJt7Ah3FOFzb5kfu71SQn7Lhs
+         FIqd7tvdkbDIicXgUxyDnALZkAKfwIgOIDf0nvxnLDVHSN0YJqbTKGQDoYJ8CTtgyRIW
+         Mm0oghSnyE62zelFSrxpBkgqKLMd/EPKYf3hi93CFmbjcaeNnlVxVP3mVceA6ytaJ7Hb
+         l13g==
+X-Gm-Message-State: AB4q+uFacKQ2t9aX5VTNPEKg1lrqyQkKYlGKB7yBKInPNsdzoC5cgPp0
+	06VVPVylFzIP0QtNnDqer6aiDQolZqtdU6qlCh5zQA25DKN4j6TbnKmd
+X-Gm-Gg: AZFdTZeY1L/J63lFsCVWd05XRlPOYkIpWMOPDcwrTFpyuaojtansDhKqCWSf8n5dDhL
+	NBzrjMMGJLygAJailKrOdPqe+DR1OEB3pFMlKi1g1IIix3e+Ir5P41qi1NwRFTvj3A+i6jrpRax
+	fI6N2bgMAeYlovj772qjubRhpHSNhTvU8flhpf3UaLIQ7Dg/1wOKzvHoxSoMhnPvdCKf/kQP0OV
+	4qn6RujscmPvglKrIKZS2jM7k4dCJUDwG2vLauwJQNMFytvGZRxMqPEIZx216L/9TVqIvsilSv+
+	J9lL0oHcL9P8ox65+R2oWc2qq1ktB4y9w8QY1qMx+kz40kHo0ULyRQPvtzq5ZDjjPZIIuHO6N8e
+	FuTZYjZ9jKSau3rpEhX5T4frf+uZKDcdJiA0Ph0VveXSiy4H/F96G60xKWCZUnHJ4m82SQAMwkz
+	gO9SnNe9O9yhSZdXE7OmkZjVpD4V4Hj2+KCyiP46wl2rON549ExNq1Ms/O79PvfQrZZmL+vYYYU
+	slCviSGCOpZ1jSgbGu1uqQ1AvSr0n1G1+6DRQOg9gLlrlGa5mArhyD5jM456jrtONKI6lgs7KZC
+	bnJn/45bFd6YG1pR6tFdb5zg/af6E9Y2FKeqpgDFBANJR26cL4I=
+X-Received: by 2002:a05:6512:2381:b0:5c5:cee9:34bf with SMTP id 2adb3069b0e04-5c5cee937a9mr5105994e87.44.1798790349351;
+        Thu, 31 Dec 2026 23:59:09 -0800 (PST)
 Received: from [127.0.1.1] ([5.195.0.145])
-        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3c7ea2cdb19sm43817291fa.23.2026.12.31.23.58.08
+        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3c7ea2cdb19sm43817291fa.23.2026.12.31.23.59.08
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 23:58:09 -0800 (PST)
+        Thu, 31 Dec 2026 23:59:08 -0800 (PST)
 From: Jiawen Liu <liu1298662399@gmail.com>
 To: Alexandre Belloni <alexandre.belloni@bootlin.com>
-Cc: linux-rtc@vger.kernel.org
-Subject: [PATCH] rtc: tps6594: restore a running RTC after failed time write
+Cc: linux-rtc@vger.kernel.org,
+	Support Opensource <support.opensource@diasemi.com>
+Subject: [PATCH] rtc: da9063: fail probe if the alarm IRQ cannot be requested
 Date: Fri,  1 Jan 2027 11:45:56 +0400
-Message-Id: <20270101074556.212-1-liu1298662399@gmail.com>
+Message-Id: <20270101074556.282-1-liu1298662399@gmail.com>
 X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-rtc@vger.kernel.org
 List-Id: <linux-rtc.vger.kernel.org>
@@ -93,73 +94,39 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-tps6594_rtc_set_time() stops the counter before writing the calendar. On
-bulk-write failure it leaves a previously running RTC stopped. Probe may
-deliberately leave the RTC stopped until its first valid set_time().
+When DA9063 exposes an ALARM IRQ but its request fails, probe still
+registers the RTC and enables wakeup without an alarm handler. The 2019
+range conversion dropped the earlier error return.
 
-Read the STOP_RTC control bit before stopping. On calendar-write
-failure, start only if it was previously running; RTC_STATUS.RUN may lag
-that bit. Preserve the bulk-write error if recovery fails.
+Return the IRQ request error before wakeup setup. A platform without an
+ALARM IRQ can still register an RTC without alarm support.
 
-AI helped review and draft the changes. QEMU/KUnit used an uncached
-synthetic regmap bus to model partial writes; no physical TPS6594 PMIC
-was tested.
+AI helped review and draft the changes. A targeted QEMU/KUnit test
+injected a failing IRQ request into the probe callback; no DA9063
+hardware was tested.
 
-Fixes: 9f67c1e63976 ("rtc: tps6594: Add driver for TPS6594 RTC")
+Fixes: 5ff404d1496e ("rtc: da9063: set range")
 Signed-off-by: Jiawen Liu <liu1298662399@gmail.com>
 ---
- drivers/rtc/rtc-tps6594.c | 21 ++++++++++++++++-----
- 1 file changed, 16 insertions(+), 5 deletions(-)
+ drivers/rtc/rtc-da9063.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/rtc/rtc-tps6594.c b/drivers/rtc/rtc-tps6594.c
-index 45e52cca3f06..c172ee29d5b3 100644
---- a/drivers/rtc/rtc-tps6594.c
-+++ b/drivers/rtc/rtc-tps6594.c
-@@ -119,7 +119,7 @@ static int tps6594_rtc_set_time(struct device *dev, struct rtc_time *tm)
- {
- 	unsigned char rtc_data[NUM_TIME_REGS];
- 	struct tps6594 *tps = dev_get_drvdata(dev->parent);
--	int ret;
-+	int ret, was_running, restart_ret;
+diff --git a/drivers/rtc/rtc-da9063.c b/drivers/rtc/rtc-da9063.c
+index b56b9d9..76abdc0 100644
+--- a/drivers/rtc/rtc-da9063.c
++++ b/drivers/rtc/rtc-da9063.c
+@@ -461,10 +461,12 @@ static int da9063_rtc_probe(struct platform_device *pdev)
+ 						da9063_alarm_event,
+ 						IRQF_TRIGGER_LOW | IRQF_ONESHOT,
+ 						"ALARM", rtc);
+-		if (ret)
++		if (ret) {
+ 			dev_err(&pdev->dev,
+ 				"Failed to request ALARM IRQ %d: %d\n",
+ 				irq_alarm, ret);
++			return ret;
++		}
  
- 	rtc_data[0] = bin2bcd(tm->tm_sec);
- 	rtc_data[1] = bin2bcd(tm->tm_min);
-@@ -129,6 +129,12 @@ static int tps6594_rtc_set_time(struct device *dev, struct rtc_time *tm)
- 	rtc_data[5] = bin2bcd(tm->tm_year - 100);
- 	rtc_data[6] = bin2bcd(tm->tm_wday);
- 
-+	/* Probe can leave the RTC stopped until its first set_time. */
-+	was_running = regmap_test_bits(tps->regmap, TPS6594_REG_RTC_CTRL_1,
-+				       TPS6594_BIT_STOP_RTC);
-+	if (was_running < 0)
-+		return was_running;
-+
- 	// Stop RTC while updating the RTC time registers.
- 	ret = regmap_clear_bits(tps->regmap, TPS6594_REG_RTC_CTRL_1,
- 				TPS6594_BIT_STOP_RTC);
-@@ -138,12 +144,17 @@ static int tps6594_rtc_set_time(struct device *dev, struct rtc_time *tm)
- 	// Update all the time registers in one shot.
- 	ret = regmap_bulk_write(tps->regmap, TPS6594_REG_RTC_SECONDS, rtc_data,
- 				NUM_TIME_REGS);
--	if (ret < 0)
-+	if (ret < 0 && !was_running)
- 		return ret;
- 
--	// Start back RTC.
--	return regmap_set_bits(tps->regmap, TPS6594_REG_RTC_CTRL_1,
--			       TPS6594_BIT_STOP_RTC);
-+	/* A failed write must not leave a previously running RTC stopped. */
-+	restart_ret = regmap_set_bits(tps->regmap, TPS6594_REG_RTC_CTRL_1,
-+				      TPS6594_BIT_STOP_RTC);
-+	if (ret < 0 && restart_ret < 0)
-+		dev_err(dev, "failed to restart RTC after time write error: %d\n",
-+			restart_ret);
-+
-+	return ret < 0 ? ret : restart_ret;
- }
- 
- static int tps6594_rtc_read_alarm(struct device *dev, struct rtc_wkalrm *alm)
--- 
-2.34.1
-
+ 		ret = dev_pm_set_wake_irq(&pdev->dev, irq_alarm);
+ 		if (ret)
 
