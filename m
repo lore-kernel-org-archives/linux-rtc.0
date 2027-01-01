@@ -1,92 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798790079;
-	b=wGm3oSM/jMK4gM0K0O4yyQOTArAEfT5By+8ytAB9NvB4BKU1zP0Hi4q/Xga2afqq7MRQ
-	 lQRDlH8AfAU+1SXqqe3ETBZEKhLN+lL9Pl+8qEhkPgfZjSJGXikPe8iuKTLTCf/MWS2Ht
-	 XZKuprluz28qBSlyNeBQpPlKxf5XyVR8CK6jWKQbahyR7Jih5OEtM0ldrcrbztWQQMTbf
-	 yKIhdQAuFBO7NY0NMXAdufu/g/MT2yqq6YNecq62nU+bGZILNoWb87dsBMkJeyezVLHZP
-	 svhrbwQeOFRyDLsqJOWVY1zbMqaWr7USTCKN4QRFgcIfRKJPll9ELeKxNvVTJFXROfA==
+	t=1798790291;
+	b=QdeVi8QRPKxxliVvDeJqvqTRnPwFPTEiiCMN0DftmfI4EsckQIYB8A/xpU0+Meccj5bh
+	 PjWHOWc/Z5I+6PJqg6HWCEBM6bJVz/ysgyNZvCcJ6JXfzvCkkzefoGFXLqAxnVnGyOI8+
+	 uvyf8qTRKp0+MrE+c8l2dREcxckVRsFsZboY8w6u9dujmAY3tlZlcFt27TOUEXvNg8u0Z
+	 kMwQxZOEAtNEWM9Y8novoLEgn/4sWOL0HLLqpsU1Q2WbJ9MJ3iww5+KuLijqunUE/oA1A
+	 Cxx3Inv3TIZ2rBoZsDrXHfq2SBJO3VUvZ8SHaQ+Ffix5s2j0r6WkPuZv/+TVxjqKVbA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798790079;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798790291;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=junE98WvWOrj74z79nAdnw8ALeMhDLhSTGmPT85gVdY=;
-	b=i1s3Ixuw5+xwe9pt8Jv2bZqlfIQIQRxDGWRzmgi+IOd62VSRYe7gT+CncbHSA8zuZRWg
-	 +JjX8xn6ZzxQBW6oCsJ0SMZ4ff8lULXqkSrEyMfo8mEd5NTIiKjIrjky39ptCaOxqB7Pu
-	 FENDkSsOIMLDBpfwnMSlwmmyZ5QfaNTI/dtFf3/ASld9C+W8/jU5Q5otOLdidZumGdn8n
-	 yg61RaQtkt6Y5Ks1B/mag6vZ1lQq7bZv9nSQxxtzUXcfpA6s3rlFkNVZssihYqNNjpmVk
-	 Sz/SbOSqeU5+QJY0a1wcGlkD8eQ6KlvYell0/G+P2ec8PqUsHTEE37g8hINscTWn5XQ==
+	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=AiC985VEVLfej20hE2qLQzX5cNvoMG4UuiJa7tNpcQk=;
+	b=fUYsBgsSs0mkd1WKvq221jNE/HfOe142faZLv+4yEf4A/aCjRlT7lrFv5KK8nx/vOCqE
+	 QRBQoJwdNEeU3s94wWo6c+pjP1Lapqnmvrex1vZZ9m3fbItupxNXNBygJp19hqHguMVKa
+	 E8CkzL9pr5c+hqVg23O15yVk+h+Sqvt4SQ9WaqP/QjPqu12i7IX6eLdQ1IOrYPhdy+spy
+	 c7PKQqt9qBF7HajlVOpU8f1qNprWaPuUuf067ykkhAKDjUUWcI92Z3Rm+36FwE1eSTGtO
+	 AN0Qko76Gw8KAZbb8+KzdCyGxRDL/1IAR93lqoMJONHB4U5zFmCpusiBODaAEJnT+JA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RbGxMEab;
-	arc=none smtp.remote-ip=209.85.208.172
-Received: from mail-lj1-f172.google.com (mail-lj1-f172.google.com [209.85.208.172])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Od3+tvvf;
+	arc=none smtp.remote-ip=209.85.208.173
+Received: from mail-lj1-f173.google.com (mail-lj1-f173.google.com [209.85.208.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 001B0606A31F
-	for <linux-rtc@vger.kernel.org>; Fri,  1 Jan 2027 07:54:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 001B0606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 827EC606A31F
+	for <linux-rtc@vger.kernel.org>; Fri,  1 Jan 2027 07:58:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 827EC606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RbGxMEab
-Received: by mail-lj1-f172.google.com with SMTP id 38308e7fff4ca-3c31b235ab3so72140561fa.0
-        for <linux-rtc@vger.kernel.org>; Thu, 31 Dec 2026 23:54:38 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Od3+tvvf
+Received: by mail-lj1-f173.google.com with SMTP id 38308e7fff4ca-3c3a4fd24eeso63322201fa.0
+        for <linux-rtc@vger.kernel.org>; Thu, 31 Dec 2026 23:58:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798790077; x=1799394877; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=junE98WvWOrj74z79nAdnw8ALeMhDLhSTGmPT85gVdY=;
-        b=RbGxMEabbGjzA7uk/y2D5f527vv3DaweEvndbSbQd41fKr17SUplN6UcrPxuqrIiLV
-         5R0ZMI2zejrkcve2x4N5Fjla1iX2tD1aQJPaHj6Rr51Y0dKqBMYEo2vaUZiaSq9cd+3y
-         URGz11/dHYK9j2bCwLajobjAP3K13CxpTHzHwfx1FnhML8kLBTIMK7sCsWVwenRl8W0d
-         XRfZhR5xHJ4JXBKDapqC9m7Y1nX6NpkQGiDHoUd32kcGv26uF5cCnX4n7sL0IisDi9HI
-         6SY79cicIpR2bjYTak6CPionT8Sb9iyV5M+76DAGjcdKK1KPmV4Kx/MRVOhzFJ+GME9M
-         MuzA==
+        d=gmail.com; s=20260707; t=1798790290; x=1799395090; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=AiC985VEVLfej20hE2qLQzX5cNvoMG4UuiJa7tNpcQk=;
+        b=Od3+tvvfi8xJzpvQvfmXBmYl+NvOC7VRCzgDr0GWd5CSqyijS4Vfi68dOfiPNTM+Oj
+         SrGGk2Bj+pA1EWBsNCaqJ0oY766rrXjppgIowelht6vcgBIb6SkKdWT6xmzLyMjR1G+b
+         KYbprH2n8Mv9x7KYZOhiiyxlFLWjMIKwX3s8X/Hi369pdB3p+CqrtlN07dmZiOL2psGt
+         lya4hy7UXIkdp6qBP2cxDec39Orp2j4A5HPRRAJ4tICvmWDYm1MwryzdkDUFVUnNsepg
+         0CuMtpZH2yfjmpu0slFCkQDeyuZoaqTsauYeyd188+hPGuTmTnxcZEGJzW7huprXZJkt
+         9KXA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798790077; x=1799394877;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=junE98WvWOrj74z79nAdnw8ALeMhDLhSTGmPT85gVdY=;
-        b=vAVxAQKy5Z3jZyBHwOlinQdOWWZJs/DybHyiptNgt4K4dRtP7vD7T8SUTqn/l/ao3/
-         YwczZd/UksgMTzzmVR9vbQabugh8uGhoAkht6AQhOtHXZDi/qi4Fv1f72iytM3OQc1Vm
-         d7fvU4EwiATdLXL9oaCJBZajmPw2Ta4Qrw319BJtUDz8CMPC26oiICbI6Ljx/jQPKYwb
-         2R8IWNS/adlhfHxsU7KRn61a7AACDCWGr50DkMOi4Y+MgP1Yh+/TlbCOIJxioEWmHt4r
-         WeeNk2cLsIdkunEhM8wIp06MFuoF3jq5C3rVjSx0ZmVVGgsuuEsNm5SfKM4JTBEBphyv
-         WXow==
-X-Gm-Message-State: AB4q+uH1V6GUtp4EEo0uLu1qdu53Lb1HrV64IIKA7orVckWpYJHJDFUQ
-	1F48bER7ijlh4ylz1Br9xa5i+KrQQUEDzfyYTARO7b+XzhVuPKs7tddLKmsvefKNWt5ksg==
-X-Gm-Gg: AZFdTZfsEQ9AL+sSb7Q/zsXzVoPozc9eZqpVJZhvr2gCEtAHhapcVltmNmHO9Q3twKg
-	ak10pPry9vSGOx/k5ot/BNzuZt4h5RPUpOy+KZPUo9BJOPNNcFljKVlXS3EsodyCeFANl3jdYPN
-	HKtgypym3nzYyAxykz0xiYm6QJNDqWsbLaeOpU8TxZiy+5Q9l/8JMPEWt2w20d3bUH5fGZY4qg5
-	qxxHMcXH6H24ItMLYGyrDJbOFnbp4OXkr1ROv+9Cfn+wXQrg1C+8IzZBN8hqyNLEDASrywPiJ+s
-	YiOqrCGFILIoKxgGdMBtBGr2WvonvWfCK2f9k3K8tpev6e1Zl7wPWHFiFbTsFlbkXxXPsN97Nqj
-	AW9wewHm4N5BvIYd1HAWTSSo93Ay8vhq1t+KZ6LmgRypdCcHDwIr0RHxgL/0FZLp9JrReyQ2MrP
-	qA5N6nERxgcKL3dTjQWDw9bwGkC2a+Vl9Uuh/dPkk4grHfET86qxvEfENcmBUs0RruGN04BoQRi
-	b2k6b9TLb360hrShXxteb7HGZrPlL3Jv4QS21g2S0jg9j0zApSG5buv3qej1CJ+oToyJwOLYJoc
-	JKgonPJQe4NG48NEisJ7TOWILb18vFVd9w++sNeFYZBiyfbN7wg=
-X-Received: by 2002:a05:651c:a146:b0:3b0:249c:6f3f with SMTP id 38308e7fff4ca-3c1ef45d7damr60999061fa.6.1798790076906;
-        Thu, 31 Dec 2026 23:54:36 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798790290; x=1799395090;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=AiC985VEVLfej20hE2qLQzX5cNvoMG4UuiJa7tNpcQk=;
+        b=ChlJYuwVbmvqtGws64Gi3uTh9bkwj+TnX53xICXQWd5jz2c7QjtSfTdJ/d7+S/en9q
+         f9aH1q9BG7EKlNd3qfMqdNzKrFxvOuY41g9t2+WqneqZoBqj7DuxKnerkRnd3a5Tvmus
+         nz54iqtKKRYOzManvN9Ux9j5pwlHqtdYNafrrMuK2FnoxIlM+nQaMWz86TavQlL4Qsc3
+         yI2CH8CwEB9HemFxBd2JJK7EtDkyNv2/w0bnVqIBJJTc+MSNDFmienD0aJlwNQyez0Kv
+         Ho/ZazqU5CGFurMKLiYuYo4ShLGY6i3gRSgojpmuqj+/T/11TinNCNhI56opUXd/BNJ7
+         74VQ==
+X-Gm-Message-State: AB4q+uF9UxgXt+vZFJ6zoNdVAfIIOXdPW0OiXADfARz5QHscgCLAPPRt
+	hzlrUEpVkycFYtMNDGdS5YbBGKIFzSZbD+Fn/Dp8ZFM5ePmPQvU3+Tp9INXbKq+5KYW9Gw==
+X-Gm-Gg: AZFdTZc6rSKZclkgMRKliL7Gbrx8G75ZStX8/Oau3ALCcIhnMUXNXmqASczDXmvcr6k
+	zGZe7v60vJD9JdDeOJ1Uy9Ydk2oATqpz9CIyb3akI8aFeXOdXfAORzTZnhzIS3hdSOomLjZ/Sy8
+	B2wRzzwop/mlGqKMV0LYbhFZgwWID9G1z678RneJfmIoSBBJ4HK1fhV/dPjulsHmg2oNtDYKmkd
+	q0rW4mc082Ux/9LwF75KhFyBdcVQ147bVBbZpNuh+lzLLDMcJvkdiht+nI9AkSCKcLm0+4mTklx
+	EggU8mLZwO/Jp80IBx0SdInPvD/ZtbYztINkoKMXWXfd1XFIdYv8XDUrevq6F+/U7NiMSXW2Vha
+	lr+8uwud8o2X1LJsPxQIQHArsutruwEm28irpF7T09aD9Xn1awPTrR5bRKUXZVX4WqWVY7WH/kY
+	d4gSehsVVcbg1e2l9W0BEK/Co8n1Sc5CaM1cc+mFhL0NcmSD26th4f7jL2lkqQt93wHCUjUOhYE
+	jkn86crB+p1n7HpEDqIJmGx1b54XucQ67bvCDK3Q6j9a6jyVFAO+TMHEC/6UCs7YvQFQotVmIb4
+	EJ57SDJkA4OrMS5M5Gf1QwXt3Kg1VCARjFf787pFSz9KAKOOIK0=
+X-Received: by 2002:a05:651c:1543:b0:3c2:5657:9b6c with SMTP id 38308e7fff4ca-3c256579c0amr69726971fa.4.1798790289552;
+        Thu, 31 Dec 2026 23:58:09 -0800 (PST)
 Received: from [127.0.1.1] ([5.195.0.145])
-        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3c7ea2cdb19sm43817291fa.23.2026.12.31.23.54.34
+        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3c7ea2cdb19sm43817291fa.23.2026.12.31.23.58.08
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 23:54:36 -0800 (PST)
+        Thu, 31 Dec 2026 23:58:09 -0800 (PST)
 From: Jiawen Liu <liu1298662399@gmail.com>
 To: Alexandre Belloni <alexandre.belloni@bootlin.com>
-Cc: linux-rtc@vger.kernel.org,
-	Biwen Li <biwen.li@nxp.com>
-Subject: [PATCH 2/2] rtc: pcf85363: restore STOP state on set-time errors
-Date: Fri,  1 Jan 2027 11:45:55 +0400
-Message-Id: <20270101074555.66-3-liu1298662399@gmail.com>
+Cc: linux-rtc@vger.kernel.org
+Subject: [PATCH] rtc: tps6594: restore a running RTC after failed time write
+Date: Fri,  1 Jan 2027 11:45:56 +0400
+Message-Id: <20270101074556.212-1-liu1298662399@gmail.com>
 X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20270101074555.66-1-liu1298662399@gmail.com>
-References: <20270101074555.66-1-liu1298662399@gmail.com>
 X-Mailing-List: linux-rtc@vger.kernel.org
 List-Id: <linux-rtc.vger.kernel.org>
 List-Post: <mailto:linux-rtc@vger.kernel.org>
@@ -98,68 +93,72 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-PCF85363/PCF85263 set_time() sends STOP/CPR and calendar data in
-separate I2C transfers. If either transfer fails after STOP takes
-effect, a previously running RTC can remain stopped.
+tps6594_rtc_set_time() stops the counter before writing the calendar. On
+bulk-write failure it leaves a previously running RTC stopped. Probe may
+deliberately leave the RTC stopped until its first valid set_time().
 
-Read the previous STOP bit and clear it on those errors only if it was
-previously clear. Leave an initially stopped clock stopped after a
-failed calendar write, and preserve the transfer error if recovery
-fails.
+Read the STOP_RTC control bit before stopping. On calendar-write
+failure, start only if it was previously running; RTC_STATUS.RUN may lag
+that bit. Preserve the bulk-write error if recovery fails.
 
-AI helped review and draft the changes. QEMU/KUnit modeled partial
-writes on a synthetic register bus; no physical RTC or TS input was
-tested.
+AI helped review and draft the changes. QEMU/KUnit used an uncached
+synthetic regmap bus to model partial writes; no physical TPS6594 PMIC
+was tested.
 
-Fixes: 7ef66122bdb3 ("rtc: pcf85363/pcf85263: fix regmap error in set_time")
+Fixes: 9f67c1e63976 ("rtc: tps6594: Add driver for TPS6594 RTC")
 Signed-off-by: Jiawen Liu <liu1298662399@gmail.com>
 ---
- drivers/rtc/rtc-pcf85363.c | 19 ++++++++++++++++---
- 1 file changed, 16 insertions(+), 3 deletions(-)
+ drivers/rtc/rtc-tps6594.c | 21 ++++++++++++++++-----
+ 1 file changed, 16 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/rtc/rtc-pcf85363.c b/drivers/rtc/rtc-pcf85363.c
-index 0029deaa5669..a1d143e43ad7 100644
---- a/drivers/rtc/rtc-pcf85363.c
-+++ b/drivers/rtc/rtc-pcf85363.c
-@@ -180,7 +180,12 @@ static int pcf85363_rtc_set_time(struct device *dev, struct rtc_time *tm)
- 	struct pcf85363 *pcf85363 = dev_get_drvdata(dev);
- 	unsigned char tmp[2 + DT_YEARS + 1];
- 	unsigned char *buf = &tmp[2];
+diff --git a/drivers/rtc/rtc-tps6594.c b/drivers/rtc/rtc-tps6594.c
+index 45e52cca3f06..c172ee29d5b3 100644
+--- a/drivers/rtc/rtc-tps6594.c
++++ b/drivers/rtc/rtc-tps6594.c
+@@ -119,7 +119,7 @@ static int tps6594_rtc_set_time(struct device *dev, struct rtc_time *tm)
+ {
+ 	unsigned char rtc_data[NUM_TIME_REGS];
+ 	struct tps6594 *tps = dev_get_drvdata(dev->parent);
 -	int ret;
-+	unsigned int stop;
-+	int ret, restore_ret;
++	int ret, was_running, restart_ret;
+ 
+ 	rtc_data[0] = bin2bcd(tm->tm_sec);
+ 	rtc_data[1] = bin2bcd(tm->tm_min);
+@@ -129,6 +129,12 @@ static int tps6594_rtc_set_time(struct device *dev, struct rtc_time *tm)
+ 	rtc_data[5] = bin2bcd(tm->tm_year - 100);
+ 	rtc_data[6] = bin2bcd(tm->tm_wday);
+ 
++	/* Probe can leave the RTC stopped until its first set_time. */
++	was_running = regmap_test_bits(tps->regmap, TPS6594_REG_RTC_CTRL_1,
++				       TPS6594_BIT_STOP_RTC);
++	if (was_running < 0)
++		return was_running;
 +
-+	ret = regmap_read(pcf85363->regmap, CTRL_STOP_EN, &stop);
-+	if (ret)
-+		return ret;
+ 	// Stop RTC while updating the RTC time registers.
+ 	ret = regmap_clear_bits(tps->regmap, TPS6594_REG_RTC_CTRL_1,
+ 				TPS6594_BIT_STOP_RTC);
+@@ -138,12 +144,17 @@ static int tps6594_rtc_set_time(struct device *dev, struct rtc_time *tm)
+ 	// Update all the time registers in one shot.
+ 	ret = regmap_bulk_write(tps->regmap, TPS6594_REG_RTC_SECONDS, rtc_data,
+ 				NUM_TIME_REGS);
+-	if (ret < 0)
++	if (ret < 0 && !was_running)
+ 		return ret;
  
- 	tmp[0] = STOP_EN_STOP;
- 	tmp[1] = RESET_CPR;
-@@ -197,14 +202,22 @@ static int pcf85363_rtc_set_time(struct device *dev, struct rtc_time *tm)
- 	ret = regmap_bulk_write(pcf85363->regmap, CTRL_STOP_EN,
- 				tmp, 2);
- 	if (ret)
--		return ret;
-+		goto restore;
- 
- 	ret = regmap_bulk_write(pcf85363->regmap, DT_100THS,
- 				buf, sizeof(tmp) - 2);
- 	if (ret)
--		return ret;
-+		goto restore;
- 
- 	return regmap_write(pcf85363->regmap, CTRL_STOP_EN, 0);
+-	// Start back RTC.
+-	return regmap_set_bits(tps->regmap, TPS6594_REG_RTC_CTRL_1,
+-			       TPS6594_BIT_STOP_RTC);
++	/* A failed write must not leave a previously running RTC stopped. */
++	restart_ret = regmap_set_bits(tps->regmap, TPS6594_REG_RTC_CTRL_1,
++				      TPS6594_BIT_STOP_RTC);
++	if (ret < 0 && restart_ret < 0)
++		dev_err(dev, "failed to restart RTC after time write error: %d\n",
++			restart_ret);
 +
-+restore:
-+	if (!(stop & STOP_EN_STOP)) {
-+		restore_ret = regmap_write(pcf85363->regmap, CTRL_STOP_EN, 0);
-+		if (restore_ret)
-+			dev_err(dev, "failed to restart RTC: %d\n", restore_ret);
-+	}
-+	return ret;
++	return ret < 0 ? ret : restart_ret;
  }
  
- static int pcf85363_rtc_read_alarm(struct device *dev, struct rtc_wkalrm *alrm)
+ static int tps6594_rtc_read_alarm(struct device *dev, struct rtc_wkalrm *alm)
 -- 
 2.34.1
 
