@@ -1,56 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798795340;
-	b=ckEnKcb3U1DId6JsvrP5TxPGmiiPOUiO95vb9qBJjPxH1XvG9Tqpk//wWFPAxt4pC72m
-	 AfTZIAXk5ggw6CH3FNc3mSWhvWE+lsIJMSVNotCf+y9E0OPCbs7wNX7fUhlhrl/jxEr2k
-	 GdgAjhmbJ8O65oQflazxZhJyhmz4V+PVtwUlY0slnNC25+CdBDmVEy+brz1p4nIgSPVrz
-	 SQJ4DGEVa55br7KUdNgBrIjXNP/jbF/Xrv8XR7GsKYdLLhftGesEDXYIOgNcUjR2Ji6GB
-	 V7orQkOmULAyBaamRh3nUzIESsSp/ddjgO+V0UctwQNLa9mW/saLJr5l2UP8P7ayzRA==
+	t=1798832347;
+	b=yjxAoubWrzWL1inb0KBIfVV2VVO+WMuTyz5JUGWFJidqtrX7HHLDL2Dycw6QzIX4Emyw
+	 chqwpVUBR3LwjwfWVnKiKTZwnB4yf3rW+9vjBOZ11sglwnT5BpLQ225ts1oLu37yU7ZdM
+	 OMr72w1/fZGxEBOkAPtsMA4DFXEX2fPBTFBsVmO0mgbHWcp/BtPOQCEoYoOXn13xn3FC3
+	 Ryj3eJ5Nv0KrqE85ZjucsXq0KiMng6BvRXCmjM4TQBryZnTCJkuo1FZg//IinXl08UO8n
+	 YMMgLAS4QPRsGh55lp4yLt401WDQ0F/+EOC2vQfZfBvjHH7hXmMu8hToxTp3CJdKClg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798795340;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=9F9gZqfHufnDEm8cDIZhYU6wDYYmaw0iBf5A9P1rTCc=;
-	b=iNNUftKX6dRonZmxoA+471VrxYiMcch5uQONYPGzHKQJ6FhZ8PM9RFWQpZhV/IrHliGb
-	 u2I+IQzvROlHTmtdl8o2PMXc+Gck+BCFd+pfORRWMcfrNxTSbsODnauBAP1LeLQZJ2EiI
-	 egkp3JVc7rP8qMDzktcE9GKUoC+d+O1J7RTgy6o5GphZRfn2mAwCS0A8hV3Ren6udHCJ8
-	 TpPx6Lwr7u0i8N4aNU3u3bb/By/JC2P0D/4q6PcgTCSNnk+ed+HjUA71ku9Rng4aWCR0p
-	 hklE1B83gEIBQYXDeRHqZMx65C41JMokQHMm7v6DkrRRc9IZW9g3CKwgoX1m+Y8aJYA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798832347;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Last-TLS-Session-Version;
+	bh=1NTgmrWrcSLwpahF2W1CDza7Aln9wxp9qL8r5mVY0o0=;
+	b=rks5zpKQ5FfGaw7rOigxNpqeVLZ0OHZNXfVd5CaMfL6Ow/ZLPPStiPqWgOqrSX86nV0K
+	 IixbqUg8gkUESF/01JbE2qU2bvwLhZ4LP4UwKJdz46m6Z31XywI8EHm4vtyjnO5WwSbY1
+	 wVHJmCktdrL1678bX0OkmgKJ+p5w/gC8GFNZyhzmqi0MD+zgXledyy86jdXhF0fo9eTtV
+	 0Ty4hKPyDn5HXufdK45QHth88tvMOowIQnOJzAVPPbCY1y8baiP6X/NR2JhixKw0X/nQL
+	 LGH1Q08L4dLDGG4O/tEslcetUPpcOjIkpK0DrTYlULnG2Sr0WQWrUkKGOVWEiEFqPdg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CDWJkYpM;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b="DZF54/e7";
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BB48606A31F
-	for <linux-rtc@vger.kernel.org>; Fri,  1 Jan 2027 09:22:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3EC6606A31F
+	for <linux-rtc@vger.kernel.org>; Fri,  1 Jan 2027 19:39:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3EC6606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CDWJkYpM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8C0141F000CA;
-	Fri,  1 Jan 2027 09:22:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798795339;
-	bh=9F9gZqfHufnDEm8cDIZhYU6wDYYmaw0iBf5A9P1rTCc=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=CDWJkYpMcPgN94B0erbJtLA80sQVJUbU3PFVV9rhwijbjGPc0xg4I+asxnOI/B5u2
-	 OuXkd7EV/D77HJH3AnofwRRH5aBDr/rBMMilx+K+aWa+59GmVvwQ4XDNX6tsDRR7wm
-	 jYtOrkxNToXnn4XF3g60rGB/ZpBfXPWSGk34lkBSIOzX8VwdF78Vf0D1iGLj+19Xlq
-	 bN/gbXHJ1DZj9w3QjhLZdyMCWbHfbKHRPvnM2zUh1VX10MuGDKAg+ZycPR76JGDD7l
-	 satGywDzLhU2jDsQK705p6dXBfioLwe1uYoZtZNpPbOcCD13ltLBBkZZfVO73mr9rL
-	 UEtJI8qRBLk9Q==
-Message-ID: <sashiko-outbox-294625@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] rtc: preserve set-time errors when restoring update
- interrupts
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jiawen Liu" <liu1298662399@gmail.com>
-Cc: linux-rtc@vger.kernel.org, "Alexandre Belloni" <alexandre.belloni@bootlin.com>
-In-Reply-To: <20270101074558.548-1-liu1298662399@gmail.com>
-References: <20270101074558.548-1-liu1298662399@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=DZF54/e7
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-04.galae.net (Postfix) with ESMTPS id 4E039C63443
+	for <linux-rtc@vger.kernel.org>; Fri,  1 Jan 2027 19:38:57 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 2CA29608D0;
+	Fri,  1 Jan 2027 19:38:58 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 47D0B11550051;
+	Fri, 01 Jan 2027 20:38:56 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1798832337; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 in-reply-to:references; bh=1NTgmrWrcSLwpahF2W1CDza7Aln9wxp9qL8r5mVY0o0=;
+	b=DZF54/e7w6/soB00timx+tpmjHJZmT7xfdzjskyecr+UJAUbHyjsuKSSC6bIpB+NEctQAu
+	RDf5v4SKD+YVNB5OvMgT4kVdD5SxwEBljuMKHK+TW8QRWt+yeSilsrUS+6sCCQ6F272Kgt
+	2F8Mi6whkzLDZVcwzAeL7UOrXwhMIqL+2yRT/MO1gKWm7uVs87dwxohzk97PnSQfGdZ/xG
+	zN//mP7kSV33GI8BKkfpMpwWKr/kuv62H3cz1wSzR95BPF9vvHXCY1ZakwMsSVAjKaoefB
+	d6uyWn6+pT9QlOSNSq81sssXOW1AuvKmxjkC1r437ZhDrfa7cgz0+c/UVSXvCg==
+Date: Fri, 1 Jan 2027 20:38:56 +0100
+From: Alexandre Belloni <alexandre.belloni@bootlin.com>
+To: Jiawen Liu <liu1298662399@gmail.com>
+Cc: linux-rtc@vger.kernel.org
+Subject: Re: [PATCH 0/5] rtc: recover running state after failed time writes
+Message-ID: <2027010119385614850bd9@mail.local>
+References: <20270101074555.7-1-liu1298662399@gmail.com>
 X-Mailing-List: linux-rtc@vger.kernel.org
 List-Id: <linux-rtc.vger.kernel.org>
 List-Post: <mailto:linux-rtc@vger.kernel.org>
@@ -60,26 +65,23 @@ List-Unsubscribe: <mailto:linux-rtc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rtc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 01 Jan 2027 09:22:19 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20270101074555.7-1-liu1298662399@gmail.com>
+X-Last-TLS-Session-Version: TLSv1.3
 
-> rtc_set_time() disables UIE around the driver's set_time() callback. If
-> the callback fails but UIE re-enable succeeds, the latter overwrites the
-> error and RTC_SET_TIME reports success. RK808 provides one in-tree path
-> with UIE and a fallible I2C set_time().
->=20
-> Preserve the set-time error. If setting time succeeded, still report a
-> UIE restoration failure.
->=20
-> AI helped review and draft the changes. QEMU/KUnit used fake RTC
-> operations to exercise the core function; neither the userspace ioctl
-> nor hardware was tested.
->=20
-> Fixes: 7e7c005b4b1f ("rtc: disable uie before setting time and enable aft=
-er")
-> Signed-off-by: Jiawen Liu <liu1298662399@gmail.com>
+On 01/01/2027 11:45:50+0400, Jiawen Liu wrote:
+> These five drivers stop the RTC before writing the calendar. If the write
+> fails, a clock that was running can remain stopped. Each patch attempts
+> to restart it only if it was running before the call. A partial write
+> can still leave mixed calendar values, and recovery itself can fail.
+> 
 
-Sashiko has reviewed this patch and found no issues.
+If the write failed, the time may be incorrect and the counter should
+stay stopped to indicate this so any read should fail, what makes you
+think this should be otherwise?
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20270101074558.548-=
-1-liu1298662399@gmail.com?part=3D1
+-- 
+Alexandre Belloni, co-owner and COO, Bootlin
+Embedded Linux and Kernel engineering
+https://bootlin.com
