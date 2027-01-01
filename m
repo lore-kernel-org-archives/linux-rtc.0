@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798795279;
-	b=mAczhvDTTn51Oy2/F+8f+lplYPx37juqj8llWKz/U0j3Azg7whZJLdUae92HwdZKt13B
-	 4cwW0Z4Ykvc4851N59aCgDfOzK4hfjx+kuY0vdUJyTdlHxxfUDbETx8LVg87sixsiM2z0
-	 y8c29sXvk2O0bFhKGr1bbAZOe5DpkwFxOKc+UTa//k8Cs2A2JWX33SpAR0lnNUlHxkXiZ
-	 kd2jy8+/vOd/sAvb45QLlUoHZj2OiLOut4x09oE1CiUL6k9fkb4xAcfAU3SN8VqzfKN03
-	 e5mNHnkG+ZXhLAJ3uO9VFp+Dgq7iph4RS1XHjSSbKu0mxN0g/omnCCmUvEWS8zRHgZg==
+	t=1798795340;
+	b=ckEnKcb3U1DId6JsvrP5TxPGmiiPOUiO95vb9qBJjPxH1XvG9Tqpk//wWFPAxt4pC72m
+	 AfTZIAXk5ggw6CH3FNc3mSWhvWE+lsIJMSVNotCf+y9E0OPCbs7wNX7fUhlhrl/jxEr2k
+	 GdgAjhmbJ8O65oQflazxZhJyhmz4V+PVtwUlY0slnNC25+CdBDmVEy+brz1p4nIgSPVrz
+	 SQJ4DGEVa55br7KUdNgBrIjXNP/jbF/Xrv8XR7GsKYdLLhftGesEDXYIOgNcUjR2Ji6GB
+	 V7orQkOmULAyBaamRh3nUzIESsSp/ddjgO+V0UctwQNLa9mW/saLJr5l2UP8P7ayzRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798795279;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798795340;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=vztIX5gTo194Lm7z8RDPdgoLjn0vNa99dT8Q00ALbm4=;
-	b=hYxqMbPB5a+CtRxBsLQJWHOGjzffxlTcsuC9E3AiqHCTY029ARTW4qbfRQJhnM4GwJgY
-	 wOXOfW8Z8LvFUXAIIpQGcIexZQ+1ws4S/H8Di0+jnvg4r9cXN5U3KLNea8siNDdxc9YZh
-	 FTZ3t8j6PTSsshMuSATtT5LWHo+b5S99prrL1JLpvaarWWZ+r1Vbrj3ObmG5D/VgV3Ma0
-	 mTEgJZd2SbnlemweOvDqJTjMctvVBk3xLrmbngzDXfpQyqKgwnhHL30JT1tEyMOc0YCc8
-	 0Grz36wWaKLjtJQyxf7swJHqFpo2/DCSdc8SCUeUNdNvRIpSDwSCSVrW1wVj4wnupFg==
+	bh=9F9gZqfHufnDEm8cDIZhYU6wDYYmaw0iBf5A9P1rTCc=;
+	b=iNNUftKX6dRonZmxoA+471VrxYiMcch5uQONYPGzHKQJ6FhZ8PM9RFWQpZhV/IrHliGb
+	 u2I+IQzvROlHTmtdl8o2PMXc+Gck+BCFd+pfORRWMcfrNxTSbsODnauBAP1LeLQZJ2EiI
+	 egkp3JVc7rP8qMDzktcE9GKUoC+d+O1J7RTgy6o5GphZRfn2mAwCS0A8hV3Ren6udHCJ8
+	 TpPx6Lwr7u0i8N4aNU3u3bb/By/JC2P0D/4q6PcgTCSNnk+ed+HjUA71ku9Rng4aWCR0p
+	 hklE1B83gEIBQYXDeRHqZMx65C41JMokQHMm7v6DkrRRc9IZW9g3CKwgoX1m+Y8aJYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d7DXbXYy;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CDWJkYpM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88E4C606A31F
-	for <linux-rtc@vger.kernel.org>; Fri,  1 Jan 2027 09:21:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BB48606A31F
+	for <linux-rtc@vger.kernel.org>; Fri,  1 Jan 2027 09:22:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d7DXbXYy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 07A091F000C4;
-	Fri,  1 Jan 2027 09:21:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CDWJkYpM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8C0141F000CA;
+	Fri,  1 Jan 2027 09:22:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798795279;
-	bh=vztIX5gTo194Lm7z8RDPdgoLjn0vNa99dT8Q00ALbm4=;
+	s=k20260515; t=1798795339;
+	bh=9F9gZqfHufnDEm8cDIZhYU6wDYYmaw0iBf5A9P1rTCc=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=d7DXbXYyCzvNjR+gNegyJIJZ7F/mi063fUH0hZx+zjD4azBxl8FONY0IC0Lb+K3O3
-	 j0Uqnlip+VfGGW3eXpApNihJoJbRWW490NgBnABRwliwqgSEatMQTKwzy77REFoL7Q
-	 plruRwvU0mBaHlmdbyULijNB/YO4Z3GEDL89z7CtMCFXtfbc9Ie8433ck+fVHqQ8lE
-	 R+ehYOoJxU8MzFOQ/1NLwzSKPRE3N8Aa7GM5QiGaXJ5dW+iHouLQQnCZwZoGale83P
-	 Ttz26E2cXr5J/sw1ShHpiFyX5f1AoGo2FVNirT1Qpx/jh4TTCFFb9acwIe6dF5LSJY
-	 XaWH54o4t9SzA==
-Message-ID: <sashiko-outbox-294622@kernel.org>
+	b=CDWJkYpMcPgN94B0erbJtLA80sQVJUbU3PFVV9rhwijbjGPc0xg4I+asxnOI/B5u2
+	 OuXkd7EV/D77HJH3AnofwRRH5aBDr/rBMMilx+K+aWa+59GmVvwQ4XDNX6tsDRR7wm
+	 jYtOrkxNToXnn4XF3g60rGB/ZpBfXPWSGk34lkBSIOzX8VwdF78Vf0D1iGLj+19Xlq
+	 bN/gbXHJ1DZj9w3QjhLZdyMCWbHfbKHRPvnM2zUh1VX10MuGDKAg+ZycPR76JGDD7l
+	 satGywDzLhU2jDsQK705p6dXBfioLwe1uYoZtZNpPbOcCD13ltLBBkZZfVO73mr9rL
+	 UEtJI8qRBLk9Q==
+Message-ID: <sashiko-outbox-294625@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] rtc: sd3078: check write-unlock errors before setting
- time
+Subject: Re: [PATCH] rtc: preserve set-time errors when restoring update
+ interrupts
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Jiawen Liu" <liu1298662399@gmail.com>
 Cc: linux-rtc@vger.kernel.org, "Alexandre Belloni" <alexandre.belloni@bootlin.com>
-In-Reply-To: <20270101074557.450-1-liu1298662399@gmail.com>
-References: <20270101074557.450-1-liu1298662399@gmail.com>
+In-Reply-To: <20270101074558.548-1-liu1298662399@gmail.com>
+References: <20270101074558.548-1-liu1298662399@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-rtc@vger.kernel.org
@@ -60,24 +60,26 @@ List-Unsubscribe: <mailto:linux-rtc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rtc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 01 Jan 2027 09:21:18 +0000
+Date: Fri, 01 Jan 2027 09:22:19 +0000
 
-> SD3078 time registers remain protected until all three WRTC bits are
-> set. Probe ignores errors from its unlock writes, so a later set_time()
-> can report success without changing the clock.
+> rtc_set_time() disables UIE around the driver's set_time() callback. If
+> the callback fails but UIE re-enable succeeds, the latter overwrites the
+> error and RTC_SET_TIME reports success. RK808 provides one in-tree path
+> with UIE and a fallible I2C set_time().
 >=20
-> Unlock during set_time() and stop before writing the calendar if an
-> unlock step fails. Probe can still register the RTC for reads, and a
-> later set_time() can retry.
+> Preserve the set-time error. If setting time succeeded, still report a
+> UIE restoration failure.
 >=20
-> AI helped review and draft the changes. A targeted QEMU/KUnit test used
-> a synthetic I2C adapter; no SD3078 hardware was tested.
+> AI helped review and draft the changes. QEMU/KUnit used fake RTC
+> operations to exercise the core function; neither the userspace ioctl
+> nor hardware was tested.
 >=20
-> Fixes: 1d67a232105b ("rtc: sd3078: new driver.")
+> Fixes: 7e7c005b4b1f ("rtc: disable uie before setting time and enable aft=
+er")
 > Signed-off-by: Jiawen Liu <liu1298662399@gmail.com>
 
 Sashiko has reviewed this patch and found no issues.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20270101074557.450-=
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20270101074558.548-=
 1-liu1298662399@gmail.com?part=3D1
