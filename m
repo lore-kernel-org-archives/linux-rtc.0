@@ -1,63 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798901801;
-	b=q5V6oV5CAqERL2UXSdX7Ogzd9vLXv7f/ahY8X/ZyusLb0xTnnCi1duR8dDtlxYtmoHGQ
-	 r6NSVIfuDiPvZQTUK9+bwXCY6leqQsSZ6FO7UhksLAf7ARHlGjWPNGjPWlaEinSm4lSe+
-	 yCetq2S3W249yIPlKqjidXY8b5EISFJJ5oi+2SOIr38ku3C9G4UWAeCiDCnejkXsMteYO
-	 3mThfC6pQwAUvqWzR1NxBTy7T2yD2928TX2M1TLKYfPdf7sNxnR8kWONP8miCneJl3QGA
-	 NsQGuOXqtuQv89lHXSKDoZfTkmoWC37r+HYCfewuVqsYrGoriXoedpxo32wvDtLntuQ==
+	t=1798902277;
+	b=WYqS3A0dPaIR8lIJPNG6aOBLk0/wyHMnMehlM8QNfD4/8WlnPFDQ+BiOyQRp9SO214HB
+	 9j1L4nyXoOSNyJCnBdApGfU0FVWifJALn9dW7vuUBYoJCsMdZAdKYJqgt7JRtfs4U603l
+	 x0dJC9SIguvbDgcAEmb2Mu/cigPHgMvnVsnt8UyiJD9rFBspJL+1VhllBJAxBYxr+Li1R
+	 upD5Xm612iAlVLnaFpueCZ7+PRCqey8Irkfu3X6nxYrcKTu0Vj98uisE/8JUSIaKHZkjf
+	 HbGC3SjfKfYOTfvAqbCaUnex4NfguoyJYtV91OXdLt2X4WNH5e5q4waAR7baD0d+KPA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798901801;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Last-TLS-Session-Version;
-	bh=99AwfVBSzhbGeCSZy6jALCbaKXv7LoNR0K8QupcLuu0=;
-	b=Ju7OQyCmstmWgZ8chQU8AucBswJe9sTiv4ycaPEc+oJefnMOTFdoH1eQdOgWN9M6Yrc5
-	 S6ubu+MkGW8TOzkwXuaLQhJhIWnEJuDMfbRwaQUhcvAXMzEm6lGjZW1OJ49lefKU4bSLn
-	 HUGJgcHEMcFjlX9Tty1pzoZsaZlD/bIiYGbkTyzj557ReZRFH0LEi3k9cfZ9yJUKi64+M
-	 GZcEy4UO2lWs6B35xZRUV6igCd5D4sPgL756dNPw3MlyvXXzIQLlIzgQGaKdnb9tW9D0u
-	 2DKe3wsfu0wk2pRXUmps9CRn1Ji9bE/iNgTzzIquCLY75DbPvqxD1g0k9E1scE1nFNg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798902277;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=W0WnGg1k2YBJyMOGczoKEHK/cFlg3xG+gwvY5KAlOtY=;
+	b=R+Ocw3EoASwAaO4wagrQJcNS1YEN/XT5HgVU6kWNO9n8SyEZdHG/oKeEYVrgKFxjjZv9
+	 a1krdpvqv2hDgZXaJmyxO923PZnZ+w6f9rSsMRKAxx3G9qisc64vbV7kN7nvxmxW2sLgA
+	 shyBYfQ5y7AwVFxBqPgThu03MN8kocPMA84NUERwjE38NPUNB3y7LLoTe7ecKWb3QsPvM
+	 QenV5L4E8TxInrcrBb5HPpf4SugktYJjSnrFvjTvaDIzCNb1XnHXn9KQt9KTaUTqOqfP1
+	 hmWmjn6u4FzghFVSwYDW31hEjP9fofxJ5OvXbxKHJN1614OcjnzGckIaadaEjDGKWzw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=TRISP31y;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j6feWGgm;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDDFB606A31F;
-	Sat,  2 Jan 2027 14:56:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CDDFB606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3C22606A31F
+	for <linux-rtc@vger.kernel.org>; Sat,  2 Jan 2027 15:04:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=TRISP31y
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 86860C63454;
-	Sat,  2 Jan 2027 14:56:38 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 904B6608CC;
-	Sat,  2 Jan 2027 14:56:39 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 6EE7311550051;
-	Sat, 02 Jan 2027 15:56:38 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1798901799; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 in-reply-to:references; bh=99AwfVBSzhbGeCSZy6jALCbaKXv7LoNR0K8QupcLuu0=;
-	b=TRISP31yWrvuvjlqkHDzkMIxMflXcjzoxuwngfltph4a9DclkwwZ8lMJ5Jahwf106iLBjq
-	ajzOk3kN16rx4kK6PY+8Kh/Jl4ihBYt94YNdWeWkhhBFFDgbJaqQPc1mvZwgri1JqmMs0J
-	ify/7LHNOFx543ZAsuwBPRAZ6ZajG8P9HLOid8aLw1plRsrhkHOw2QMPvNoCM6mDLRNShS
-	OEymqpUq1V0yYitz7lhfOYDbGz22Hrc9eGLYxCtsLWabqjRpfT3IHFJXqSQrAGz7UGBls/
-	7ZHcP+zbm5vUNHSPz+yO/P+D3vuGPaOOgi1vdibLq6HmRa2nCk7bQ5d51BRdXA==
-Date: Sat, 2 Jan 2027 15:56:37 +0100
-From: Alexandre Belloni <alexandre.belloni@bootlin.com>
-To: Yige Jiang <yigejiang86@gmail.com>
-Cc: linux-rtc@vger.kernel.org, linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH] rtc: isl12026: Fix EEPROM dummy client leak on probe
- failure
-Message-ID: <179890175729.3129387.4783671146409801054.b4-ty@b4>
-References: <rc-b1-20261110-vc-22-300211a8c5a0@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j6feWGgm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 72A5E1F000D2;
+	Sat,  2 Jan 2027 15:04:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798902276;
+	bh=W0WnGg1k2YBJyMOGczoKEHK/cFlg3xG+gwvY5KAlOtY=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=j6feWGgmvtwtVLVqnaz5GWcfxgNGqVDV+8fvtGhi9j3c4wbLrBZg7SisOgGqMyA8K
+	 2wa7p5O7l4YAfvt+ECAYi+McBfIM1V+eaefRIA6T2ZTuILPcBZtt+19VkVvJan3WJm
+	 N6xZhX0Z6lMPXAdL9K5dnK9Z4WsvFCxHUedYG5FPlPeAOXT2hc93hLbETSHc+0o4gd
+	 upLG+32ubbKE46+H8L1tKJOfUvVBq3iGbDBXy7Rlsx83Gx2BNheznQlr2fkPiIwWoq
+	 v1Bi3KEQaee3r5REOnBIHxuE/mDo5SlH1S+Mpu52WUQAcsbEECQrRqtG8qYAzS3lnm
+	 xEs6ukE/IABcQ==
+Message-ID: <sashiko-outbox-295553@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] rtc: interface: Release the wakeup source when reading
+ the time fails
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Daniel Nagy" <andy1210@gmail.com>
+Cc: linux-rtc@vger.kernel.org, "Alexandre Belloni" <alexandre.belloni@bootlin.com>
+In-Reply-To: <20270102-rtc-wakeup-source-v1-1-5810fef407c1@gmail.com>
+References: <20270102-rtc-wakeup-source-v1-1-5810fef407c1@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-rtc@vger.kernel.org
 List-Id: <linux-rtc.vger.kernel.org>
 List-Post: <mailto:linux-rtc@vger.kernel.org>
@@ -67,30 +60,70 @@ List-Unsubscribe: <mailto:linux-rtc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rtc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <rc-b1-20261110-vc-22-300211a8c5a0@gmail.com>
-X-Last-TLS-Session-Version: TLSv1.3
+Date: Sat, 02 Jan 2027 15:04:36 +0000
 
-On Wed, 25 Nov 2026 17:10:00 +0800, Yige Jiang wrote:
-> isl12026_probe() registers a dummy i2c client for the EEPROM at 0x57
-> with i2c_new_dummy_device(), but only isl12026_remove() unregisters it.
-> If devm_rtc_allocate_device(), devm_rtc_nvmem_register() or
-> devm_rtc_register_device() fails, probe returns with the dummy client
-> still registered. Every later probe attempt then fails with -EBUSY in
-> i2c_new_dummy_device(), because 0x57 is still taken by the leaked
-> client.
-> 
-> [...]
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] rtc: UAF on rtc->dev.parent in rtc_timer_do_work() pm_relax()
+  error path
+--
 
-Applied, thanks!
+commit 8806ab5733ffc5b7f3ae64032da388e2ae6f491e
+Author: Daniel Nagy <info@danielnagy.dev>
 
-[1/1] rtc: isl12026: Fix EEPROM dummy client leak on probe failure
-      https://git.kernel.org/abelloni/c/e16f7c6c5165
+rtc: interface: Release the wakeup source when reading the time fails
 
-Best regards,
+This commit adds a pm_relax(rtc->dev.parent) call to the __rtc_read_time()
+error path in rtc_timer_do_work() so the RTC wakeup source does not stay
+active when reading the time fails.
 
--- 
-Alexandre Belloni, co-owner and COO, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
+> diff --git a/drivers/rtc/interface.c b/drivers/rtc/interface.c
+> index 96626f8068f93..59fbbafb076c4 100644
+> --- a/drivers/rtc/interface.c
+> +++ b/drivers/rtc/interface.c
+> @@ -980,6 +980,8 @@ void rtc_timer_do_work(struct work_struct *work)
+>  again:
+>  	err =3D __rtc_read_time(rtc, &tm);
+>  	if (err) {
+> +		/* the callers' pm_stay_awake() must not be left active */
+> +		pm_relax(rtc->dev.parent);
+>  		mutex_unlock(&rtc->ops_lock);
+>  		return;
+>  	}
+
+[Severity: Medium]
+Can pm_relax(rtc->dev.parent) cause a use-after-free when __rtc_read_time()
+fails with -ENODEV after the parent device is unregistered?
+
+devm_rtc_unregister_device() calls cdev_device_del() and sets rtc->ops to
+NULL, leaving cancel_work_sync(&rtc->irqwork) to rtc_device_release().  If
+rtc->dev stays pinned by an open /dev/rtcN fd, device_del() drops the
+parent reference without clearing rtc->dev.parent and the parent is freed.
+
+CPU0                                kworker
+device_unregister(parent)
+  devm_rtc_unregister_device()
+    cdev_device_del(...)
+      device_del(&rtc->dev)
+        put_device(parent)
+    rtc->ops =3D NULL
+  put_device(parent)
+    /* parent freed; rtc->dev
+       still pinned */
+                                    rtc_timer_do_work()
+                                      __rtc_read_time() -> -ENODEV
+                                      pm_relax(rtc->dev.parent)
+                                        <-- use-after-free
+
+Previously, the error path returned without touching rtc->dev.parent.  Now
+pm_relax() dereferences the freed parent to take dev->power.lock and read
+dev->power.wakeup, which can corrupt slab memory, hang on the spinlock, or
+panic the kernel.
+
+Skipping pm_relax() when !rtc->ops, or canceling rtc->irqwork and relaxing
+the wakeup source in devm_rtc_unregister_device() before cdev_device_del(),
+would avoid dereferencing the freed parent.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20270102-rtc-wakeup=
+-source-v1-1-5810fef407c1@gmail.com?part=3D1
