@@ -1,73 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798846387;
-	b=1KxDG2i5SomPEDU9ZY9Y9e2bsIBrGf0FxwsjqPppVDlqCJ9KBsU1efcY+42JsXeXIQpg
-	 2MUfscg+JwYRsLSmy3U+UhvEnzjtb9WD1XiHe7gXsAklrpKOH8t71VE6jRZ6J/YN0hU3d
-	 GNcDc1vNyiWj3qypza47fC+FI04uBzeodh/lDqf9j2aheEkcAqwkgFksfYNSOf0gILT0L
-	 2YNmPkjBLTkTOVWOQqIQ0StxU0eQAd5wIBTceGhbErdsWYIixR2akFYkwAmZ4GqjInSBq
-	 2961W6AINW/wCL9G+m0/o2Bs7343X8jJG82J63WVBEt7mldHChyC7yExX4PFuW1AaUg==
+	t=1798881279;
+	b=V62i+5PexFztT3/sxfWCe+QfBDrWI5Y/EBJzdDYbvHTsxZSCeAkhF8qB9i2qEghr44lf
+	 3pJ0wF4ZYcxxuM+t42H2rb1AGJg1W0Sn+IPdoz3gxlobliOXrEhr6cnT7MQOwR1Zoa00H
+	 i8IMUxyhAG5rOmL6kXoRvtYa2hmKW8NCX/h8OT7aI4+7uREGpFhYxz2YzYxzmmLYumyVU
+	 gLE3226o+Ki/J8XlvZhQAyOD0qn71qiC0YGxcy1puQ9I0Tot/z51z1b7GrfHNpXzHKdjr
+	 Zrps/lebbwjC8uy3YVtDknZwjXRzcUmyRlxrOrsGmY1+VvLsXKAPLZB22RkQxtLL6ew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798846387;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Last-TLS-Session-Version;
-	bh=a19QCigOX3NDQdKRwoS4/PD8dr5xcoNVP0TSbiFOtz4=;
-	b=udBSlpkP3GX+AivDw4zFMOdStJacjBb5NAN5asJ9Fz/6UIQC0jTcJ09Ik5QBEuwapobE
-	 4E1yIQWS8Jnz2LDy1LvAewdLp83aDAMjITnJBOqRTTLXeL1l9u7M7O9c6UYQpGFEiAbB5
-	 ej1sWuqYdYQl/pwrFAPQwtW8PLo6z+CueJsZopS/tGW49i57NrsWWXpbAornDtMHu5tSe
-	 rrP+jEi0NZWSRFjW2adCdBNlLm3cEk5jcUAViyF1MnjxqvJLJV4TADM6dp38osYG9iodN
-	 Takx0v/q/cmyWS7IFSZ+JZ6wYAc2ry9gFPFq+FIEDpEwXlHfyylU2jnt3DPO9siEbsQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798881279;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key;
+	bh=4Rtz1d4iyN9OTbPZiSrmf0jB5C9Yu46jxRh2g+0FxPE=;
+	b=cy3+HhjoTejnqr8+8jiMxs+++OgD5JwQwIm3laeT+bgCL/L0Y5Q5XJQ0eGaNuqbdaqR5
+	 FOD9ygOGZHKQ18Qo9OL6pq0JN4uk07vjKx3IFXB/yZeXfiyGmh10qjedqvdi5ihi8zvq9
+	 xAm2vMlky0vjEBv6xlXXsPJgQN0xpIeYMuRQz2i2rrNV9Q2/XiSxXkR17mLSg/fFaQEJf
+	 WH3uGrHF0axGYNP1vEY/8YrMgN55W6zUVbjF3wUxilrb9CHnrzKuC2n0hZu9rAQVCYRen
+	 JwBIPTSiR+OxOAkBxKWAIZ6SsrpGUVnieVlRwXj0Zjhpxk1XSpI0v3WC4vDlpVhjKyw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=DqMiy1hQ;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=D0X84bcU;
+	arc=none smtp.remote-ip=209.85.128.49
+Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DBDB606A685;
-	Fri,  1 Jan 2027 23:33:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9DBDB606A685
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B418606A31F
+	for <linux-rtc@vger.kernel.org>; Sat,  2 Jan 2027 09:14:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B418606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=DqMiy1hQ
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 21652C6344B;
-	Fri,  1 Jan 2027 23:33:04 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 1324A608D0;
-	Fri,  1 Jan 2027 23:33:05 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 8D4C511550051;
-	Sat, 02 Jan 2027 00:32:57 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1798846384; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 in-reply-to:references; bh=a19QCigOX3NDQdKRwoS4/PD8dr5xcoNVP0TSbiFOtz4=;
-	b=DqMiy1hQmpMu/A9GLe+E9rdtPtkOQGn0tdGDPzmtI9ar1qI5xOuNj/Djnc4IDbxSVyr6NV
-	hCTI78YgfVipSjJO8t0iVHdD1GyyzyrY+qVcGruQlE6rnxTHmadTg14hEHpWC3ixDvt5CW
-	06SBaynOLKe4xWuDTRd+79wYLjcldyqofk40Ki7tzrJpuQI/QjZg6t1Ljp6F3EIFuzLeO5
-	VVcBo2FfK+l7LIV848wRBj0mmsJIlajenVAbI6mM2fB76KFD+B4+fKZnxTxJM+BaS3AEQl
-	TdsAC9oEisJKqk0yNJ/NwgJGdlf6f1NZ2xQsGFitMea37vh3Lu952T5fuNdv3w==
-Date: Sat, 2 Jan 2027 00:32:57 +0100
-From: Alexandre Belloni <alexandre.belloni@bootlin.com>
-To: Sen Chu <sen.chu@mediatek.com>, Sean Wang <sean.wang@mediatek.com>,
-	Macpaul Lin <macpaul.lin@mediatek.com>, Lee Jones <lee@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Eddie Huang <eddie.huang@mediatek.com>,
-	Ryan Brue <ryanbrue.dev@gmail.com>
-Cc: linux-pm@vger.kernel.org, mfd@lists.linux.dev,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org, linux-rtc@vger.kernel.org
-Subject: Re: [PATCH v3 0/2] rtc: mt6397: provide the RTC's 32 kHz output as a
- clock
-Message-ID: <179884633926.3057784.12992585962652156792.b4-ty@b4>
-References: <20261116-rbrue-suez-upstreaming-mt6397-rtc-32k-v3-0-179145eb7e89@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=D0X84bcU
+Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bbd2c5931bso55626435e9.2
+        for <linux-rtc@vger.kernel.org>; Sat, 02 Jan 2027 01:14:39 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798881277; x=1799486077; darn=vger.kernel.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=4Rtz1d4iyN9OTbPZiSrmf0jB5C9Yu46jxRh2g+0FxPE=;
+        b=D0X84bcUaPC/eknM72SZVFtaCPvdLqETW77QrE+eSp6WCrEiZQPowzzDWDXpk63BIE
+         /0XkAseANhagLfzlzn3zQg0tZkyEL4g89IEE5r+agw/ii0RdzmRzhQgxN03w7dA81CX3
+         QjuJq+x40OIZy2AsKa1tpdFO5asMGAQEglLSKX9EJuXiD8pfez5UAC+St9tcRXwJfBsG
+         ZAYDk+2n2AqPlFhGvebYJcy0iwEdF7ZySdFdv6FmHHTk2SaFzMjHrCm1tEcB6Ld7n2RJ
+         9+0B6cNMH5Su+LBbCCUflAYVmAjUeaLW7/bgX0ujQtMYFsFjZv3BCy5lZD/C63aoEdF9
+         I0Gg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798881277; x=1799486077;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=4Rtz1d4iyN9OTbPZiSrmf0jB5C9Yu46jxRh2g+0FxPE=;
+        b=jNgUNydG/0iVq/bcELqWZ0MdU8iwway0Nf1xn8c4jtqrevlk2QHwpfx61Hbk2YCGxw
+         qU/5ZTfZEK7YXP5pTQ/kjDYPq7Gl1R9uDBdouJOOFI27kyjg4xE0qeRZPkKbyXGzvbOa
+         QiL0aT1PSpTCGKFSfYFLFJUKN3fljhQ7A458JgRG+s8tEQMSMSSLnoY4N5mevQJTXEme
+         sdbRlahDOJqKr+UZyhaDhpFAUv1Zoo/b4N0ZjABEgywsiU4swkoLadj1brs8WoHyKnF9
+         zQhBkNM6lov81tLhFwaszJ1LKwHxkk2SpJLQzXbYPk5HugsSHDbxwhB4hvP35j21xTsN
+         DePQ==
+X-Gm-Message-State: AB4q+uF49H5GE7W4Gos6fjSjKDvuO+V0J5NdXxBbXyncU7QJ1P/JKTCi
+	u5Rd3EvUm3YJFWkEAxs67GsQnKs9h7IhhY8amKk9W2uMt4xksavmmEqs
+X-Gm-Gg: AZFdTZfUiGnfbWJABjrkv2aPVFM73Ouz6LFoMlX50Ml9P6EpuPGGTpbboFsCMebHSFm
+	1SZlo2EsuRlxhwRWIhYkkE3TGt0EbjzDCf9EkELgJa61fjVicj99XdCldreHsegRE3AqH/2xMyQ
+	RsrX4YFEdxZAJITq7Lr2jO/EVnt2SL3KiX05iKek9Ti03yJ8vlza7kd+bOiS1jLJdLWKgP/MvKe
+	1ZZPJCiq27ubL3OYBGfsN/mQq7/8h7vHseRntK/mEQuGY1vEiFzhF3j4xP2iZzBiojOM/qyHUCt
+	QTd09BYWhgowzcm27cc0Thn12OYxn1m17u2Bs6b+DmTfWUraDrKJ3pUXu5cjytfXoCCpTD3qw+m
+	I43VePX9Cd4ds2F/kc95bzXfDPXOVrggEPQUCFdyx0p3VnIgAYxM8ohTv9mWQvm75ZASAOEAgpb
+	l1NyTJPc7WT6b1zf17/hD46OK/4vwQVd8doGfgxYMRIS8nkU61ualc/J3ZAb2PoFQjSyV61mD9Q
+	AWdZLSfDBmvEwdz73MAcQLtIrNAnWUMdvBSzWSj/ZgNd+yv5QYVgaAx+Z1DL+G4Km/vixhHwBp4
+	/OLVcgd34blT7xBIK52xOHKBSz4nO+bI5+8wQRmkKCVGHozIBx6+a+la2ZaHOyF6+ksx8p/ywI9
+	FHNyyOAZPSf409StqUJUvNqyJBpXVG+TvH12i1yvQt8J3rlY0VvMBOlVS1PNGV7QE4XVIeEjlzt
+	7GtYNgkTkaWmco
+X-Received: by 2002:a05:600c:a00a:b0:4bd:bcf1:8f9e with SMTP id 5b1f17b1804b1-4bdcf8e3bddmr511943265e9.29.1798881277417;
+        Sat, 02 Jan 2027 01:14:37 -0800 (PST)
+Received: from zeus.unificl3slsbnxe8mz.com (94.105.123.252.dyn.edpnet.net. [94.105.123.252])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdadf61d5esm1095713715e9.0.2027.01.02.01.14.36
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 02 Jan 2027 01:14:37 -0800 (PST)
+From: Sander Speetjens <sander.speetjens@gmail.com>
+Date: Sat, 02 Jan 2027 10:13:39 +0100
+Subject: [PATCH] rtc: (rtc-raspberrypi) Use designated initializer for
+ platform_device_id array
 X-Mailing-List: linux-rtc@vger.kernel.org
 List-Id: <linux-rtc.vger.kernel.org>
 List-Post: <mailto:linux-rtc@vger.kernel.org>
@@ -77,36 +93,65 @@ List-Unsubscribe: <mailto:linux-rtc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rtc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261116-rbrue-suez-upstreaming-mt6397-rtc-32k-v3-0-179145eb7e89@gmail.com>
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20270102-rtc_raspberrypi-v1-1-e3daf836c257@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/x3MWwqDMBAF0K0M99tAE0GSbEWk+JjR+bFhIsUi7
+ l3oWcC5UNmUKzJdMP5q1c+OTL4hzNu4r+x0QSaEV+h8CNHZMb9trGVis19RF71MLSdJ0goaQjE
+ WPf9jP9z3A7BSqBZhAAAA
+X-Change-ID: 20261228-rtc_raspberrypi-81fb3e9f9f3f
+To: Alexandre Belloni <alexandre.belloni@bootlin.com>, 
+ Florian Fainelli <florian.fainelli@broadcom.com>, 
+ Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>
+Cc: linux-rtc@vger.kernel.org, linux-rpi-kernel@lists.infradead.org, 
+ linux-arm-kernel@lists.infradead.org, 
+ Sander Speetjens <sander.speetjens@gmail.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=openpgp-sha256; l=897;
+ i=sander.speetjens@gmail.com; h=from:subject:message-id;
+ bh=sN3jPO/VXREHFkVzIYFgaNzZ/+LMVhkQwdUCO4bz/b0=;
+ b=owEBbQKS/ZANAwAKAXjNeEUMBchnAcsmYgBrOL/8Icdl2//UnR6XPDfJnEILYLtqU16XpTeP3
+ zj9EL1Kpf+JAjMEAAEKAB0WIQRWUkqLABoRw+7JUQF4zXhFDAXIZwUCazi//AAKCRB4zXhFDAXI
+ Z+d5EACBKHbSR7XDfL/HJ4U55/iW1YRR+fvQ7sIf66MU6qQ6HmIJgRDznHRk34YbzmuFK6AKatA
+ 3LlaDlsXNHDXnev8ALJV1W4AEhgwiZ/m5r0gUSUsfaombD+dsU4h7q2REf7nSIVC+6YYwdHxFax
+ iG9Ef9RL2G3IlrWWhnQ7mMlYfUIbf2LZFMkQPRSrizDKMb7PAwh1lmA1euKFmPCkOc140miZx+Q
+ 83Ejz/pQQcokmzLsFahTREE3hq4ygDQ5JX6akRYKlmyKXTGPvRaQZZt3vkO1WOVkB/kD+paTsY8
+ pbHPCnvtLItN5rhGVLVx8b8yxxZwWlJiFtfvPZVEpI4KTkPMdashSOIQ0jYPh36+QsDX55VObFV
+ upc348zd/W48uGSq2N8HKMh+Me5qst65wRKHc5sHx7FTYGEUV5vLj5n2d+L2JdeIdD7bpkfvAM/
+ /GZNW+nI8N8iQBWXJbbVEP3/MaGJQhhEsroSMRaPWnowh70kC9o2urGanlxHHvzJ+aLAiV58gPI
+ XfqhvlhAWuF/o3zz19em0OcbfGlnVTVVlVlKGRTGNiE1nbhwWBceW3Pzlw3zSYNIpDJEbniV0iC
+ HbT/rv6fUnTSDzCIXi8VGcNjQ5JxWUjayVaucIykqwrXsaZYJ5Li/BTAMQ9BcQoQJtGuWmQPO3P
+ BCR8wD6A2jtWvLw==
+X-Developer-Key: i=sander.speetjens@gmail.com; a=openpgp;
+ fpr=56524A8B001A11C3EEC9510178CD78450C05C867
 
-On Mon, 16 Nov 2026 12:46:32 -0600, Ryan Brue wrote:
-> The MT6397 RTC drives a 32 kHz clock out of the PMIC, which boards use as
-> the sleep clock of a Wi-Fi/Bluetooth combo chip. RTC_CON.F32KOB gates it,
-> and mainline never touches that bit, so the chip only works if the
-> bootloader happened to turn the output on.
-> 
-> On the Amazon Fire HD 10 (2017), which can boot through U-Boot instead of
-> the vendor's LK, nothing sets it in the former - LK sets the bit at every
-> boot, and the MT6630 combo chip's Wi-Fi and Bluetooth never come up.
-> Letting the RTC provide the output as a clock lets the chip's
-> mmc-pwrseq-simple enable it. With the clock wired up both came up on that
-> board in two boots out of two, and in none of three without it.
-> 
-> [...]
+Named initializers are easier to read and more robust to changes of the
+struct definition.
 
-Applied, thanks!
+Signed-off-by: Sander Speetjens <sander.speetjens@gmail.com>
+---
+ drivers/rtc/rtc-raspberrypi.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-[1/2] rtc: mt6397: rename the write trigger register offset
-      https://git.kernel.org/abelloni/c/d7da201cdfdd
-[2/2] rtc: mt6397: provide the 32 kHz output as a clock
-      https://git.kernel.org/abelloni/c/bdb6c876064c
+diff --git a/drivers/rtc/rtc-raspberrypi.c b/drivers/rtc/rtc-raspberrypi.c
+index cfeec1956feb..1f303af9fd55 100644
+--- a/drivers/rtc/rtc-raspberrypi.c
++++ b/drivers/rtc/rtc-raspberrypi.c
+@@ -257,7 +257,7 @@ static int rpi_rtc_probe(struct platform_device *pdev)
+ }
+ 
+ static const struct platform_device_id raspberrypi_rtc_id[] = {
+-	{ "raspberrypi-rtc" },
++	{ .name = "raspberrypi-rtc" },
+ 	{ }
+ };
+ MODULE_DEVICE_TABLE(platform, raspberrypi_rtc_id);
+
+---
+base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
+change-id: 20261228-rtc_raspberrypi-81fb3e9f9f3f
 
 Best regards,
-
 -- 
-Alexandre Belloni, co-owner and COO, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
+Sander Speetjens <sander.speetjens@gmail.com>
+
