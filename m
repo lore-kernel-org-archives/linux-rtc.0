@@ -1,79 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798904113;
-	b=fht7rkOqanY3SK7m4WberHpCTU6jqtIzzys1/BiMHa159AC9RMooiQMzmMV8pDt9l7x2
-	 WzFozGH8gD6wQBhOlmJd5wCKx600y4b1YqbPQXFbqGxOIXTCWpvc/OZpX7fZALjC/xMw5
-	 ybzNAa+caCCJUYq5sDEYK38guOvGZZ79mpSA5JHcg/8TDk3KdAeMnCCUH4wB0kGNOco+j
-	 nzmC4ywwmiXpXojYI5Bf4FL36206xIKWJ294jwxTHmg0Kbrwk6+dQ3z1h4ey9fdl+A0AM
-	 JlC4Q8altYxTFc8RFRD4t+SwF/R7+hPmVECIj54HFftM8JvAV7q91z5vdgUms5ZBmXA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798904113;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=vmU/qrzbP7nyM+1CVCjbNMFHeOBgWDVJpYPM5QQPFCU=;
-	b=H7PPqRdCZfvsQuTS6R/dwS1Xn2Oq8ZX2SD/tnoCTDXodxhPvS9InI+SvJvu6QLXITWIP
-	 rKx8YGXTl6Asby7di0PAlOFQZePfBBV/OJpz7JzSQSYkZPw0maTH+Gxac7ki4z9If2Qmm
-	 gBIiB2bf1Zxq82W7nOJdqT+Uba+Y/flAjemJoyJC5myUpb5jBrskwNcL2+0hqnf6Pb3uC
-	 aVbm/GMfquKkLhz8PWjCY0Y36i/rRlyn23cfIZYTiThc41a4RmFOem6BYajXIpseybbWw
-	 ltZo6lDFw83PwXlGj37tpgQQOUGY9FUWiNgABVToQkUBNT5FchTAglxRk91o/n3TRQw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k7Qizy0a;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798904686;
+	b=flC2xJvz/kkwh3p/9mYKOGvfa9/y8FcGtfONh+43UIxWZFf4+g8lnjnBBb91g2ftgDVl
+	 Qm0OLoOILIyBbs33BTBAWbdoez+9q0bGPe7UiIWwmKEQP31kdH22NNhvtWw7iBhFrUUl9
+	 tNnLM2fhdVghiP1vxzXXT2tX+xnN2e4EobEkozswUgngF2W7wucgaSbihjJpa0A/ne2dY
+	 uF+FSKAoUu+f+fPzPYRqYTbxJflA0ew0mtSZ6IMd6qI6ayVCW73D0QoWXt2ptn8yYR5IA
+	 1BDdpY7wsPAxD3IZyCwjep6l4yW0CcFjF1xJ0NcBhJ4uk6jLAkHp7E0j1oGEzd0Wnmg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798904686;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=GOV5YYuWfGZvTOPNANhVbXARq2Y386zQG3cWrrbZfmI=;
+	b=l3DRrXyr+qhFLLTN9DdY6ISNpqC5a81k2rp77Zl9cMP5iRp/eIdivgBJpQ6H65/GlBtX
+	 QfLtWmCv4EKW5yWhaMDKvelZj0V+AaijzVOadjEBAs/8DPkB0Ckmu0ZZNh/zVVMz65uct
+	 v5+4uWKjCDtRkDVIcg3IM3xfL5QGu7DJGrnUKeRwO4e+zQR7GSH91amH/vvxjH59MlsAg
+	 1MtP/K9H+q7IQjBGgVDArTRHPGUh2oQbvc+nNrnE3YOg+7/W4mavb39Pmqh/eNfhWUk3k
+	 pTUHiM0frBSI2vIQrv/dsvAEPyGB1mdj5dPAUJymzJaIrwlKivDIAMh1RvbfoJZB9DQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XJVL71NI;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9838606A31F;
-	Sat,  2 Jan 2027 15:35:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9C48606A31F
+	for <linux-rtc@vger.kernel.org>; Sat,  2 Jan 2027 15:44:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k7Qizy0a
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798904113;
-	b=ll6L9Z6p1Mc9PGb0LIMzx4rqW2UBhXU4cPkzKK3Rj6Sga4j0+J5xITjbQFXMhwEolwDB
-	 2sF6qFoqsXW/7pMqVe/3ooZle4mb1Lp5pVr5rXka8wENay+Yo/LAzX3PIDL+0g9o4jwY0
-	 F4Yknl8ZYuB4NnChfT70qEJFLllCALS9WoBBpIbFSL6uFcsnySYsmJn1Vscj39v7/k2GF
-	 svnqUarKfcR/qhHN/CjkwYvTxnVfk5VfGZrBPTcFytdDPNfaP4CcU9B6N78NiH7SzYKrH
-	 G44cGcXiT35Zj96ISiupQUww6DNtu9j85xeXlQgcw21f9XSjmkk7mDaSP9A71rB7wXw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798904113;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=vmU/qrzbP7nyM+1CVCjbNMFHeOBgWDVJpYPM5QQPFCU=;
-	b=KeXmybkOXfFrFoIF8A+GW2UUfnsA0OKDZ2aGEffEiKaMOQFJkn9QJzu8nr2HqxeFAeTT
-	 Lhtr6Cwt2Hl1RbvoC6mtX/JIP6uedKViTDKskaVgGKMDjKDe3CXzWWjgnOPyfuCFSBs8O
-	 YrHPUI4pfOgsd6Ze+o0ETRDWz0QrYxECTslbw1fGHbISFa5Pk5Lw1Yzsz24W0O0rqyLmI
-	 mi7Iu6hbD+/u4t6VXTXTilNe7/mYKUMlUfVBRdMzh2Q5GIWWjwvaKAokNS0HLL0a70+my
-	 GcXfTm9IAUrQldcGeLNAyvAx8Z4+mSOGk0fCkhN1CSksCFF/Tb9jfGEcPAkyNr8kbuA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 25CE71F000C4;
-	Sat,  2 Jan 2027 15:35:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XJVL71NI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 365781F000CA;
+	Sat,  2 Jan 2027 15:44:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798904113;
-	bh=vmU/qrzbP7nyM+1CVCjbNMFHeOBgWDVJpYPM5QQPFCU=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=k7Qizy0aoKi65LfXfqun/HnnIqgYivpyKJd5jDvOHE+LzhY34Qe60MNSE04SEIbmb
-	 Z9cfjCt4BY624YOIKYK7endH1cwe9Jkt3owp3x4+luI1Bgg+MjmpwFRjeeu/NOkmBZ
-	 860eqJTxjf5oLc5ywWHUQlaGyHkIdSuI23Mo9MjsH0wAR55yC0fCvNXn7GDAVSzJXQ
-	 WIxrGaFuyDj3djCBvvB4SCy7Mv+bYYBw5S2a9E1qAaS9iFvJ/Pbi/AD4/JUnGOTjTv
-	 nyCJPqsEEuvYBKjywWuJuZDhnHDnEKg1YgFalwVrbLMwIn7rGUnGRUzOzHHSD0YxF2
-	 XmzZXYY2eey+Q==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 78ADB595FC;
-	Sat,  2 Jan 2027 15:35:12 +0000 (UTC)
-From: Daniel Nagy via B4 Relay <devnull+andy1210.gmail.com@kernel.org>
-Date: Sat, 02 Jan 2027 16:35:12 +0100
-Subject: [PATCH v2] rtc: interface: Release the wakeup source when reading
- the time fails
+	s=k20260515; t=1798904686;
+	bh=GOV5YYuWfGZvTOPNANhVbXARq2Y386zQG3cWrrbZfmI=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=XJVL71NIo9uoUDdOPyW8G4kvasXUtPEnaBZHscJySAu7caql49REKrOSQY9+QAdDg
+	 gn7GaB3CGmXC96Y2NOLt8EXGQdp2p2G0M3jXdZOTEaR2LupJi/dpVwDYXCK2dVhJib
+	 m8nqFtL28w/15s+J90mG/VVOczZtBrWLiUK4T34zfJnznBZMrqY98CGJDh8tbuF0NY
+	 yIOE+exf9SqtP1MfVEodbBZGTpJPNv3IsTY4sZrrgsb+JZbu97j/Q10i26t447cD3N
+	 tEnMhtIKa0VTyz1JzGyg4vcMhSxcPkstJSHAetuMDv+uyqYC2/5Sv5Il1roLc6krV6
+	 5DSFH4aqKD5CQ==
+Message-ID: <sashiko-outbox-295593@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2] rtc: interface: Release the wakeup source when
+ reading the time fails
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Daniel Nagy" <andy1210@gmail.com>
+Cc: linux-rtc@vger.kernel.org, "Alexandre Belloni" <alexandre.belloni@bootlin.com>
+In-Reply-To: <20270102-rtc-wakeup-source-v2-1-48d79ad8f9c0@gmail.com>
+References: <20270102-rtc-wakeup-source-v2-1-48d79ad8f9c0@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-rtc@vger.kernel.org
 List-Id: <linux-rtc.vger.kernel.org>
 List-Post: <mailto:linux-rtc@vger.kernel.org>
@@ -83,91 +60,90 @@ List-Unsubscribe: <mailto:linux-rtc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rtc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20270102-rtc-wakeup-source-v2-1-48d79ad8f9c0@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAC8ZOWsC/yXMQQ6CQAxG4auQrm0yNKLRqxgXMPOj1QRIy6gJ4
- e6MuvwW7y3kMIXTuVrI8FLXcSiQXUXx3g43sKZikiDHUAdhmyO/2yfyxD5mi+D6EJo+dXucJFH
- pJkOvn9/zcv3bc/dAnL8jWtcN3JX9N3UAAAA=
-X-Change-ID: 20270102-rtc-wakeup-source-1605fdb4e92d
-To: Alexandre Belloni <alexandre.belloni@bootlin.com>
-Cc: linux-rtc@vger.kernel.org, Daniel Nagy <info@danielnagy.dev>, 
- stable@vger.kernel.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798904111; l=2498;
- i=andy1210@gmail.com; s=openduo20270102; h=from:subject:message-id;
- bh=mfo+znbIHMprBPPW/KrGVLFIub2J6FGDXn03zyo9Q5Q=;
- b=mwThRdz+MVEcIvfI5tOGoGTcf5jzRR8hKzwEvEdMUG2d6rf3pcNOGkDKiAjBkck30s0BQiedX
- ZGRhcKIhB6FBOqhTrn0x7nQ1/412x0c4DFVCcwNLkJ2SAr1jWj3IpeZ
-X-Developer-Key: i=andy1210@gmail.com; a=ed25519;
- pk=/BLXJ/3rm31bumQicp0btL7AGbOzYt8CW9yJEr7e+J4=
-X-Endpoint-Received: by B4 Relay for andy1210@gmail.com/openduo20270102
- with auth_id=2098
-X-Original-From: Daniel Nagy <andy1210@gmail.com>
-Reply-To: andy1210@gmail.com
+Date: Sat, 02 Jan 2027 15:44:45 +0000
 
-From: Daniel Nagy <info@danielnagy.dev>
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] rtc: wakeup source left active on unbind in
+  rtc_timer_do_work()
+- [Medium] rtc: duplicate patch conflicts with d14cfe449a71 in rtc-next
+--
 
-rtc_set_time(), rtc_update_irq() and rtc_timer_enqueue() take the wakeup
-source of the RTC with pm_stay_awake() and leave it to rtc_timer_do_work()
-to release it at its end. When reading the time fails there, the function
-returns early and the wakeup source stays active.
+commit f68bc9b33cdc2c6c9f4fc8e74169eb80822930c9
+Author: Daniel Nagy <info@danielnagy.dev>
 
-On a Microsoft Surface Duo 2 the EFI RTC holds no valid date after boot, so
-reading it fails. With CONFIG_RTC_SYSTOHC the kernel tries to set it once
-the system time is synchronized. From then on the wakeup source of rtc-efi
-stayed active, which blocks every read of /sys/power/wakeup_count, so that
-a user space suspend daemon could not use it.
+rtc: interface: Release the wakeup source when reading the time fails
 
-Release the wakeup source on that path, too, but only while the RTC is
-registered: afterwards its parent may be freed. rtc->ops is cleared under
-ops_lock when the RTC is unregistered, and the lock is held here.
+This commit calls pm_relax() on the RTC parent device in the
+__rtc_read_time() error path of rtc_timer_do_work(), guarded by a check
+that rtc->ops is still non-NULL.
 
-The bug was found and the fix was written with the help of Claude, an AI
-coding assistant.
+> diff --git a/drivers/rtc/interface.c b/drivers/rtc/interface.c
+> index 96626f8068f93..79987efa83b93 100644
+> --- a/drivers/rtc/interface.c
+> +++ b/drivers/rtc/interface.c
+> @@ -980,6 +980,12 @@ void rtc_timer_do_work(struct work_struct *work)
+>  again:
+>  	err =3D __rtc_read_time(rtc, &tm);
+>  	if (err) {
+> +		/*
+> +		 * The callers' pm_stay_awake() must not be left active. Without
+> +		 * ops the RTC is unregistered and its parent may be gone.
+> +		 */
+> +		if (rtc->ops)
+> +			pm_relax(rtc->dev.parent);
+>  		mutex_unlock(&rtc->ops_lock);
+>  		return;
+>  	}
 
-Fixes: e8ba8a2bc4f6 ("rtc: check if __rtc_read_time was successful in rtc_timer_do_work()")
-Cc: stable@vger.kernel.org
-Signed-off-by: Daniel Nagy <info@danielnagy.dev>
----
-Changes in v2:
-- Only call pm_relax() while the RTC is registered: its parent may be freed
-  afterwards (found by the Sashiko AI review).
-- Describe more exactly when the read fails on the Surface Duo 2.
-- Link to v1: https://lore.kernel.org/r/20270102-rtc-wakeup-source-v1-1-5810fef407c1@gmail.com
+[Severity: Medium]
+As reported by Alexandre Belloni on v1 [1], does this duplicate and
+conflict with commit d14cfe449a71 ("rtc: interface: fix wakeup source
+leak in rtc_timer_do_work()") already queued in rtc-next?
 
-Tested on a Microsoft Surface Duo 2 with v7.3.4: 50 RTC_SET_TIME calls on
-the EFI RTC, whose time cannot be read, and the wakeup source was released
-each time. The case of an unregistered RTC is from reading the code, it was
-not reproduced. On linux-next this is build-tested only.
----
- drivers/rtc/interface.c | 6 ++++++
- 1 file changed, 6 insertions(+)
+That commit updates the same error path after __rtc_read_time() to call
+pm_relax(rtc->dev.parent).  Its parent commit f5669177a5a0 ("rtc:
+interface: skip the RTC read in rtc_timer_do_work() on an empty queue")
+also adds an empty-queue return calling pm_relax() without rtc->ops.
 
-diff --git a/drivers/rtc/interface.c b/drivers/rtc/interface.c
-index 96626f806..79987efa8 100644
---- a/drivers/rtc/interface.c
-+++ b/drivers/rtc/interface.c
-@@ -980,6 +980,12 @@ void rtc_timer_do_work(struct work_struct *work)
- again:
- 	err = __rtc_read_time(rtc, &tm);
- 	if (err) {
-+		/*
-+		 * The callers' pm_stay_awake() must not be left active. Without
-+		 * ops the RTC is unregistered and its parent may be gone.
-+		 */
-+		if (rtc->ops)
-+			pm_relax(rtc->dev.parent);
- 		mutex_unlock(&rtc->ops_lock);
- 		return;
- 	}
+Any fix for the unregistration safety issue needs to be rebased onto
+rtc-next and cover that empty-queue path too.
 
----
-base-commit: 7fb701e686ca2395cb196a473617499557d0e56c
-change-id: 20270102-rtc-wakeup-source-1605fdb4e92d
+[Severity: Medium]
+Does skipping pm_relax(rtc->dev.parent) when rtc->ops is NULL leave the
+parent wakeup source permanently active on driver unbind?
 
-Best regards,
---  
-Daniel Nagy <andy1210@gmail.com>
+CPU0                              kworker
+rtc_set_time()
+  pm_stay_awake(rtc->dev.parent)
+  queue_work(&rtc->irqwork)
+device_unbind_cleanup()
+  devres_release_all()
+    devm_rtc_unregister_device()
+      rtc->ops =3D NULL
+                                  rtc_timer_do_work()
+                                    __rtc_read_time() -> -ENODEV
+                                    if (rtc->ops)  <-- skips pm_relax()
 
+When an RTC driver such as rtc-efi is unbound while the parent device
+stays alive, device_unbind_cleanup() does not call
+device_wakeup_disable(), which only runs in device_pm_remove().
 
+Because devm_rtc_unregister_device() clears rtc->ops without flushing
+rtc->irqwork or relaxing the parent, rtc_timer_do_work() skips
+pm_relax() here.  If the last rtc->dev reference drops first,
+rtc_device_release() cancels rtc->irqwork before it runs.
+
+The parent wakeup source then stays active, blocking
+/sys/power/wakeup_count and preventing suspend until reboot, parent
+removal, or driver rebind.
+
+Synchronizing rtc->irqwork and calling pm_relax(rtc->dev.parent) in
+devm_rtc_unregister_device(), while the parent is still alive, would
+avoid both the parent use-after-free and this unbind leak.
+
+[1] https://lore.kernel.org/r/20270102151116b5fd3629@mail.local
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20270102-rtc-wakeup=
+-source-v2-1-48d79ad8f9c0@gmail.com?part=3D1
